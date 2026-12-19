@@ -1,13 +1,22 @@
 {
-  "version": "1.58",
-  "nombre": "El Bot no pregunta lo que ya dijiste",
+  "version": "1.59",
+  "nombre": "El Bot saluda",
   "fecha": "2026-12-19",
   "novedades": [
-    "Si escribes todo de una vez (ej. «10 de res a Juana, ya pagó»), el Bot anota la venta sin hacer preguntas.",
-    "Si falta algo, solo pregunta lo que falta: el nombre del cliente o si ya pagó.",
-    "Entiende «pagado», «ya pagó», «confirma el pago», «por transferencia», «sin nombre» y «fiado»."
+    "Si le escribes «hola» (o «buenas», «klk»), el Bot te saluda: «¡Hola! ¿Qué deseas que agregue en el programa?».",
+    "El saludo sale al instante y no gasta la inteligencia artificial gratis."
   ],
   "historial": [
+    {
+      "version": "1.58",
+      "nombre": "El Bot no pregunta lo que ya dijiste",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Si escribes todo de una vez (ej. «10 de res a Juana, ya pagó»), el Bot anota la venta sin hacer preguntas.",
+        "Si falta algo, solo pregunta lo que falta: el nombre del cliente o si ya pagó.",
+        "Entiende «pagado», «ya pagó», «confirma el pago», «por transferencia», «sin nombre» y «fiado»."
+      ]
+    },
     {
       "version": "1.57",
       "nombre": "Crear cliente desde el Bot",

@@ -2756,6 +2756,14 @@ async function botEnviar(t, porVoz = false, repetir = false) {
   BOT.porVoz = porVoz; BOT.vuelta = (BOT.vuelta || 0) + 1; vozParar();
   BOT.borrador = '';
   if (!repetir) { BOT.msgs.push({ de: 'yo', texto: t, t: Date.now(), nuevo: true }); botGuardar(); }
+  /* Saludo («hola», «buenas», «klk»…): se contesta aquí mismo, sin gastar inteligencia artificial.
+     Si había una pregunta pendiente (cliente o pago), se vuelve a hacer después del saludo. */
+  if (botEsSaludo(t)) {
+    const nom = SES ? SES.yo.nombre.split(' ')[0] : '';
+    botDecir(`¡Hola${nom ? ', ' + nom : ''}! ¿Qué deseas que agregue en el programa?`);
+    if (BOT.flujo) botPreguntar();
+    return botPintar();
+  }
   /* Respuesta a una pregunta del bot (nombre del cliente, confirmar pago) */
   if (BOT.flujo && !/\d/.test(t) && botResponder(t)) return botPintar();
   const original = t;
@@ -2828,6 +2836,8 @@ function botCliente(t) {
 const botDicePagado = t => /\b(ya pag|me pag|pagad|pago confirmad|confirm\w* (el )?pago|cobrad|ya cobr|pago completo|pago en (efectivo|transferencia|tarjeta)|pago con|pagaron|pago listo)/.test(botNorm(t)) && !/\b(no ha pagado|no pago|no ha pagao|sin pagar|no han pagado)\b/.test(botNorm(t));
 const botDiceFiado = t => /\b(fiad|fiao|a credito|por cobrar|me paga despues|paga despues|queda debiendo|no ha pagado|sin pagar)/.test(botNorm(t));
 const botDiceMetodo = t => /transfer/.test(botNorm(t)) ? 'Transferencia' : /tarjeta/.test(botNorm(t)) ? 'Tarjeta' : '';
+/* Solo saludo, sin ninguna orden: «hola», «hola bot», «buenas tardes», «buenos días», «klk», «saludos», «qué tal» */
+const botEsSaludo = t => /^(hola+|holi|ola|buenas|buen dia|buenos dias|buenas tardes|buenas noches|saludos|que tal|klk|hey|epa|dimelo|que hay|como estas|como esta)( (bot|bote|amigo|mi pana|que tal|como estas|como esta))*$/.test(botNorm(t));
 const botLinea = items => items.map(i => i.cant + ' ' + i.nombre).join(', ');
 /* Hace las acciones que entendió la IA. Las ventas pasan por las preguntas (cliente y pago). */
 function botHacer(acciones, respuesta, original) {
@@ -6677,7 +6687,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.58', nombre: 'El Bot no pregunta lo que ya dijiste' };
+const VERSION = { num: '1.59', nombre: 'El Bot saluda' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
