@@ -2312,7 +2312,7 @@ function vBot() {
     const vivo = botTextoVivo(m), tras = vivo.fin ? ` bot-tras" style="animation-delay:${vivo.fin}ms` : '';
     const hecho = m.hecho ? `<div class="bot-hecho${m.deshecho ? ' deshecho' : ''}${tras}"><span class="hi">${ic(m.deshecho ? 'girar' : 'check', 15)}</span><div class="ht"><b>${m.deshecho ? 'Deshecho' : 'Anotado'}</b><span>${esc(m.hecho)}</span></div>
       ${m.deshacer && !m.deshecho ? `<button class="hd" onclick="botDeshacer(${k})">${ic('girar', 14)}Deshacer</button>` : ''}</div>` : '';
-    const opciones = m === ultimo && m.opciones && BOT.flujo ? `<div class="bot-op${tras}">${m.opciones.map(o => `<button class="chip" onclick="botEnviar(this.textContent)">${esc(o)}</button>`).join('')}</div>` : '';
+    const opciones = m === ultimo && m.opciones && (BOT.flujo || BOT.duda) ? `<div class="bot-op${tras}">${m.opciones.map(o => `<button class="chip" onclick="botEnviar(this.textContent)">${esc(o)}</button>`).join('')}</div>` : '';
     const acc = `<div class="bot-acc${tras}">
         <button class="bot-ab" onclick="botCopiar(${k})" aria-label="Copiar" title="Copiar">${ic('copiar', 16)}</button>
         <button class="bot-ab bot-oir" onclick="botOir(${k})" aria-label="Escuchar o parar" title="Escuchar">${ic('voz', 16)}${ic('parar', 13)}</button>
@@ -2513,6 +2513,8 @@ function rxProductos() {
 /* El texto del chat → el texto que se dice */
 function paraHablar(t) {
   let s = String(t || '').replace(/\p{Extended_Pictographic}|\uFE0F/gu, '');
+  /* Cuentas: «25 × 40 = 1,000» → «25 por 40 da 1,000» */
+  s = s.replace(/\s*×\s*/g, ' por ').replace(/\s*÷\s*/g, ' entre ').replace(/(\d)\s*−\s*/g, '$1 menos ').replace(/([\d%])\s*=\s*/g, '$1 da ');
   /* Listas: «• Carla: RD$450» / «1. Empanada de pollo: 25» → «Carla, cuatrocientos cincuenta pesos.» */
   s = s.split('\n').map(l => {
     const lista = /^\s*(?:[•\-–*]|\d+[.)])\s+/.test(l);
@@ -2646,7 +2648,7 @@ function vozSonar(src, turno) {
    Lo aprendido se guarda en la configuración del negocio (se queda en todos tus equipos). */
 const botPron = () => (S.config.botPron ||= {});
 const botOidoAp = () => (S.config.botOido ||= {});
-const BOT_PRON_BASE = { kipe: 'quipe', kipes: 'quipes', klk: 'qué lo que', ok: 'okey', whatsapp: 'guasap', delivery: 'delíveri', stock: 'estok', email: 'imeil', bot: 'bot' };
+const BOT_PRON_BASE = { kipe: 'quipe', kipes: 'quipes', klk: 'qué lo que', ok: 'okey', whatsapp: 'guasap', delivery: 'delíveri', stock: 'estok', email: 'imeil', bot: 'bot', online: 'onlain', app: 'ap', cash: 'cach', fiao: 'fiado', pzs: 'piezas', und: 'unidades', sr: 'señor', sra: 'señora', dr: 'doctor', yaniqueque: 'yanikeke', yaniqueques: 'yanikekes', pica: 'pica', super: 'súper' };
 const BOT_NUM_PAL = 'un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|cien|mil';
 const botEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const botRxPal = w => new RegExp('(^|[^\\p{L}\\d])(' + botEsc(w) + ')(?=$|[^\\p{L}\\d])', 'giu');
@@ -2689,9 +2691,9 @@ function botEnsenar(t) {
   if ((m = x.match(/^(?:pronuncia|di|dí|lee)\s+(.+?)\s+como\s+(.+)$/i)) || (m = x.match(/^(?:no se dice\s+.+?,?\s+)?(.+?)\s+se\s+(?:pronuncia|dice|lee)\s+(?:como\s+|así[:,]?\s+)?(.+)$/i))) {
     const w = limpia(m[1]), como = limpia(m[2]); if (!w || !como || w.split(' ').length > 4 || como.split(' ').length > 6 || /^(como|cómo|que|qué|eso|esto|asi|así)$/i.test(w)) return false;
     botPron()[botNorm(w)] = como; guardar();
-    botDecir(`Listo, aprendí a decir «${w}» así: «${como}». Escucha cómo suena. Si todavía no está bien, dime otra vez «${w} se dice …» y lo repito hasta que quede bien.`);
-    setTimeout(() => botHablar('Ahora digo: ' + w + '.', null), 400);
-    return true;
+    botDecir(`Listo, aprendí a decir «${w}» así: «${como}». Escucha cómo suena: ¿así está bien? Dime «sí» o «no», y si no, enséñame otra vez hasta que quede bien.`);
+    setTimeout(() => botHablar('Ahora digo: ' + w + '. ¿Así está bien?', null), 400);
+    BOT.pronPrueba = w; return true;
   }
   if (/^(lo |eso )?(dijiste|pronunciaste|leiste) mal|^(eso |asi )?no se dice asi|^hablas mal|^no se pronuncia asi/.test(n)) {
     botDecir('Perdón. Enséñame: dime la palabra y cómo se dice. Por ejemplo: «kipe se dice quipe». Lo voy a repetir para que me corrijas hasta que quede bien.');
@@ -2717,6 +2719,50 @@ function botEnsenar(t) {
   }
   return false;
 }
+/* ---------- Personalidad: el Bot habla como un joven alegre y amable, y pregunta lo que no sabe ---------- */
+const botVar = l => l[Math.floor(Math.random() * l.length)];
+const BOT_ESTILO = {
+  aprendi: ['¡Ahh, ya entendí!', '¡Eso! Aprendí algo nuevo.', '¡Ya me lo sé!', '¡Dale, anotado en mi cabeza!'],
+  pregunta: ['Oye, una pregunta:', 'Espérate, que no me lo sé:', 'Perdóname, todavía estoy aprendiendo:', 'Ayúdame con algo:'],
+  tranqui: ['Tranqui, lo dejamos así.', 'Dale, no hay problema.', 'Ok, seguimos.'],
+  bien: ['¡Eso! Ya me la sé.', '¡Perfecto! Así la voy a decir siempre.', '¡Qué bien! Ya la aprendí.'],
+};
+/* Palabra que no conoce en un pedido («vendí 5 de chivo»): la pregunta en vez de adivinar */
+function botDesconocida(t) {
+  const n = botNorm(t);
+  if (/\b(gast|pagu|pago|compr|cost|hice|hize|prepar)/.test(n)) return '';
+  const nada = /^(unidades?|pesos?|platos?|empanadas?|cajas?|paquetes?|veces|vez|poco|rato|ratico|momento|ahora|hoy|ayer|manana|dias?|semanas?|horas?|minutos?|mas|menos|por|entre|cada|para|que|pero|porque|todos?|todas?)$/;
+  const rx = new RegExp('(?:\\d+|\\b(?:' + BOT_NUM_PAL + '))\\s+(?:de\\s+|del\\s+)?([a-zñ]{3,})', 'g');
+  for (const m of n.matchAll(rx)) {
+    const w = m[1]; if (nada.test(w)) continue;
+    if (botProducto(w)) continue;
+    if (botPersonas(w).length) continue;
+    return w;
+  }
+  return '';
+}
+function botPreguntarDuda(palabra, original, porVoz) {
+  BOT.duda = { palabra, original, porVoz };
+  const ops = S.productos.slice(0, 4).map(p => p.nombre);
+  botDecir(`${botVar(BOT_ESTILO.pregunta)} ¿qué es «${palabra}»? ¿Me puedes decir qué significa, por favor? Dime, por ejemplo: «es ${(ops[0] || 'empanada de res').toLowerCase()}».`, { opciones: [...ops, 'Olvídalo'] });
+}
+/* Respuesta a «¿qué significa…?» o a «¿así se dice?». Devuelve true si la atendió */
+function botRespuestaNino(crudo) {
+  const n = botNorm(crudo);
+  if (BOT.pronPrueba) {
+    const w = BOT.pronPrueba; BOT.pronPrueba = null;
+    if (/^(si|sii+|perfecto|asi|asi es|bien|muy bien|eso|correcto|exacto|esta bien|ok|dale)\b/.test(n)) { botDecir(botVar(BOT_ESTILO.bien)); return true; }
+    if (/^(no|nop|todavia no|mal|asi no)\b/.test(n)) { BOT.pronPrueba = w; botDecir(`Dale, enséñame otra vez. Dime: «${w} se dice …» y la repito.`); return true; }
+  }
+  if (!BOT.duda) return false;
+  const d = BOT.duda;
+  if (/^(olvidalo|olvida|nada|cancela|cancelar|no se|dejalo|no importa|despues)\b/.test(n)) { BOT.duda = null; botDecir(botVar(BOT_ESTILO.tranqui)); return true; }
+  const sig = String(crudo).trim().replace(/[.!¡¿?]+$/, '').replace(/^(?:bot[,.]?\s+)?(?:eso\s+)?(?:es|son|significa|quiere decir|se refiere a|me refiero a)\s+/i, '').replace(/^(?:un|una|el|la|los|las)\s+/i, '').trim();
+  if (!sig || sig.split(' ').length > 6 || (/\d/.test(sig) && !/^(es|son|significa)/i.test(crudo.trim()))) { BOT.duda = null; return false; } /* es otro pedido */
+  botOidoAp()[d.palabra] = sig; guardar(); BOT.duda = null;
+  botDecir(`${botVar(BOT_ESTILO.aprendi)} «${d.palabra}» es «${sig}». Ya me lo aprendí. Ahora sí anoto lo que me dijiste.`);
+  BOT.reintento = d; return true;
+}
 /* Voces del teléfono con su acento, para elegir */
 const BOT_ACENTOS = { do: 'Dominicana', us: 'Latina (EE. UU.)', mx: 'Mexicana', co: 'Colombiana', pr: 'Puertorriqueña', ar: 'Argentina', cl: 'Chilena', ve: 'Venezolana', pe: 'Peruana', es: 'España', '419': 'Latina' };
 const botAcento = v => BOT_ACENTOS[(v.lang.split(/[-_]/)[1] || '').toLowerCase()] || v.lang;
@@ -2733,7 +2779,7 @@ function vozTelefono(texto, turno) {
       if (!('speechSynthesis' in window)) return ok();
       const u = new SpeechSynthesisUtterance(texto), v = mejorVozTelefono();
       u.lang = v ? v.lang : 'es-US'; if (v) u.voice = v;
-      u.rate = vozRitmo();
+      u.rate = vozRitmo() * 1.05; u.pitch = 1.12; /* tono de joven */
       u.onstart = () => { if (turno === VZ.turno) { VZ.cargando = false; vozMarcar(); } };
       u.onend = u.onerror = () => ok();
       speechSynthesis.cancel(); speechSynthesis.speak(u);
@@ -2885,6 +2931,11 @@ async function botEnviar(t, porVoz = false, repetir = false) {
      Si había una pregunta pendiente (cliente o pago), se vuelve a hacer después del saludo. */
   /* Clases de voz: aprender a pronunciar y a escuchar */
   if (botEnsenar(crudo)) return botPintar();
+  if (botRespuestaNino(crudo)) {
+    botPintar(); const r = BOT.reintento; BOT.reintento = null;
+    if (r) setTimeout(() => botEnviar(r.original, r.porVoz, true), 500);
+    return;
+  }
   if (botEsSaludo(t)) {
     const nom = SES ? SES.yo.nombre.split(' ')[0] : '';
     botDecir(`¡Hola${nom ? ', ' + nom : ''}! ¿Qué deseas que agregue en el programa?`);
@@ -2897,6 +2948,9 @@ async function botEnviar(t, porVoz = false, repetir = false) {
   /* Preguntas («cuánto gané hoy», «resumen», «quién me debe») y «abre inventario»: aquí mismo, sin gastar IA */
   const local = botEntender(t);
   if (local) { if (BOT.flujo) { BOT.cola.unshift(BOT.flujo); BOT.flujo = null; } botHacer(local, '', t); return botPintar(); }
+  /* Palabra que no conoce en un pedido: pregunta qué significa, como un niño que aprende */
+  const duda = botDesconocida(t);
+  if (duda) { botPreguntarDuda(duda, original, porVoz); return botPintar(); }
   t = botCadaUno(t);
   if (BOT.flujo) { BOT.cola.unshift(BOT.flujo); BOT.flujo = null; } /* la venta que estaba preguntando sigue después */
   BOT.ocupado = true; BOT.parado = false; BOT.estado = ''; botPintar();
@@ -2907,7 +2961,8 @@ async function botEnviar(t, porVoz = false, repetir = false) {
     if (j.motivo === 'sin_ia') { vozSinCupo(); throw Object.assign(new Error('sin ia'), { tipo: 'sin_ia' }); }
     if (j.error) throw new Error(j.error);
     BOT.ocupado = false;
-    botHacer(j.acciones || [], j.respuesta || '', t);
+    if (j.duda && !(j.acciones || []).length) botPreguntarDuda(String(j.duda).slice(0, 40), original, porVoz);
+    else botHacer(j.acciones || [], j.respuesta || '', t);
   } catch (e) {
     BOT.ocupado = false; BOT.estado = '';
     if (e.tipo === 'parado') {
@@ -6979,7 +7034,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.61', nombre: 'El Bot calcula, escucha y habla mejor' };
+const VERSION = { num: '1.62', nombre: 'El Bot pregunta y aprende' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }

@@ -1,15 +1,27 @@
 {
-  "version": "1.61",
-  "nombre": "El Bot calcula, escucha y habla mejor",
+  "version": "1.62",
+  "nombre": "El Bot pregunta y aprende",
   "fecha": "2026-12-19",
   "novedades": [
-    "Matemática: «cuánto es 25 por 40», «1500 entre 3», «el 10% de 800», «cuánto cuestan 12 de res».",
-    "Reconoce a tus clientes y proveedores: «cuánto me debe Juana», «quién es Molino», «qué compra Pedro». En los gastos anota el proveedor que nombras.",
-    "Escucha mejor: corrige lo que el micrófono entiende mal («poyo» → pollo, «10 de tres» → 10 de res) y aprende: «cuando escuches X es Y» o «no dije X, dije Y».",
-    "Habla mejor: enséñale a pronunciar («kipe se dice quipe»); si lo dice mal, corrígelo otra vez hasta que quede bien. En Voz puedes elegir el acento.",
-    "En el celular: barra de arriba en una fila con íconos, chat más amplio, letras más grandes y ejemplos que se deslizan con el dedo."
+    "Si no conoce una palabra, pregunta como un niño que aprende: «¿qué es \"chivo\"? ¿Me puedes decir qué significa, por favor?». Le contestas (o tocas una opción), se lo aprende y anota lo que dijiste.",
+    "Aprende escribiendo, con audio o en llamada: todo lo que le enseñas por voz también se le queda.",
+    "Pronunciación: cuando le enseñas una palabra la repite y te pregunta «¿así está bien?». Si dices «no», vuelve a intentar hasta que quede bien.",
+    "Tiene personalidad: habla como un joven alegre y amable («¡Dale!», «¡Eso! Ya me la sé»), con un tono de voz más juvenil.",
+    "Ya sabe decir bien más palabras: quipe, yanikeke, guasap, onlain, delíveri, y las cuentas («25 por 40 da mil»)."
   ],
   "historial": [
+    {
+      "version": "1.61",
+      "nombre": "El Bot calcula, escucha y habla mejor",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Matemática: «cuánto es 25 por 40», «1500 entre 3», «el 10% de 800», «cuánto cuestan 12 de res».",
+        "Reconoce a tus clientes y proveedores: «cuánto me debe Juana», «quién es Molino», «qué compra Pedro». En los gastos anota el proveedor que nombras.",
+        "Escucha mejor: corrige lo que el micrófono entiende mal («poyo» → pollo, «10 de tres» → 10 de res) y aprende: «cuando escuches X es Y» o «no dije X, dije Y».",
+        "Habla mejor: enséñale a pronunciar («kipe se dice quipe»); si lo dice mal, corrígelo otra vez hasta que quede bien. En Voz puedes elegir el acento.",
+        "En el celular: barra de arriba en una fila con íconos, chat más amplio, letras más grandes y ejemplos que se deslizan con el dedo."
+      ]
+    },
     {
       "version": "1.60",
       "nombre": "El Bot conoce el negocio",
