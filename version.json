@@ -1,12 +1,24 @@
 {
-  "version": "1.59",
-  "nombre": "El Bot saluda",
+  "version": "1.60",
+  "nombre": "El Bot conoce el negocio",
   "fecha": "2026-12-19",
   "novedades": [
-    "Si le escribes «hola» (o «buenas», «klk»), el Bot te saluda: «¡Hola! ¿Qué deseas que agregue en el programa?».",
-    "El saludo sale al instante y no gasta la inteligencia artificial gratis."
+    "Pregúntale al Bot «¿cuánto gané hoy?» y te dice lo que vendiste, gastaste y ganaste.",
+    "«Hazme un resumen» (de hoy, la semana o el mes): ventas, gastos, ganancia, lo más vendido, quién te debe, lo que debes, la caja y lo que se está acabando.",
+    "También contesta: quién me debe, qué debo, qué queda en inventario, cuánto hay en caja, pedidos en línea, supermercados y cuántos clientes tienes.",
+    "Abre cualquier sección: «abre inventario», «llévame a clientes».",
+    "Estas preguntas se contestan al instante y no gastan la inteligencia artificial gratis."
   ],
   "historial": [
+    {
+      "version": "1.59",
+      "nombre": "El Bot saluda",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Si le escribes «hola» (o «buenas», «klk»), el Bot te saluda: «¡Hola! ¿Qué deseas que agregue en el programa?».",
+        "El saludo sale al instante y no gasta la inteligencia artificial gratis."
+      ]
+    },
     {
       "version": "1.58",
       "nombre": "El Bot no pregunta lo que ya dijiste",

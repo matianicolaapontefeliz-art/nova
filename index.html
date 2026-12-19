@@ -2246,7 +2246,7 @@ const BOT_KEY = KEY + '_bot', OIDO_KEY = KEY + '_oido';
 const BOT = { msgs: [], ocupado: false, flujo: null, cola: [], escuchando: false, porVoz: false };
 try { BOT.msgs = (JSON.parse(localStorage.getItem(BOT_KEY)) || []).slice(-40); } catch (e) {}
 const botGuardar = () => { try { localStorage.setItem(BOT_KEY, JSON.stringify(BOT.msgs.slice(-40).map(m => ({ de: m.de, texto: m.texto, hecho: m.hecho || '', t: m.t, ...(m.hablar ? { hablar: m.hablar } : {}), ...(m.error ? { error: true } : {}), ...(m.reintentar ? { reintentar: m.reintentar } : {}) })))); } catch (e) {} };
-const BOT_EJEMPLOS = ['Agrega 10 de pollo y 10 de res', 'Vendí 3 pastelitos a Juana por transferencia', 'Fiado a Pedro 4 de res', 'Gasté 450 en gas', 'Hice 30 de harina de pollo', '¿Cuánto vendí hoy?', '¿Quién me debe?', 'Recuerda que «las normales» son de pollo'];
+const BOT_EJEMPLOS = ['10 de res a Juana, ya pagó', '¿Cuánto gané hoy?', 'Hazme un resumen', 'Gasté 450 en gas', '¿Quién me debe?', 'Fiado a Pedro 4 de pollo', '¿Qué queda en inventario?', 'Abre estadísticas'];
 const botNorm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿?¡!.,;]+/g, ' ').replace(/\s+/g, ' ').trim();
 const aprendido = () => (S.config.botAprendido ||= []);
 function clientesConocidos() {
@@ -2272,7 +2272,7 @@ function botSaludo() {
   const h = new Date().getHours(), nombre = SES ? SES.yo.nombre.split(' ')[0] : '';
   return (h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches') + (nombre ? ', ' + nombre : '');
 }
-const BOT_EJ_IC = ['vender', 'clientes', 'reloj', 'gasto', 'caja', 'stats', 'clientes', 'escudo'];
+const BOT_EJ_IC = ['vender', 'tendencia', 'stats', 'gasto', 'clientes', 'reloj', 'caja', 'stats'];
 function vBot() {
   const ultimo = BOT.msgs[BOT.msgs.length - 1];
   const burbuja = (m, k) => {
@@ -2767,6 +2767,9 @@ async function botEnviar(t, porVoz = false, repetir = false) {
   /* Respuesta a una pregunta del bot (nombre del cliente, confirmar pago) */
   if (BOT.flujo && !/\d/.test(t) && botResponder(t)) return botPintar();
   const original = t;
+  /* Preguntas («cuánto gané hoy», «resumen», «quién me debe») y «abre inventario»: aquí mismo, sin gastar IA */
+  const local = botEntender(t);
+  if (local) { if (BOT.flujo) { BOT.cola.unshift(BOT.flujo); BOT.flujo = null; } botHacer(local, '', t); return botPintar(); }
   t = botCadaUno(t);
   if (BOT.flujo) { BOT.cola.unshift(BOT.flujo); BOT.flujo = null; } /* la venta que estaba preguntando sigue después */
   BOT.ocupado = true; BOT.parado = false; BOT.estado = ''; botPintar();
@@ -2867,7 +2870,10 @@ function botHacer(acciones, respuesta, original) {
       hechos.push('Gasto ' + money(total) + ' · ' + mov.concepto + ' (' + mov.categoria + ')');
       undos.push(() => { S.movimientos = S.movimientos.filter(x => x.id !== mov.id); });
     } else if (a.tipo === 'consulta') {
-      botDecir(botConsulta(a.que, a.periodo)); respuesta = '';
+      botDecir(botConsulta(a.que, a.periodo, a.producto)); respuesta = '';
+    } else if (a.tipo === 'ir' && BOT_VISTAS[a.vista]) {
+      const v = a.vista; botDecir('Te abro ' + BOT_VISTAS[v] + '.'); respuesta = '';
+      if (v !== 'bot') setTimeout(() => ir(v), 900);
     }
   }
   if (undos.length) { guardar(); botDecir(BOT.cola.length ? 'Hecho.' : (respuesta || 'Listo.'), { hecho: hechos.join('\n'), deshacer: undos }); }
@@ -2957,24 +2963,97 @@ function botDeshacer(i) {
   m.deshacer.slice().reverse().forEach(f => f()); m.deshecho = true; guardar(); botGuardar(); botPintar(); toast('Deshecho');
 }
 function olvidarRegla(i) { const r = aprendido()[i]; if (r == null || !confirm('¿Olvidar esto?\n' + r)) return; aprendido().splice(i, 1); guardar(); render(); toast('Olvidado'); }
-function botConsulta(que, periodo) {
-  const hoyS = hoy(), d = new Date(), desde = { hoy: hoyS, ayer: ymd(new Date(d.getTime() - 86400000)), semana: ymd(new Date(d.getTime() - ((d.getDay() + 6) % 7) * 86400000)), mes: hoyS.slice(0, 8) + '01', todo: '0000' }[periodo] || hoyS;
-  const hasta = periodo === 'ayer' ? desde : '9999';
-  const nom = { hoy: 'hoy', ayer: 'ayer', semana: 'esta semana', mes: 'este mes', todo: 'en total' }[periodo] || 'hoy';
+/* ---------- Lo que el Bot sabe del programa: contesta con los números reales de la app ---------- */
+const BOT_PERIODOS = { hoy: 'hoy', ayer: 'ayer', semana: 'esta semana', mes: 'este mes', anio: 'este año', todo: 'en total' };
+function botRango(periodo) {
+  const hoyS = hoy(), d = new Date();
+  const desde = { hoy: hoyS, ayer: ymd(new Date(d.getTime() - 86400000)), semana: ymd(new Date(d.getTime() - ((d.getDay() + 6) % 7) * 86400000)), mes: hoyS.slice(0, 8) + '01', anio: hoyS.slice(0, 5) + '01-01', todo: '0000' }[periodo] || hoyS;
+  return { desde, hasta: periodo === 'ayer' ? desde : '9999', nom: BOT_PERIODOS[periodo] || 'hoy' };
+}
+const BOT_VISTAS = { vender: 'Vender', bot: 'Bot', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', supermercados: 'Supermercados', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones' };
+const plural_ = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
+function botConsulta(que, periodo, producto) {
+  const { desde, hasta, nom } = botRango(periodo);
   const movs = S.movimientos.filter(m => m.fecha.slice(0, 10) >= desde && m.fecha.slice(0, 10) <= hasta), t = totales(movs);
-  if (que === 'gastos') return `Gastaste ${money(t.gastos)} ${nom} (${t.nGastos} gasto${t.nGastos === 1 ? '' : 's'})${t.porPagar ? ' y tienes ' + money(t.porPagar) + ' por pagar' : ''}.`;
-  if (que === 'balance') return `Balance ${nom}: vendiste ${money(t.ventas)}, gastaste ${money(t.gastos)}. Te quedan ${money(t.ventas - t.gastos)}.`;
-  if (que === 'por_cobrar') {
-    const deudas = {}; S.movimientos.filter(m => m.tipo === 'venta' && pendiente(m)).forEach(m => deudas[m.cliente || 'Sin nombre'] = (deudas[m.cliente || 'Sin nombre'] || 0) + m.total);
-    const l = Object.entries(deudas).sort((a, b) => b[1] - a[1]);
-    return l.length ? 'Te deben ' + money(l.reduce((s, x) => s + x[1], 0)) + ':\n' + l.slice(0, 10).map(([c, v]) => '• ' + c + ': ' + money(v)).join('\n') : 'Nadie te debe nada.';
+  const deudas = () => { const d = {}; S.movimientos.filter(m => m.tipo === 'venta' && pendiente(m)).forEach(m => d[m.cliente || 'Sin nombre'] = (d[m.cliente || 'Sin nombre'] || 0) + m.total); return Object.entries(d).sort((a, b) => b[1] - a[1]); };
+  const masVendidos = n => { const c = {}; movs.filter(m => m.tipo === 'venta').forEach(m => (m.items || []).forEach(i => c[i.nombre] = (c[i.nombre] || 0) + i.cant)); return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, n); };
+  const conStock = () => S.productos.filter(p => p.stock != null);
+  const superPend = () => (S.facturasSuper || []).filter(f => f.estado === 'pendiente');
+  const ganancia = () => {
+    let r = `${t.ventas - t.gastos >= 0 ? 'Ganaste' : 'Perdiste'} ${money(Math.abs(t.ventas - t.gastos))} ${nom}: vendiste ${money(t.ventas)} y gastaste ${money(t.gastos)}.`;
+    if (t.costo > 0) r += `\nSi también restas lo que cuesta hacer los productos vendidos (${money(t.costo)}), la ganancia limpia es ${money(t.ventas + t.porCobrar - t.costo - t.gastos)}.`;
+    if (t.porCobrar) r += `\nAparte te deben ${money(t.porCobrar)} de ${nom} (no está contado hasta que paguen).`;
+    return r;
+  };
+  switch (que) {
+    case 'gastos': return `Gastaste ${money(t.gastos)} ${nom} (${plural_(t.nGastos, 'gasto', 'gastos')})${t.porPagar ? ' y tienes ' + money(t.porPagar) + ' por pagar' : ''}.`;
+    case 'ganancia': case 'balance': return ganancia();
+    case 'por_cobrar': { const l = deudas(); return l.length ? 'Te deben ' + money(l.reduce((s, x) => s + x[1], 0)) + ':\n' + l.slice(0, 10).map(([c, v]) => '• ' + c + ': ' + money(v)).join('\n') : 'Nadie te debe nada.'; }
+    case 'por_pagar': { const l = S.movimientos.filter(m => m.tipo === 'gasto' && pendiente(m)); return l.length ? 'Tienes ' + money(l.reduce((s, m) => s + m.total, 0)) + ' por pagar:\n' + l.slice(0, 10).map(m => '• ' + (m.proveedor || m.concepto) + ': ' + money(m.total)).join('\n') : 'No debes nada a nadie.'; }
+    case 'mas_vendido': { const l = masVendidos(5); return l.length ? 'Lo que más se vendió ' + nom + ':\n' + l.map(([n, v], k) => (k + 1) + '. ' + n + ': ' + v).join('\n') : 'No hay ventas ' + nom + '.'; }
+    case 'inventario': {
+      const p = producto ? botProducto(producto) : null;
+      if (p) return p.stock == null ? `${p.nombre} no lleva cantidad en el inventario.` : `De ${p.nombre} quedan ${p.stock}.`;
+      const l = conStock(); if (!l.length) return 'Ningún producto lleva cantidad en el inventario todavía.';
+      const bajos = l.filter(x => x.stock <= 5);
+      return 'Inventario:\n' + l.slice(0, 15).map(x => '• ' + x.nombre + ': ' + x.stock).join('\n') + (bajos.length ? '\nSe está acabando: ' + bajos.map(x => x.nombre).join(', ') + '.' : '');
+    }
+    case 'caja': {
+      if (!S.caja) return 'La caja está cerrada. Ábrela en Vender para llevar el efectivo.';
+      const c = resumenCaja(S.caja); return `La caja está abierta. Empezó con ${money(c.base)} y ahora debe haber ${money(c.esperado)} en efectivo.`;
+    }
+    case 'pedidos': { const n = (S.pedidosWeb || []).filter(w => w.estado === 'nuevo').length, c = (S.pedidosWeb || []).filter(w => ['aceptado', 'preparando', 'listo'].includes(w.estado)).length; return n || c ? `Pedidos en línea: ${plural_(n, 'nuevo', 'nuevos')} esperando que lo aceptes y ${plural_(c, 'en curso', 'en curso')}.` : 'No hay pedidos en línea pendientes.'; }
+    case 'supermercados': { const l = superPend(); if (!l.length) return 'Los supermercados no te deben nada.'; const g = {}; l.forEach(f => g[f.nombre || 'Supermercado'] = (g[f.nombre || 'Supermercado'] || 0) + (f.total || 0)); return 'Los supermercados te deben ' + money(l.reduce((s, f) => s + (f.total || 0), 0)) + ':\n' + Object.entries(g).map(([n, v]) => '• ' + n + ': ' + money(v)).join('\n'); }
+    case 'clientes': { const n = S.contactos.filter(c => c.tipo === 'venta').length; return `Tienes ${plural_(n, 'cliente guardado', 'clientes guardados')}.`; }
+    case 'ayuda': return 'Puedo anotar ventas («10 de res a Juana, ya pagó»), fiados, gastos («gasté 450 en gas») e inventario («hice 30 de pollo»).\nTambién te digo cuánto vendiste, gastaste o ganaste, quién te debe, qué queda en inventario, cómo está la caja, y te hago un resumen. Y te abro cualquier sección: «abre inventario».';
+    case 'resumen': {
+      const l = [`Resumen de ${nom}:`, `• Vendiste ${money(t.ventas)} (${plural_(t.nVentas, 'venta', 'ventas')}, ${plural_(t.unid, 'unidad', 'unidades')}).`, `• Gastaste ${money(t.gastos)}.`, `• ${t.ventas - t.gastos >= 0 ? 'Ganaste' : 'Perdiste'} ${money(Math.abs(t.ventas - t.gastos))}.`];
+      const top = masVendidos(3); if (top.length) l.push('• Lo más vendido: ' + top.map(([n, v]) => n + ' (' + v + ')').join(', ') + '.');
+      const d = deudas(); if (d.length) l.push(`• Te deben ${money(d.reduce((s, x) => s + x[1], 0))} (${plural_(d.length, 'cliente', 'clientes')}).`);
+      const pp = S.movimientos.filter(m => m.tipo === 'gasto' && pendiente(m)).reduce((s, m) => s + m.total, 0); if (pp) l.push(`• Debes ${money(pp)} a proveedores.`);
+      const sp = superPend(); if (sp.length) l.push(`• Los supermercados te deben ${money(sp.reduce((s, f) => s + (f.total || 0), 0))}.`);
+      if (S.caja) l.push(`• En caja debe haber ${money(resumenCaja(S.caja).esperado)}.`);
+      const bajos = conStock().filter(x => x.stock <= 5); if (bajos.length) l.push('• Se está acabando: ' + bajos.map(x => x.nombre + ' (' + x.stock + ')').join(', ') + '.');
+      const nw = (S.pedidosWeb || []).filter(w => w.estado === 'nuevo').length; if (nw) l.push(`• Tienes ${plural_(nw, 'pedido en línea nuevo', 'pedidos en línea nuevos')}.`);
+      return l.join('\n');
+    }
   }
-  if (que === 'mas_vendido') {
-    const c = {}; movs.filter(m => m.tipo === 'venta').forEach(m => (m.items || []).forEach(i => c[i.nombre] = (c[i.nombre] || 0) + i.cant));
-    const l = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    return l.length ? 'Lo que más se vendió ' + nom + ':\n' + l.map(([n, v], k) => (k + 1) + '. ' + n + ': ' + v).join('\n') : 'No hay ventas ' + nom + '.';
+  return `Vendiste ${money(t.ventas)} ${nom} (${plural_(t.nVentas, 'venta', 'ventas')}, ${plural_(t.unid, 'unidad', 'unidades')})${t.porCobrar ? '. Además hay ' + money(t.porCobrar) + ' por cobrar' : ''}.`;
+}
+/* Entiende aquí mismo (sin IA, al instante) las preguntas y las órdenes de abrir secciones */
+function botEntender(t) {
+  const n = botNorm(t);
+  /* Es pregunta si lleva «?» o empieza como pregunta. Así «vendí una de res que ya pagó» sigue siendo una venta */
+  const pregunta = /[¿?]/.test(t) || /^(?:(?:bot|oye|y|ok|bueno|mira|ey)\s+)*(cuanto|cuanta|cuantos|cuantas|quien|quienes|que|como|cual|dime|dame|muestrame|ensename|hazme|haz|resumen|reporte|balance|inventario|caja|ganancia|mis|tengo|hay)\b/.test(n);
+  /* Abrir una sección: «abre inventario», «llévame a clientes» */
+  const ir = n.match(/^(?:bot )?(?:abre|abrir|abreme|ve a|vete a|ir a|llevame a|entra a|entrar a|pasame a|quiero ver|ensename|muestrame)\s+(?:la |el |los |las |a )?(?:seccion (?:de )?|pantalla (?:de )?|parte (?:de )?)?(.+)$/);
+  if (ir) {
+    const w = ir[1], v = /vend/.test(w) ? 'vender' : /por cobrar|cobrar|deben/.test(w) ? 'porcobrar' : /linea|pedidos/.test(w) ? 'enlinea' : /super/.test(w) ? 'supermercados' : /balance/.test(w) ? 'balance'
+      : /estadistic|grafic/.test(w) ? 'estadisticas' : /inventario|stock|productos/.test(w) ? 'inventario' : /cliente/.test(w) ? 'clientes' : /proveedor/.test(w) ? 'proveedores' : /trabajador|empleado/.test(w) ? 'trabajadores'
+      : /historial/.test(w) ? 'historial' : /config|ajuste/.test(w) ? 'config' : '';
+    if (v) return [{ tipo: 'ir', vista: v }];
   }
-  return `Vendiste ${money(t.ventas)} ${nom} (${t.nVentas} venta${t.nVentas === 1 ? '' : 's'}, ${t.unid} unidades)${t.porCobrar ? '. Además hay ' + money(t.porCobrar) + ' por cobrar' : ''}.`;
+  if (/\d/.test(n) && !pregunta) return null; /* «vendí 10 de res»: es una orden, la entiende la IA */
+  const periodo = /\bayer\b/.test(n) ? 'ayer' : /semana/.test(n) ? 'semana' : /\bmes\b/.test(n) ? 'mes' : /\bano\b/.test(n) ? 'anio' : /\b(todo el tiempo|en total|desde siempre|siempre|historico)\b/.test(n) ? 'todo' : 'hoy';
+  const c = que => [{ tipo: 'consulta', que, periodo }];
+  if (/\b(que (puedes|sabes) hacer|para que sirves|como funcionas|ayuda|ayudame|que haces)\b/.test(n)) return c('ayuda');
+  if (/\b(resumen|resumeme|resume|reporte|informe|como (va|vamos|voy|estoy|estamos|me fue|nos fue|fue el dia|anda el negocio|esta el negocio))\b/.test(n)) return c('resumen');
+  if (!pregunta) return null;
+  if (/\b(gane|ganado|ganamos|ganancia|ganancias|utilidad|beneficio|me queda|quedo limpio|me quedo|balance)\b/.test(n)) return c('ganancia');
+  if (/\bsuper(mercado)?s?\b|iberia|orense/.test(n)) return c('supermercados');
+  if (/\b(quien(es)? me debe|me deben|por cobrar|los fiados|mis fiados|cuanto me deben)\b/.test(n)) return c('por_cobrar');
+  if (/\b(que debo|cuanto debo|a quien le debo|por pagar|mis deudas|le debo)\b/.test(n)) return c('por_pagar');
+  if (/\b(mas vendid|mas se vend|lo que mas|que se vende mas|producto estrella|mejor producto)/.test(n)) return c('mas_vendido');
+  if (/\bpedidos?\b/.test(n)) return c('pedidos');
+  if (/\bcaja\b|efectivo (hay|tengo)|cuanto (dinero|efectivo)/.test(n)) return c('caja');
+  if (/\bclientes\b/.test(n) && /cuantos/.test(n)) return c('clientes');
+  if (/inventario|stock|existencia|quedan?|queda\b|hay de\b/.test(n)) {
+    const prod = n.replace(/.*?\b(quedan?|queda|hay de|stock de|inventario de|existencia de)\b/, '').replace(/\b(en el inventario|en inventario|todavia|aun|hoy)\b/g, '').trim();
+    return [{ tipo: 'consulta', que: 'inventario', periodo, producto: prod && botProducto(prod) ? prod : '' }];
+  }
+  if (/\b(gast|gasto|gastos|gastado)/.test(n)) return c('gastos');
+  if (/\b(vend|ventas|vendido|vendimos|vendi)/.test(n)) return c('ventas');
+  return null;
 }
 /* ---------- Voz ---------- */
 /* ----- Micrófono: comprobar el permiso y explicar bien cada error ----- */
@@ -6687,7 +6766,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.59', nombre: 'El Bot saluda' };
+const VERSION = { num: '1.60', nombre: 'El Bot conoce el negocio' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
