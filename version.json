@@ -1,12 +1,22 @@
 {
-  "version": "1.66",
-  "nombre": "Restaurar productos",
+  "version": "1.67",
+  "nombre": "Borrar solo ventas y gastos",
   "fecha": "2026-12-19",
   "novedades": [
-    "Nuevo botón «Restaurar productos» en Inventario: vuelve a agregar los productos que traía el programa (empanadas, menú de RD$40 y picaderas) sin repetir los que ya tienes.",
-    "Si no tienes ningún producto, la app te ofrece restaurarlos al abrir."
+    "Configuraciones → Borrar datos ahora borra solo las ventas y los gastos.",
+    "Los productos, contactos y trabajadores se quedan.",
+    "Después de borrar sale Deshacer."
   ],
   "historial": [
+    {
+      "version": "1.66",
+      "nombre": "Restaurar productos",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Nuevo botón «Restaurar productos» en Inventario: vuelve a agregar los productos que traía el programa (empanadas, menú de RD$40 y picaderas) sin repetir los que ya tienes.",
+        "Si no tienes ningún producto, la app te ofrece restaurarlos al abrir."
+      ]
+    },
     {
       "version": "1.65",
       "nombre": "El Bot conoce tus productos",
