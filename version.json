@@ -1,15 +1,26 @@
 {
-  "version": "1.68",
-  "nombre": "Micrófono más seguro y con prueba",
+  "version": "1.69",
+  "nombre": "Audio y micrófono sin trabarse",
   "fecha": "2026-12-19",
   "novedades": [
-    "Nuevo «Probar micrófono» (Voz de Bod): revisa paso por paso el permiso, si el teléfono capta sonido y si entiende lo que dices.",
-    "Si el micrófono no te escucha, ahora dice la causa: no llega sonido, o llega pero no se entendió.",
-    "Ya no hace falta tocar el micrófono dos veces la primera vez.",
-    "El micrófono ya no se queda «escuchando» para siempre si el teléfono no avisa que terminó.",
-    "Avisa si abriste la app dentro de WhatsApp, Facebook o Instagram (ahí el micrófono no funciona)."
+    "Si el teléfono no avisa que Bod terminó de hablar, ya no se queda «hablando» para siempre: la llamada y el micrófono siguen solos.",
+    "Si el audio se corta (llamada entrante u otra app), Bod continúa en vez de esperar sin fin.",
+    "Los pitidos y el sonido de pedido nuevo cierran su audio al terminar, para no quitarle el micrófono a la voz.",
+    "Un respiro entre el pitido, la voz y el micrófono para que el teléfono no los mezcle."
   ],
   "historial": [
+    {
+      "version": "1.68",
+      "nombre": "Micrófono más seguro y con prueba",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Nuevo «Probar micrófono» (Voz de Bod): revisa paso por paso el permiso, si el teléfono capta sonido y si entiende lo que dices.",
+        "Si el micrófono no te escucha, ahora dice la causa: no llega sonido, o llega pero no se entendió.",
+        "Ya no hace falta tocar el micrófono dos veces la primera vez.",
+        "El micrófono ya no se queda «escuchando» para siempre si el teléfono no avisa que terminó.",
+        "Avisa si abriste la app dentro de WhatsApp, Facebook o Instagram (ahí el micrófono no funciona)."
+      ]
+    },
     {
       "version": "1.67",
       "nombre": "Borrar solo ventas y gastos",

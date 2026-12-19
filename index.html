@@ -2643,15 +2643,20 @@ async function vozBajar(texto, voz) {
 }
 function vozSonar(src, turno) {
   return new Promise((ok, mal) => {
-    vozEl.onplaying = () => { VZ.desbloqueado = true; if (turno === VZ.turno && VZ.cargando) { VZ.cargando = false; vozMarcar(); } };
-    vozEl.onended = () => ok();
-    vozEl.onerror = () => mal(new Error('audio'));
-    vozEl.onpause = () => { if (turno !== VZ.turno) ok(); };
+    let listo = false, vigIni, vigPausa;
+    const fin = f => { if (listo) return; listo = true; clearTimeout(vigIni); clearTimeout(vigPausa); f(); };
+    vozEl.onplaying = () => { clearTimeout(vigPausa); VZ.desbloqueado = true; if (turno === VZ.turno && VZ.cargando) { VZ.cargando = false; vozMarcar(); } };
+    vozEl.onended = () => fin(ok);
+    vozEl.onerror = () => fin(() => mal(new Error('audio')));
+    /* Si el sonido se pausa solo (llamada entrante, otra app tomó el audio) no se queda esperando: sigue a los 2 s */
+    vozEl.onpause = () => { if (turno !== VZ.turno) return fin(ok); if (!vozEl.ended) vigPausa = setTimeout(() => fin(ok), 2000); };
     vozEl.defaultPlaybackRate = vozRitmo();
     vozEl.src = src;
     vozEl.defaultPlaybackRate = vozEl.playbackRate = vozRitmo();
     vozEl.preservesPitch = vozEl.mozPreservesPitch = vozEl.webkitPreservesPitch = true;
-    const p = vozEl.play(); if (p) p.catch(mal);
+    /* Si en 10 s no empieza a sonar, se prueba otra forma (o la voz del teléfono) en vez de esperar sin fin */
+    vigIni = setTimeout(() => fin(() => mal(new Error('audio lento'))), 10000);
+    const p = vozEl.play(); if (p) p.catch(e => fin(() => mal(e)));
   });
 }
 /* ---------- Bod aprende a ESCUCHAR y a HABLAR ----------
@@ -2871,8 +2876,13 @@ function vozTelefono(texto, turno) {
       u.lang = v ? v.lang : 'es-US'; if (v) u.voice = v;
       u.rate = Math.min(1.6, vozRitmo() * 1.05 * botRitmoMio()); u.pitch = 1.12; /* tono de joven */
       u.onstart = () => { if (turno === VZ.turno) { VZ.cargando = false; vozMarcar(); } };
-      u.onend = u.onerror = () => ok();
-      speechSynthesis.cancel(); speechSynthesis.speak(u);
+      /* Algunos teléfonos nunca avisan que terminaron de hablar: sin esto Bod se quedaba «hablando» para siempre y el micrófono no volvía a abrir */
+      let listo = false; const fin = () => { if (listo) return; listo = true; clearTimeout(vig); ok(); };
+      const vig = setTimeout(() => { try { speechSynthesis.cancel(); } catch (e) {} fin(); }, Math.min(90000, 5000 + texto.length * 110 / Math.max(.6, u.rate)));
+      u.onend = u.onerror = fin;
+      speechSynthesis.cancel();
+      try { speechSynthesis.resume(); } catch (e) {} /* Chrome a veces deja la voz en pausa */
+      setTimeout(() => { if (!listo) speechSynthesis.speak(u); }, 60); /* hablar justo después de cancelar a veces se pierde */
     } catch (e) { ok(); }
   });
 }
@@ -3548,7 +3558,7 @@ async function botVoz(solo = false, idioma = 'es-DO', intento = 0) {
   if (OIDO.rec) { const o = OIDO.rec; OIDO.rec = null; try { o.onend = null; o.abort(); } catch (e) {} return setTimeout(() => botVoz(solo, idioma, intento), 400); }
   /* El teléfono necesita un momento para soltar la bocina antes de abrir el micrófono */
   if (hablaba && !botVoz.esperado) { botVoz.esperado = true; return setTimeout(() => { botVoz.esperado = false; botVoz(solo, idioma, intento); }, 350); }
-  if (solo) pitido();
+  if (solo) { pitido(); botVoz.revisando = true; await new Promise(o => setTimeout(o, 250)); botVoz.revisando = false; if (BOT.rec || CALL.on) { OIDO.pausa = false; return; } }
   const r = new R(); r.lang = idioma; r.interimResults = true; r.maxAlternatives = 4; r.continuous = false;
   BOT.rec = r; BOT.escuchando = true; botPintar();
   let final = '', fallo = '', ini = 0, fin = 0, sono = false, oyo = false, cerrado = false;
@@ -3653,7 +3663,7 @@ function llamadaLazo() {
   else if (VZ.k !== null || VZ.cargando || VZ.cola.length) { CALL.est = 'hablando'; CALL.ocioso = 0; }
   else if (CALL.rec) CALL.est = 'escuchando';
   else if (CALL.mute) { CALL.est = 'escuchando'; CALL.ocioso = 0; }
-  else { CALL.est = 'pensando'; if (++CALL.ocioso >= 2) llamadaEscuchar(); }
+  else { CALL.est = 'pensando'; if (++CALL.ocioso >= 3) llamadaEscuchar(); }
   llamadaPintar();
 }
 function llamadaEscuchar(idioma) {
@@ -3693,8 +3703,8 @@ function llamadaEscuchar(idioma) {
 document.addEventListener('visibilitychange', () => { if (document.hidden && CALL.on) llamadaFin('Llamada terminada'); });
 /* «Escuchar "bot"»: el micrófono queda atento mientras la app está abierta; al oír «bot…» hace la orden */
 const OIDO = { on: localStorage.getItem(OIDO_KEY) === '1', rec: null, esperando: 0, pausa: false, fallos: 0, ultimo: '', lang: 'es-DO' };
-let AUDIO_CTX = null; /* un solo contexto: crear uno nuevo en cada pitido los agota y el teléfono deja de sonar y de escuchar */
-function pitido() { try { const c = AUDIO_CTX ||= new (window.AudioContext || window.webkitAudioContext)(); if (c.state === 'suspended') c.resume(); const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .15); } catch (e) {} }
+/* Los pitidos abren su propio audio y lo CIERRAN al terminar: uno abierto agota los del teléfono y le quita el micrófono a la voz */
+function pitido() { try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .15); o.onended = () => { try { c.close(); } catch (e) {} }; } catch (e) {} }
 function oidoIniciar() {
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!R || !OIDO.on || OIDO.pausa || OIDO.rec || BOT.rec || CALL.on || document.hidden || (typeof bloqueada === 'function' && bloqueada()) || $('#entrada')?.open) return;
@@ -6558,6 +6568,7 @@ function sonarPedido() {
   try {
     const a = new (window.AudioContext || window.webkitAudioContext)(), t = a.currentTime;
     [[880, 0], [1175, .16], [1568, .32]].forEach(([f, d]) => { const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.22, t + d + .02); g.gain.exponentialRampToValueAtTime(.001, t + d + .5); o.connect(g).connect(a.destination); o.start(t + d); o.stop(t + d + .55); });
+    setTimeout(() => { try { a.close(); } catch (e) {} }, 1200);
     navigator.vibrate?.([120, 80, 120]);
   } catch (e) {}
 }
@@ -7251,7 +7262,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.68', nombre: 'Micrófono más seguro y con prueba' };
+const VERSION = { num: '1.69', nombre: 'Audio y micrófono sin trabarse' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
