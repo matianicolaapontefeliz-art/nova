@@ -1,13 +1,23 @@
 {
-  "version": "1.64",
-  "nombre": "Pedidos por encargo",
+  "version": "1.65",
+  "nombre": "El Bot conoce tus productos",
   "fecha": "2026-12-19",
   "novedades": [
-    "Nueva casilla «Pedido por encargo» al cobrar una venta: marcas la casilla y eliges para cuándo lo quiere el cliente.",
-    "El encargo se ve en la lista de ventas con su fecha y hora.",
-    "Lo demás del programa no cambia."
+    "Al Bot se le enseñó qué es una empanada, qué es un sabor (pollo, res, queso…) y cómo se dicen las cosas (carne = res, poyo = pollo, quipe = kipe).",
+    "Ahora el Bot recibe tu menú con el tipo y el sabor de cada producto para identificarlos mejor.",
+    "Le explicamos a la IA cantidades como «docena» y «media docena»."
   ],
   "historial": [
+    {
+      "version": "1.64",
+      "nombre": "Pedidos por encargo",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Nueva casilla «Pedido por encargo» al cobrar una venta: marcas la casilla y eliges para cuándo lo quiere el cliente.",
+        "El encargo se ve en la lista de ventas con su fecha y hora.",
+        "Lo demás del programa no cambia."
+      ]
+    },
     {
       "version": "1.63",
       "nombre": "Bod: piensa, pide permiso y habla como tú",
