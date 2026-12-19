@@ -1,13 +1,25 @@
 {
-  "version": "1.67",
-  "nombre": "Borrar solo ventas y gastos",
+  "version": "1.68",
+  "nombre": "Micrófono más seguro y con prueba",
   "fecha": "2026-12-19",
   "novedades": [
-    "Configuraciones → Borrar datos ahora borra solo las ventas y los gastos.",
-    "Los productos, contactos y trabajadores se quedan.",
-    "Después de borrar sale Deshacer."
+    "Nuevo «Probar micrófono» (Voz de Bod): revisa paso por paso el permiso, si el teléfono capta sonido y si entiende lo que dices.",
+    "Si el micrófono no te escucha, ahora dice la causa: no llega sonido, o llega pero no se entendió.",
+    "Ya no hace falta tocar el micrófono dos veces la primera vez.",
+    "El micrófono ya no se queda «escuchando» para siempre si el teléfono no avisa que terminó.",
+    "Avisa si abriste la app dentro de WhatsApp, Facebook o Instagram (ahí el micrófono no funciona)."
   ],
   "historial": [
+    {
+      "version": "1.67",
+      "nombre": "Borrar solo ventas y gastos",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Configuraciones → Borrar datos ahora borra solo las ventas y los gastos.",
+        "Los productos, contactos y trabajadores se quedan.",
+        "Después de borrar sale Deshacer."
+      ]
+    },
     {
       "version": "1.66",
       "nombre": "Restaurar productos",
