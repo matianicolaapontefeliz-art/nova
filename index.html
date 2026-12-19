@@ -776,6 +776,10 @@ body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
 .encargo-c{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:10px 12px;border:1.5px solid #e6d9b5;background:#fdf8ec;border-radius:12px;cursor:pointer}
 .encargo-c input{width:22px;height:22px;margin:1px 0 0;accent-color:#8f1515;flex:none}
 .encargo-c span{display:flex;flex-direction:column;gap:2px}.encargo-c small{color:#6b5a2e;font-size:13px}
+.mic-p{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eee}
+.mic-i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#eee;color:#777;font-weight:800}
+.mic-i.ok{background:#dcfce7;color:#166534}.mic-i.mal{background:#fee2e2;color:#b91c1c}.mic-i.ahora{background:#fef3c7;color:#92400e}
+.mic-nivel{height:8px;border-radius:6px;background:#eee;margin-top:12px;overflow:hidden}.mic-nivel i{display:block;height:100%;width:0;background:#22a35a;transition:width .08s}
 .bot-mic{width:36px;height:36px;border-radius:12px;border:0;background:transparent;color:#5e5d59;display:grid;place-items:center;cursor:pointer}
 .bot-mic:hover{background:var(--beige)}
 .bot-mic.on{background:#8f1515;color:#fff;animation:botHabla 1.3s ease-in-out infinite}
@@ -2925,6 +2929,7 @@ function abrirVoz() {
   const vendidoHoy = totales(S.movimientos.filter(m => m.fecha.slice(0, 10) === hoy())).ventas;
   const muestra = id => `Hola${nombre ? ' ' + nombre : ''}, soy ${VOCES.find(v => v[0] === id)[1]}, la voz de Bod. ${vendidoHoy ? 'Hoy llevas ' + money(vendidoHoy) + ' vendidos.' : 'Te ayudo a anotar tus ventas.'} Pago confirmado y agregado en el sistema.`;
   $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Voz de Bod')}<div class="dlg-b">
+    <button type="button" class="btn line sm" style="margin-bottom:10px" onclick="probarMic()">${ic('mic', 15)}Probar micrófono</button>
     ${!VOZ_NATURAL ? `<div class="aviso-voz">${ic('voz', 16)}<span>Por ahora Bod habla con la <b>voz del teléfono</b>, que es gratis y no tiene límite. La voz natural está apagada para que la inteligencia artificial gratis alcance para entenderte.</span></div>
     <button type="button" class="btn line sm" style="margin-bottom:6px" onclick="VZ.cola=[];VZ.vuelta=-1;botHablar('Hola, así suena la voz del teléfono. Pago confirmado y agregado en el sistema.', null)">${ic('voz', 15)}Escuchar la voz</button>` : `<p class="small muted" style="margin:0 0 10px">Voces naturales de inteligencia artificial, con acento latino. Toca <b>Escuchar</b> y elige la que más te guste.</p>`}
     ${!VOZ_NATURAL || vozNaturalHoy() ? '' : `<div class="aviso-voz">${ic('reloj', 16)}<span>Por hoy se acabó la voz natural: la inteligencia artificial gratis tiene un límite diario. Vuelve a las <b>${horaReinicioIA()}</b>. Mientras tanto Bod usa la voz del teléfono.</span></div>`}
@@ -3461,21 +3466,74 @@ function msgMic(f) {
 /* Antes de escuchar: ¿se puede usar el micrófono? Devuelve {} si sí, {msg} con la explicación si no, o {pedido:true} si justo se acaba de pedir el permiso */
 async function micRevisar() {
   if (!window.isSecureContext) return { msg: 'El micrófono solo funciona en páginas seguras (https). Abre la app desde su enlace https.' };
+  if (/FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)|WhatsApp|Snapchat|TikTok|musical_ly/i.test(navigator.userAgent))
+    return { msg: 'Estás en el navegador de otra app (WhatsApp, Facebook, Instagram…) y ahí el micrófono no funciona. Abre el enlace en Chrome o Safari.' };
   let estado = '';
   try { estado = (await navigator.permissions.query({ name: 'microphone' })).state; } catch (e) {}
   if (estado === 'denied') return { msg: MIC_BLOQUEADO };
-  /* Solo Chrome/Edge: pedir el permiso aquí da un aviso claro (Safari ya pregunta por su cuenta al escuchar) */
-  if (estado !== 'prompt' || !navigator.userAgentData || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return {};
-  try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()); return { pedido: true }; }
-  catch (e) {
-    const por = { NotAllowedError: MIC_BLOQUEADO, SecurityError: MIC_BLOQUEADO, NotFoundError: 'No encuentro un micrófono en este aparato.', NotReadableError: 'Otra app está usando el micrófono. Ciérrala e inténtalo otra vez.' };
-    return { msg: por[e.name] || 'No pude abrir el micrófono (' + (e.name || 'error') + ').' };
-  }
+  /* Si el permiso todavía no se ha dado, el propio reconocimiento lo pide al empezar: no hace falta tocar dos veces */
+  return {};
+}
+/* ----- Probar micrófono: revisa paso por paso y dice qué falla ----- */
+async function probarMic() {
+  const pasos = [['seg', 'Página segura'], ['nav', 'Navegador'], ['perm', 'Permiso del micrófono'], ['son', 'El teléfono capta sonido (habla o sopla)'], ['voz', 'Entiende lo que dices (di «hola Bod»)']];
+  const estado = {}, nota = {};
+  const pintar = (fin = '') => {
+    $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Probar micrófono')}<div class="dlg-b">
+      ${pasos.map(([k, t]) => `<div class="mic-p"><span class="mic-i ${estado[k] || ''}">${estado[k] === 'ok' ? '✓' : estado[k] === 'mal' ? '✕' : estado[k] === 'ahora' ? '…' : '·'}</span><div><b>${esc(t)}</b>${nota[k] ? `<div class="small muted">${esc(nota[k])}</div>` : ''}</div></div>`).join('')}
+      <div class="mic-nivel"><i id="micNivel"></i></div>
+      ${fin ? `<p style="font-weight:700;margin:12px 0 0">${esc(fin)}</p>` : ''}</div>
+      <div class="dlg-f"><button class="btn ok big" onclick="probarMic()">${ic('mic', 18)}Probar otra vez</button></div></div>`;
+    if (!$('#dlg').open) $('#dlg').showModal();
+  };
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (BOT.rec) { try { BOT.rec.abort(); } catch (e) {} BOT.rec = null; BOT.escuchando = false; }
+  if (OIDO.rec) { const o = OIDO.rec; OIDO.rec = null; try { o.onend = null; o.abort(); } catch (e) {} }
+  vozParar(); OIDO.pausa = true; pintar();
+  const fallar = (k, n, fin) => { estado[k] = 'mal'; nota[k] = n; OIDO.pausa = false; pintar(fin); oidoIniciar(); };
+  estado.seg = 'ahora'; pintar();
+  if (!window.isSecureContext) return fallar('seg', 'La página no es https.', 'Abre la app desde su enlace https.');
+  estado.seg = 'ok'; estado.nav = 'ahora'; pintar();
+  const rev = await micRevisar();
+  if (!R) return fallar('nav', 'Este navegador no tiene reconocimiento de voz.', 'Usa Chrome (Android) o Safari (iPhone), o escribe tus mensajes.');
+  if (rev.msg && /otra app/.test(rev.msg)) return fallar('nav', 'Es el navegador de otra app.', rev.msg);
+  estado.nav = 'ok'; estado.perm = 'ahora'; pintar();
+  if (rev.msg) return fallar('perm', 'Bloqueado.', rev.msg);
+  let stream, nivelMax = 0;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { return fallar('perm', e.name || 'error', msgMic(e.name === 'NotFoundError' || e.name === 'NotReadableError' ? 'audio-capture' : 'not-allowed')); }
+  estado.perm = 'ok'; estado.son = 'ahora'; nota.son = 'Habla o sopla cerca del micrófono por 3 segundos…'; pintar();
+  try {
+    const C = window.AudioContext || window.webkitAudioContext, ctx = new C(), an = ctx.createAnalyser(); an.fftSize = 512;
+    ctx.createMediaStreamSource(stream).connect(an); const buf = new Uint8Array(an.fftSize), t0 = Date.now();
+    await new Promise(ok => { const t = setInterval(() => {
+      an.getByteTimeDomainData(buf); const n = Math.max(...buf.map(v => Math.abs(v - 128))) / 128; nivelMax = Math.max(nivelMax, n);
+      const el = $('#micNivel'); if (el) el.style.width = Math.min(100, n * 220) + '%';
+      if (Date.now() - t0 > 3000) { clearInterval(t); ok(); } }, 60); });
+    ctx.close();
+  } catch (e) {}
+  stream.getTracks().forEach(t => t.stop());
+  if (nivelMax < 0.04) return fallar('son', 'No se oyó nada.', 'El teléfono no capta sonido: revisa que el micrófono no esté tapado ni silenciado, que ninguna otra app lo use y que Chrome tenga permiso (Ajustes → Apps → Chrome → Permisos → Micrófono).');
+  estado.son = 'ok'; nota.son = 'Sí se oye.'; estado.voz = 'ahora'; nota.voz = 'Di: «hola Bod»'; pintar();
+  await new Promise(ok => setTimeout(ok, 500));
+  let texto = '', err = '';
+  await new Promise(ok => {
+    const r = new R(); r.lang = 'es-DO'; r.interimResults = true; r.continuous = false;
+    r.onresult = e => { texto = [...e.results].map(x => x[0].transcript).join(' '); nota.voz = '«' + texto + '»'; pintar(); };
+    r.onerror = e => { err = e.error; }; r.onend = ok;
+    const dur = setTimeout(() => { try { r.stop(); } catch (e) {} setTimeout(() => { try { r.abort(); } catch (e) {} ok(); }, 2000); }, 8000);
+    r.onend = () => { clearTimeout(dur); ok(); };
+    try { r.start(); } catch (e) { err = 'start'; ok(); }
+  });
+  OIDO.pausa = false; oidoIniciar();
+  if (texto.trim()) { estado.voz = 'ok'; nota.voz = '«' + texto + '»'; return pintar('¡El micrófono funciona bien!'); }
+  if (err && err !== 'no-speech' && err !== 'aborted') return fallar('voz', err, msgMic(err));
+  fallar('voz', 'El sonido llega, pero no se entendió ninguna palabra.', 'El micrófono capta sonido, pero el servicio de voz no entendió. Revisa que tengas internet, habla más cerca y más despacio, y prueba de nuevo.');
 }
 /* Si el idioma no se entiende, se prueba el siguiente */
 const IDIOMA_SIG = { 'es-DO': 'es-US', 'es-US': 'es-MX', 'es-MX': 'es' };
 /* Botón del micrófono: escucha una frase */
-async function botVoz(solo = false, idioma = 'es-DO') {
+async function botVoz(solo = false, idioma = 'es-DO', intento = 0) {
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!R) return aviso('Este navegador no permite hablarle a Bod. Usa Chrome o escribe tu mensaje.');
   if (BOT.rec) { try { BOT.rec.stop(); } catch (e) {} return; }
@@ -3483,31 +3541,52 @@ async function botVoz(solo = false, idioma = 'es-DO') {
   botVoz.revisando = true;
   let rev; try { rev = await micRevisar(); } finally { botVoz.revisando = false; }
   if (rev.msg) return aviso(rev.msg);
-  if (rev.pedido) return toast('Micrófono permitido. Toca el micrófono otra vez y habla.');
   /* Una sola escucha a la vez: primero se apaga la de «bod» y se calla la voz */
+  const hablaba = VZ.k !== null || !vozEl.paused;
   OIDO.pausa = true; VZ.cola = []; vozCallar();
   if (VZ.k !== null) { VZ.k = null; VZ.cargando = false; vozMarcar(); }
-  if (OIDO.rec) { const o = OIDO.rec; OIDO.rec = null; try { o.onend = null; o.abort(); } catch (e) {} return setTimeout(() => botVoz(solo, idioma), 350); }
+  if (OIDO.rec) { const o = OIDO.rec; OIDO.rec = null; try { o.onend = null; o.abort(); } catch (e) {} return setTimeout(() => botVoz(solo, idioma, intento), 400); }
+  /* El teléfono necesita un momento para soltar la bocina antes de abrir el micrófono */
+  if (hablaba && !botVoz.esperado) { botVoz.esperado = true; return setTimeout(() => { botVoz.esperado = false; botVoz(solo, idioma, intento); }, 350); }
   if (solo) pitido();
   const r = new R(); r.lang = idioma; r.interimResults = true; r.maxAlternatives = 4; r.continuous = false;
   BOT.rec = r; BOT.escuchando = true; botPintar();
-  let final = '', fallo = '', ini = 0, fin = 0;
-  r.onspeechstart = () => { ini = Date.now(); }; r.onspeechend = () => { fin = Date.now(); };
-  r.onresult = e => { final = [...e.results].map(x => x.isFinal ? botMejorOido(x) : x[0].transcript).join(' '); const i = $('#botTxt'); if (i) { i.value = final; botEscribe(i); } };
+  let final = '', fallo = '', ini = 0, fin = 0, sono = false, oyo = false, cerrado = false;
+  r.onaudiostart = () => { oyo = true; };
+  r.onsoundstart = () => { sono = true; };
+  r.onspeechstart = () => { sono = true; ini = Date.now(); }; r.onspeechend = () => { fin = Date.now(); };
+  r.onresult = e => {
+    try { final = [...e.results].map(x => x.isFinal ? botMejorOido(x) : x[0].transcript).join(' '); }
+    catch (er) { final = [...e.results].map(x => x[0].transcript).join(' '); }
+    const i = $('#botTxt'); if (i) { i.value = final; try { botEscribe(i); } catch (er) {} }
+  };
   r.onerror = e => { fallo = e.error; };
   r.onend = () => {
+    if (cerrado) return; cerrado = true; clearTimeout(vigilante);
     BOT.rec = null; BOT.escuchando = false; OIDO.pausa = false;
     if (fallo === 'language-not-supported' && IDIOMA_SIG[idioma]) return botVoz(solo, IDIOMA_SIG[idioma]);
     BOT.vozSeg = ini && fin > ini ? (fin - ini) / 1000 : 0;
     if (final.trim()) botEnviar(final.replace(/^\s*(oye\s+)?(bot|bod|bote|boot|vot|bood)\b[,.]?\s*/i, ''), true);
     else {
       botPintar();
-      if (fallo === 'no-speech') { if (!solo) toast('No te escuché. Toca el micrófono y habla.'); }
-      else if (fallo && fallo !== 'aborted') aviso(msgMic(fallo));
+      if (fallo && fallo !== 'aborted' && fallo !== 'no-speech') aviso(msgMic(fallo));
+      else if (fallo !== 'aborted') {
+        /* Se dice la causa real: sin sonido (el teléfono no capta), con sonido pero sin entender, o nadie habló */
+        if (!oyo) toast(solo ? '' : 'El micrófono no arrancó. Cierra otras apps que lo usen e inténtalo otra vez.');
+        else if (!sono) { if (!solo) aviso('No llega sonido del micrófono. Revisa que no esté tapado o silenciado y que Chrome tenga permiso (Ajustes → Apps → Chrome → Permisos → Micrófono). Puedes probarlo en Voz de Bod → Probar micrófono.'); }
+        else if (!solo) toast('Te oí pero no entendí. Habla un poco más cerca y más despacio.');
+      }
     }
     oidoIniciar();
   };
-  try { r.start(); } catch (e) { BOT.rec = null; BOT.escuchando = false; OIDO.pausa = false; botPintar(); setTimeout(() => botVoz(solo, idioma), 400); }
+  /* Por si el teléfono nunca avisa que terminó: no se queda «escuchando» para siempre */
+  const vigilante = setTimeout(() => { if (cerrado) return; try { r.stop(); } catch (e) {} setTimeout(() => { if (!cerrado) { try { r.abort(); } catch (e) {} r.onend(); } }, 2500); }, 20000);
+  try { r.start(); }
+  catch (e) {
+    cerrado = true; clearTimeout(vigilante); BOT.rec = null; BOT.escuchando = false; OIDO.pausa = false; botPintar();
+    if (intento < 2) setTimeout(() => botVoz(solo, idioma, intento + 1), 500);
+    else { aviso('No pude abrir el micrófono. Cierra la app y ábrela otra vez, o escribe tu mensaje.'); oidoIniciar(); }
+  }
 }
 /* ---------- Llamada con Bod: hablas, Bod contesta en voz alta y vuelve a escucharte solo ---------- */
 const CALL = { on: false, mute: false, est: '', t0: 0, rec: null, ocioso: 0, vacias: 0, fallos: 0, lang: 'es-DO', reloj: 0, lazo: 0, texto: '' };
@@ -3583,8 +3662,9 @@ function llamadaEscuchar(idioma) {
   idioma = idioma || CALL.lang || 'es-DO';
   const r = new R(); r.lang = idioma; r.interimResults = true; r.maxAlternatives = 4; r.continuous = false;
   CALL.rec = r; CALL.est = 'escuchando'; CALL.ocioso = 0; CALL.lang = idioma;
-  let final = '', fallo = '', ini = 0, fin = 0;
-  r.onspeechstart = () => { ini = Date.now(); }; r.onspeechend = () => { fin = Date.now(); BOT.vozSeg = ini ? (fin - ini) / 1000 : 0; };
+  let final = '', fallo = '', ini = 0, fin = 0, sono = false;
+  r.onsoundstart = () => { sono = true; };
+  r.onspeechstart = () => { sono = true; ini = Date.now(); }; r.onspeechend = () => { fin = Date.now(); BOT.vozSeg = ini ? (fin - ini) / 1000 : 0; };
   r.onresult = e => { final = [...e.results].map(x => x.isFinal ? botMejorOido(x) : x[0].transcript).join(' '); CALL.texto = final; llamadaPintar(); };
   r.onerror = e => { fallo = e.error; };
   r.onend = () => {
@@ -3600,6 +3680,8 @@ function llamadaEscuchar(idioma) {
     CALL.fallos = 0;
     const t = final.replace(/^\s*(oye\s+)?(bot|bod|bote|boot|vot|bood)\b[,.]?\s*/i, '').trim();
     if (!t) {
+      CALL.mudas = sono ? 0 : (CALL.mudas || 0) + 1;
+      if (CALL.mudas >= 3) { llamadaFin(); return aviso('El teléfono no capta sonido del micrófono. Revisa el permiso y que no esté tapado, y prueba en Voz de Bod → Probar micrófono.'); }
       if (++CALL.vacias >= 6) llamadaFin('Llamada terminada: no te escuché hablar');
       return;
     }
@@ -3611,7 +3693,8 @@ function llamadaEscuchar(idioma) {
 document.addEventListener('visibilitychange', () => { if (document.hidden && CALL.on) llamadaFin('Llamada terminada'); });
 /* «Escuchar "bot"»: el micrófono queda atento mientras la app está abierta; al oír «bot…» hace la orden */
 const OIDO = { on: localStorage.getItem(OIDO_KEY) === '1', rec: null, esperando: 0, pausa: false, fallos: 0, ultimo: '', lang: 'es-DO' };
-function pitido() { try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .15); } catch (e) {} }
+let AUDIO_CTX = null; /* un solo contexto: crear uno nuevo en cada pitido los agota y el teléfono deja de sonar y de escuchar */
+function pitido() { try { const c = AUDIO_CTX ||= new (window.AudioContext || window.webkitAudioContext)(); if (c.state === 'suspended') c.resume(); const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .15); } catch (e) {} }
 function oidoIniciar() {
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!R || !OIDO.on || OIDO.pausa || OIDO.rec || BOT.rec || CALL.on || document.hidden || (typeof bloqueada === 'function' && bloqueada()) || $('#entrada')?.open) return;
@@ -7168,7 +7251,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.67', nombre: 'Borrar solo ventas y gastos' };
+const VERSION = { num: '1.68', nombre: 'Micrófono más seguro y con prueba' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
