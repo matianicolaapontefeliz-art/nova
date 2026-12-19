@@ -2795,7 +2795,23 @@ function botProducto(frase) {
   const pal = norm(frase).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !['de', 'la', 'el', 'lo', 'empanada', 'empanadita', 'y', 'con'].includes(w));
   if (!pal.length) return null;
   const c = S.productos.filter(p => pal.every(w => norm(p.nombre).split(/[^a-z0-9]+/).some(x => x.startsWith(w))));
-  return c.sort((a, b) => a.nombre.length - b.nombre.length)[0] || null;
+  /* Regla del negocio: «10 de res» = Empanada de res. Kipes, bollitos, pastelitos… solo si dicen esa palabra */
+  /* Palabras que nombran el tipo: las que NO van después de «de»/«con» (en «de pollo», pollo es el sabor) */
+  const ws = botNorm(frase).split(/[^a-z0-9]+/), tipos = ws.filter((w, i) => w.length > 2 && !/^(de|con|y)$/.test(ws[i - 1] || '')).map(w => w.replace(/s$/, ''));
+  const pide = p => tipos.some(w => botTipo(p).startsWith(w));
+  const orden = p => pide(p) ? 0 : botEmpanadaNormal(p) ? 1 : esEmpanada(p) ? 2 : 3;
+  return c.sort((a, b) => orden(a) - orden(b) || a.nombre.length - b.nombre.length)[0] || null;
+}
+/* Tipo del producto = su primera palabra («kipe», «bollito», «empanada»…) */
+const botTipo = p => botNorm(p.nombre).split(' ')[0].replace(/s$/, '');
+const esEmpanada = p => /^empanad/.test(botTipo(p));
+const botEmpanadaNormal = p => esEmpanada(p) && !/harina|yuca|peque|frita|horno/.test(botNorm(p.nombre));
+/* Si la IA puso kipes (u otro) pero la persona no dijo esa palabra, se cambia por la empanada del mismo sabor */
+function botCorregirTipo(p, original) {
+  if (esEmpanada(p) || botNorm(original).includes(botTipo(p).slice(0, 4))) return p;
+  const sabor = partirNombre(p.nombre).resto; if (!sabor) return p;
+  const e = S.productos.filter(x => botEmpanadaNormal(x) && botNorm(x.nombre).endsWith(botNorm(sabor))).sort((a, b) => a.nombre.length - b.nombre.length)[0];
+  return e || p;
 }
 function botLeerSimple(t) {
   const items = [];
@@ -2817,7 +2833,7 @@ function botHacer(acciones, respuesta, original) {
       const r = String(a.regla || '').trim().slice(0, 160);
       if (r && !aprendido().some(x => botNorm(x) === botNorm(r))) { aprendido().push(r); if (aprendido().length > 60) aprendido().shift(); hechos.push('Aprendí: ' + r); undos.push(() => { const i = aprendido().indexOf(r); if (i >= 0) aprendido().splice(i, 1); }); }
     } else if (a.tipo === 'venta' || a.tipo === 'inventario') {
-      const items = (a.items || []).map(i => { const p = S.productos.find(x => x.id === i.id); const cant = Math.round(+i.cant); return p && cant > 0 && cant <= 10000 ? { p, cant } : null; }).filter(Boolean);
+      const items = (a.items || []).map(i => { let p = S.productos.find(x => x.id === i.id); if (p) p = botCorregirTipo(p, original); const cant = Math.round(+i.cant); return p && cant > 0 && cant <= 10000 ? { p, cant } : null; }).filter(Boolean);
       if (!items.length) continue;
       if (a.tipo === 'inventario') {
         const antes = items.map(({ p }) => [p.id, p.stock]);
@@ -6639,7 +6655,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.55', nombre: 'Teclado del Bot y voz gratis' };
+const VERSION = { num: '1.56', nombre: 'De res es empanada' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
