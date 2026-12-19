@@ -1,15 +1,25 @@
 {
-  "version": "1.63",
-  "nombre": "Bod: piensa, pide permiso y habla como tú",
+  "version": "1.64",
+  "nombre": "Pedidos por encargo",
   "fecha": "2026-12-19",
   "novedades": [
-    "El Bot ahora se llama Bod. Lo puedes llamar diciendo «bod» o «bot».",
-    "Bod piensa y propone cosas útiles, pero siempre pide permiso antes: guardar un cliente nuevo, recordarle una deuda por WhatsApp o abrir Inventario cuando un producto se está acabando.",
-    "Copia tu forma de hablar: mientras te escucha aprende tu ritmo y tus expresiones («dale», «tato»…) y habla parecido a ti. Se puede apagar en Voz.",
-    "Mejora su pronunciación solo con escucharte: si dices una palabra de tus productos o clientes, aprende a decirla como tú.",
-    "Arreglado: en el celular, al tocar para escribir ya no desaparece la barra donde ves lo que escribes."
+    "Nueva casilla «Pedido por encargo» al cobrar una venta: marcas la casilla y eliges para cuándo lo quiere el cliente.",
+    "El encargo se ve en la lista de ventas con su fecha y hora.",
+    "Lo demás del programa no cambia."
   ],
   "historial": [
+    {
+      "version": "1.63",
+      "nombre": "Bod: piensa, pide permiso y habla como tú",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "El Bot ahora se llama Bod. Lo puedes llamar diciendo «bod» o «bot».",
+        "Bod piensa y propone cosas útiles, pero siempre pide permiso antes: guardar un cliente nuevo, recordarle una deuda por WhatsApp o abrir Inventario cuando un producto se está acabando.",
+        "Copia tu forma de hablar: mientras te escucha aprende tu ritmo y tus expresiones («dale», «tato»…) y habla parecido a ti. Se puede apagar en Voz.",
+        "Mejora su pronunciación solo con escucharte: si dices una palabra de tus productos o clientes, aprende a decirla como tú.",
+        "Arreglado: en el celular, al tocar para escribir ya no desaparece la barra donde ves lo que escribes."
+      ]
+    },
     {
       "version": "1.62",
       "nombre": "El Bot pregunta y aprende",

@@ -773,6 +773,9 @@ body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
 .bot-in-d{display:flex;align-items:center;gap:6px}
 .bot-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--borde);background:#fff;color:#5e5d59;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer}
 .bot-pill.on{background:#e8f5ec;border-color:#b7dfc3;color:#166534}
+.encargo-c{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:10px 12px;border:1.5px solid #e6d9b5;background:#fdf8ec;border-radius:12px;cursor:pointer}
+.encargo-c input{width:22px;height:22px;margin:1px 0 0;accent-color:#8f1515;flex:none}
+.encargo-c span{display:flex;flex-direction:column;gap:2px}.encargo-c small{color:#6b5a2e;font-size:13px}
 .bot-mic{width:36px;height:36px;border-radius:12px;border:0;background:transparent;color:#5e5d59;display:grid;place-items:center;cursor:pointer}
 .bot-mic:hover{background:var(--beige)}
 .bot-mic.on{background:#8f1515;color:#fff;animation:botHabla 1.3s ease-in-out infinite}
@@ -3949,7 +3952,7 @@ function vBalance() {
 function filaMov(m) {
   const v = m.tipo === 'venta';
   const titulo = v ? resumenItems(m) : (m.concepto || m.categoria);
-  const sub = m.facturaSuper ? m.nota : v ? (m.cliente || 'Venta') : [m.categoria, m.proveedor].filter(Boolean).join(' · ');
+  const sub = m.facturaSuper ? m.nota : v ? (m.cliente || 'Venta') + (m.encargo && encargoTxt(m.encargo) ? ' · 📦 Encargo: ' + encargoTxt(m.encargo) : '') : [m.categoria, m.proveedor].filter(Boolean).join(' · ');
   const est = pendiente(m)
     ? `<button class="btn ${v ? 'ok' : 'bad'} sm" onclick="event.stopPropagation();abrirPago(['${m.id}'])">${v ? 'Cobrar' : 'Pagar'}</button>`
     : `<span class="badge">${v ? 'Pagada' : 'Pagado'}</span>`;
@@ -4010,7 +4013,7 @@ function estadoVenta(m) {
     id: m ? m.id : null, cant: {}, orig: {}, huerfanos: [],
     libre: m ? m.libre || 0 : 0, libreDesc: m ? m.libreDesc || '' : '', descuento: m ? m.descuento || 0 : 0,
     metodo: m ? m.metodo : 'Efectivo', estado: m ? m.estado : 'pagado', cliente: m ? m.cliente || '' : '',
-    fecha: m ? m.fecha : '', nota: m ? m.nota || '' : '', recibido: 0,
+    fecha: m ? m.fecha : '', nota: m ? m.nota || '' : '', encargo: m ? m.encargo || '' : '', recibido: 0,
   };
   if (m) for (const i of m.items) {
     if (S.productos.some(p => p.id === i.productoId)) {
@@ -4303,6 +4306,9 @@ function cobrar() {
       <input class="in" id="kCli" list="dlClientes" placeholder="Nombre del cliente" value="${esc(V.cliente)}" autocomplete="off" oninput="V.cliente=this.value;pistaTel();sugClientes()">
       <div class="sugs" id="kCliSug"></div>
       <div id="kCliTel" style="margin-top:6px;display:flex;gap:6px;align-items:center;font-weight:700"></div>
+      <label class="encargo-c"><input type="checkbox" id="kEnc" ${V.encargo ? 'checked' : ''} onchange="alternarEncargo(this.checked)"><span><b>Pedido por encargo</b><small>Marca si el cliente lo pidió con tiempo para otro día</small></span></label>
+      <div id="kEncF" style="${V.encargo ? '' : 'display:none'}"><label class="f">¿Para cuándo lo quiere?</label>
+        <input class="in" id="kEncFecha" type="datetime-local" value="${esc(V.encargo)}" oninput="V.encargo=this.value"></div>
       <label class="f">Nota</label>
       <input class="in" placeholder="Opcional" value="${esc(V.nota)}" oninput="V.nota=this.value">
     </div>
@@ -4311,6 +4317,14 @@ function cobrar() {
   $('#dlg').showModal(); pistaTel(); sugClientes();
   if (pago === 'Efectivo' && !V.id && !TACTIL) setTimeout(() => $('#kRec')?.focus(), 50);
 }
+/* Pedido por encargo: casilla en el cobro con la fecha y hora en que el cliente lo quiere */
+function alternarEncargo(on) {
+  if (on && !V.encargo) { const d = new Date(Date.now() + 864e5); d.setHours(12, 0, 0, 0); V.encargo = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); }
+  if (!on) V.encargo = '';
+  $('#kEncF').style.display = on ? '' : 'none';
+  $('#kEncFecha').value = V.encargo;
+}
+const encargoTxt = e => { const d = new Date(e); return isNaN(d) ? '' : d.toLocaleString('es-DO', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); };
 function elegirPago(b) {
   marcar(b);
   const m = b.dataset.m;
@@ -4340,6 +4354,7 @@ function guardarVenta() {
     id: V.id || uid(), tipo: 'venta', fecha: V.fecha || ahora(), items, libre: V.libre || 0, libreDesc: V.libreDesc.trim(),
     descuento: V.descuento || 0, total, costo: redondear(items.reduce((a, i) => a + i.cant * (i.costo || 0), 0)),
     metodo: V.metodo, estado: V.estado, cliente: V.cliente, nota: V.nota.trim(),
+    ...(V.encargo && encargoTxt(V.encargo) ? { encargo: V.encargo } : {}),
     recibido: efectivo && V.recibido > total ? V.recibido : 0,
   };
   const i = S.movimientos.findIndex(x => x.id === mov.id);
@@ -4376,6 +4391,7 @@ function ventaLista(m, cambio, enviada) {
       <h2>¡Venta registrada!</h2>
       <div class="monto num">${money(m.total)}</div>
       <div class="muted" style="font-weight:700">${pendiente(m) ? 'Fiado a ' + esc(m.cliente) : esc(m.metodo)}${m.cliente && !pendiente(m) ? ' · ' + esc(m.cliente) : ''}</div>
+      ${m.encargo && encargoTxt(m.encargo) ? `<div class="muted" style="font-weight:700;margin-top:4px">📦 Encargo para ${esc(encargoTxt(m.encargo))}</div>` : ''}
       ${cambio ? `<div class="devuelta ok" style="width:100%;max-width:300px;margin-top:18px"><span>Devuelta</span><b class="num">${money(cambio)}</b></div>` : ''}
     </div>
     <div class="dlg-f" style="flex-direction:column;align-items:stretch">
@@ -7125,7 +7141,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.63', nombre: 'Bod: piensa, pide permiso y habla como tú' };
+const VERSION = { num: '1.64', nombre: 'Pedidos por encargo' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
