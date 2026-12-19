@@ -5242,7 +5242,7 @@ function vInventario() {
   }).join('');
   return {
     titulo: 'Inventario',
-    acciones: `${S.productos.length ? `<button class="btn line" onclick="contarInventario()">${ic('caja', 18)}Contar<span class="hide-m">&nbsp;inventario</span></button>` : ''}<button class="btn dark" onclick="abrirProducto()">${ic('plus', 18)}Crear producto</button>`,
+    acciones: `${S.productos.length ? `<button class="btn line" onclick="contarInventario()">${ic('caja', 18)}Contar<span class="hide-m">&nbsp;inventario</span></button>` : ''}${faltanOriginales().length ? `<button class="btn line" onclick="abrirRestaurar()">${ic('girar', 18)}<span>Restaurar<span class="hide-m">&nbsp;productos</span></span></button>` : ''}<button class="btn dark" onclick="abrirProducto()">${ic('plus', 18)}Crear producto</button>`,
     html: `${tabsInv()}<div class="kpis">
       <div class="kpi"><span class="ico y">${ic('empanada', 24)}</span><div><div class="lbl">Productos</div><div class="val num">${S.productos.length}</div></div></div>
       <div class="kpi"><span class="ico n">${ic('caja', 24)}</span><div><div class="lbl">Unidades que hay</div><div class="val num">${conStock.length ? unid : '—'}</div></div></div>
@@ -7168,7 +7168,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.65', nombre: 'El Bot conoce tus productos' };
+const VERSION = { num: '1.66', nombre: 'Restaurar productos' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -7374,6 +7374,36 @@ function ponerMenuReal() {
   guardar(); cerrar(); render();
   toast(plan.length + ' productos listos a RD$40. Tu página de pedidos se actualiza sola.');
 }
+/* Restaurar los productos que traía el programa (los de arranque, el menú de RD$40 y las picaderas de RD$35). Solo agrega los que faltan: no toca los que ya tienes */
+const PROD_ORIGINALES = [
+  ['Empanadas', 75, ['Empanada de res', 'Empanada de pollo']], ['Empanadas', 60, ['Empanada de queso']], ['Empanadas', 70, ['Empanada de jamón y queso']],
+  ...MENU_REAL.map(([cat, l]) => [cat, 40, l.map(i => Array.isArray(i) ? i[0] : i)]),
+  ['Picaderas', 35, ['Empanadas pequeñas', 'Bollitos pequeños', 'Kipes pequeños', 'Pastelitos', 'Albóndigas', 'Pollo empanizado', 'Empanadas pequeñas de harina']],
+];
+function faltanOriginales() {
+  const falta = [];
+  for (const [categoria, precio, l] of PROD_ORIGINALES) for (const nombre of l)
+    if (!S.productos.some(p => normMenu(p.nombre) === normMenu(nombre))) falta.push({ nombre, categoria, precio });
+  return falta;
+}
+function abrirRestaurar() {
+  const f = faltanOriginales();
+  if (!f.length) return toast('Ya tienes todos los productos del programa');
+  const grupos = {}; f.forEach(x => (grupos[x.categoria] ||= []).push(x));
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Restaurar productos')}<div class="dlg-b">
+    <p style="margin-top:0">¿Vuelvo a agregar estos <b>${f.length}</b> productos que traía el programa?</p>
+    ${Object.entries(grupos).map(([c, l]) => `<div class="f" style="margin-top:12px">${esc(c)}</div><div class="small" style="line-height:1.7">${l.map(x => esc(x.nombre) + ' · ' + money(x.precio)).join('<br>')}</div>`).join('')}
+    <p class="small muted">Solo se agregan los que te faltan. Los que ya tienes no se tocan. Después puedes cambiar precios y fotos en Inventario.</p></div>
+    <div class="dlg-f"><button class="btn line big" onclick="try{localStorage.setItem(KEY+'_restOrig','1')}catch(e){};cerrar()">Ahora no</button><button class="btn ok big" onclick="restaurarOriginales()">${ic('check', 18)}Restaurar</button></div></div>`;
+  $('#dlg').showModal();
+}
+function restaurarOriginales() {
+  const f = faltanOriginales();
+  f.forEach(x => S.productos.push({ id: uid(), nombre: x.nombre, precio: x.precio, costo: 0, stock: null, categoria: x.categoria, foto: '', dibujo: '' }));
+  try { localStorage.setItem(KEY + '_restOrig', '1'); localStorage.setItem(KEY + '_menuReal', '1'); } catch (e) {}
+  guardar(); cerrar(); render();
+  toast(f.length + ' productos restaurados');
+}
 function abrirMenuReal() {
   const plan = planMenuReal();
   if (!plan.length) { try { localStorage.setItem(KEY + '_menuReal', '1'); } catch (e) {} return; }
@@ -7384,9 +7414,19 @@ function abrirMenuReal() {
     <div class="dlg-f"><button class="btn line big" onclick="try{localStorage.setItem(KEY+'_menuReal','1')}catch(e){};cerrar()">No, gracias</button><button class="btn ok big" onclick="ponerMenuReal()">${ic('check', 18)}Agregar</button></div></div>`;
   $('#dlg').showModal();
 }
+(function ofrecerRestaurar() {
+  let hecho = ''; try { hecho = localStorage.getItem(KEY + '_restOrig'); } catch (e) {}
+  if (hecho || S.productos.length) return;
+  const intento = n => {
+    const intro = $('#intro');
+    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#dlg').open) { if (n < 600) setTimeout(() => intento(n + 1), 500); return; }
+    abrirRestaurar();
+  };
+  setTimeout(() => intento(0), 1500);
+})();
 (function ofrecerMenuReal() {
   let hecho = ''; try { hecho = localStorage.getItem(KEY + '_menuReal'); } catch (e) {}
-  if (hecho) return;
+  if (hecho || !S.productos.length) return;
   const intento = (n) => {
     const intro = $('#intro');
     if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#dlg').open) { if (n < 600) setTimeout(() => intento(n + 1), 500); return; }

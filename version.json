@@ -1,13 +1,22 @@
 {
-  "version": "1.65",
-  "nombre": "El Bot conoce tus productos",
+  "version": "1.66",
+  "nombre": "Restaurar productos",
   "fecha": "2026-12-19",
   "novedades": [
-    "Al Bot se le enseñó qué es una empanada, qué es un sabor (pollo, res, queso…) y cómo se dicen las cosas (carne = res, poyo = pollo, quipe = kipe).",
-    "Ahora el Bot recibe tu menú con el tipo y el sabor de cada producto para identificarlos mejor.",
-    "Le explicamos a la IA cantidades como «docena» y «media docena»."
+    "Nuevo botón «Restaurar productos» en Inventario: vuelve a agregar los productos que traía el programa (empanadas, menú de RD$40 y picaderas) sin repetir los que ya tienes.",
+    "Si no tienes ningún producto, la app te ofrece restaurarlos al abrir."
   ],
   "historial": [
+    {
+      "version": "1.65",
+      "nombre": "El Bot conoce tus productos",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Al Bot se le enseñó qué es una empanada, qué es un sabor (pollo, res, queso…) y cómo se dicen las cosas (carne = res, poyo = pollo, quipe = kipe).",
+        "Ahora el Bot recibe tu menú con el tipo y el sabor de cada producto para identificarlos mejor.",
+        "Le explicamos a la IA cantidades como «docena» y «media docena»."
+      ]
+    },
     {
       "version": "1.64",
       "nombre": "Pedidos por encargo",
