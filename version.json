@@ -1,12 +1,21 @@
 {
-  "version": "1.56",
-  "nombre": "De res es empanada",
+  "version": "1.57",
+  "nombre": "Crear cliente desde el Bot",
   "fecha": "2026-12-19",
   "novedades": [
-    "Cuando escribes «10 de res» (o de pollo, de queso), el Bot anota EMPANADAS de ese sabor.",
-    "Kipes, bollitos, pastelitos y croquetas solo se anotan cuando escribes esa palabra (ej. «10 kipes de res»)."
+    "Cuando el Bot pregunta el nombre del cliente, ahora hay un botón «Crear cliente nuevo».",
+    "Escribes el nombre y el Bot lo guarda en Clientes y sigue con la venta."
   ],
   "historial": [
+    {
+      "version": "1.56",
+      "nombre": "De res es empanada",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Cuando escribes «10 de res» (o de pollo, de queso), el Bot anota EMPANADAS de ese sabor.",
+        "Kipes, bollitos, pastelitos y croquetas solo se anotan cuando escribes esa palabra (ej. «10 kipes de res»)."
+      ]
+    },
     {
       "version": "1.55",
       "nombre": "Teclado del Bot y voz gratis",

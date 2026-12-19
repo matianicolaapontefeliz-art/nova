@@ -2868,7 +2868,7 @@ function botPreguntar() {
     v.paso = 'cliente';
     const recientes = clientesConocidos().slice(0, 3);
     return botDecir(v.fiado ? `Para dejar por cobrar ${que} necesito saber a nombre de quién. ¿Cuál es el nombre del cliente?` : `Voy a anotar ${que}. ¿Cuál es el nombre del cliente? Si no quieres ponerlo, di «sin nombre».`,
-      { opciones: v.fiado ? [...recientes, 'Cancelar'] : ['Sin nombre', ...recientes, 'Cancelar'],
+      { opciones: v.fiado ? [...recientes, 'Crear cliente nuevo', 'Cancelar'] : ['Sin nombre', ...recientes, 'Crear cliente nuevo', 'Cancelar'],
         hablar: v.fiado ? `Para dejar fiado ${queVoz}, necesito el nombre. ¿A nombre de quién?` : `Voy a anotar ${queVoz}. ¿Cuál es el nombre del cliente? Si no quieres ponerlo, di: sin nombre.` });
   }
   if (v.fiado) return botCerrarVenta(false);
@@ -2882,6 +2882,21 @@ function botResponder(t) {
   if (/^(cancela|cancelar|olvidalo|dejalo|deja eso|nada|no anotes)/.test(n)) { BOT.flujo = null; botDecir('Listo, no anoté esa venta.'); botSiguiente(); return true; }
   /* Otra orden en medio de la pregunta: se hace, y luego vuelvo a preguntar */
   if (/\b(agrega|agregue|anota|vend|vende|vendi|pon|gaste|gasto|pague|compre|hice|prepare|recuerda|aprende|cuanto|quien me debe|balance|inventario|que es lo que)/.test(n)) return false;
+  /* «Crear cliente nuevo»: pregunta el nombre y lo guarda en Clientes tal cual lo escribes */
+  if (v.paso === 'cliente' && /^(crear|crea|nuevo|agregar|agrega)\b.*\bcliente|^cliente nuevo/.test(n)) {
+    v.paso = 'nuevo';
+    botDecir('Escribe el nombre del cliente nuevo.', { opciones: ['Cancelar'], hablar: '¿Cómo se llama el cliente nuevo?' });
+    return true;
+  }
+  if (v.paso === 'nuevo') {
+    const nom = t.replace(/^(se llama|es|el cliente es|la cliente es|nombre)\s+/i, '').replace(/[.!?¿¡]+/g, '').trim().split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ').slice(0, 60);
+    if (!nom) { botDecir('No entendí el nombre. Escríbelo otra vez.', { opciones: ['Cancelar'] }); return true; }
+    const ya = S.contactos.find(c => c.tipo === 'venta' && botNorm(c.nombre) === botNorm(nom));
+    if (!ya) { S.contactos.push({ id: uid(), tipo: 'venta', nombre: nom, nota: 'Agregado por el Bot' }); guardar(); }
+    v.cliente = ya ? ya.nombre : nom; v.paso = 'cliente';
+    botDecir(ya ? `${v.cliente} ya estaba en tus clientes.` : `Listo, agregué a ${nom} a tus clientes.`, { hecho: ya ? '' : 'Cliente nuevo: ' + nom });
+    botPreguntar(); return true;
+  }
   if (v.paso === 'cliente') {
     if (/^(sin nombre|ninguno|ninguna|no se|nadie|no tiene|no|cliente|sin)$/.test(n) || /^sin nombre/.test(n)) { if (v.fiado) { botDecir('Para un fiado sí necesito el nombre. ¿A nombre de quién?', { opciones: [...clientesConocidos().slice(0, 3), 'Cancelar'] }); return true; } v.sinNombre = true; }
     else {
@@ -6655,7 +6670,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.56', nombre: 'De res es empanada' };
+const VERSION = { num: '1.57', nombre: 'Crear cliente desde el Bot' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
