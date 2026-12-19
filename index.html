@@ -3126,6 +3126,7 @@ function botConocimiento() {
     '«Pollo» es relleno de carne de pollo; «res» es relleno de carne molida de res; «carne» a secas = res; «poyo» = pollo; «quipe» = kipe.',
     'La masa puede ser normal (trigo, frita), de harina o de yuca. Si no dicen la masa, es la normal. «Pequeñas» o «empanaditas» son las mini.',
     'Kipes, bollitos, pastelitos y otras frituras son productos distintos: solo se usan si el cliente dice esa palabra.',
+    'GASTOS: «agrega 1000 en gasto», «gasté 450 en gas», «pagué mil quinientos de luz», «anota 2k de harina» son acciones tipo gasto con el total en pesos (no ventas). Entiende cualquier suma: 1000, 1,000, 1.000, 2k, mil, dos mil quinientos, RD$1,500.50. Si no dicen en qué fue, concepto «Gasto» y categoría «Otros».',
     'Cantidades: «docena» = 12, «media docena» = 6, «un par» = 2. Siempre elige el producto EXACTO del menú que se te envía (por su id); nunca inventes productos.',
     menu ? 'MENÚ por tipo → ' + menu : '',
   ].filter(Boolean);
@@ -3417,6 +3418,90 @@ function botInfoPersona(nombre) {
 /* Proveedor conocido nombrado en un gasto («compré harina a Molino») */
 const botProveedorEn = t => (botPersonas(t).find(h => h.tipo === 'gasto') || {}).c?.n || '';
 /* Entiende aquí mismo (sin IA, al instante) las preguntas y las órdenes de abrir secciones */
+/* ---------- Gastos por voz o texto: «agrega 1000 en gasto», «gasté 450 en gas», «pagué mil quinientos de luz» ----------
+   Entiende cualquier forma de decir una suma: 1000, 1,000, 1.000, 1 000, RD$1,500.50, 2k, mil, dos mil quinientos, 3 mil, mil doscientos pesos… */
+const BOT_NP = { cero: 0, un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19,
+  veinte: 20, veintiun: 21, veintiuno: 21, veintidos: 22, veintitres: 23, veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29, treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90,
+  cien: 100, ciento: 100, doscientos: 200, trescientos: 300, cuatrocientos: 400, quinientos: 500, seiscientos: 600, setecientos: 700, ochocientos: 800, novecientos: 900 };
+/* Todas las sumas que hay en el texto: [{ monto, ini, fin, marca }] (marca = dice pesos, RD$, $, mil, k… o va después de «por») */
+function botSumas(t) {
+  const x = String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ientas\b/g, 'ientos');
+  const out = [];
+  /* Con números: 1000 · 1,000 · 1.000 · 1 000 · 1,500.50 · 2k · 3 mil · 1.5 millones */
+  const rx = /(rd\s*\$|\$)?\s*(\d{1,3}(?:[.,\s]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*(k\b|mil\b|millones\b|millon\b|pesos?\b|rd\b|dop\b)?/g;
+  let m;
+  while ((m = rx.exec(x))) {
+    let n = m[2], v;
+    if (/^\d{1,3}(?:[.,\s]\d{3})+(?:[.,]\d{1,2})?$/.test(n)) {
+      const mil = n.match(/^(\d{1,3}(?:[.,\s]\d{3})+)([.,]\d{1,2})?$/);
+      v = parseFloat(mil[1].replace(/[.,\s]/g, '') + (mil[2] ? '.' + mil[2].slice(1) : ''));
+    } else v = parseFloat(n.replace(',', '.'));
+    const suf = m[3] || '';
+    if (/^(k|mil)$/.test(suf)) v *= 1000; else if (/^millon/.test(suf)) v *= 1e6;
+    if (!(v > 0)) continue;
+    out.push({ monto: Math.round(v * 100) / 100, ini: m.index, fin: m.index + m[0].length, marca: !!(m[1] || /^(k|mil|millones|millon|pesos?|rd|dop)$/.test(suf)) });
+  }
+  /* Con palabras: mil · dos mil quinientos · mil doscientos cincuenta · cinco mil pesos */
+  const pal = [...x.matchAll(/[a-z]+/g)];
+  for (let i = 0; i < pal.length; i++) {
+    const w = pal[i][0]; if (!(w in BOT_NP) && !/^(mil|millon|millones)$/.test(w)) continue;
+    let j = i, total = 0, cur = 0, vio = false, mil = false;
+    for (; j < pal.length; j++) {
+      const p = pal[j][0];
+      if (p === 'y' && j > i && j + 1 < pal.length && (pal[j + 1][0] in BOT_NP)) continue;
+      if (p in BOT_NP) { cur += BOT_NP[p]; vio = true; }
+      else if (p === 'mil') { total += (cur || 1) * 1000; cur = 0; vio = mil = true; }
+      else if (/^millon/.test(p)) { total += (cur || 1) * 1e6; cur = 0; vio = mil = true; }
+      else break;
+    }
+    const fin = pal[j - 1].index + pal[j - 1][0].length, ini = pal[i].index, v = total + cur;
+    const pesos = /^\s*(pesos?|rd)\b/.test(x.slice(fin));
+    /* Una palabra suelta de cantidad («dos de pollo») no es una suma: tiene que ser «mil…», llevar «pesos» o ser de 100 para arriba */
+    if (vio && v > 0 && (mil || pesos || v >= 100) && !out.some(o => ini < o.fin && fin > o.ini)) out.push({ monto: v, ini, fin: fin + (pesos ? x.slice(fin).match(/^\s*\w+/)[0].length : 0), marca: mil || pesos });
+    i = j - 1;
+  }
+  return out.sort((a, b) => a.ini - b.ini).map(o => ({ ...o, texto: x }));
+}
+/* Categoría y concepto de un gasto a partir de lo que dijo */
+const BOT_CAT_GASTO = [
+  [/\b(harina|pollo|res|carne|queso|jamon|pepperoni|aceite|sal|azucar|huevos?|yuca|ingredientes?|mercado|colmado|salsa|condimento|sazon|cebolla|ajo|manteca|mantequilla|levadura)\b/, 'Ingredientes'],
+  [/\b(fundas?|cajas?|empaques?|envases?|servilletas?|bandejas?|vasos?|platos? desechables?|papel|aluminio|bolsas?)\b/, 'Empaques'],
+  [/\b(gas|luz|agua|electricidad|corriente|edesur|edeeste|caasd|propano|internet|telefono|factura)\b/, 'Gas, luz y agua'],
+  [/\b(alquiler|renta|local)\b/, 'Alquiler'],
+  [/\b(sueldo|salario|nomina|empleado|trabajador|ayudante|quincena|pago a)\b/, 'Sueldos'],
+  [/\b(transporte|gasolina|gasoil|combustible|delivery|motor|pasaje|flete|taxi|peaje|carro)\b/, 'Transporte'],
+  [/\b(equipo|nevera|freidora|horno|licuadora|mesa|maquina|estufa|herramienta|reparacion)\b/, 'Equipos'],
+  [/\b(publicidad|anuncio|volante|propaganda|promocion|instagram|facebook)\b/, 'Publicidad'],
+];
+function botLeerGasto(t) {
+  const sumas = botSumas(t); if (!sumas.length) return null;
+  const n = sumas[0].texto.replace(/[¿?¡!]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (/[?]/.test(t) || /^(?:(?:bot|bod|oye|y|ok|bueno|mira|ey)\s+)*(cuanto|cuanta|cuantos|cuantas|quien|que|como|cual|dime|dame|muestrame|resumen|reporte)\b/.test(n)) return null;
+  const dicePalGasto = /\b(gast\w*|pague|pagamos|pago de|pagos?|compre|compramos|compra de|desembolso|salio|sacaron|sacamos)\b/.test(n) || /\bgastos?\b/.test(n);
+  const verboAgregar = /^(?:(?:bot|bod|oye|ey|por favor|porfa)\s+)*(agrega|agregame|agregale|agregar|anota|anotame|anotar|pon|ponme|poner|apunta|apuntame|registra|registrame|registrar|anade|anademe|suma|sumame|sumale|mete|metele|inclu\w+|carga|cargame|descuenta|resta)\b/.test(n);
+  const dicePalVenta = /\b(vend\w*|venta|ventas|cobr\w*|ingreso|entro|entraron|me pagaron|me pago|fiad\w*|fiao|inventario|stock|hice|prepar\w*|produj\w*|llegaron|factura de venta)\b/.test(n);
+  if (dicePalVenta && !/\bgastos?\b/.test(n)) return null;
+  if (!dicePalGasto && !verboAgregar) return null;
+  /* Quita la suma del texto para ver en qué fue */
+  let resto = n; [...sumas].reverse().forEach(o => { resto = resto.slice(0, o.ini) + ' ' + resto.slice(o.fin); });
+  resto = resto.replace(/\b(rd|dop)\b|\$/g, ' ');
+  /* Si «5 de pollo» es un producto del menú y la frase no dice gasto, es una orden de otra cosa */
+  const prod = resto.match(/\bde\s+([a-z ]{3,30})$/); 
+  if (!dicePalGasto && !/\bgastos?\b/.test(n) && prod && botProducto(prod[1])) return null;
+  const concepto = resto
+    .replace(/\b(bot|bod|oye|ey|por favor|porfa|agrega\w*|anota\w*|anademe|anade|pon\w*|apunta\w*|registra\w*|suma\w*|mete\w*|metele|inclu\w+|carga\w*|descuenta|resta|gast\w+|gastos?|gastado|pague|pagamos|pago|pagos|compre|compramos|compra|desembolso|salio|sacaron|sacamos|pesos?|mil|un|una|uno|el|la|los|las|lo|de|del|en|por|para|a|al|que|se|me|mi|fue|fueron|es|son|y|con|hoy|ayer|esto|eso|otro|otra|nuevo|nueva|mas|total|cuenta|dinero|plata|efectivo|transferencia|tarjeta)\b/g, ' ')
+    .replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const cat = (BOT_CAT_GASTO.find(([rx]) => rx.test(n)) || [])[1] || 'Otros';
+  const con = concepto ? concepto.charAt(0).toUpperCase() + concepto.slice(1) : 'Gasto';
+  const metodo = /transfer/.test(n) ? 'Transferencia' : /tarjeta/.test(n) ? 'Tarjeta' : 'Efectivo';
+  /* Con «por» o con la palabra pesos / RD$ / mil es seguro cuál es la suma; si no, la primera */
+  const marcadas = sumas.filter(o => o.marca); const usar = marcadas.length ? marcadas : sumas.length > 1 && /\b(y|,)\b/.test(n) ? sumas : [sumas[0]];
+  /* Sin la palabra «gasto/gasté» y sin «pesos»/«mil»/«RD$», un número chiquito es una cantidad de productos («agrega 5 de res»), no plata */
+  const fuerte = /\bgast\w*|desembolso/.test(n);
+  const montos = usar.filter(o => o.monto <= 10000000 && (fuerte || o.marca || o.monto >= 100));
+  if (!montos.length) return null;
+  return montos.map(o => ({ tipo: 'gasto', total: o.monto, concepto: con, categoria: cat, metodo, origen: 'local' }));
+}
 function botEntender(t) {
   const n = botNorm(t);
   /* Es pregunta si lleva «?» o empieza como pregunta. Así «vendí una de res que ya pagó» sigue siendo una venta */
@@ -3437,6 +3522,8 @@ function botEntender(t) {
     if (h.length && !/\b(vend|gaste|compre|anota|agrega|pon)\w*\b/.test(n.split(' ')[0])) return [{ tipo: 'decir', texto: h.slice(0, 3).map(botFicha).join('\n\n') }];
     const q = String(t).match(/^\s*(?:bot\s+)?[¿]?qui[eé]n es\s+(.+?)[?.!\s]*$/i); if (q) return [{ tipo: 'decir', texto: `No tengo a «${q[1]}» en Clientes ni en Proveedores.` }];
   }
+  /* «agrega 1000 en gasto», «gasté 450 en gas», «pagué mil quinientos de luz»: es un gasto, se anota aquí mismo */
+  { const g = pregunta ? null : botLeerGasto(t); if (g) return g; }
   if (/\d/.test(n) && !pregunta) return null; /* «vendí 10 de res»: es una orden, la entiende la IA */
   const periodo = /\bayer\b/.test(n) ? 'ayer' : /semana/.test(n) ? 'semana' : /\bmes\b/.test(n) ? 'mes' : /\bano\b/.test(n) ? 'anio' : /\b(todo el tiempo|en total|desde siempre|siempre|historico)\b/.test(n) ? 'todo' : 'hoy';
   const c = que => [{ tipo: 'consulta', que, periodo }];
@@ -7272,7 +7359,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.71', nombre: 'Letras de Bod más nítidas' };
+const VERSION = { num: '1.72', nombre: 'Bod anota gastos con cualquier suma' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }

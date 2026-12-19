@@ -1,13 +1,24 @@
 {
-  "version": "1.71",
-  "nombre": "Letras de Bod más nítidas",
+  "version": "1.72",
+  "nombre": "Bod anota gastos con cualquier suma",
   "fecha": "2026-12-19",
   "novedades": [
-    "Los mensajes de Bod ya no se ven borrosos: se quitó el efecto de desenfoque al aparecer cada palabra.",
-    "Letra más clara y fuerte, de las que se leen mejor en el celular.",
-    "Las animaciones ya no dejan el texto en una capa suave al terminar."
+    "Bod entiende «agrega 1000 en gasto», «gasté 450 en gas», «pagué mil quinientos de luz» y lo anota como gasto, sin gastar inteligencia artificial.",
+    "Entiende cualquier forma de decir la suma: 1000, 1,000, 1.000, 2k, mil, dos mil quinientos, RD$1,500.50.",
+    "Adivina la categoría (gas, luz, harina, fundas, sueldo…) y sale el botón Deshacer.",
+    "También se le explicó a la IA cómo identificar gastos."
   ],
   "historial": [
+    {
+      "version": "1.71",
+      "nombre": "Letras de Bod más nítidas",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Los mensajes de Bod ya no se ven borrosos: se quitó el efecto de desenfoque al aparecer cada palabra.",
+        "Letra más clara y fuerte, de las que se leen mejor en el celular.",
+        "Las animaciones ya no dejan el texto en una capa suave al terminar."
+      ]
+    },
     {
       "version": "1.70",
       "nombre": "Eliminar desde el Balance",
