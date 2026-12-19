@@ -1,12 +1,22 @@
 {
-  "version": "1.57",
-  "nombre": "Crear cliente desde el Bot",
+  "version": "1.58",
+  "nombre": "El Bot no pregunta lo que ya dijiste",
   "fecha": "2026-12-19",
   "novedades": [
-    "Cuando el Bot pregunta el nombre del cliente, ahora hay un botón «Crear cliente nuevo».",
-    "Escribes el nombre y el Bot lo guarda en Clientes y sigue con la venta."
+    "Si escribes todo de una vez (ej. «10 de res a Juana, ya pagó»), el Bot anota la venta sin hacer preguntas.",
+    "Si falta algo, solo pregunta lo que falta: el nombre del cliente o si ya pagó.",
+    "Entiende «pagado», «ya pagó», «confirma el pago», «por transferencia», «sin nombre» y «fiado»."
   ],
   "historial": [
+    {
+      "version": "1.57",
+      "nombre": "Crear cliente desde el Bot",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Cuando el Bot pregunta el nombre del cliente, ahora hay un botón «Crear cliente nuevo».",
+        "Escribes el nombre y el Bot lo guarda en Clientes y sigue con la venta."
+      ]
+    },
     {
       "version": "1.56",
       "nombre": "De res es empanada",

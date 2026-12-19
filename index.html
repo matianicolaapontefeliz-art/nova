@@ -2824,6 +2824,10 @@ function botCliente(t) {
   const m = String(t || '').match(/\b(?:a nombre de|para|fia[od]o? a|a)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/);
   return m ? m[1] : '';
 }
+/* Si la persona ya escribió todo (cliente y que pagó), el Bot no vuelve a preguntar */
+const botDicePagado = t => /\b(ya pag|me pag|pagad|pago confirmad|confirm\w* (el )?pago|cobrad|ya cobr|pago completo|pago en (efectivo|transferencia|tarjeta)|pago con|pagaron|pago listo)/.test(botNorm(t)) && !/\b(no ha pagado|no pago|no ha pagao|sin pagar|no han pagado)\b/.test(botNorm(t));
+const botDiceFiado = t => /\b(fiad|fiao|a credito|por cobrar|me paga despues|paga despues|queda debiendo|no ha pagado|sin pagar)/.test(botNorm(t));
+const botDiceMetodo = t => /transfer/.test(botNorm(t)) ? 'Transferencia' : /tarjeta/.test(botNorm(t)) ? 'Tarjeta' : '';
 const botLinea = items => items.map(i => i.cant + ' ' + i.nombre).join(', ');
 /* Hace las acciones que entendió la IA. Las ventas pasan por las preguntas (cliente y pago). */
 function botHacer(acciones, respuesta, original) {
@@ -2842,7 +2846,9 @@ function botHacer(acciones, respuesta, original) {
         undos.push(() => antes.forEach(([id, s]) => { const p = S.productos.find(x => x.id === id); if (p) p.stock = s; }));
         continue;
       }
-      BOT.cola.push({ items, metodo: METODOS.includes(a.metodo) ? a.metodo : 'Efectivo', fiado: !!a.fiado, cliente: String(a.cliente || botCliente(original) || '').trim().slice(0, 60) });
+      const fiado = !!a.fiado || botDiceFiado(original);
+      BOT.cola.push({ items, metodo: botDiceMetodo(original) || (METODOS.includes(a.metodo) ? a.metodo : 'Efectivo'), fiado, cliente: String(a.cliente || botCliente(original) || '').trim().slice(0, 60),
+        pagado: !fiado && (!!a.pagado || botDicePagado(original)), sinNombre: !fiado && (!!a.sinNombre || /\bsin (nombre|cliente)\b/.test(botNorm(original))) });
     } else if (a.tipo === 'gasto') {
       const total = redondear(+a.total || 0); if (!(total > 0)) continue;
       const mov = { id: uid(), tipo: 'gasto', fecha: ahora(), concepto: String(a.concepto || a.categoria || 'Gasto').slice(0, 80), categoria: CATS.includes(a.categoria) ? a.categoria : 'Otros', total,
@@ -2872,6 +2878,7 @@ function botPreguntar() {
         hablar: v.fiado ? `Para dejar fiado ${queVoz}, necesito el nombre. ¿A nombre de quién?` : `Voy a anotar ${queVoz}. ¿Cuál es el nombre del cliente? Si no quieres ponerlo, di: sin nombre.` });
   }
   if (v.fiado) return botCerrarVenta(false);
+  if (v.pagado) return botCerrarVenta(true); /* ya dijo que pagó: no se pregunta */
   v.paso = 'pago';
   botDecir(`¿Confirmo el pago de ${money(total)} en ${v.metodo.toLowerCase()}${v.cliente ? ' de ' + v.cliente : ''}?`, { opciones: ['Sí, confirmar pago', 'No, queda por cobrar', 'Cancelar'],
     hablar: `¿Confirmo el pago de ${dineroEnLetras(total)} en ${v.metodo.toLowerCase()}${v.cliente ? ', de ' + v.cliente : ''}?` });
@@ -6670,7 +6677,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.57', nombre: 'Crear cliente desde el Bot' };
+const VERSION = { num: '1.58', nombre: 'El Bot no pregunta lo que ya dijiste' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
