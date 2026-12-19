@@ -1,15 +1,27 @@
 {
-  "version": "1.60",
-  "nombre": "El Bot conoce el negocio",
+  "version": "1.61",
+  "nombre": "El Bot calcula, escucha y habla mejor",
   "fecha": "2026-12-19",
   "novedades": [
-    "Pregúntale al Bot «¿cuánto gané hoy?» y te dice lo que vendiste, gastaste y ganaste.",
-    "«Hazme un resumen» (de hoy, la semana o el mes): ventas, gastos, ganancia, lo más vendido, quién te debe, lo que debes, la caja y lo que se está acabando.",
-    "También contesta: quién me debe, qué debo, qué queda en inventario, cuánto hay en caja, pedidos en línea, supermercados y cuántos clientes tienes.",
-    "Abre cualquier sección: «abre inventario», «llévame a clientes».",
-    "Estas preguntas se contestan al instante y no gastan la inteligencia artificial gratis."
+    "Matemática: «cuánto es 25 por 40», «1500 entre 3», «el 10% de 800», «cuánto cuestan 12 de res».",
+    "Reconoce a tus clientes y proveedores: «cuánto me debe Juana», «quién es Molino», «qué compra Pedro». En los gastos anota el proveedor que nombras.",
+    "Escucha mejor: corrige lo que el micrófono entiende mal («poyo» → pollo, «10 de tres» → 10 de res) y aprende: «cuando escuches X es Y» o «no dije X, dije Y».",
+    "Habla mejor: enséñale a pronunciar («kipe se dice quipe»); si lo dice mal, corrígelo otra vez hasta que quede bien. En Voz puedes elegir el acento.",
+    "En el celular: barra de arriba en una fila con íconos, chat más amplio, letras más grandes y ejemplos que se deslizan con el dedo."
   ],
   "historial": [
+    {
+      "version": "1.60",
+      "nombre": "El Bot conoce el negocio",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Pregúntale al Bot «¿cuánto gané hoy?» y te dice lo que vendiste, gastaste y ganaste.",
+        "«Hazme un resumen» (de hoy, la semana o el mes): ventas, gastos, ganancia, lo más vendido, quién te debe, lo que debes, la caja y lo que se está acabando.",
+        "También contesta: quién me debe, qué debo, qué queda en inventario, cuánto hay en caja, pedidos en línea, supermercados y cuántos clientes tienes.",
+        "Abre cualquier sección: «abre inventario», «llévame a clientes».",
+        "Estas preguntas se contestan al instante y no gastan la inteligencia artificial gratis."
+      ]
+    },
     {
       "version": "1.59",
       "nombre": "El Bot saluda",
