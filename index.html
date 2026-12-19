@@ -702,16 +702,18 @@ body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
 .bot-lista{flex:1;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;padding:18px 0 28px}
 .bot-lista .bot-col{display:flex;flex-direction:column;gap:18px}
 /* Tus mensajes: globo beige a la derecha */
-.bot-m.yo{align-self:flex-end;max-width:min(82%,560px);background:var(--beige);border-radius:20px;padding:10px 16px;font-size:15.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot-m.yo{-webkit-font-smoothing:antialiased;align-self:flex-end;max-width:min(82%,560px);background:var(--beige);border-radius:20px;padding:10px 16px;font-size:15.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .bot-m.yo.nuevo{animation:botEntra .32s cubic-bezier(.2,.8,.2,1)}
 /* Respuestas de Bod: sin globo, letra serif como Claude */
 .bot-m.ia{display:block;max-width:100%}
-.bot-b{font-family:'Iowan Old Style',Georgia,'Times New Roman',serif;font-size:16.5px;line-height:1.65;padding-top:1px;overflow-wrap:anywhere;min-width:0}
+/* Letra de sistema (nítida en el celular). La serif fina se veía borrosa en pantallas de teléfono */
+.bot-b{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:400;line-height:1.6;color:#1f1e1d;padding-top:1px;overflow-wrap:anywhere;min-width:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .bot-m.error .bot-b{color:#9a3412}
 .bot-m.error .bot-txt::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#ea580c;margin-right:8px;vertical-align:2px}
-.bot-w{opacity:0;animation:botPal .38s ease-out forwards}
-@keyframes botPal{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}
-.bot-tras{opacity:0;animation:botEntra .34s ease-out forwards}
+/* Nada de blur ni «forwards»: al terminar, el texto vuelve a ser texto normal (nítido) y no se queda en una capa borrosa */
+.bot-w{animation:botPal .3s ease-out backwards}
+@keyframes botPal{from{opacity:0}to{opacity:1}}
+.bot-tras{animation:botEntra .34s ease-out backwards}
 @keyframes botEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* Tarjeta de lo que se anotó (como las tarjetas de herramientas de Claude) */
 .bot-hecho{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border:1px solid var(--borde);border-radius:14px;background:#fff;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.45;box-shadow:0 1px 3px rgba(60,40,20,.05)}
@@ -759,7 +761,7 @@ body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
 .bot-hola p{margin:0;color:var(--suave);font-size:15.5px;max-width:480px}
 .bot-ej{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
 .bot-ej .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--borde);background:#fff;color:#3d3b37;border-radius:12px;padding:9px 13px;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,transform .12s,border-color .15s}
-.botw.anim .bot-ej .chip{opacity:0;animation:botEntra .4s ease-out forwards}
+.botw.anim .bot-ej .chip{animation:botEntra .4s ease-out backwards}
 .bot-ej .chip:hover{background:var(--beige);border-color:#d3cdbd}
 .bot-ej .chip:active{transform:scale(.96)}
 .bot-ej .chip svg{color:#8f1515}
@@ -7270,7 +7272,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.70', nombre: 'Eliminar desde el Balance' };
+const VERSION = { num: '1.71', nombre: 'Letras de Bod más nítidas' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }

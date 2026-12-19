@@ -1,13 +1,23 @@
 {
-  "version": "1.70",
-  "nombre": "Eliminar desde el Balance",
+  "version": "1.71",
+  "nombre": "Letras de Bod más nítidas",
   "fecha": "2026-12-19",
   "novedades": [
-    "Cada venta y gasto del Balance tiene ahora su botón de basura para eliminarlo.",
-    "Pregunta antes de eliminar y después sale Deshacer.",
-    "Al eliminar una venta, los productos vuelven al inventario."
+    "Los mensajes de Bod ya no se ven borrosos: se quitó el efecto de desenfoque al aparecer cada palabra.",
+    "Letra más clara y fuerte, de las que se leen mejor en el celular.",
+    "Las animaciones ya no dejan el texto en una capa suave al terminar."
   ],
   "historial": [
+    {
+      "version": "1.70",
+      "nombre": "Eliminar desde el Balance",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Cada venta y gasto del Balance tiene ahora su botón de basura para eliminarlo.",
+        "Pregunta antes de eliminar y después sale Deshacer.",
+        "Al eliminar una venta, los productos vuelven al inventario."
+      ]
+    },
     {
       "version": "1.69",
       "nombre": "Audio y micrófono sin trabarse",
