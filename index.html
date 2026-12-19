@@ -789,6 +789,47 @@ details.gmas summary{cursor:pointer;font-weight:700;color:var(--ink2);margin-top
 .bot-in .btn{flex:none;padding:0 14px}
 .bot-pts{display:inline-flex;gap:4px}.bot-pts i{width:7px;height:7px;border-radius:50%;background:#9ca3af;animation:botpt 1s infinite}.bot-pts i:nth-child(2){animation-delay:.15s}.bot-pts i:nth-child(3){animation-delay:.3s}
 @keyframes botpt{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+/* ---- Chat del Bot · aspecto 1.53 ---- */
+.botw{background:linear-gradient(180deg,#fdf8ec 0,#faf6ea 100%);border:1px solid #efe3c3;border-radius:22px;padding:12px 12px 12px;box-shadow:0 2px 14px rgba(92,11,11,.06)}
+.bot-lista{gap:6px;padding:10px 4px 14px;scroll-behavior:smooth}
+.bot-m{max-width:88%;animation:botEntra .22s var(--press,ease-out) both}
+.bot-m.ia{align-items:flex-start;gap:9px}.bot-m.yo{max-width:82%}
+.bot-m+.bot-m.ia,.bot-m.yo+.bot-m.ia,.bot-m.ia+.bot-m.yo{margin-top:8px}
+.bot-av{width:32px;height:32px;margin:2px 0 0;background:linear-gradient(135deg,#a51d1d,#6b0f0f);color:#fde9a8;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #e0a91b}
+.bot-av.gr{width:72px;height:72px;margin:0;box-shadow:0 0 0 4px #fff,0 0 0 6px #e0a91b,0 10px 26px rgba(143,21,21,.25)}
+.bot-m.ia .bot-b{background:#fff;border:1px solid #efe6cf;border-radius:18px 18px 18px 6px;box-shadow:0 1px 3px rgba(60,40,20,.07);padding:10px 40px 8px 14px;font:15.5px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1f1e1d}
+.bot-m.yo .bot-b{background:linear-gradient(135deg,#a51d1d,#8f1515);color:#fff;border:0;border-radius:18px 18px 6px 18px;padding:10px 15px 8px;font:15.5px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 2px 6px rgba(143,21,21,.22)}
+.bot-t{display:block;font-size:11px;line-height:1;margin-top:5px;opacity:.55;text-align:right}
+.bot-m.yo .bot-t{opacity:.75}
+.bot-oir{top:7px;right:7px;width:26px;height:26px;color:#b9b2a0}
+.bot-oir:hover{background:#f6efdc;color:#8f1515}
+.bot-m.hablando .bot-b{border-color:#e0a91b;box-shadow:0 0 0 3px rgba(224,169,27,.22)}
+.bot-hecho{margin-top:8px;padding:8px 10px;border-radius:10px;background:#effaf3;border-left:3px solid #22a35a;color:#14532d;font-weight:600;font-size:14px}
+.bot-op{gap:8px;margin-top:10px}
+.bot-op .chip,.bot-ej .chip{border:1.5px solid #e6d9b5;background:#fff;color:#5c0b0b;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:700;box-shadow:0 1px 2px rgba(60,40,20,.05);transition:background .15s,border-color .15s,transform .1s}
+.bot-op .chip:first-child{background:#8f1515;border-color:#8f1515;color:#fff}
+.bot-op .chip:hover,.bot-ej .chip:hover{border-color:#8f1515;background:#fdf1ee}
+.bot-op .chip:first-child:hover{background:#a51d1d}
+.bot-hola{max-width:480px;gap:8px;padding:18px 10px}
+.bot-hola .bot-av.gr{width:64px;height:64px}
+.bot-hola h3{font-size:20px;margin:14px 0 0;color:#5c0b0b}
+.bot-hola p{margin:0;line-height:1.5}
+.bot-ej{margin-top:14px;gap:9px}
+.bot-in{position:sticky;bottom:0;flex-direction:column;gap:6px;background:#fff;border:1.5px solid #e6d9b5;border-radius:24px;padding:10px 10px 8px 16px;box-shadow:0 4px 18px rgba(92,11,11,.09);border-top-width:1.5px}
+.bot-in:focus-within{border-color:#8f1515;box-shadow:0 4px 20px rgba(143,21,21,.16)}
+.bot-in input{font-size:16px;padding:6px 0}
+.bot-pill{border-color:#e6d9b5;background:#fdf8ec;color:#6b5a2e}
+.bot-pill.on{background:#e8f5ec;border-color:#9fd5b0;color:#166534}
+.bot-mic{width:40px;height:40px;border-radius:50%;background:#fdf8ec;color:#8f1515}
+.bot-mic:hover{background:#f6efdc}
+.bot-mic.on{background:#8f1515;color:#fff}
+.bot-env{width:40px;height:40px;border-radius:50%;background:#8f1515;box-shadow:0 2px 6px rgba(143,21,21,.3)}
+.bot-env:hover{background:#a51d1d}.bot-env:disabled{background:#d9b8b8;box-shadow:none}
+.bot-pts{gap:5px;padding:4px 2px}.bot-pts i{background:#c9a24a}
+.bot-apr{border-color:#efe6cf;border-radius:14px;background:#fff}
+@keyframes botEntra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.bot-m{animation:none}.bot-lista{scroll-behavior:auto}}
+@media(max-width:560px){.botw{border-radius:18px;padding:8px 8px 10px}.bot-m{max-width:94%}}
 @media (prefers-reduced-motion:reduce){.bot-pts i{animation:none}}
 #candado .olvbox input{width:100%;margin:10px 0;text-align:center;font-weight:800;letter-spacing:.2em}
 @media (max-height:640px){#candado .tecl{grid-template-columns:repeat(3,64px);gap:10px}#candado .tecl button{height:64px;font-size:24px}#candado .lg{width:70px;height:70px}}
@@ -2222,6 +2263,7 @@ function vBot() {
     ${m.deshacer && !m.deshecho ? `<button class="btn line sm" style="margin-top:8px" onclick="botDeshacer(${k})">${ic('girar', 14)}Deshacer</button>` : ''}
     ${m.deshecho ? '<div class="small muted" style="margin-top:6px">Deshecho.</div>' : ''}
     ${m.de === 'bot' ? `<button class="bot-oir" onclick="botOir(${k})" aria-label="Escuchar o parar" title="Escuchar">${ic('voz', 15)}${ic('parar', 13)}</button>` : ''}
+    ${m.t ? `<span class="bot-t">${new Date(m.t).toLocaleTimeString('es-DO', { hour: 'numeric', minute: '2-digit' })}</span>` : ''}
     ${m === ultimo && m.opciones && BOT.flujo ? `<div class="bot-op">${m.opciones.map(o => `<button class="chip" onclick="botEnviar(this.textContent)">${esc(o)}</button>`).join('')}</div>` : ''}</div></div>`;
   const nombre = SES ? SES.yo.nombre.split(' ')[0] : '';
   const vacioBot = `<div class="bot-hola"><span class="bot-av gr">${ic('bot', 30)}</span><h3>Hola${nombre ? ', ' + esc(nombre) : ''}, soy Bot</h3><p class="muted">Dime qué hacer, como se lo dirías a alguien en el negocio. Lo anoto yo solo.${OIDO.on ? ' Puedes decir <b>«bot…»</b> en voz alta.' : ''}</p>
@@ -2231,7 +2273,7 @@ function vBot() {
   const acciones = (voz ? `<button class="btn ok sm" onclick="llamadaIniciar()" title="Hablar con el bot como en una llamada">${ic('mic', 16)}Llamar</button>` : '')
     + `<button class="btn gray sm${VOZ.siempre ? ' on' : ''}" onclick="audioAlternar()" aria-pressed="${VOZ.siempre}" title="El bot contesta en voz alta">${ic('voz', 16)}Audio ${VOZ.siempre ? 'sí' : 'no'}</button>`
     + `<button class="btn gray sm" onclick="abrirVoz()" title="Elegir la voz del bot">${ic('voz', 16)}Voz</button>`
-    + (BOT.msgs.length ? `<button class="btn gray sm" onclick="vozParar();BOT.msgs=[];BOT.flujo=null;BOT.cola=[];botGuardar();render()">Borrar chat</button>` : '');
+    + (BOT.msgs.length ? `<button class="btn gray sm" onclick="vozParar();BOT.msgs=[];BOT.flujo=null;BOT.cola=[];botGuardar();render()">Borrar</button>` : '');
   return { titulo: 'Bot', acciones,
     html: `<div class="botw">
       ${ap.length ? `<details class="bot-apr"><summary>${ic('escudo', 15)}Lo que he aprendido (${ap.length})</summary>${ap.map((r, i) => `<div class="bot-apr-f"><span>${esc(r)}</span><button class="btn del sm" onclick="olvidarRegla(${i})">Olvidar</button></div>`).join('')}</details>` : ''}
@@ -2250,7 +2292,7 @@ function vBot() {
 function botPintar() {
   if (UI.vista !== 'bot') return;
   render();
-  const l = $('#botLista'); if (l) l.scrollTop = l.scrollHeight;
+  const l = $('#botLista'); if (l) l.scrollTop = BOT.msgs.length ? l.scrollHeight : 0;
   if (!BOT.ocupado && !TACTIL) $('#botTxt')?.focus();
 }
 function botDecir(texto, extra = {}) {
@@ -3234,7 +3276,7 @@ function render() {
   $('#main').innerHTML = vista.html;
   if (typeof cajaUsuario === 'function') $('#side').insertAdjacentHTML('beforeend', cajaUsuario());
   if (UI.vista === 'vender') { gridProds(); cartRender(); }
-  if (UI.vista === 'bot') { const l = $('#botLista'); if (l) l.scrollTop = l.scrollHeight; }
+  if (UI.vista === 'bot') { const l = $('#botLista'); if (l) l.scrollTop = BOT.msgs.length ? l.scrollHeight : 0; }
 }
 
 /* ---------- Balance ---------- */
@@ -6455,7 +6497,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.52', nombre: 'Llamada con el Bot' };
+const VERSION = { num: '1.53', nombre: 'Chat del Bot más bonito' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
