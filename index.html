@@ -780,6 +780,7 @@ body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
 .mic-i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#eee;color:#777;font-weight:800}
 .mic-i.ok{background:#dcfce7;color:#166534}.mic-i.mal{background:#fee2e2;color:#b91c1c}.mic-i.ahora{background:#fef3c7;color:#92400e}
 .mic-nivel{height:8px;border-radius:6px;background:#eee;margin-top:12px;overflow:hidden}.mic-nivel i{display:block;height:100%;width:0;background:#22a35a;transition:width .08s}
+.fila-del{padding:6px 8px;border:1px solid #f3c1c1}
 .bot-mic{width:36px;height:36px;border-radius:12px;border:0;background:transparent;color:#5e5d59;display:grid;place-items:center;cursor:pointer}
 .bot-mic:hover{background:var(--beige)}
 .bot-mic.on{background:#8f1515;color:#fff;animation:botHabla 1.3s ease-in-out infinite}
@@ -4081,7 +4082,7 @@ function filaMov(m) {
     <div class="c-val num ${v ? 'pos' : 'neg'}">${v ? '' : '-'}${money(m.total)}</div>
     <div class="d-only">${esc(m.metodo)}</div>
     <div class="d-only muted">${fechaCorta(m.fecha)}</div>
-    <div class="c-r c-est" style="display:flex;gap:6px;align-items:center">${est}${v ? botonFactura(m) : ''}</div>
+    <div class="c-r c-est" style="display:flex;gap:6px;align-items:center">${est}${v ? botonFactura(m) : ''}<button class="btn del sm fila-del" onclick="event.stopPropagation();borrarFila('${m.id}')" title="Eliminar" aria-label="Eliminar ${v ? 'venta' : 'gasto'}">${ic('basura', 16)}</button></div>
   </div>`;
 }
 /* Botón para (re)enviar la factura de una venta por WhatsApp desde el historial */
@@ -4944,6 +4945,13 @@ function guardarGasto() {
   if (i >= 0) S.movimientos[i] = mov; else S.movimientos.push(mov);
   guardar(); cerrar(); if (UI.vista === 'balance' && UI.tab === 'ing') UI.tab = 'egr'; render();
   toast(G.id ? 'Gasto actualizado' : 'Gasto registrado: ' + money(mov.total));
+}
+/* Eliminar desde la lista del Balance: pregunta antes, y después sale Deshacer */
+function borrarFila(id) {
+  const m = S.movimientos.find(x => x.id === id); if (!m) return;
+  const que = m.tipo === 'venta' ? 'la venta' + (m.cliente ? ' de ' + m.cliente : '') : 'el gasto «' + (m.concepto || m.categoria || '') + '»';
+  if (!confirm('¿Eliminar ' + que + ' por ' + money(m.total) + '?')) return;
+  borrarMov(id);
 }
 function borrarMov(id) {
   const m = S.movimientos.find(x => x.id === id);
@@ -7262,7 +7270,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.69', nombre: 'Audio y micrófono sin trabarse' };
+const VERSION = { num: '1.70', nombre: 'Eliminar desde el Balance' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }

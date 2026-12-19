@@ -1,14 +1,24 @@
 {
-  "version": "1.69",
-  "nombre": "Audio y micrófono sin trabarse",
+  "version": "1.70",
+  "nombre": "Eliminar desde el Balance",
   "fecha": "2026-12-19",
   "novedades": [
-    "Si el teléfono no avisa que Bod terminó de hablar, ya no se queda «hablando» para siempre: la llamada y el micrófono siguen solos.",
-    "Si el audio se corta (llamada entrante u otra app), Bod continúa en vez de esperar sin fin.",
-    "Los pitidos y el sonido de pedido nuevo cierran su audio al terminar, para no quitarle el micrófono a la voz.",
-    "Un respiro entre el pitido, la voz y el micrófono para que el teléfono no los mezcle."
+    "Cada venta y gasto del Balance tiene ahora su botón de basura para eliminarlo.",
+    "Pregunta antes de eliminar y después sale Deshacer.",
+    "Al eliminar una venta, los productos vuelven al inventario."
   ],
   "historial": [
+    {
+      "version": "1.69",
+      "nombre": "Audio y micrófono sin trabarse",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Si el teléfono no avisa que Bod terminó de hablar, ya no se queda «hablando» para siempre: la llamada y el micrófono siguen solos.",
+        "Si el audio se corta (llamada entrante u otra app), Bod continúa en vez de esperar sin fin.",
+        "Los pitidos y el sonido de pedido nuevo cierran su audio al terminar, para no quitarle el micrófono a la voz.",
+        "Un respiro entre el pitido, la voz y el micrófono para que el teléfono no los mezcle."
+      ]
+    },
     {
       "version": "1.68",
       "nombre": "Micrófono más seguro y con prueba",
