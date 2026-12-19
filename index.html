@@ -680,6 +680,7 @@ details.gmas summary{cursor:pointer;font-weight:700;color:var(--ink2);margin-top
 #entrada .msg.mal{color:#ffd0d0}
 #entrada .campo{display:flex;flex-direction:column;gap:6px;width:100%;font-weight:700;font-size:14px}
 #entrada .campo input{height:50px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.95);color:#1f2937;font-size:17px;padding:0 14px}
+#entrada .ojo-w{position:relative;display:block}#entrada .ojo-w input{width:100%;padding-right:52px}#entrada .ojo{position:absolute;right:4px;top:4px;width:42px;height:42px;border:0;background:none;border-radius:10px;color:#6b7280;display:grid;place-items:center;cursor:pointer}#entrada .ojo.on{color:#1f2937;background:#f3f4f6}
 #entrada .campo input:focus{outline:3px solid #f5c400;outline-offset:1px}
 #entrada .ent{margin-top:6px;width:100%;height:52px;border-radius:12px;border:0;background:#f5c400;color:#3d0707;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
 #entrada .ent:disabled{opacity:.6}
@@ -2121,15 +2122,22 @@ function abrirEntrada(msg = '') {
     <p class="sub">Entra con tu usuario y tu contraseña</p>
     <div class="msg ${msg ? 'mal' : ''}" id="entMsg" role="status">${esc(msg)}</div>
     <label class="campo"><span>Usuario</span><input id="entU" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-    <label class="campo"><span>Contraseña</span><input id="entC" name="password" type="password" autocomplete="current-password" required></label>
+    <label class="campo"><span>Contraseña</span><span class="ojo-w"><input id="entC" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" class="ojo" aria-label="Ver la contraseña" onclick="const i=$('#entC');i.type=i.type==='password'?'text':'password';this.classList.toggle('on')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
     <button class="ent" id="entOk" type="submit">${ic('entra', 20)}Entrar</button>
     <button type="button" class="olv" onclick="entrarConClave()">Soy el dueño y olvidé mi contraseña</button>
   </form>`;
   if (!d.open) d.showModal();
   setTimeout(() => $('#entU')?.focus(), 50);
+  /* Que ninguna otra ventana (menú, instalar la app) tape la de entrar */
+  clearInterval(abrirEntrada.vigila);
+  abrirEntrada.vigila = setInterval(() => {
+    const e = $('#entrada'); if (!e || !e.open) return clearInterval(abrirEntrada.vigila);
+    const otra = $('#dlg'); if (otra && otra.open) { otra.close(); e.close(); e.showModal(); }
+  }, 700);
 }
 async function entrar() {
-  const u = $('#entU').value.trim(), c = $('#entC').value, b = $('#entOk'), m = $('#entMsg');
+  /* Los teclados de teléfono a veces ponen espacios al final o cambian el guion «-» por una raya «—» */
+  const u = $('#entU').value.trim().replace(/^@/, ''), c = $('#entC').value.trim().replace(/[\u2010-\u2015\u2212]/g, '-'), b = $('#entOk'), m = $('#entMsg');
   if (!u || !c) return;
   b.disabled = true; m.className = 'msg'; m.textContent = 'Entrando…';
   try {
@@ -7359,7 +7367,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.73', nombre: 'Entrar con contraseña' };
+const VERSION = { num: '1.74', nombre: 'Entrar sin problemas' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }

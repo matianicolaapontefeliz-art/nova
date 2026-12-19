@@ -1,12 +1,22 @@
 {
-  "version": "1.73",
-  "nombre": "Entrar con contraseña",
+  "version": "1.74",
+  "nombre": "Entrar sin problemas",
   "fecha": "2026-12-20",
   "novedades": [
-    "El programa ahora pide usuario y contraseña en todos los aparatos.",
-    "Los aparatos que ya tenían la app abierta también la piden (revisa cada minuto y al volver a la app)."
+    "Botón del ojo para ver la contraseña mientras la escribes.",
+    "Si el teclado del teléfono pone un espacio al final o cambia el guion por una raya, igual te deja entrar.",
+    "Ninguna otra ventana (menú, instalar la app) tapa la pantalla de entrar."
   ],
   "historial": [
+    {
+      "version": "1.73",
+      "nombre": "Entrar con contraseña",
+      "fecha": "2026-12-20",
+      "novedades": [
+        "El programa ahora pide usuario y contraseña en todos los aparatos.",
+        "Los aparatos que ya tenían la app abierta también la piden (revisa cada minuto y al volver a la app)."
+      ]
+    },
     {
       "version": "1.72",
       "nombre": "Bod anota gastos con cualquier suma",
