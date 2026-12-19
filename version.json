@@ -1,14 +1,26 @@
 {
-  "version": "1.54",
-  "nombre": "Bot estilo Claude",
+  "version": "1.55",
+  "nombre": "Teclado del Bot y voz gratis",
   "fecha": "2026-12-19",
   "novedades": [
-    "El chat del Bot tiene un diseño nuevo, como el chat de Claude: fondo crema, respuestas limpias sin globo y la caja para escribir grande y redonda.",
-    "Las respuestas aparecen escribiéndose y lo que anota sale en una tarjeta «Anotado» con botón Deshacer.",
-    "Botones para copiar, escuchar y reintentar cada respuesta, y botón ■ para parar mientras piensa.",
-    "Si falla el internet, el Bot lo intenta otra vez solo y te explica qué pasó."
+    "Arreglado: al tocar para escribir en el Bot, el teclado ya no se cierra solo.",
+    "Con el teclado abierto, la caja de escribir queda justo encima y se sigue viendo el último mensaje.",
+    "«Di bot» se pausa mientras escribes y vuelve solo al terminar.",
+    "El chat ya no muestra el robot: solo las letras de la respuesta, como en Claude.",
+    "El Bot ahora habla con la voz del teléfono (gratis y sin límite). La voz natural se apagó porque gastaba casi toda la inteligencia artificial gratis del día."
   ],
   "historial": [
+    {
+      "version": "1.54",
+      "nombre": "Bot estilo Claude",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "El chat del Bot tiene un diseño nuevo, como el chat de Claude: fondo crema, respuestas limpias sin globo y la caja para escribir grande y redonda.",
+        "Las respuestas aparecen escribiéndose y lo que anota sale en una tarjeta «Anotado» con botón Deshacer.",
+        "Botones para copiar, escuchar y reintentar cada respuesta, y botón ■ para parar mientras piensa.",
+        "Si falla el internet, el Bot lo intenta otra vez solo y te explica qué pasó."
+      ]
+    },
     {
       "version": "1.53",
       "nombre": "Chat del Bot más bonito",

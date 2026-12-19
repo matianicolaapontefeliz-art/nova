@@ -697,7 +697,7 @@ details.gmas summary{cursor:pointer;font-weight:700;color:var(--ink2);margin-top
 /* ---------- Bot: chat al estilo de Claude (fondo crema, respuestas sin globo, caja redonda abajo) ---------- */
 body:has(.botw) main{max-width:none;padding:0;background:#faf9f5}
 body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
-.botw{--crema:#faf9f5;--beige:#f0eee6;--borde:#e3dfd3;--tinta:#1f1e1d;--suave:#6f6b62;position:relative;display:flex;flex-direction:column;height:calc(100vh - 64px);height:calc(var(--vvh,100dvh) - 64px);min-height:380px;background:var(--crema);color:var(--tinta)}
+.botw{--crema:#faf9f5;--beige:#f0eee6;--borde:#e3dfd3;--tinta:#1f1e1d;--suave:#6f6b62;position:relative;display:flex;flex-direction:column;height:calc(100vh - 64px);height:calc(var(--vvh,100dvh) - 64px);min-height:200px;background:var(--crema);color:var(--tinta)}
 .bot-col{width:100%;max-width:740px;margin:0 auto;padding:0 18px}
 .bot-lista{flex:1;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;padding:18px 0 28px}
 .bot-lista .bot-col{display:flex;flex-direction:column;gap:18px}
@@ -705,8 +705,7 @@ body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
 .bot-m.yo{align-self:flex-end;max-width:min(82%,560px);background:var(--beige);border-radius:20px;padding:10px 16px;font-size:15.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .bot-m.yo.nuevo{animation:botEntra .32s cubic-bezier(.2,.8,.2,1)}
 /* Respuestas del Bot: sin globo, letra serif como Claude */
-.bot-m.ia{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
-.bot-av{width:28px;height:28px;border-radius:9px;background:#8f1515;color:#fde68a;display:grid;place-items:center;flex:none;box-shadow:0 1px 2px rgba(80,10,10,.25)}
+.bot-m.ia{display:block;max-width:100%}
 .bot-b{font-family:'Iowan Old Style',Georgia,'Times New Roman',serif;font-size:16.5px;line-height:1.65;padding-top:1px;overflow-wrap:anywhere;min-width:0}
 .bot-m.error .bot-b{color:#9a3412}
 .bot-m.error .bot-txt::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#ea580c;margin-right:8px;vertical-align:2px}
@@ -743,21 +742,20 @@ body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
 .bot-m.hablando .bot-oir svg:first-child,.bot-m.cargando .bot-oir svg:first-child{display:none}
 .bot-m.hablando .bot-oir svg+svg,.bot-m.cargando .bot-oir svg+svg{display:block}
 .bot-m.hablando .bot-oir,.bot-m.cargando .bot-oir{color:#b45309;background:#fef3c7}
-.bot-m.hablando .bot-av{animation:botHabla 1.3s ease-in-out infinite}
-.bot-m.cargando .bot-av{animation:botCarga 1s ease-in-out infinite}
+/* Mientras el Bot habla, su respuesta se marca con una raya suave a la izquierda */
+.bot-m.ia .bot-b{border-left:3px solid transparent;margin-left:-12px;padding-left:9px;transition:border-color .2s}
+.bot-m.hablando .bot-b{border-left-color:#e0a91b}
+.bot-m.cargando .bot-b{border-left-color:#f3dfa6;animation:botCarga 1s ease-in-out infinite}
 /* Pensando… */
-.bot-m.pensando .bot-av{animation:botLate 1.4s ease-in-out infinite}
-@keyframes botLate{50%{transform:scale(.86) rotate(-6deg);opacity:.75}}
 .bot-piensa{font:600 15px system-ui,-apple-system,'Segoe UI',sans-serif;background:linear-gradient(90deg,#8a857a 0%,#8a857a 40%,#e6e1d4 50%,#8a857a 60%,#8a857a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:botBrillo 1.8s linear infinite;line-height:28px}
 @keyframes botBrillo{from{background-position:100% 0}to{background-position:-150% 0}}
 /* Pantalla vacía: saludo grande y la caja en el centro, como Claude */
-.botw.vacio{justify-content:center}
+.botw.vacio{justify-content:safe center;overflow-y:auto}
+@media (max-height:560px){.botw.vacio .bot-ej,.botw.vacio .bot-hola p{display:none}.bot-saludo{font-size:26px}}
 .botw.vacio .bot-lista{flex:none;overflow:visible;padding:0 0 18px}
 .bot-hola{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 .botw.anim .bot-hola{animation:botEntra .5s ease-out}
 .bot-saludo{margin:0;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-family:'Iowan Old Style',Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(28px,5vw,40px);letter-spacing:-.01em;color:var(--tinta)}
-.bot-saludo .bot-av{width:44px;height:44px;border-radius:14px;animation:botGira 6s ease-in-out infinite}
-@keyframes botGira{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
 .bot-hola p{margin:0;color:var(--suave);font-size:15.5px;max-width:480px}
 .bot-ej{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
 .bot-ej .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--borde);background:#fff;color:#3d3b37;border-radius:12px;padding:9px 13px;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,transform .12s,border-color .15s}
@@ -796,7 +794,7 @@ body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
 .bot-apr-f:first-of-type{margin-top:8px}
 @media (max-width:640px){body:has(.botw) .page-h .acts{flex-wrap:nowrap}body:has(.botw) .page-h .acts .btn{padding-left:8px;padding-right:8px}body:has(.botw) .page-h .acts .btn:has(.nc-t){flex:none;width:40px}.nc-t{display:none}}
 .botw{height:calc(100vh - var(--botH,64px));height:calc(var(--vvh,100dvh) - var(--botH,64px))}
-@media (max-width:640px){.bot-col{padding:0 12px}.bot-b{font-size:16px}.bot-m.ia{grid-template-columns:24px minmax(0,1fr);gap:10px}.bot-m.ia>.bot-av{width:24px;height:24px;border-radius:8px}.bot-bajar{bottom:128px}}
+@media (max-width:640px){.bot-col{padding:0 12px}.bot-b{font-size:16px}.bot-bajar{bottom:128px}}
 @media (prefers-reduced-motion:reduce){.bot-w,.bot-tras,.bot-ej .chip{opacity:1}.bot-piensa{color:#8a857a;background:none}.bot-lista{scroll-behavior:auto}}
 .voz-prob .vp-par{display:none}
 .voz-prob.hablando .vp-oir,.voz-prob.cargando .vp-oir{display:none}
@@ -2288,15 +2286,15 @@ function vBot() {
         <button class="bot-ab bot-oir" onclick="botOir(${k})" aria-label="Escuchar o parar" title="Escuchar">${ic('voz', 16)}${ic('parar', 13)}</button>
         ${m.reintentar && m === ultimo && !BOT.ocupado ? `<button class="bot-ab txt" onclick="botReintentar(${k})">${ic('girar', 15)}Reintentar</button>` : ''}</div>`;
     const estado = VZ.k === 'm' + k ? (VZ.cargando ? ' cargando' : ' hablando') : '';
-    return `<div class="bot-m ia${m.error ? ' error' : ''}${m === ultimo ? ' ultimo' : ''}${estado}" data-vk="m${k}"><span class="bot-av">${ic('bot', 16)}</span>
+    return `<div class="bot-m ia${m.error ? ' error' : ''}${m === ultimo ? ' ultimo' : ''}${estado}" data-vk="m${k}">
       <div class="bot-b"><div class="bot-txt">${vivo.html}</div>${hecho}${opciones}${acc}</div></div>`;
   };
   const vacio = !BOT.msgs.length && !BOT.ocupado;
   /* El saludo y los ejemplos se animan solo al aparecer, no cada vez que la app se repinta sola */
   if (!vacio) BOT.holaT = 0; else if (!BOT.holaT) BOT.holaT = Date.now();
   const animHola = vacio && Date.now() - BOT.holaT < 1500;
-  const pensando = BOT.ocupado ? `<div class="bot-m ia pensando"><span class="bot-av">${ic('bot', 16)}</span><div class="bot-b"><span class="bot-piensa">${esc(BOT.estado || 'Pensando…')}</span></div></div>` : '';
-  const hola = `<div class="bot-hola"><h2 class="bot-saludo"><span class="bot-av">${ic('bot', 24)}</span>${esc(botSaludo())}</h2>
+  const pensando = BOT.ocupado ? `<div class="bot-m ia pensando"><div class="bot-b"><span class="bot-piensa">${esc(BOT.estado || 'Pensando…')}</span></div></div>` : '';
+  const hola = `<div class="bot-hola"><h2 class="bot-saludo">${esc(botSaludo())}</h2>
     <p>Dime qué anoto, como se lo dirías a alguien en el negocio.${OIDO.on ? ' También puedes decir <b>«bot…»</b> en voz alta.' : ''}</p></div>`;
   const ejemplos = vacio ? `<div class="bot-ej">${BOT_EJEMPLOS.slice(0, TACTIL ? 4 : 6).map((e, i) => `<button class="chip" style="animation-delay:${120 + i * 60}ms" onclick="botEnviar(this.textContent)">${ic(BOT_EJ_IC[i] || 'bot', 15)}<span>${esc(e)}</span></button>`).join('')}</div>` : '';
   const voz = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
@@ -2317,13 +2315,13 @@ function vBot() {
       <div class="bot-pie"><div class="bot-col">
         <form class="bot-in" onsubmit="event.preventDefault();botMandarCaja()">
           <textarea id="botTxt" rows="1" placeholder="${placeholder}" autocomplete="off" enterkeyhint="send" aria-label="Mensaje para el Bot"
-            oninput="botEscribe(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();botMandarCaja()}">${esc(borr)}</textarea>
+            oninput="botEscribe(this)" onfocus="botFoco(true)" onblur="botFoco(false)" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();botMandarCaja()}">${esc(borr)}</textarea>
           <div class="bot-in-f">
             ${voz ? `<button type="button" class="bot-pill${OIDO.on ? ' on' : ''}" onclick="cambiarOido()" title="Di «bot» y te escucha">${ic('mic', 14)}${OIDO.on ? 'Escuchando «bot»' : 'Di «bot»'}</button>` : '<span></span>'}
             <span class="bot-in-d">
               ${voz ? `<button type="button" class="bot-mic${BOT.escuchando ? ' on' : ''}" onclick="botVoz()" aria-label="Hablar" title="Hablar">${ic('mic', 19)}</button>` : ''}
               ${BOT.ocupado ? `<button type="button" class="bot-env parar" onclick="botParar()" aria-label="Parar" title="Parar">${ic('parar', 14)}</button>`
-                : `<button class="bot-env${borr.trim() ? '' : ' vacio'}" id="botEnv" aria-label="Enviar" title="Enviar">${ic('arriba', 18)}</button>`}
+                : `<button class="bot-env${borr.trim() ? '' : ' vacio'}" id="botEnv" onmousedown="event.preventDefault()" aria-label="Enviar" title="Enviar">${ic('arriba', 18)}</button>`}
             </span>
           </div>
         </form>
@@ -2331,6 +2329,37 @@ function vBot() {
         <p class="bot-nota">El Bot puede equivocarse. Todo lo que anota se puede deshacer.</p>
       </div></div></div>` };
 }
+/* ---------- Teclado del celular/tableta ----------
+   Mientras escribes, la app puede repintarse sola (pedidos, sincronización). Si se cambiara la caja de texto,
+   el teclado se cerraría: por eso se cambia todo lo demás y la caja se queda donde está.
+   Y «Di bot» se pausa mientras escribes: en Android, cada vez que el micrófono vuelve a arrancar se cierra el teclado. */
+function botParcial(html) {
+  const ta = $('#botTxt'), viejo = $('#main .botw');
+  if (!ta || !viejo || document.activeElement !== ta) return false;
+  const tpl = document.createElement('template'); tpl.innerHTML = html;
+  const nuevo = tpl.content.querySelector('.botw'); if (!nuevo) return false;
+  viejo.className = nuevo.className;
+  viejo.querySelector('#botLista').replaceWith(nuevo.querySelector('#botLista'));
+  viejo.querySelector('.bot-in-f').replaceWith(nuevo.querySelector('.bot-in-f'));
+  ta.placeholder = nuevo.querySelector('#botTxt').placeholder;
+  if (ta.value !== (BOT.borrador || '')) { ta.value = BOT.borrador || ''; botEscribe(ta); }
+  viejo.querySelector('.bot-ej')?.remove();
+  const ej = nuevo.querySelector('.bot-ej'); if (ej) viejo.querySelector('.bot-in').after(ej);
+  return true;
+}
+function botFoco(dentro) {
+  BOT.escribiendo = dentro;
+  if (dentro) { if (OIDO.rec && !BOT.rec) { OIDO.pausa = true; const r = OIDO.rec; OIDO.rec = null; try { r.onend = null; r.abort(); } catch (e) {} } }
+  else setTimeout(() => { if (BOT.escribiendo || BOT.rec || (typeof CALL !== 'undefined' && CALL.on)) return; OIDO.pausa = false; oidoIniciar(); }, 800);
+  /* Al abrir el teclado, que se siga viendo el último mensaje */
+  if (dentro) setTimeout(() => botAbajo(false), 350);
+}
+/* Cuando el teclado cambia el alto visible, el chat se queda pegado abajo (si estabas abajo) */
+window.visualViewport?.addEventListener('resize', () => {
+  if (UI.vista !== 'bot') return;
+  const l = $('#botLista'); if (!l) return;
+  if (BOT.escribiendo || l.scrollHeight - l.scrollTop - l.clientHeight < 200) requestAnimationFrame(() => botAbajo(false));
+});
 function botEscribe(el) {
   BOT.borrador = el.value;
   el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 200) + 'px';
@@ -2535,7 +2564,11 @@ function vozParar() {
   OIDO.pausa = false; oidoIniciar();
 }
 const diaUTC = () => Math.floor(Date.now() / 86400000);
-const vozNaturalHoy = () => +localStorage.getItem(KEY + '_vozcupo') !== diaUTC();
+/* Voz natural de IA APAGADA por ahora (pedido del dueño, 2026-12-19): es lo que más gasta la IA gratis del día.
+   El Bot habla con la voz del teléfono, que es gratis y sin límite. Para volver a encenderla: VOZ_NATURAL = true
+   (y en el servidor quitar VOZ_CUPO_DIA = "0" de wrangler.toml). */
+const VOZ_NATURAL = false;
+const vozNaturalHoy = () => VOZ_NATURAL && +localStorage.getItem(KEY + '_vozcupo') !== diaUTC();
 const vozSinCupo = () => localStorage.setItem(KEY + '_vozcupo', String(diaUTC()));
 /* Hora en que vuelve la IA gratis del día (medianoche de Cloudflare = 8:00 p. m. en RD) */
 const horaReinicioIA = () => new Date((diaUTC() + 1) * 86400000).toLocaleTimeString('es-DO', { hour: 'numeric', minute: '2-digit' });
@@ -2551,7 +2584,7 @@ async function vozEnlace(texto, voz) {
   return j.url;
 }
 /* Deja lista la frase que viene (ej. «Pago confirmado…») para que suene sin esperar */
-function vozPreparar(t) { const texto = paraHablar(t); if (texto && waListo()) vozEnlace(texto, VOZ.voz).catch(() => {}); }
+function vozPreparar(t) { const texto = paraHablar(t); if (texto && waListo() && vozNaturalHoy()) vozEnlace(texto, VOZ.voz).catch(() => {}); }
 /* Plan B: bajar el audio entero (si el enlace no se puede oír en este teléfono) */
 async function vozBajar(texto, voz) {
   const r = await fetch(S.config.waUrl.replace(/\/+$/, '') + '/voz', { method: 'POST',
@@ -2646,9 +2679,10 @@ function abrirVoz() {
   const vendidoHoy = totales(S.movimientos.filter(m => m.fecha.slice(0, 10) === hoy())).ventas;
   const muestra = id => `Hola${nombre ? ' ' + nombre : ''}, soy ${VOCES.find(v => v[0] === id)[1]}, la voz de tu Bot. ${vendidoHoy ? 'Hoy llevas ' + money(vendidoHoy) + ' vendidos.' : 'Te ayudo a anotar tus ventas.'} Pago confirmado y agregado en el sistema.`;
   $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Voz del Bot')}<div class="dlg-b">
-    <p class="small muted" style="margin:0 0 10px">Voces naturales de inteligencia artificial, con acento latino. Toca <b>Escuchar</b> y elige la que más te guste.</p>
-    ${vozNaturalHoy() ? '' : `<div class="aviso-voz">${ic('reloj', 16)}<span>Por hoy se acabó la voz natural: la inteligencia artificial gratis tiene un límite diario. Vuelve a las <b>${horaReinicioIA()}</b>. Mientras tanto el bot usa la voz del teléfono.</span></div>`}
-    ${VOCES.map(([id, nom, desc]) => `<label class="voz-op${VOZ.voz === id ? ' sel' : ''}"><input type="radio" name="vozSel" value="${id}" ${VOZ.voz === id ? 'checked' : ''}><span><b>${nom}${id === 'selena' ? ' <em class="voz-rec">Recomendada</em>' : ''}</b><small>${desc}</small></span>
+    ${!VOZ_NATURAL ? `<div class="aviso-voz">${ic('voz', 16)}<span>Por ahora el Bot habla con la <b>voz del teléfono</b>, que es gratis y no tiene límite. La voz natural está apagada para que la inteligencia artificial gratis alcance para entenderte.</span></div>
+    <button type="button" class="btn line sm" style="margin-bottom:6px" onclick="VZ.cola=[];VZ.vuelta=-1;botHablar('Hola, así suena la voz del teléfono. Pago confirmado y agregado en el sistema.', null)">${ic('voz', 15)}Escuchar la voz</button>` : `<p class="small muted" style="margin:0 0 10px">Voces naturales de inteligencia artificial, con acento latino. Toca <b>Escuchar</b> y elige la que más te guste.</p>`}
+    ${!VOZ_NATURAL || vozNaturalHoy() ? '' : `<div class="aviso-voz">${ic('reloj', 16)}<span>Por hoy se acabó la voz natural: la inteligencia artificial gratis tiene un límite diario. Vuelve a las <b>${horaReinicioIA()}</b>. Mientras tanto el bot usa la voz del teléfono.</span></div>`}
+    ${!VOZ_NATURAL ? '' : VOCES.map(([id, nom, desc]) => `<label class="voz-op${VOZ.voz === id ? ' sel' : ''}"><input type="radio" name="vozSel" value="${id}" ${VOZ.voz === id ? 'checked' : ''}><span><b>${nom}${id === 'selena' ? ' <em class="voz-rec">Recomendada</em>' : ''}</b><small>${desc}</small></span>
       <button type="button" class="btn line sm voz-prob" data-probar="${id}" data-vk="p${id}" ${vozNaturalHoy() ? '' : 'disabled'}><span class="vp-oir">${ic('voz', 15)}Escuchar</span><span class="vp-par">${ic('parar', 13)}Parar</span></button></label>`).join('')}
     <label class="f" style="margin-top:14px">Velocidad al hablar</label>
     <div class="seg2" style="grid-template-columns:repeat(3,1fr)">${VELOCIDADES.map(([id, nom]) => `<button type="button" data-vel="${id}" class="${VOZ.velocidad === id ? 'on' : ''}">${nom}</button>`).join('')}</div>
@@ -3381,7 +3415,7 @@ function render() {
   $('#fav').href = logoSrc();
   const vista = { vender: vVender, porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, config: vConfig }[UI.vista]();
   $('#pageH').innerHTML = `<button class="hamb" onclick="menu(true)" aria-label="${NUEVA ? 'Abrir menú (hay una actualización)' : 'Abrir menú'}" style="position:relative">${ic('menu', 24)}${NUEVA ? '<span class="burger-dot" aria-hidden="true"></span>' : ''}</button><img class="mlogo" src="${logoSrc()}" alt="" ${LOGO_ERR}><h1>${vista.titulo}</h1><div class="acts">${vista.acciones || ''}</div>`;
-  $('#main').innerHTML = vista.html;
+  if (!(UI.vista === 'bot' && botParcial(vista.html))) $('#main').innerHTML = vista.html;
   if (typeof cajaUsuario === 'function') $('#side').insertAdjacentHTML('beforeend', cajaUsuario());
   if (UI.vista === 'vender') { gridProds(); cartRender(); }
   if (UI.vista === 'bot') botMontar();
@@ -6605,7 +6639,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.54', nombre: 'Bot estilo Claude' };
+const VERSION = { num: '1.55', nombre: 'Teclado del Bot y voz gratis' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
