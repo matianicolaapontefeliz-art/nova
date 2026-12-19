@@ -1,14 +1,23 @@
 {
-  "version": "1.72",
-  "nombre": "Bod anota gastos con cualquier suma",
-  "fecha": "2026-12-19",
+  "version": "1.73",
+  "nombre": "Entrar con contraseña",
+  "fecha": "2026-12-20",
   "novedades": [
-    "Bod entiende «agrega 1000 en gasto», «gasté 450 en gas», «pagué mil quinientos de luz» y lo anota como gasto, sin gastar inteligencia artificial.",
-    "Entiende cualquier forma de decir la suma: 1000, 1,000, 1.000, 2k, mil, dos mil quinientos, RD$1,500.50.",
-    "Adivina la categoría (gas, luz, harina, fundas, sueldo…) y sale el botón Deshacer.",
-    "También se le explicó a la IA cómo identificar gastos."
+    "El programa ahora pide usuario y contraseña en todos los aparatos.",
+    "Los aparatos que ya tenían la app abierta también la piden (revisa cada minuto y al volver a la app)."
   ],
   "historial": [
+    {
+      "version": "1.72",
+      "nombre": "Bod anota gastos con cualquier suma",
+      "fecha": "2026-12-19",
+      "novedades": [
+        "Bod entiende «agrega 1000 en gasto», «gasté 450 en gas», «pagué mil quinientos de luz» y lo anota como gasto, sin gastar inteligencia artificial.",
+        "Entiende cualquier forma de decir la suma: 1000, 1,000, 1.000, 2k, mil, dos mil quinientos, RD$1,500.50.",
+        "Adivina la categoría (gas, luz, harina, fundas, sueldo…) y sale el botón Deshacer.",
+        "También se le explicó a la IA cómo identificar gastos."
+      ]
+    },
     {
       "version": "1.71",
       "nombre": "Letras de Bod más nítidas",

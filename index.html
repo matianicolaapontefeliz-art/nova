@@ -7359,7 +7359,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.72', nombre: 'Bod anota gastos con cualquier suma' };
+const VERSION = { num: '1.73', nombre: 'Entrar con contraseña' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -7644,6 +7644,9 @@ if (pideEntrar()) abrirEntrada();
 if (bloquearAlIniciar()) introPendiente = true; else introLogo();
 revisarWa(false);
 revisarEntrada();
+/* Si el dueño pone contraseña, los aparatos que ya estaban abiertos también la piden (cada minuto y al volver a la app) */
+setInterval(revisarEntrada, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarEntrada(); });
 </script>
 </body>
 </html>
