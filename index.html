@@ -3047,7 +3047,8 @@ async function botEnviar(t, porVoz = false, repetir = false) {
   try {
     if (!waListo()) throw Object.assign(new Error('sin servidor'), { tipo: 'sin_servidor' });
     const j = await botLlamar({ texto: t, negocio: S.config.negocio, categorias: CATS, usuario: SES ? SES.yo.nombre : '',
-      productos: S.productos.map(p => ({ id: p.id, nombre: p.nombre, precio: p.precio })), aprendido: aprendido(), clientes: clientesConocidos(), previo: botPrevio(), estilo: botMisExpr() });
+      productos: S.productos.map(p => ({ id: p.id, nombre: p.nombre, precio: p.precio, tipo: botTipo(p), sabor: partirNombre(p.nombre).resto.replace(/^(de|con)\s+/i, ''), categoria: catDe(p) })),
+      aprendido: [...botConocimiento(), ...aprendido()], conocimiento: botConocimiento(), clientes: clientesConocidos(), previo: botPrevio(), estilo: botMisExpr() });
     if (j.motivo === 'sin_ia') { vozSinCupo(); throw Object.assign(new Error('sin ia'), { tipo: 'sin_ia' }); }
     if (j.error) throw new Error(j.error);
     BOT.ocupado = false;
@@ -3073,7 +3074,7 @@ async function botEnviar(t, porVoz = false, repetir = false) {
   botPintar();
 }
 /* Busca el producto por nombre: el más corto que tenga todas las palabras */
-function botProducto(frase) {
+function botProductoBase(frase) {
   const norm = s => botNorm(s).replace(/s\b/g, '');
   const pal = norm(frase).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !['de', 'la', 'el', 'lo', 'empanada', 'empanadita', 'y', 'con'].includes(w));
   if (!pal.length) return null;
@@ -3084,6 +3085,32 @@ function botProducto(frase) {
   const pide = p => tipos.some(w => botTipo(p).startsWith(w));
   const orden = p => pide(p) ? 0 : botEmpanadaNormal(p) ? 1 : esEmpanada(p) ? 2 : 3;
   return c.sort((a, b) => orden(a) - orden(b) || a.nombre.length - b.nombre.length)[0] || null;
+}
+/* Cómo se dice en la calle → cómo está escrito en el menú (carne = res, poyo = pollo…) */
+const BOT_ALIAS = [[/\b(?:carne molida|carne|res(?:es)?)\b/g, 'res'], [/\bpollit[oa]s?\b/g, 'pollo'], [/\bpoyos?\b/g, 'pollo'], [/\bquipes?\b/g, 'kipe'], [/\bpe+p+e?ro+n+i+\b/g, 'pepperoni'],
+  [/\bjamon con queso\b/g, 'jamon y queso'], [/\bpollo con queso\b/g, 'pollo y queso'], [/\byucas\b/g, 'yuca'], [/\bharinas\b/g, 'harina']];
+const botAlias = f => BOT_ALIAS.reduce((t, [re, a]) => t.replace(re, a), botNorm(f));
+/* Un sabor solo («pollo», «res», «queso») es la EMPANADA de ese sabor, no «Pollo empanizado» ni «Bollitos de queso» */
+const BOT_SABORES = /^(pollo|res|queso|jamon y queso|pollo y queso|pepperoni|harina de \w+|yuca de \w+)$/;
+function botProducto(frase) {
+  const a = botAlias(frase), n = botNorm(frase);
+  const sola = f => BOT_SABORES.test(f) ? botProductoBase('de ' + f) : null;
+  return sola(a) || botProductoBase(frase) || (a !== n ? botProductoBase(a) : null);
+}
+/* Lo que la IA debe saber del negocio: qué es una empanada, qué es un sabor, cómo se dicen las cosas */
+function botConocimiento() {
+  const pr = S.productos, tipos = {};
+  pr.forEach(p => { const t = botTipo(p); if (t) (tipos[t] ||= []).push(p.nombre); });
+  const menu = Object.entries(tipos).slice(0, 10).map(([t, l]) => t + ': ' + l.slice(0, 14).join(', ')).join(' | ').slice(0, 900);
+  return [
+    'NEGOCIO: venta de empanadas en República Dominicana. «Empanada» es el producto principal.',
+    '«10 de pollo» o «10 de res» sin más palabras = 10 empanadas normales de ese sabor. Pollo, res, queso, jamón y queso, pollo y queso y pepperoni son SABORES (rellenos), no productos sueltos.',
+    '«Pollo» es relleno de carne de pollo; «res» es relleno de carne molida de res; «carne» a secas = res; «poyo» = pollo; «quipe» = kipe.',
+    'La masa puede ser normal (trigo, frita), de harina o de yuca. Si no dicen la masa, es la normal. «Pequeñas» o «empanaditas» son las mini.',
+    'Kipes, bollitos, pastelitos y otras frituras son productos distintos: solo se usan si el cliente dice esa palabra.',
+    'Cantidades: «docena» = 12, «media docena» = 6, «un par» = 2. Siempre elige el producto EXACTO del menú que se te envía (por su id); nunca inventes productos.',
+    menu ? 'MENÚ por tipo → ' + menu : '',
+  ].filter(Boolean);
 }
 /* Tipo del producto = su primera palabra («kipe», «bollito», «empanada»…) */
 const botTipo = p => botNorm(p.nombre).split(' ')[0].replace(/s$/, '');
@@ -7141,7 +7168,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.64', nombre: 'Pedidos por encargo' };
+const VERSION = { num: '1.65', nombre: 'El Bot conoce tus productos' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
