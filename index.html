@@ -2407,6 +2407,7 @@ function vBot() {
   return { titulo: 'Bod', acciones,
     html: `<div class="botw${vacio ? ' vacio' : ''}${animHola ? ' anim' : ''}">
       <div class="bot-lista" id="botLista"><div class="bot-col">
+        ${ordenes().length ? `<details class="bot-apr"><summary>${ic('escudo', 15)}Órdenes que me enseñaste (${ordenes().length})</summary>${ordenes().map((o, i) => `<div class="bot-apr-f"><span><b>${esc(o.frase)}</b>: ${esc(o.pasos.map(ordenTexto).join(' → '))}</span><button class="btn del sm" onclick="olvidarOrden(${i})">Olvidar</button></div>`).join('')}</details>` : ''}
         ${ap.length ? `<details class="bot-apr"><summary>${ic('escudo', 15)}Lo que he aprendido (${ap.length})</summary>${ap.map((r, i) => `<div class="bot-apr-f"><span>${esc(r)}</span><button class="btn del sm" onclick="olvidarRegla(${i})">Olvidar</button></div>`).join('')}</details>` : ''}
         ${vacio ? hola : BOT.msgs.map(burbuja).join('') + pensando}
       </div></div>
@@ -3102,6 +3103,156 @@ function botLineasAprendido(pedido) {
   return [...fijo, ...botNotasParaEnviar(pedido, BOT_LINEAS_SERVIDOR - fijo.length)];
 }
 const botPrevio = () => BOT.msgs.slice(-9, -1).filter(m => !m.error).map(m => ({ de: m.de, texto: (m.texto + (m.hecho ? '\n(Anotado: ' + m.hecho.replace(/\n/g, '; ') + (m.deshecho ? ' — luego se deshizo' : '') + ')' : '')).slice(0, 300) }));
+/* ============ Órdenes que le enseñas a Bod ============
+   Tú le dices cómo se hace algo, con pasos, y después basta escribir la frase:
+     «aprende agrega cliente: ir a Clientes, tocar Crear cliente, escribir Nombre: {resto}, tocar Crear cliente»
+     «agrega cliente Pedro Pérez»   →   Bod va a Clientes, abre «Crear cliente», escribe «Pedro Pérez» en Nombre y guarda.
+   Pasos que entiende:  ir a X · tocar X · escribir CAMPO: valor   (el valor puede ser {resto} = lo que dices después de la orden, o {1} {2} = palabras sueltas)
+   Por seguridad no aprende pasos que borren, eliminen, vacíen o cierren la caja: eso se hace a mano.
+   Se guarda en la configuración (se queda en todos tus aparatos). */
+const ordenes = () => (S.config.botOrdenes ||= []);
+const ORD_PELIGRO = /\b(borrar|borra|borralo|elimina|eliminar|eliminalo|vaciar|vacia|reiniciar|reinicia|resetear|restaurar|cerrar caja|cierra caja|cobrar|cobra|cierre de caja|desactivar|desinstalar)\b/;
+const ORD_ESPERA = ms => new Promise(ok => setTimeout(ok, ms));
+const ORD_AYUDA = 'Usa estos pasos, separados por comas:\n• ir a Clientes\n• tocar Crear cliente\n• escribir Nombre: {resto}   (el valor puede ser {resto}, {1}, {2}… o un texto fijo)\nEjemplo: «aprende agrega cliente: ir a Clientes, tocar Crear cliente, escribir Nombre: {resto}, tocar Crear cliente».';
+function ordenPaso(s) {
+  s = String(s).trim().replace(/^[«"“]|[»"”]$/g, '').replace(/[.!]+$/, '').replace(/^(?:y\s+)?(?:luego\s+|despu[eé]s\s+|despues\s+)?/i, '').trim(); if (!s) return null;
+  let m;
+  if ((m = s.match(/^(?:ir a|ve a|ve al|abre|abrir|entra a|entrar a|entra en|ir al)\s+(?:la\s+|el\s+|las\s+|los\s+|pantalla de\s+|secci[oó]n de\s+|seccion de\s+)?(.+)$/i))) return { t: 'ir', x: m[1].trim() };
+  if ((m = s.match(/^(?:escribe|escribir|pon|poner|anota|anotar|llena|llenar|rellena|completa|teclea)\s+(?:en\s+)?(?:la casilla\s+|el campo\s+|casilla\s+|campo\s+|la\s+|el\s+)?(.+?)\s*(?::|=|\s+con\s+|\s+como\s+)\s*(.+)$/i))) return { t: 'escribir', x: m[1].trim(), v: m[2].trim() };
+  if ((m = s.match(/^(?:escribe|escribir|pon|poner|anota|anotar|llena|llenar|teclea)\s+(?:en\s+)?(?:la casilla\s+|el campo\s+|casilla\s+|campo\s+|la\s+|el\s+)?(.+)$/i))) return { t: 'escribir', x: m[1].trim(), v: '{resto}' };
+  if ((m = s.match(/^(?:toca|tocar|pulsa|pulsar|presiona|presionar|dale a|dale|da click a|da clic a|clic en|click en|aprieta|apretar|selecciona|seleccionar|elige|escoge|marca)\s+(?:en\s+)?(?:el bot[oó]n\s+|la opci[oó]n\s+|el\s+|la\s+)?(.+)$/i))) return { t: 'tocar', x: m[1].trim() };
+  return null;
+}
+function ordenPasos(txt) {
+  const trozos = String(txt).split(/\s*(?:,|;|\.\s|\by luego\b|\by despu[eé]s\b|\bluego\b|\bdespu[eé]s\b|\by entonces\b)\s*/i).map(x => x.trim()).filter(Boolean);
+  const pasos = [], malos = [];
+  for (const z of trozos) { const p = ordenPaso(z); if (p) pasos.push(p); else malos.push(z); }
+  return { pasos, malos };
+}
+const ordenTexto = p => p.t === 'ir' ? 'ir a ' + p.x : p.t === 'tocar' ? 'tocar ' + p.x : 'escribir ' + p.x + ': ' + p.v;
+function ordenGuardar(frase, pasos) {
+  const clave = botNorm(frase); if (!clave) return false;
+  const lista = ordenes(), i = lista.findIndex(o => o.clave === clave), o = { id: i >= 0 ? lista[i].id : uid(), frase: frase.trim().replace(/^[«"“]|[»"”]$/g, ''), clave, pasos, creado: Date.now() };
+  if (i >= 0) lista[i] = o; else lista.push(o);
+  guardar(); return true;
+}
+function ordenResumen(o) { return o.pasos.map((p, i) => (i + 1) + ') ' + ordenTexto(p)).join('\n'); }
+function olvidarOrden(i) { const o = ordenes()[i]; if (!o) return; ordenes().splice(i, 1); guardar(); render(); toast('Olvidé la orden «' + o.frase + '»'); }
+/* ¿lo que escribió Bod/usuario es visible y se puede tocar? */
+const ordVisible = el => { const r = el.getBoundingClientRect(); const st = getComputedStyle(el); return r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && st.display !== 'none' && !el.disabled; };
+function ordPuntaje(texto, buscado) {
+  const t = botNorm(texto), b = botNorm(buscado); if (!t || !b) return 0;
+  if (t === b) return 4; if (t.startsWith(b + ' ') || t.startsWith(b)) return 3; if (new RegExp('(^| )' + b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( |$)').test(t)) return 2; return t.includes(b) ? 1 : 0;
+}
+function ordZonas() { return [...document.querySelectorAll('dialog[open]')].reverse().concat([document.querySelector('#app') || document.body]); }
+function ordBuscarBoton(x) {
+  for (const zona of ordZonas()) {
+    let mejor = null, mp = 0;
+    for (const el of zona.querySelectorAll('button, a, summary, [role=button], [onclick], label.chip, .chip')) {
+      if (el.closest('#botLista, .bot-pie, .bot-in, .side') || !ordVisible(el)) continue;
+      const p = Math.max(ordPuntaje(el.getAttribute('aria-label') || '', x), ordPuntaje(el.textContent || '', x), ordPuntaje(el.title || '', x));
+      if (p > mp) { mp = p; mejor = el; }
+    }
+    if (mejor) return mejor;
+  }
+  return null;
+}
+function ordBuscarCampo(x) {
+  for (const zona of ordZonas()) {
+    let mejor = null, mp = 0;
+    for (const el of zona.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select')) {
+      if (el.id === 'botTxt' || el.closest('.bot-in, .side') || !ordVisible(el)) continue;
+      let et = '', n = el.previousElementSibling; while (n && !/^(LABEL|SPAN|P|H\d|DIV)$/.test(n.tagName)) n = n.previousElementSibling;
+      if (n && n.textContent.length < 60) et = n.textContent;
+      const lb = el.labels && el.labels[0] ? el.labels[0].textContent : '';
+      const p = Math.max(ordPuntaje(et, x), ordPuntaje(lb, x), ordPuntaje(el.getAttribute('aria-label') || '', x), ordPuntaje(el.placeholder || '', x), ordPuntaje(el.name || '', x), ordPuntaje(el.id || '', x));
+      if (p > mp) { mp = p; mejor = el; }
+    }
+    if (mejor) return mejor;
+  }
+  return null;
+}
+async function ordEsperar(buscar, ms = 2000) { const t0 = Date.now(); let r; while (!(r = buscar()) && Date.now() - t0 < ms) await ORD_ESPERA(120); return r; }
+async function ordPaso(p, val) {
+  if (p.t === 'ir') {
+    const nav = [...document.querySelectorAll('.side button.nav')].map(b => ({ b, p: ordPuntaje((b.querySelector('.nt, .tx') || b).textContent, p.x) })).filter(o => o.p).sort((a, b) => b.p - a.p)[0];
+    if (!nav) return 'No encontré «' + p.x + '» en el menú.';
+    nav.b.click(); document.body.classList.remove('menu'); await ORD_ESPERA(450); return '';
+  }
+  if (p.t === 'tocar') {
+    const el = await ordEsperar(() => ordBuscarBoton(p.x));
+    if (!el) return 'No encontré el botón «' + p.x + '» en esta pantalla.';
+    if (ORD_PELIGRO.test(botNorm(el.textContent))) return 'Me detuve: «' + el.textContent.trim().slice(0, 30) + '» borra o cierra algo y eso lo haces tú a mano.';
+    el.click(); await ORD_ESPERA(450); return '';
+  }
+  if (p.t === 'escribir') {
+    const el = await ordEsperar(() => ordBuscarCampo(p.x));
+    if (!el) return 'No encontré la casilla «' + p.x + '» en esta pantalla.';
+    const v = val(p.v);
+    if (el.tagName === 'SELECT') { const op = [...el.options].find(o => botNorm(o.textContent) === botNorm(v)) || [...el.options].find(o => botNorm(o.textContent).includes(botNorm(v))); if (!op) return 'En «' + p.x + '» no hay la opción «' + v + '».'; el.value = op.value; }
+    else { const set = Object.getOwnPropertyDescriptor(el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, 'value').set; set.call(el, v); }
+    el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); await ORD_ESPERA(250); return '';
+  }
+  return '';
+}
+async function botCorrerOrden(o, resto) {
+  const pal = resto.split(/\s+/).filter(Boolean), val = v => v.replace(/\{resto\}/gi, resto).replace(/\{(\d+)\}/g, (_, n) => pal[n - 1] || '');
+  if (o.pasos.some(p => p.v && /\{resto\}/i.test(p.v)) && !resto) { botDecir('Falta el dato: escribe «' + o.frase + '» y después lo que va en la casilla. Ejemplo: «' + o.frase + ' Pedro».'); return; }
+  botDecir('Voy: ' + o.frase + (resto ? ' «' + resto + '»' : '') + '…'); botPintar(); toast('Haciendo: ' + o.frase);
+  for (let i = 0; i < o.pasos.length; i++) {
+    let fallo = ''; try { fallo = await ordPaso(o.pasos[i], val); } catch (e) { fallo = 'Algo falló en el paso ' + (i + 1) + '.'; }
+    if (fallo) { botDecir('Paso ' + (i + 1) + ' (' + ordenTexto(o.pasos[i]) + '): ' + fallo + ' Me detuve ahí. Puedes enseñarme otra vez la orden con otros pasos.', { error: true }); botPintar(); aviso(fallo); return; }
+  }
+  botDecir('Listo: ' + o.frase + (resto ? ' «' + resto + '»' : '') + '.'); botPintar(); toast('Listo: ' + o.frase);
+}
+/* Devuelve true si el mensaje era para enseñar/ver/olvidar una orden o era una orden aprendida */
+async function botOrdenes(t) {
+  const x = String(t).trim().replace(/^(?:oye\s+|bo[td][,.]?\s+)+/i, '').replace(/[!¡]+$/g, ''), n = botNorm(x); let m;
+  /* Enseñanza guiada */
+  if (BOT.ensenando) {
+    const e = BOT.ensenando;
+    if (/^(cancela|cancelar|olvidalo|no importa|deja eso)$/.test(n)) { BOT.ensenando = null; botDecir('Cancelado, no aprendí nada.'); return true; }
+    if (e.fase === 'nombre') { if (!n || n.split(' ').length > 8) { botDecir('Dime con pocas palabras cómo vas a pedírmelo. Ejemplo: «agrega cliente».'); return true; } e.frase = x.replace(/[«»"“”]/g, ''); e.fase = 'pasos'; e.pasos = []; botDecir('Perfecto. Ahora dime los pasos, uno por mensaje:\n• ir a Clientes\n• tocar Crear cliente\n• escribir Nombre: {resto}\nCuando termines escribe «listo».'); return true; }
+    if (/^(listo|ya|eso es todo|termine|ya termine|fin)$/.test(n)) {
+      if (!e.pasos.length) { botDecir('Todavía no me diste ningún paso. Dime el primero, por ejemplo «ir a Clientes».'); return true; }
+      ordenGuardar(e.frase, e.pasos); BOT.ensenando = null;
+      botDecir('Aprendí «' + e.frase + '»:\n' + ordenResumen({ pasos: e.pasos }) + '\nPruébala: escribe «' + e.frase + '»' + (e.pasos.some(p => /\{resto\}/i.test(p.v || '')) ? ' y el dato (por ejemplo, un nombre).' : '.')); return true;
+    }
+    if (ORD_PELIGRO.test(n)) { botDecir('Ese paso borra o cierra algo, y eso lo haces tú a mano. Dime otro paso.'); return true; }
+    const p = ordenPaso(x); if (!p) { botDecir('No entendí ese paso. ' + ORD_AYUDA); return true; }
+    e.pasos.push(p); botDecir('Paso ' + e.pasos.length + ': ' + ordenTexto(p) + '. ¿Y luego? (o escribe «listo»)'); return true;
+  }
+  if (/^(?:quiero )?(?:ensename|ensenarte|ensenarte algo|que te ensene|aprende|vas a aprender)(?: una orden| una cosa nueva| algo nuevo| a hacer algo)?$/.test(n)) { BOT.ensenando = { fase: 'nombre' }; botDecir('Dale. ¿Cómo vas a pedírmelo? Dime la frase corta, por ejemplo «agrega cliente».'); return true; }
+  /* Ver y olvidar */
+  if (/^(que|cuales) (ordenes|cosas|tareas|pasos) (sabes|aprendiste|conoces|has aprendido)|^mis ordenes|^ordenes aprendidas|^lista de ordenes$/.test(n)) {
+    const l = ordenes(); botDecir(l.length ? 'Órdenes que me enseñaste:\n' + l.map(o => '• «' + o.frase + '»: ' + o.pasos.map(ordenTexto).join(' → ')).join('\n') : 'Todavía no me has enseñado órdenes. Escribe «aprende una orden» o: «aprende agrega cliente: ir a Clientes, tocar Crear cliente, escribir Nombre: {resto}, tocar Crear cliente».'); return true;
+  }
+  if ((m = n.match(/^(?:olvida|borra|quita|elimina)(?: la)? orden (.+)$/))) {
+    const l = ordenes(), i = l.findIndex(o => o.clave === m[1]); botDecir(i < 0 ? 'No tengo una orden llamada «' + m[1] + '».' : 'Olvidé la orden «' + l[i].frase + '».'); if (i >= 0) { l.splice(i, 1); guardar(); } return true;
+  }
+  /* Enseñar en una sola frase */
+  const enseña = x.match(/^(?:aprende|ensenate|enséñate|memoriza|recuerda|guarda)(?: esta orden| la orden| que| lo siguiente)?\s*[:\-]?\s*(?:cuando (?:diga|escriba|te diga|te escriba)\s+)?[«"“]?(.+?)[»"”]?\s*(?::|=|->|→|significa(?:\s+que)?|quiere decir|haz|hace|haces|es)\s+(.+)$/i)
+    || x.match(/^cuando (?:te )?(?:diga|escriba|digo|escribo)\s+[«"“]?(.+?)[»"”]?\s*[,:]?\s*(?:haz|hace|haces|debes|tienes que|tienes que hacer)(?: que)?\s*:?\s*(.+)$/i)
+    || x.match(/^(?:para|si digo)\s+[«"“]?(.+?)[»"”]?\s*(?:haz|haces|hace|debes hacer)\s*:?\s*(.+)$/i);
+  if (enseña) {
+    const frase = enseña[1].trim(), { pasos, malos } = ordenPasos(enseña[2]);
+    if (!pasos.length || malos.length || frase.split(/\s+/).length > 8) return false; /* si no parecen pasos, lo demás de Bod lo atiende */
+    if (ORD_PELIGRO.test(botNorm(enseña[2]))) { botDecir('No puedo aprender una orden que borre, elimine o cierre la caja. Eso lo haces tú a mano para no equivocarte. Dime una orden sin esos pasos.'); return true; }
+    ordenGuardar(frase, pasos);
+    botDecir('Aprendí «' + frase + '»:\n' + ordenResumen({ pasos }) + '\nPruébala: escribe «' + frase + '»' + (pasos.some(p => /\{resto\}/i.test(p.v || '')) ? ' y el dato (por ejemplo, un nombre).' : '.')); return true;
+  }
+  if (/^(?:aprende|ensenate|memoriza)\b.*(?:ir a|toca|escribe)/i.test(x)) { botDecir('Casi. No entendí algún paso. ' + ORD_AYUDA); return true; }
+  /* Usar una orden aprendida: la frase al comienzo, y lo que sigue es el dato */
+  const lista = ordenes().slice().sort((a, b) => b.clave.length - a.clave.length);
+  for (const o of lista) {
+    if (n === o.clave || n.startsWith(o.clave + ' ')) {
+      const k = o.clave.split(' ').length, resto = x.replace(/[¿?]/g, '').trim().split(/\s+/).slice(k).join(' ').trim();
+      await botCorrerOrden(o, resto); return true;
+    }
+  }
+  return false;
+}
+
 async function botEnviar(t, porVoz = false, repetir = false) {
   t = String(t || '').trim(); if (!t || BOT.ocupado) return;
   const crudo = t; t = botOirBien(t, porVoz); /* arregla lo que el micrófono entendió mal y las palabras que le enseñaste */
@@ -3113,6 +3264,7 @@ async function botEnviar(t, porVoz = false, repetir = false) {
   /* Clases de voz: aprender a pronunciar y a escuchar */
   botAprenderHabla(crudo, porVoz ? BOT.vozSeg || 0 : 0); BOT.vozSeg = 0;
   if (botRespuestaPropuesta(botNorm(crudo))) return botPintar();
+  if (await botOrdenes(crudo)) return botPintar();
   if (botEnsenar(crudo)) return botPintar();
   if (botRespuestaNino(crudo)) {
     botPintar(); const r = BOT.reintento; BOT.reintento = null;

@@ -1,12 +1,22 @@
 {
-  "version": "1.77",
-  "nombre": "Nova: menú sin azul",
+  "version": "1.78",
+  "nombre": "Enséñale órdenes a Bod",
   "fecha": "2026-12-21",
   "novedades": [
-    "El menú lateral ahora es blanco, gris y negro: sin azul en la cabecera, la fila activa, las insignias y el cuadro de actualización.",
-    "Los botones y las etiquetas usan el azul del logo de Nova."
+    "Ahora puedes enseñarle a Bod órdenes con pasos. Ejemplo: «aprende agrega cliente: ir a Clientes, tocar Crear cliente, escribir Nombre: {resto}, tocar Crear cliente». Después escribe «agrega cliente Pedro» y Bod hace todo solo.",
+    "También puedes enseñarle paso a paso: escribe «enséñame una orden». Escribe «qué órdenes sabes» para verlas y «olvida orden …» para quitarlas.",
+    "Por seguridad, Bod no aprende pasos que borren, eliminen o cierren la caja."
   ],
   "historial": [
+    {
+      "version": "1.77",
+      "nombre": "Nova: menú sin azul",
+      "fecha": "2026-12-21",
+      "novedades": [
+        "El menú lateral ahora es blanco, gris y negro: sin azul en la cabecera, la fila activa, las insignias y el cuadro de actualización.",
+        "Los botones y las etiquetas usan el azul del logo de Nova."
+      ]
+    },
     {
       "version": "1.76",
       "nombre": "Nova: nuevo nombre, logo y colores",
