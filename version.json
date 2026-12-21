@@ -1,13 +1,36 @@
 {
-  "version": "1.74",
-  "nombre": "Entrar sin problemas",
-  "fecha": "2026-12-20",
+  "version": "1.76",
+  "nombre": "Nova: nuevo nombre, logo y colores",
+  "fecha": "2026-12-21",
   "novedades": [
-    "Botón del ojo para ver la contraseña mientras la escribes.",
-    "Si el teclado del teléfono pone un espacio al final o cambia el guion por una raya, igual te deja entrar.",
-    "Ninguna otra ventana (menú, instalar la app) tapa la pantalla de entrar."
+    "La app ahora se llama Nova (Gestión de ventas): nombre, logo e ícono nuevos en el teléfono, la pantalla de inicio y el menú de accesos directos.",
+    "Colores nuevos: azul marino y celeste, tomados del logo de Nova."
   ],
   "historial": [
+    {
+      "version": "1.75",
+      "nombre": "Logo nuevo y Bod más listo",
+      "fecha": "2026-12-20",
+      "novedades": [
+        "Logo nuevo y profesional: corona dorada con las letras ER sobre rojo.",
+        "El ícono de la app en el teléfono, en el iPhone y en la computadora también cambió.",
+        "La pantalla que sale al abrir la app en el iPhone ahora tiene el logo nuevo.",
+        "Bod aprende sin límite: antes olvidaba lo más viejo al llegar a 60 cosas; ahora recuerda hasta 1,000 y en cada mensaje usa lo que tiene que ver con lo que pides, más lo último que aprendió.",
+        "Si corriges a Bod («no, las grandes son de pollo»), cambia lo que sabía antes en vez de quedarse con las dos ideas.",
+        "Bod predice: «¿cuántas preparo mañana?» (o «el sábado») te dice cuántas de cada una según tus ventas de ese día en las últimas 8 semanas, y cuántas te faltan del inventario.",
+        "Bod también responde «¿qué día vendo más?», «¿hay gastos raros?» y «¿qué clientes dejaron de venir?», y te avisa de eso en el resumen. Funciona sin internet y sin gastar inteligencia artificial."
+      ]
+    },
+    {
+      "version": "1.74",
+      "nombre": "Entrar sin problemas",
+      "fecha": "2026-12-20",
+      "novedades": [
+        "Botón del ojo para ver la contraseña mientras la escribes.",
+        "Si el teclado del teléfono pone un espacio al final o cambia el guion por una raya, igual te deja entrar.",
+        "Ninguna otra ventana (menú, instalar la app) tapa la pantalla de entrar."
+      ]
+    },
     {
       "version": "1.73",
       "nombre": "Entrar con contraseña",

@@ -1,16 +1,16 @@
 {
   "id": "./",
-  "name": "Empanadas Real",
-  "short_name": "Empanadas Real",
-  "description": "Ventas, caja, inventario y gastos de Empanadas Real",
+  "name": "Nova",
+  "short_name": "Nova",
+  "description": "Nova · Gestión de ventas: ventas, caja, inventario y gastos",
   "lang": "es",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#8f1515",
-  "theme_color": "#8f1515",
+  "background_color": "#ffffff",
+  "theme_color": "#0d132d",
   "categories": [
     "business",
     "finance",
@@ -141,7 +141,7 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "https://matianicolaapontefeliz-art.github.io/empanadas-real/manifest.json"
+      "url": "https://matianicolaapontefeliz-art.github.io/nova/manifest.json"
     }
   ],
   "prefer_related_applications": false
