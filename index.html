@@ -1066,6 +1066,25 @@ main.entra{animation:vistaIn .32s var(--ease)}
 .side .brand .b2{color:#0d132d;text-shadow:none}
 .side .brand .b3{color:#525a62}
 .side .brand:focus-visible{outline-color:#167bc5}
+/* Nova: menú lateral sin azul (blanco, gris y negro) */
+.side .brand{border-bottom:3px solid #e5e7eb}
+.side .brand::before{border-color:rgba(17,24,39,.08)}
+.side .brand::after{background:linear-gradient(115deg,transparent 35%,rgba(17,24,39,.06) 50%,transparent 65%)}
+.side .brand .bl{background:#e5e7eb;box-shadow:0 4px 12px rgba(17,24,39,.14)}
+.side .brand .b1{color:#6b7280}
+.side .brand .b2{color:#111827}
+.side .brand .b3{color:#6b7280}
+.side .brand .b3::before{background:#9ca3af}
+.side .brand:focus-visible{outline-color:#6b7280}
+.side button.nav.on{background:none;color:#111827;font-weight:800}
+.side button.nav.on::before{background:#f3f4f6;border-color:#e5e7eb}
+.side button.nav.on .ti{background:#1f2937;color:#fff;box-shadow:0 4px 10px rgba(17,24,39,.2),inset 0 1px 0 rgba(255,255,255,.14)}
+.side button.nav:focus-visible{outline-color:#6b7280}
+.side .cnt{background:#e5e7eb;color:#374151}
+.side button.nav.on .cnt,.side .cnt.nuevo{background:#1f2937;color:#fff}
+.side .actualizar{background:#f3f4f6;border:1.5px solid #d1d5db;color:#111827}
+.side .actualizar small{color:#6b7280}
+.side .actualizar .ai{background:#1f2937;color:#fff}
 </style>
 </head>
 <body>

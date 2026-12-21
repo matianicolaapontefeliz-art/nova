@@ -1,12 +1,21 @@
 {
-  "version": "1.76",
-  "nombre": "Nova: nuevo nombre, logo y colores",
+  "version": "1.77",
+  "nombre": "Nova: menú sin azul",
   "fecha": "2026-12-21",
   "novedades": [
-    "La app ahora se llama Nova (Gestión de ventas): nombre, logo e ícono nuevos en el teléfono, la pantalla de inicio y el menú de accesos directos.",
-    "Colores nuevos: azul marino y celeste, tomados del logo de Nova."
+    "El menú lateral ahora es blanco, gris y negro: sin azul en la cabecera, la fila activa, las insignias y el cuadro de actualización.",
+    "Los botones y las etiquetas usan el azul del logo de Nova."
   ],
   "historial": [
+    {
+      "version": "1.76",
+      "nombre": "Nova: nuevo nombre, logo y colores",
+      "fecha": "2026-12-21",
+      "novedades": [
+        "La app ahora se llama Nova (Gestión de ventas): nombre, logo e ícono nuevos en el teléfono, la pantalla de inicio y el menú de accesos directos.",
+        "Colores nuevos: azul marino y celeste, tomados del logo de Nova."
+      ]
+    },
     {
       "version": "1.75",
       "nombre": "Logo nuevo y Bod más listo",
