@@ -1475,41 +1475,44 @@ dialog.v3d,
 #llamada .ll-b button:not(.ll-fin){background:#fff!important;color:#111827!important;box-shadow:0 0 0 1px #d1d5db}
 #llamada .ll-b .ll-mute[aria-pressed=true]{background:#d1d5db!important}
 /* Planes */
-.planes-w{max-width:1040px;margin:0 auto;display:grid;gap:22px}
-.planes-h{text-align:center;padding-top:4px}
-.planes-h h2{margin:0 0 6px;font-size:26px;font-weight:800;text-wrap:balance}
-.planes-h p{margin:0;color:var(--muted)}
-.planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-items:stretch}
-.plan{position:relative;display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:var(--shadow)}
-.plan.gratis{background:#f9fafb;border-style:dashed;border-color:#c7ccd4}
-.plan.top{border:2px solid #15803d;box-shadow:0 14px 34px rgba(21,128,61,.14)}
-.plan-cinta{position:absolute;top:-12px;left:20px;background:#15803d;color:#fff;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:800}
-.plan-t{display:flex;gap:12px;align-items:center}
-.plan .ai{flex:none;width:46px;height:46px;border-radius:14px;background:#f3f4f6;display:grid;place-items:center}
-.plan.top .ai{background:#dcfce7;color:#15803d}
-.plan h3{margin:0;font-size:17px;line-height:1.25}
-.plan small{color:var(--muted);font-size:13px}
-.plan-p{margin:0;display:flex;align-items:baseline;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.plan-p b{font-size:42px;font-weight:900;letter-spacing:-.02em;line-height:1}
-.plan-p span{color:var(--muted);font-weight:700}
-.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;align-content:start}
-.plan li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
-.plan li svg{flex:none;color:#15803d;margin-top:1px}
-.plan-b{min-height:48px;border-radius:12px;border:1px solid var(--line2);background:#f3f4f6;color:var(--muted);font:inherit;font-weight:800}
-.plan.top .plan-b{background:#dcfce7;border-color:#86efac;color:#166534}
-.plan-c{margin:0}
-.plan-c table{width:100%;border-collapse:collapse}
-.plan-c th,.plan-c td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:center}
-.plan-c th:first-child{text-align:left}
-.plan-c thead th{font-size:13px;color:var(--muted)}
-.plan-c tbody th{font-weight:600}
-.plan-c tbody tr:last-child>*{border-bottom:0}
-.plan-c .si{color:#15803d;display:inline-grid}
-.plan-c .no{color:var(--muted)}
-.plan-pasos{margin:0;padding:0;list-style:none;counter-reset:paso;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.plan-pasos li{counter-increment:paso;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center}
-.plan-pasos li::before{content:counter(paso);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:#dcfce7;color:#166534;display:grid;place-items:center;font-weight:800}
-.plan-pasos span{color:var(--muted);font-size:13.5px}
+.planes-w{max-width:640px;margin:0 auto;display:grid;gap:16px}
+.planes-h{text-align:center}
+.planes-h h2{margin:0 0 4px;font-size:24px;font-weight:900;text-wrap:balance}
+.planes-h p{margin:0;color:var(--muted);text-wrap:balance}
+.ptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:10px}
+.ptile{position:relative;display:flex;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ptile input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.pt-c{position:relative;flex:1;display:grid;justify-items:center;align-content:center;gap:2px;text-align:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:17px 4px 12px;transition:background .18s,border-color .18s,box-shadow .2s,transform .2s cubic-bezier(.22,1,.36,1)}
+.pt-c b{font-size:15px}
+.pt-pr{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.pt-c small{color:var(--muted);font-size:12px}
+.ptile:hover .pt-c{border-color:#86efac}
+.ptile:active .pt-c{transform:scale(.96)}
+.ptile input:checked+.pt-c{background:#15803d;border-color:#15803d;color:#fff;transform:translateY(-4px);box-shadow:0 10px 20px rgba(21,128,61,.28)}
+.ptile input:checked+.pt-c small{color:#dcfce7}
+.ptile input:focus-visible+.pt-c{outline:3px solid #166534;outline-offset:3px}
+.pt-cinta{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#dcfce7;color:#14532d;border:1px solid #86efac;border-radius:999px;padding:1px 10px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.plan-d{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.pd-t{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.pd-ico{flex:none;width:46px;height:46px;border-radius:14px;background:#dcfce7;color:#15803d;display:grid;place-items:center}
+.pd-t h3{margin:0;font-size:17px;line-height:1.25}
+.pd-t p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.plan-d ul{list-style:none;margin:14px 0 16px;padding:0;display:grid;gap:10px}
+.plan-d li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center;line-height:1.35;animation:planEntra .28s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i)*35ms)}
+.pd-m{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#dcfce7;color:#15803d}
+.plan-d li.pd-no{color:var(--muted)}
+.pd-no .pd-m{background:#f3f4f6;color:var(--muted)}
+.pd-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pd-b{width:100%;min-height:52px;border:0;border-radius:14px;background:#15803d;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;transition:background .15s,transform .14s}
+.pd-b:hover{background:#166534}
+.pd-b:active{transform:scale(.98)}
+.pd-n{margin:10px 0 0;text-align:center;color:var(--muted);font-size:13px}
+.plan-pago{margin:8px 0 12px}
+.plan-pago div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.plan-pago dt{color:var(--muted)}
+.plan-pago dd{margin:0;font-weight:800;text-align:right}
+@keyframes planEntra{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.plan-d li{animation:none}.pt-c{transition:none}}
 </style>
 </head>
 <body>
@@ -3173,25 +3176,41 @@ async function cargarHistorial(mas) {
 const ICO_HIST = { venta: 'billete', gasto: 'gasto', pago: 'check', borrar: 'basura', editar: 'herramienta', producto: 'empanada', caja: 'caja', entrar: 'entra', usuario: 'clientes', aparato: 'girar', otro: 'herramienta' };
 /* ---------- Planes de suscripción: el pago dentro de la app todavía no está conectado ---------- */
 const PLANES = [
-  { nombre: 'Mes gratis', precio: 0, ico: 'billete', para: 'Para probar Grow sin pagar', lleva: ['El primer mes no pagas', 'Incluye todo, también XIOM.IA', 'Después eliges tu plan'] },
-  { nombre: 'Básico', precio: 20, ico: 'vender', para: 'Para llevar tu negocio al día', lleva: ['Ventas y caja', 'Inventario', 'Por cobrar y clientes', 'Balance y estadísticas'] },
-  { nombre: 'Con inteligencia artificial', precio: 40, ico: 'bot', para: 'Para anotar hablando y preguntar', top: true, lleva: ['Todo lo del plan Básico', 'XIOM.IA anota ventas y gastos por texto o voz', 'XIOM.IA responde preguntas de tu negocio'] },
+  { id: 'gratis', corto: 'Gratis', nombre: 'Mes gratis', precio: 0, cada: 'el 1.er mes', ico: 'billete', para: 'Prueba todo Grow sin pagar' },
+  { id: 'basico', corto: 'Básico', nombre: 'Plan Básico', precio: 20, cada: 'al mes', ico: 'vender', para: 'Para llevar tu negocio al día' },
+  { id: 'ia', corto: 'Con IA', nombre: 'Con inteligencia artificial', precio: 40, cada: 'al mes', ico: 'bot', para: 'Anota hablando y pregunta por tu negocio', top: true },
 ];
-const COMPARA = [['Ventas y caja', 1], ['Inventario', 1], ['Por cobrar y clientes', 1], ['Balance y estadísticas', 1], ['XIOM.IA anota por texto o voz', 0], ['XIOM.IA responde preguntas', 0]];
+/* [lo que hace, el plan que no lo incluye] */
+const PLAN_LLEVA = [['Ventas y caja'], ['Inventario'], ['Por cobrar y clientes'], ['Balance y estadísticas'],
+  ['XIOM.IA anota ventas y gastos por texto o voz', 'basico'], ['XIOM.IA responde preguntas de tu negocio', 'basico']];
+const planElegido = () => PLANES.find(p => p.id === (UI.plan || localStorage.getItem(KEY + '_plan'))) || PLANES[2];
+function detallePlan(p) {
+  return `<div class="pd-t"><span class="pd-ico">${ic(p.ico, 24)}</span><div><h3>${p.nombre}</h3><p>${p.para}</p></div></div>
+    <ul>${PLAN_LLEVA.map(([t, sin], i) => { const si = sin !== p.id; return `<li class="${si ? 'pd-si' : 'pd-no'}" style="--i:${i}"><span class="pd-m" aria-hidden="true">${si ? ic('check', 16) : '—'}</span><span>${t}${si ? '' : '<span class="pd-vh"> (no incluido)</span>'}</span></li>`; }).join('')}</ul>
+    <button type="button" class="pd-b" onclick="continuarPlan()">${p.precio ? 'Continuar con ' + (p.id === 'ia' ? 'IA' : p.corto) : 'Empezar gratis'}</button>
+    <p class="pd-n">${p.precio ? `El primer mes es gratis. Después, US$${p.precio} al mes.` : 'Incluye todo. Después eliges tu plan.'}</p>`;
+}
+function elegirPlan(id) {
+  UI.plan = id; localStorage.setItem(KEY + '_plan', id);
+  const caja = $('#planDet'); if (caja) caja.innerHTML = detallePlan(planElegido());
+}
+function continuarPlan() {
+  const p = planElegido();
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(p.nombre)}<div class="dlg-b">
+    <dl class="plan-pago"><div><dt>Hoy pagas</dt><dd class="num">US$0</dd></div><div><dt>Después del mes gratis</dt><dd class="num">${p.precio ? 'US$' + p.precio + ' al mes' : 'Eliges tu plan'}</dd></div></dl>
+    <p class="muted">${p.precio ? 'Todavía no se cobra nada. El pago con Visa dentro de la app se activará muy pronto.' : 'Ya puedes usar Grow completo sin pagar.'}</p></div>
+    <div class="dlg-f"><button type="button" class="btn ok big" onclick="cerrar()">Entendido</button></div></div>`;
+  $('#dlg').showModal();
+}
 function vPlanes() {
-  const si = `<span class="si" role="img" aria-label="Incluido">${ic('check', 18)}</span>`, no = '<span class="no" role="img" aria-label="No incluido">—</span>';
+  const sel = planElegido();
   return { titulo: 'Planes', acciones: '', html: `<div class="planes-w">
-  <header class="planes-h"><h2>Elige cómo quieres usar Grow</h2><p>Empieza con un mes gratis y después quédate con el plan que te sirva.</p></header>
-  <div class="planes">${PLANES.map(p => `<section class="plan${p.top ? ' top' : ''}${p.precio ? '' : ' gratis'}">
-    ${p.top ? '<span class="plan-cinta">El más completo</span>' : ''}
-    <div class="plan-t"><span class="ai">${ic(p.ico, 24)}</span><div><h3>${p.nombre}</h3><small>${p.para}</small></div></div>
-    <p class="plan-p"><b class="num">US$${p.precio}</b><span>${p.precio ? 'al mes' : 'el primer mes'}</span></p>
-    <ul>${p.lleva.map(x => `<li>${ic('check', 18)}<span>${x}</span></li>`).join('')}</ul>
-    ${p.precio ? '<button type="button" class="plan-b" disabled>Pago con Visa: muy pronto</button>' : ''}
-  </section>`).join('')}</div>
-  <section class="card plan-c"><h3>Compara los planes</h3><table><thead><tr><th scope="col">Qué incluye</th><th scope="col">Básico</th><th scope="col">Con IA</th></tr></thead>
-    <tbody>${COMPARA.map(([t, b]) => `<tr><th scope="row">${t}</th><td>${b ? si : no}</td><td>${si}</td></tr>`).join('')}</tbody></table></section>
-  <ol class="plan-pasos"><li><b>Mes gratis</b><span>Usas todo el primer mes sin pagar.</span></li><li><b>Eliges tu plan</b><span>Básico o con inteligencia artificial.</span></li><li><b>Pagas con Visa</b><span>Dentro de la app, muy pronto.</span></li></ol>
+  <header class="planes-h"><h2>Elige tu plan</h2><p>El primer mes es gratis. Toca un plan para ver qué incluye.</p></header>
+  <div class="ptiles" role="radiogroup" aria-label="Planes">${PLANES.map(p => `<label class="ptile">
+    <input type="radio" name="plan" value="${p.id}"${p.id === sel.id ? ' checked' : ''} onchange="elegirPlan(this.value)">
+    <span class="pt-c">${p.top ? '<span class="pt-cinta">Completo</span>' : ''}<b>${p.corto}</b><span class="pt-pr num">US$${p.precio}</span><small>${p.cada}</small></span>
+  </label>`).join('')}</div>
+  <section class="plan-d" id="planDet">${detallePlan(sel)}</section>
 </div>` };
 }
 
@@ -8983,7 +9002,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.87', nombre: 'Pedidos en línea en desarrollo' };
+const VERSION = { num: '1.88', nombre: 'Elige tu plan tocando' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }

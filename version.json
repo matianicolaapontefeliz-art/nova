@@ -1,11 +1,20 @@
 {
-  "version": "1.87",
-  "nombre": "Pedidos en línea en desarrollo",
+  "version": "1.88",
+  "nombre": "Elige tu plan tocando",
   "fecha": "2026-12-22",
   "novedades": [
-    "El apartado «Pedidos en línea» está en desarrollo y por ahora no se puede usar desde la app."
+    "En «Planes» ahora eliges tocando: mes gratis, Básico o Con IA, y abajo ves qué incluye cada uno.",
+    "El botón «Continuar» muestra un resumen de lo que pagarías. Todavía no se cobra nada."
   ],
   "historial": [
+    {
+      "version": "1.87",
+      "nombre": "Pedidos en línea en desarrollo",
+      "fecha": "2026-12-22",
+      "novedades": [
+        "El apartado «Pedidos en línea» está en desarrollo y por ahora no se puede usar desde la app."
+      ]
+    },
     {
       "version": "1.86",
       "nombre": "Planes más claros",
