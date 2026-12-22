@@ -766,7 +766,7 @@ details.gmas summary{cursor:pointer;font-weight:700;color:var(--ink2);margin-top
 #entrada .campo input{width:100%;height:48px;padding:0 14px;border:1px solid #d4d4d8;border-radius:10px;background:#fff;color:#18181b;font-size:16px;font-weight:600;transition:border-color .15s,box-shadow .15s}
 #entrada .campo input::placeholder{color:#71717a;font-weight:500}
 #entrada .campo input:hover{border-color:#a1a1aa}
-#entrada .campo input:focus{outline:none;border-color:#111827;box-shadow:0 0 0 3px rgba(17,24,39,.18)}
+#entrada .campo input:focus{outline:none;border-color:#15803d;box-shadow:0 0 0 3px rgba(21,128,61,.2)}
 #entrada .campo small{font-size:12.5px;font-weight:500;color:#63636b}
 #entrada .ojo-w{position:relative;display:block}#entrada .ojo-w input{padding-right:52px}
 #entrada .ojo{position:absolute;right:3px;top:3px;width:42px;height:42px;border:0;background:none;border-radius:8px;color:#63636b;display:grid;place-items:center}
@@ -774,11 +774,11 @@ details.gmas summary{cursor:pointer;font-weight:700;color:var(--ink2);margin-top
 #entrada .msg{font-size:14px;font-weight:700;color:#52525b;line-height:1.4}
 #entrada .msg:empty{display:none}
 #entrada .msg.mal{color:#991b1b;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px}
-#entrada .ent{width:100%;height:50px;border:0;border-radius:10px;background:#111827;color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,transform .15s}
-#entrada .ent:hover{background:#374151}
+#entrada .ent{width:100%;height:50px;border:0;border-radius:10px;background:#15803d;color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,transform .15s}
+#entrada .ent:hover{background:#166534}
 #entrada .ent:active{transform:scale(.99)}
 #entrada .ent:disabled{opacity:.6;cursor:progress}
-#entrada .lnk{border:0;background:none;padding:0;color:#111827;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#entrada .lnk{border:0;background:none;padding:0;color:#15803d;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 #entrada .otra{border-top:1px solid #e4e4e7;margin-top:8px;padding-top:20px;display:flex;flex-direction:column;gap:10px}
 #entrada .otra p{margin:0;font-size:14px;color:#63636b}
 #entrada .sec{width:100%;min-height:48px;padding:8px 14px;border:1px solid #d4d4d8;border-radius:10px;background:#fff;color:#18181b;font-weight:800;font-size:15px}
@@ -790,7 +790,7 @@ details.gmas summary{cursor:pointer;font-weight:700;color:var(--ink2);margin-top
 #entrada .modo2 button{border:0;border-radius:9px;background:transparent;min-height:42px;font-weight:800;font-size:14.5px;color:#52525b}
 #entrada .modo2 button.on{background:#fff;color:#18181b;box-shadow:0 1px 3px rgba(0,0,0,.14)}
 #entrada .acepto{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3f3f46;line-height:1.5}
-#entrada .acepto input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#111827}
+#entrada .acepto input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#15803d}
 /* Términos y privacidad dentro de la app, sin salir del formulario */
 #legal{position:fixed;inset:0;margin:auto;opacity:1;width:min(640px,calc(100% - 24px));height:min(760px,calc(100% - 32px));max-width:none;max-height:none;padding:0;border:1px solid #e4e4e7;border-radius:16px;background:#fff;color:#18181b;box-shadow:0 24px 60px rgba(0,0,0,.22)}
 #legal[open]{display:flex;flex-direction:column;animation:entSube .25s cubic-bezier(.16,1,.3,1) both}
@@ -1443,7 +1443,6 @@ dialog.v3d,
 .side .actualizar .ai,
 .ini-acc .pri,
 .side button.actualizar .ai,
-#entrada .ent,
 #legal footer button,
 .yo-i,
 .bot-op .chip:first-child,
@@ -1461,9 +1460,9 @@ dialog.v3d,
 .tabbar .tab.principal .ti,
 .tabbar .tab.principal.on .ti,
 .tabbar .cnt{background:#e5e7eb!important;color:#111827!important;border-color:#c7ccd4!important}
-.btn.dark *,.chips button.on *,.sugs button.on *,.vista-seg button.on *,.filtros .fcount *,.pstep *,.seg2 button.on *,dialog.v3d *,.ordbar *,.esc-i *,.toast *,.caja-stats .ef *,.cats button.on *,.metodos button.on *,.btn .cnt *,.inst .pasos .n *,.btn.vino *,.nuevaver .act *,.verchip *,.side .actualizar *,.side .actualizar .ai *,.ini-acc .pri *,.side button.actualizar .ai *,#entrada .ent *,#legal footer button *,.yo-i *,.bot-op .chip:first-child *,.bot-mic.on *,.bot-env *,.bot-env.parar *,.btn.on *,.side button.nav.on .ti *,.side button.nav.on .cnt *,.side .cnt.nuevo *,.wped .wmap .ir *,.tagev *,.admbox *,.cfg[open] .cfg-ico *,.tabbar .tab.principal .ti *,.tabbar .tab.principal.on .ti *,.tabbar .cnt *{color:inherit!important}
-.btn.vino:hover,.nuevaver .act:hover,.ini-acc .pri:hover,#entrada .ent:hover,.bot-env:hover{background:#d9dce1!important;color:#111827!important}
-.btn.dark,.btn.vino,.ini-acc .pri,.bot-env,#entrada .ent,#legal footer button,.pstep,.esc-i{box-shadow:inset 0 0 0 1px #c7ccd4}
+.btn.dark *,.chips button.on *,.sugs button.on *,.vista-seg button.on *,.filtros .fcount *,.pstep *,.seg2 button.on *,dialog.v3d *,.ordbar *,.esc-i *,.toast *,.caja-stats .ef *,.cats button.on *,.metodos button.on *,.btn .cnt *,.inst .pasos .n *,.btn.vino *,.nuevaver .act *,.verchip *,.side .actualizar *,.side .actualizar .ai *,.ini-acc .pri *,.side button.actualizar .ai *,#legal footer button *,.yo-i *,.bot-op .chip:first-child *,.bot-mic.on *,.bot-env *,.bot-env.parar *,.btn.on *,.side button.nav.on .ti *,.side button.nav.on .cnt *,.side .cnt.nuevo *,.wped .wmap .ir *,.tagev *,.admbox *,.cfg[open] .cfg-ico *,.tabbar .tab.principal .ti *,.tabbar .tab.principal.on .ti *,.tabbar .cnt *{color:inherit!important}
+.btn.vino:hover,.nuevaver .act:hover,.ini-acc .pri:hover,.bot-env:hover{background:#d9dce1!important;color:#111827!important}
+.btn.dark,.btn.vino,.ini-acc .pri,.bot-env,#legal footer button,.pstep,.esc-i{box-shadow:inset 0 0 0 1px #c7ccd4}
 .barra i{background:#9ca3af}
 .caja-stats .ef{background:#fff!important;color:#111827!important}
 #candado,#llamada{background:#f1f2f4!important;color:#111827!important}
@@ -1489,12 +1488,14 @@ dialog.v3d,
 .pt-c b{font-size:15px}
 .pt-pr{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
 .pt-c small{color:var(--muted);font-size:12px}
+.pt-ok{width:20px;height:20px;margin-top:7px;border:2px solid #cbd5e1;border-radius:50%;display:grid;place-items:center;color:transparent}
+.ptile input:checked+.pt-c .pt-ok{background:#fff;border-color:#fff;color:#15803d}
 .ptile:hover .pt-c{border-color:#86efac}
 .ptile:active .pt-c{transform:scale(.96)}
 .ptile input:checked+.pt-c{background:#15803d;border-color:#15803d;color:#fff;transform:translateY(-4px);box-shadow:0 10px 20px rgba(21,128,61,.28)}
 .ptile input:checked+.pt-c small{color:#dcfce7}
 .ptile input:focus-visible+.pt-c{outline:3px solid #166534;outline-offset:3px}
-.pt-cinta{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#dcfce7;color:#14532d;border:1px solid #86efac;border-radius:999px;padding:1px 10px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.pt-cinta{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#dcfce7;color:#14532d;border:1px solid #86efac;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;white-space:nowrap}
 .plan-d{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
 .pd-t{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .pd-ico{flex:none;width:46px;height:46px;border-radius:14px;background:#dcfce7;color:#15803d;display:grid;place-items:center}
@@ -1516,6 +1517,91 @@ dialog.v3d,
 .plan-pago dd{margin:0;font-weight:800;text-align:right}
 @keyframes planEntra{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.plan-d li{animation:none}.pt-c{transition:none}}
+/* Bienvenida y alta en 3 pasos */
+#entrada.bv[open]{display:block;scroll-behavior:smooth;color:#111827}
+#entrada .bv-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(18px,calc((100% - 1040px)/2)) 10px;background:#fff;border-bottom:1px solid #e5e7eb}
+#entrada .bv-marca{display:flex;align-items:center;gap:10px;font-size:22px}
+#entrada .bv-marca b{font-weight:900;letter-spacing:-.02em}
+#entrada .bv-marca img{width:40px;height:40px;object-fit:contain;border-radius:10px;box-shadow:0 0 0 1px #e4e4e7}
+#entrada .bv-entrar{min-height:42px;padding:0 16px;border:1.5px solid #15803d;border-radius:10px;background:#fff;color:#15803d;font-weight:800;font-size:14.5px;transition:background .15s}
+#entrada .bv-entrar:hover{background:#f0fdf4}
+#entrada .bv-hero{display:grid;justify-items:center;gap:32px;text-align:center;padding:36px 20px 40px;background:linear-gradient(180deg,#f0fdf4 0%,#f0fdf4 45%,#fff 100%)}
+#entrada .bv-hero>div{width:100%;max-width:640px}
+#entrada .bv-hero h1{margin:0;font-size:clamp(33px,8vw,54px);line-height:1.08;font-weight:900;letter-spacing:-.028em;text-wrap:balance}
+#entrada .bv-precio{margin:14px 0 0;font-size:18px;font-weight:800;color:#166534;text-wrap:balance}
+#entrada .bv-alta{max-width:540px;margin:20px auto 0;display:grid;gap:10px;text-align:center}
+#entrada .bv-alta label{font-size:14.5px;color:#4b5563;text-wrap:balance}
+#entrada .bv-alta div{display:grid;gap:10px}
+#entrada .bv-alta input{width:100%;min-width:0;height:54px;padding:0 16px;border:1px solid #c7ccd4;border-radius:12px;background:#fff;color:#111827;font-size:16px;font-weight:600}
+#entrada .bv-alta input:focus{outline:none;border-color:#15803d;box-shadow:0 0 0 3px rgba(21,128,61,.2)}
+#entrada .bv-cta{min-height:54px;padding:0 26px;border:0;border-radius:12px;background:#15803d;color:#fff;font-size:17px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,transform .14s}
+#entrada .bv-cta:hover{background:#166534}
+#entrada .bv-cta:active{transform:scale(.98)}
+#entrada .bv-cta.suave{background:#dcfce7;color:#14532d}
+#entrada .bv-cta.suave:hover{background:#bbf7d0}
+#entrada .bv-cta.grande{width:100%;flex:none}
+#entrada .bv-foto img{display:block;width:min(250px,68vw);height:auto;border:7px solid #fff;border-radius:30px;box-shadow:0 0 0 1px #e5e7eb,0 24px 50px rgba(15,23,42,.14)}
+#entrada .bv-sec{max-width:1040px;margin:0 auto;padding:34px 20px}
+#entrada .bv-sec>h2{margin:0 0 8px;font-size:clamp(24px,5.5vw,32px);font-weight:900;letter-spacing:-.022em;line-height:1.15;text-align:center;text-wrap:balance}
+#entrada .bv-sec>p{margin:0 0 20px;text-align:center;color:#4b5563}
+#entrada .bv-motivos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px 28px;margin-top:22px}
+#entrada .bv-motivos>div{display:grid;grid-template-columns:48px 1fr;gap:3px 14px;align-content:start}
+#entrada .bv-motivos .ico{grid-row:span 2;width:48px;height:48px;border-radius:14px;background:#dcfce7;color:#15803d;display:grid;place-items:center}
+#entrada .bv-motivos h3{margin:0;font-size:16.5px}
+#entrada .bv-motivos p{margin:0;font-size:14.5px;line-height:1.45;color:#4b5563}
+#entrada .bv-carril{position:relative}
+#entrada .bv-tira{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;padding:4px 4px 14px;scroll-snap-type:x mandatory;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+#entrada .bv-tira figure{flex:none;margin:0;scroll-snap-align:center}
+#entrada .bv-tira img{display:block;height:340px;width:auto;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 8px 22px rgba(15,23,42,.08)}
+#entrada .bv-tira img[width="1280"]{height:auto;width:min(544px,82vw)}
+#entrada .bv-tira figcaption{margin-top:10px;text-align:center;font-size:14px;font-weight:800}
+#entrada .bv-fl{position:absolute;top:150px;z-index:2;width:44px;height:44px;border:1px solid #d1d5db;border-radius:50%;background:#fff;color:#111827;display:grid;place-items:center;box-shadow:0 4px 14px rgba(15,23,42,.14)}
+#entrada .bv-fl.ant{left:-8px}
+#entrada .bv-fl.sig{right:-8px}
+#entrada .bv-planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin-top:8px}
+#entrada .bv-plan{position:relative;display:flex;flex-direction:column;gap:12px;padding:26px 20px 22px;border:1px solid #e5e7eb;border-radius:18px;background:#fff;text-align:center}
+#entrada .bv-plan.top{border:2px solid #15803d;box-shadow:0 16px 36px rgba(21,128,61,.14)}
+#entrada .bv-cinta{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:3px 14px;border-radius:999px;background:#15803d;color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap}
+#entrada .bv-plan h3{margin:0;font-size:18px}
+#entrada .bv-plan .pr{margin:0;display:grid;gap:2px}
+#entrada .bv-plan .pr b{font-size:42px;font-weight:900;letter-spacing:-.025em;line-height:1.05}
+#entrada .bv-plan .pr span{font-size:14px;font-weight:700;color:#4b5563}
+#entrada .bv-plan .bv-cta{min-height:48px;font-size:15.5px}
+#entrada .bv-plan ul{list-style:none;margin:4px 0 0;padding:16px 0 0;border-top:1px solid #e5e7eb;display:grid;gap:11px;text-align:left;font-size:14.5px}
+#entrada .bv-plan li{display:flex;align-items:flex-start;gap:10px;line-height:1.4}
+#entrada .bv-plan li svg{flex:none;color:#15803d;margin-top:1px}
+#entrada .bv-faq{max-width:760px;margin:18px auto 0;display:grid;gap:8px}
+#entrada .bv-faq details{border-radius:12px;background:#f3f4f6}
+#entrada .bv-faq summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px;font-size:16px;font-weight:800;line-height:1.35;list-style:none;cursor:pointer}
+#entrada .bv-faq summary::-webkit-details-marker{display:none}
+#entrada .bv-faq summary::after{content:'';flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/18px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 18px no-repeat;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+#entrada .bv-faq details[open] summary::after{transform:rotate(45deg)}
+#entrada .bv-faq p{margin:0;padding:0 18px 18px;font-size:15px;line-height:1.6;color:#374151}
+#entrada .bv-faq a{color:#15803d;font-weight:800}
+#entrada .bv-pie{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;padding:22px 20px max(28px,env(safe-area-inset-bottom));border-top:1px solid #e5e7eb;font-size:13.5px}
+#entrada .bv-pie button,#entrada .bv-pie a{padding:8px 0;border:0;background:none;color:#4b5563;font:inherit;text-decoration:underline;text-underline-offset:3px}
+#entrada .bv-paso{max-width:460px;margin:0 auto;padding:24px 20px max(32px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;animation:entSube .35s cubic-bezier(.16,1,.3,1) both}
+#entrada:focus,#entrada:focus-visible{outline:none}
+#entrada .bv-abajo{position:sticky;bottom:0;z-index:2;margin:0 -20px;padding:12px 20px max(12px,env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 12px)}
+#entrada input::-ms-reveal,#entrada input::-ms-clear{display:none}
+#entrada .bv-n{margin:0;font-size:13.5px;color:#4b5563}
+#entrada .bv-paso h2,#entrada.bv .cw h2{margin:-6px 0 0;font-size:28px;font-weight:900;letter-spacing:-.022em;line-height:1.15;text-wrap:balance}
+#entrada.bv .cw{margin:0 auto;padding-top:24px}
+#entrada .bv-tabla{margin:0}
+#entrada .bv-tabla>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #e5e7eb}
+#entrada .bv-tabla dt{font-size:14px;font-weight:700;color:#4b5563}
+#entrada .bv-tabla dd{margin:0;display:flex;flex:none;align-items:center;gap:5px;font-weight:800;text-align:right}
+#entrada .bv-tabla dd.si{color:#15803d}
+#entrada .bv-tabla dd.no{color:#6b7280;font-weight:600}
+#entrada .bv-nota{margin:0;font-size:13.5px;line-height:1.5;color:#4b5563}
+#entrada .bv-volver{align-self:center;padding:8px 12px;border:0;background:none;color:#4b5563;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#entrada .bv-ok{width:60px;height:60px;border:2.5px solid #15803d;border-radius:50%;color:#15803d;display:grid;place-items:center}
+#entrada .bv-elegido{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border:1px solid #bbf7d0;border-radius:12px;background:#f0fdf4;font-size:14px;line-height:1.4}
+#entrada :is(.bv-cta,.bv-entrar,.bv-fl,.bv-volver,summary):focus-visible{outline:3px solid #166534;outline-offset:2px}
+@media (min-width:620px){#entrada .bv-alta div{grid-template-columns:minmax(0,1fr) auto}}
+@media (min-width:900px){#entrada .bv-hero{padding-top:60px}#entrada .bv-foto img{width:min(860px,88vw);border-radius:16px}}
+@media (max-width:619px){#entrada .bv-fl{display:none}}
+@media (prefers-reduced-motion:reduce){#entrada.bv[open]{scroll-behavior:auto}#entrada .bv-paso{animation:none}#entrada .bv-faq summary::after{transition:none}}
 </style>
 </head>
 <body>
@@ -2875,14 +2961,15 @@ async function apiPublica(ruta, datos) {
 }
 function guardarSesion(s) {
   SES = s;
-  try { if (s) localStorage.setItem(SES_KEY, JSON.stringify(s)); else localStorage.removeItem(SES_KEY); } catch (e) {}
+  try { if (s) { localStorage.setItem(SES_KEY, JSON.stringify(s)); localStorage.setItem(KEY + '_tuvoSesion', '1'); } else localStorage.removeItem(SES_KEY); } catch (e) {}
 }
 /* ¿Hay que pedir usuario y contraseña en este aparato? */
 const pideEntrar = () => !SES && !conClaveHoy() && localStorage.getItem(CUENTAS_KEY) === '1';
 async function revisarEntrada() {
-  if (SES || conClaveHoy()) return;
-  if (localStorage.getItem(CUENTAS_KEY) === '1') return abrirEntrada();
-  try { const j = await apiPublica('/app/estado'); localStorage.setItem(CUENTAS_KEY, j.cuentas ? '1' : '0'); if (j.cuentas) abrirEntrada(); } catch (e) {}
+  /* Si la puerta ya está abierta no se toca: la persona puede estar leyendo o escribiendo en ella */
+  if (SES || conClaveHoy() || $('#entrada')?.open) return;
+  if (localStorage.getItem(CUENTAS_KEY) === '1') return abrirPuerta();
+  try { const j = await apiPublica('/app/estado'); localStorage.setItem(CUENTAS_KEY, j.cuentas ? '1' : '0'); if (j.cuentas && !$('#entrada')?.open) abrirPuerta(); } catch (e) {}
 }
 /* Campo de contraseña con botón para verla */
 function campoClave(id, etiqueta, nombre, auto, ayuda = '') {
@@ -2910,14 +2997,129 @@ async function abrirLegal(doc) {
     if (caja.dataset.doc === doc) caja.innerHTML = main.innerHTML;
   } catch (e) { caja.innerHTML = `<p>No se pudo cargar el texto. Revisa tu conexión y vuelve a intentarlo.</p><p><a href="${doc}.html" target="_blank" rel="noopener">Abrirlo en otra ventana</a></p>`; }
 }
-function abrirEntrada(msg = '') {
+/* ---------- Bienvenida y alta en 3 pasos: plan, cuenta y pago ---------- */
+let ALTA = { correo: '', nombre: '' };
+/* Quien ya entró en este aparato va directo a iniciar sesión; quien llega por primera vez ve la bienvenida */
+const tuvoSesion = () => !!localStorage.getItem(KEY + '_neg') || localStorage.getItem(KEY + '_tuvoSesion') === '1';
+const abrirPuerta = () => tuvoSesion() ? abrirEntrada() : abrirBienvenida();
+function puerta(nombre, clase) {
   let d = $('#entrada');
   if (!d) {
-    d = document.createElement('dialog'); d.id = 'entrada'; d.setAttribute('aria-label', 'Iniciar sesión'); document.body.appendChild(d);
+    d = document.createElement('dialog'); d.id = 'entrada'; document.body.appendChild(d);
     if (typeof arreglarDialogo === 'function') arreglarDialogo(d);
     d.addEventListener('cancel', e => e.preventDefault());
   }
-  if (d.open && !msg && $('#entU')) return; /* ya está abierta: no borrar lo que la persona está escribiendo */
+  d.setAttribute('aria-label', nombre); d.className = clase || '';
+  return d;
+}
+function mostrarPuerta(d) {
+  d.tabIndex = -1;
+  if (!d.open) d.showModal();
+  d.focus({ preventScroll: true }); d.scrollTop = 0;
+  /* Que ninguna otra ventana (menú, instalar la app) tape la de entrar */
+  clearInterval(mostrarPuerta.vigila);
+  mostrarPuerta.vigila = setInterval(() => {
+    const e = $('#entrada'); if (!e || !e.open) return clearInterval(mostrarPuerta.vigila);
+    const otra = $('#dlg'); if (otra && otra.open) { otra.close(); e.close(); e.showModal(); }
+  }, 700);
+}
+const MOTIVOS = [
+  ['vender', 'Vende en segundos', 'Toca el producto, elige cómo te pagan y listo.'],
+  ['cubo', 'Tu inventario al día', 'Cada venta se descuenta sola y ves lo que se está acabando.'],
+  ['reloj', 'Nada se queda sin cobrar', 'Anota lo fiado y mira quién te debe y cuánto.'],
+  ['stats', 'Sabes cuánto ganas', 'Balance y gráficas de tus ventas y gastos.'],
+  ['mic', 'Anota hablando', 'Con el plan de IA, dile a XIOM.IA lo que vendiste o gastaste.'],
+  ['girar', 'Teléfono y computadora', 'Entra con tu cuenta y tus datos te siguen de un aparato a otro.'],
+];
+const PREGUNTAS = [
+  ['¿Qué es Grow?', 'Una app para llevar tu negocio: anotas ventas y gastos, controlas tu inventario, sabes quién te debe y ves cuánto ganas.'],
+  ['¿Cuánto cuesta?', 'El primer mes es gratis. Después, el plan Básico cuesta US$20 al mes y el plan con inteligencia artificial, US$40 al mes.'],
+  ['¿Tengo que poner una tarjeta para empezar?', 'No. Hoy no pedimos tarjeta ni se cobra nada. El pago con Visa dentro de la app se activará muy pronto.'],
+  ['¿Dónde puedo usarlo?', 'En el teléfono, la tableta y la computadora, desde el navegador. También puedes <a href="instalar.html" target="_blank" rel="noopener">instalarlo como app</a>.'],
+  ['¿Sirve para mis finanzas personales?', 'Sí. Al crear tu cuenta elige «Para mí» y llevas tus ingresos, gastos y ahorros.'],
+  ['¿Se mezclan mis datos con los de otros?', 'No. Cada cuenta es su propio negocio, con sus productos, ventas y clientes guardados aparte.'],
+];
+const FOTOS = [['grow-cel-1', 'Tu día de un vistazo', 540, 960], ['grow-pc-1', 'En la computadora', 1280, 800], ['grow-cel-2', 'Tu inventario', 540, 960], ['grow-pc-2', 'Inventario en grande', 1280, 800]];
+const barraPuerta = entrar => `<header class="bv-bar"><span class="bv-marca"><img src="${logoSrc()}" alt="" ${LOGO_ERR}><b>Grow</b></span>${entrar ? '<button type="button" class="bv-entrar" onclick="abrirEntrada()">Iniciar sesión</button>' : ''}</header>`;
+const formAlta = id => `<form class="bv-alta" onsubmit="event.preventDefault();comenzarAlta()">
+  <label for="${id}">Escribe tu correo para crear tu cuenta. Hoy no pedimos tarjeta.</label>
+  <div><input id="${id}" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="tucorreo@ejemplo.com" value="${esc(ALTA.correo)}" oninput="ALTA.correo=this.value.trim()"><button type="submit" class="bv-cta">Comenzar ${ic('adelante', 18)}</button></div>
+</form>`;
+function abrirBienvenida() {
+  const d = puerta('Bienvenida a Grow', 'bv');
+  d.innerHTML = `${barraPuerta(true)}
+  <section class="bv-hero">
+    <div><h1>Lleva tu negocio claro y al día</h1><p class="bv-precio">El primer mes es gratis. Después, desde US$20 al mes.</p>${formAlta('bvCorreo')}</div>
+    <picture class="bv-foto"><source media="(min-width:900px)" srcset="capturas/grow-pc-1.jpg" width="1280" height="800"><img src="capturas/grow-cel-1.jpg" width="540" height="960" alt="Pantalla de inicio de Grow con las ventas del día, con datos de ejemplo"></picture>
+  </section>
+  <section class="bv-sec"><h2>Todo tu negocio en un solo lugar</h2>
+    <div class="bv-motivos">${MOTIVOS.map(([i, t, p]) => `<div><span class="ico">${ic(i, 24)}</span><h3>${t}</h3><p>${p}</p></div>`).join('')}</div></section>
+  <section class="bv-sec"><h2>Míralo por dentro</h2><p>Pantallas con datos de ejemplo.</p>
+    <div class="bv-carril">
+      <button type="button" class="bv-fl ant" onclick="moverTira(-1)" aria-label="Ver la pantalla anterior">${ic('atras', 22)}</button>
+      <div class="bv-tira" id="bvTira" tabindex="0">${FOTOS.map(([f, t, w, h]) => `<figure><img src="capturas/${f}.jpg" width="${w}" height="${h}" loading="lazy" alt="${t}"><figcaption>${t}</figcaption></figure>`).join('')}</div>
+      <button type="button" class="bv-fl sig" onclick="moverTira(1)" aria-label="Ver la pantalla siguiente">${ic('adelante', 22)}</button>
+    </div></section>
+  <section class="bv-sec"><h2>Elige tu plan</h2><p>Todos empiezan con un mes gratis.</p>
+    <div class="bv-planes">${PLANES.map(p => `<article class="bv-plan${p.top ? ' top' : ''}">${p.top ? '<span class="bv-cinta">Recomendado</span>' : ''}
+      <h3>${p.precio ? p.nombre : 'Mes gratis'}</h3>
+      <p class="pr"><b class="num">US$${p.precio}</b><span>${p.cada}</span></p>
+      <button type="button" class="bv-cta${p.top ? '' : ' suave'}" onclick="elegirAlta('${p.id}')">${p.precio ? 'Elegir ' + (p.id === 'ia' ? 'con IA' : p.corto) : 'Empezar gratis'}</button>
+      <ul>${PLAN_LLEVA.filter(([, sin]) => sin !== p.id).map(([t]) => `<li>${ic('check', 18)}<span>${t}</span></li>`).join('')}</ul>
+    </article>`).join('')}</div></section>
+  <section class="bv-sec"><h2>Preguntas frecuentes</h2>
+    <div class="bv-faq">${PREGUNTAS.map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</div></section>
+  <section class="bv-sec">${formAlta('bvCorreo2')}</section>
+  <footer class="bv-pie"><button type="button" onclick="abrirLegal('terminos')">Términos de uso</button><button type="button" onclick="abrirLegal('privacidad')">Privacidad</button><a href="instalar.html" target="_blank" rel="noopener">Instalar la app</a></footer>`;
+  mostrarPuerta(d);
+}
+function moverTira(s) { const t = $('#bvTira'); if (t) t.scrollBy({ left: s * t.clientWidth * .8, behavior: 'smooth' }); }
+function comenzarAlta() { abrirPasoPlan(); }
+function elegirAlta(id) { elegirPlan(id); abrirRegistro(''); }
+/* Paso 1: el plan */
+function filasPlan(p) {
+  const fila = (t, v, clase = '') => `<div><dt>${t}</dt><dd class="${clase}">${v}</dd></div>`;
+  return fila('Precio', p.precio ? 'US$' + p.precio + ' al mes' : 'US$0 el primer mes', 'num') + fila('Primer mes', 'Gratis')
+    + PLAN_LLEVA.map(([t, sin]) => sin !== p.id ? fila(t, ic('check', 16) + 'Incluido', 'si') : fila(t, 'No incluido', 'no')).join('');
+}
+function abrirPasoPlan(modo) {
+  if (modo) REG_MODO = modo;
+  if ($('#regN')) { ALTA.nombre = $('#regN').value.trim(); ALTA.correo = $('#regU').value.trim(); }
+  const d = puerta('Elige tu plan', 'bv'), sel = planElegido();
+  d.innerHTML = `${barraPuerta(true)}<div class="bv-paso">
+    <p class="bv-n">Paso <b>1</b> de <b>3</b></p>
+    <h2>Elige el plan para ti</h2>
+    ${fichasPlan(sel, 'plan-alta')}
+    <dl class="bv-tabla" id="bvTabla">${filasPlan(sel)}</dl>
+    <p class="bv-nota">El primer mes es gratis y hoy no se cobra nada.</p>
+    <div class="bv-abajo"><button type="button" class="bv-cta grande" onclick="abrirRegistro('')">Siguiente</button></div>
+    <button type="button" class="bv-volver" onclick="abrirBienvenida()">Volver</button>
+  </div>`;
+  mostrarPuerta(d);
+}
+/* Paso 3: el pago. Todavía no hay cobro, así que no se pide ninguna tarjeta */
+function abrirPaso3() {
+  const d = puerta('Tu pago', 'bv'), p = planElegido(), nombre = SES && SES.yo && SES.yo.nombre ? SES.yo.nombre.split(' ')[0] : '';
+  d.innerHTML = `${barraPuerta(false)}<div class="bv-paso">
+    <span class="bv-ok">${ic('check', 30)}</span>
+    <p class="bv-n">Paso <b>3</b> de <b>3</b></p>
+    <h2>${nombre ? esc(nombre) + ', tu' : 'Tu'} cuenta está lista</h2>
+    <dl class="bv-tabla">
+      <div><dt>Tu plan</dt><dd>${p.precio ? p.nombre : 'Mes gratis'}</dd></div>
+      <div><dt>Hoy pagas</dt><dd class="num">US$0</dd></div>
+      <div><dt>Después del mes gratis</dt><dd class="num">${p.precio ? 'US$' + p.precio + ' al mes' : 'Eliges tu plan'}</dd></div>
+      <div><dt>Forma de pago</dt><dd>Visa, muy pronto</dd></div>
+    </dl>
+    <p class="bv-nota">No te pedimos tarjeta ahora. El pago con Visa dentro de la app se activará muy pronto.</p>
+    <button type="button" class="bv-cta grande" onclick="entrarAGrow()">Entrar a Grow</button>
+  </div>`;
+  mostrarPuerta(d);
+}
+function entrarAGrow() { localStorage.removeItem(KEY + '_paso3'); $('#entrada').close(); render(); }
+function abrirEntrada(msg = '') {
+  let d = $('#entrada');
+  if (d && d.open && !msg && $('#entU')) return; /* ya está abierta: no borrar lo que la persona está escribiendo */
+  d = puerta('Iniciar sesión');
   d.innerHTML = `<form class="cw" onsubmit="event.preventDefault();entrar()" autocomplete="on">
     <div class="lg"><img src="${logoSrc()}" alt="" ${LOGO_ERR}></div>
     <h2>Inicia sesión</h2>
@@ -2928,19 +3130,13 @@ function abrirEntrada(msg = '') {
     <button class="ent" id="entOk" type="submit">Entrar</button>
     <div class="otra">
       <p>¿Todavía no tienes cuenta?</p>
-      <button type="button" class="sec" onclick="abrirRegistro('', 'negocio')">Crear cuenta para mi negocio</button>
-      <button type="button" class="sec" onclick="abrirRegistro('', 'personal')">Crear cuenta para mis finanzas</button>
+      <button type="button" class="sec" onclick="abrirPasoPlan('negocio')">Crear cuenta para mi negocio</button>
+      <button type="button" class="sec" onclick="abrirPasoPlan('personal')">Crear cuenta para mis finanzas</button>
     </div>
-    <div class="legal"><button type="button" onclick="abrirLegal('terminos')">Términos</button><button type="button" onclick="abrirLegal('privacidad')">Privacidad</button></div>
+    <div class="legal"><button type="button" onclick="abrirBienvenida()">Ver planes</button><button type="button" onclick="abrirLegal('terminos')">Términos</button><button type="button" onclick="abrirLegal('privacidad')">Privacidad</button></div>
   </form>`;
-  if (!d.open) d.showModal();
+  mostrarPuerta(d);
   setTimeout(() => $('#entU')?.focus(), 50);
-  /* Que ninguna otra ventana (menú, instalar la app) tape la de entrar */
-  clearInterval(abrirEntrada.vigila);
-  abrirEntrada.vigila = setInterval(() => {
-    const e = $('#entrada'); if (!e || !e.open) return clearInterval(abrirEntrada.vigila);
-    const otra = $('#dlg'); if (otra && otra.open) { otra.close(); e.close(); e.showModal(); }
-  }, 700);
 }
 async function entrar() {
   /* Los teclados de teléfono a veces ponen espacios al final o cambian el guion «-» por una raya «—» */
@@ -2964,16 +3160,16 @@ async function entrar() {
 let REG_MODO = 'negocio';
 function abrirRegistro(msg = '', modo) {
   if (modo) REG_MODO = modo;
-  if (!$('#entrada')) abrirEntrada();
-  const d = $('#entrada');
+  const d = puerta('Crear cuenta', 'bv'), p = planElegido();
   const opcion = (k, n) => `<button type="button" role="radio" data-m="${k}" aria-checked="${REG_MODO === k}" class="${REG_MODO === k ? 'on' : ''}" onclick="elegirModo('${k}')">${n}</button>`;
-  d.innerHTML = `<form class="cw" onsubmit="event.preventDefault();registrar()" autocomplete="on">
-    <div class="lg"><img src="${logoSrc()}" alt="" ${LOGO_ERR}></div>
+  d.innerHTML = `${barraPuerta(true)}<form class="cw" onsubmit="event.preventDefault();registrar()" autocomplete="on">
+    <p class="bv-n">Paso <b>2</b> de <b>3</b></p>
     <h2>Crea tu cuenta</h2>
     <p class="sub" id="regSub">${textoModo()}</p>
+    <div class="bv-elegido"><span>${p.precio ? p.nombre : 'Mes gratis'}: <b>US$${p.precio}</b> ${p.cada}</span><button type="button" class="lnk" onclick="abrirPasoPlan()">Cambiar</button></div>
     <div class="modo2" role="radiogroup" aria-label="Para qué la usarás">${opcion('negocio', 'Mi negocio')}${opcion('personal', 'Para mí')}</div>
-    <label class="campo"><span>Tu nombre</span><input id="regN" name="name" type="text" autocomplete="name" required></label>
-    <label class="campo"><span>Correo</span><input id="regU" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="tucorreo@ejemplo.com" required></label>
+    <label class="campo"><span>Tu nombre</span><input id="regN" name="name" type="text" autocomplete="name" value="${esc(ALTA.nombre)}" required></label>
+    <label class="campo"><span>Correo</span><input id="regU" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="tucorreo@ejemplo.com" value="${esc(ALTA.correo)}" required></label>
     ${campoClave('regC', 'Contraseña', 'new-password', 'new-password', 'Mínimo 6 caracteres.')}
     ${campoClave('regC2', 'Repite la contraseña', 'new-password2', 'new-password')}
     <label class="acepto"><input type="checkbox" id="regOk"><span>Acepto los <button type="button" class="lnk" onclick="abrirLegal('terminos')">Términos de uso</button> y la <button type="button" class="lnk" onclick="abrirLegal('privacidad')">Política de privacidad</button>.</span></label>
@@ -2981,8 +3177,8 @@ function abrirRegistro(msg = '', modo) {
     <button class="ent" id="entOk" type="submit">Crear mi cuenta</button>
     <div class="pie">¿Ya tienes cuenta? <button type="button" class="lnk" onclick="abrirEntrada()">Inicia sesión</button></div>
   </form>`;
-  if (!d.open) d.showModal();
-  setTimeout(() => $('#regN')?.focus(), 50);
+  mostrarPuerta(d);
+  if (!TACTIL) setTimeout(() => $('#regN')?.focus({ preventScroll: true }), 50);
 }
 const textoModo = () => REG_MODO === 'personal' ? 'Tus finanzas personales, privadas y solo tuyas.' : 'Tu negocio tendrá sus propios datos, separados de los demás.';
 /* Cambiar entre negocio y personal sin borrar lo que ya está escrito */
@@ -3001,12 +3197,11 @@ async function registrar() {
     const j = await apiPublica('/app/registro', { nombre, correo, clave: c, aparato: nombreAparato() });
     guardarSesion({ token: j.token, yo: j.yo });
     localStorage.setItem(CUENTAS_KEY, '1');
-    try { localStorage.setItem(KEY + '_modoNuevo', REG_MODO); } catch (e) {}
+    try { localStorage.setItem(KEY + '_modoNuevo', REG_MODO); localStorage.setItem(KEY + '_paso3', '1'); } catch (e) {}
     if (cambiarNegocioLocal(j.yo.negocio)) { location.reload(); return; }
     aplicarModoNuevo();
     if (!S.config.waUrl) S.config.waUrl = URL_SERVIDOR;
-    guardar(); $('#entrada').close(); render(); syncAhora();
-    toast('Cuenta creada. ¡Bienvenido, ' + j.yo.nombre.split(' ')[0] + '!');
+    guardar(); render(); syncAhora(); abrirPaso3();
   } catch (e) {
     m.className = 'msg mal'; m.textContent = /fetch|network|Failed/i.test(e.message) ? 'Sin internet. Para crear tu cuenta necesitas conexión.' : e.message;
     b.disabled = false;
@@ -3193,9 +3388,14 @@ function detallePlan(p) {
     <button type="button" class="pd-b" onclick="continuarPlan()">${p.precio ? 'Continuar con ' + (p.id === 'ia' ? 'IA' : p.corto) : 'Empezar gratis'}</button>
     <p class="pd-n">${p.precio ? `El primer mes es gratis. Después, US$${p.precio} al mes.` : 'Incluye todo. Después eliges tu plan.'}</p>`;
 }
+const fichasPlan = (sel, grupo) => `<div class="ptiles" role="radiogroup" aria-label="Planes">${PLANES.map(p => `<label class="ptile">
+    <input type="radio" name="${grupo}" value="${p.id}"${p.id === sel.id ? ' checked' : ''} onchange="elegirPlan(this.value)">
+    <span class="pt-c">${p.top ? '<span class="pt-cinta">Recomendado</span>' : ''}<b>${p.corto}</b><span class="pt-pr num">US$${p.precio}</span><small>${p.cada}</small><span class="pt-ok" aria-hidden="true">${ic('check', 13)}</span></span>
+  </label>`).join('')}</div>`;
 function elegirPlan(id) {
   UI.plan = id; localStorage.setItem(KEY + '_plan', id);
   const caja = $('#planDet'); if (caja) caja.innerHTML = detallePlan(planElegido());
+  const tabla = $('#bvTabla'); if (tabla) tabla.innerHTML = filasPlan(planElegido());
 }
 function continuarPlan() {
   const p = planElegido();
@@ -3209,10 +3409,7 @@ function vPlanes() {
   const sel = planElegido();
   return { titulo: 'Planes', acciones: '', html: `<div class="planes-w">
   <header class="planes-h"><h2>Elige tu plan</h2><p>El primer mes es gratis. Toca un plan para ver qué incluye.</p></header>
-  <div class="ptiles" role="radiogroup" aria-label="Planes">${PLANES.map(p => `<label class="ptile">
-    <input type="radio" name="plan" value="${p.id}"${p.id === sel.id ? ' checked' : ''} onchange="elegirPlan(this.value)">
-    <span class="pt-c">${p.top ? '<span class="pt-cinta">Completo</span>' : ''}<b>${p.corto}</b><span class="pt-pr num">US$${p.precio}</span><small>${p.cada}</small></span>
-  </label>`).join('')}</div>
+  ${fichasPlan(sel, 'plan')}
   <section class="plan-d" id="planDet">${detallePlan(sel)}</section>
 </div>` };
 }
@@ -7910,7 +8107,7 @@ function introLogo(forzar) {
     <div class="fr-pie"><div class="fr-barra"><i></i></div><span class="saltar">Toca para entrar</span></div>`;
   document.body.appendChild(d);
   let listo = false;
-  const tecla = e => { if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); salir(); } };
+  const tecla = e => { if ($('#entrada')?.open) return; /* esas teclas son para lo que se escribe al entrar */ if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); salir(); } };
   const salir = () => {
     if (listo) return; listo = true; d.classList.add('fuera');
     document.removeEventListener('keydown', tecla); clearTimeout(t);
@@ -9005,7 +9202,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.89', nombre: 'Ingresos en verde' };
+const VERSION = { num: '1.90', nombre: 'Nueva entrada con planes' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -9053,7 +9250,7 @@ function ofrecerAvisoNueva() {
   if (!NUEVA || visto === NUEVA.version) return;
   const intento = n => {
     const intro = $('#intro');
-    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#dlg').open || ventaEnCurso()) { if (n < 1200) setTimeout(() => intento(n + 1), 500); return; }
+    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#entrada')?.open || $('#dlg').open || ventaEnCurso()) { if (n < 1200) setTimeout(() => intento(n + 1), 500); return; }
     try { localStorage.setItem(KEY + '_avisoVer', NUEVA.version); } catch (e) {}
     abrirAvisoNueva();
   };
@@ -9092,7 +9289,7 @@ function ofrecerTipo() {
   if (S.config.tipo || SOLO_BOD || !esDueno()) return;
   const intento = n => {
     const intro = $('#intro');
-    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#dlg').open) { if (n < 1200) setTimeout(() => intento(n + 1), 500); return; }
+    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#entrada')?.open || $('#dlg').open) { if (n < 1200) setTimeout(() => intento(n + 1), 500); return; }
     if (!S.config.tipo) elegirTipo(true);
   };
   intento(0);
@@ -9317,7 +9514,7 @@ setTimeout(ofrecerTipo, 1200);
   if (!qr && (!TACTIL || Date.now() - visto < 7 * 864e5)) return;
   const intento = (n) => {
     const intro = $('#intro');
-    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#dlg').open) { if (n < 240) setTimeout(() => intento(n + 1), 500); return; }
+    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#entrada')?.open || $('#dlg').open) { if (n < 240) setTimeout(() => intento(n + 1), 500); return; }
     if (yaInstalada()) return;
     try { localStorage.setItem(KEY + '_ofrecioInstalar', Date.now()); } catch (e) {}
     abrirInstalar();
@@ -9325,7 +9522,7 @@ setTimeout(ofrecerTipo, 1200);
   setTimeout(() => intento(0), 1200);
 })();
 render();
-if (pideEntrar()) abrirEntrada();
+if (pideEntrar()) abrirPuerta(); else if (SES && localStorage.getItem(KEY + '_paso3') === '1') abrirPaso3();
 if (bloquearAlIniciar()) introPendiente = true; else introLogo();
 revisarWa(false);
 revisarEntrada();
