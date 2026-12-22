@@ -11,7 +11,7 @@
 <title>Nova · Ventas y gastos</title>
 <link rel="icon" id="fav">
 <link rel="manifest" href="manifest.json">
-<script>/* Modo «solo Bod» (?solo=bod): solo el chat de Bod a pantalla completa, sin menú. Lo usa el programa de escritorio de Bod */
+<script>/* Modo «solo XIOM.IA» (?solo=bod): solo el chat de XIOM.IA a pantalla completa, sin menú. Lo usa el programa de escritorio de XIOM.IA */
 if(new URLSearchParams(location.search).get('solo')==='bod')document.documentElement.classList.add('solo-bod');</script>
 <link rel="apple-touch-icon" href="iconos/apple-logo-ig-180.png">
 <link rel="apple-touch-icon" sizes="167x167" href="iconos/apple-logo-ig-167.png">
@@ -697,11 +697,11 @@ details.gmas summary{cursor:pointer;font-weight:700;color:var(--ink2);margin-top
 .hist-f{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line,#e5e7eb)}.hist-f:first-child{border-top:0}
 .hist-i{flex:none;width:32px;height:32px;border-radius:10px;background:#f3f4f6;display:grid;place-items:center;color:#374151}
 .hist-f.neg .hist-i{background:#fee2e2;color:#b91c1c}
-/* ---------- Modo solo Bod: sin menú lateral ---------- */
+/* ---------- Modo solo XIOM.IA: sin menú lateral ---------- */
 .solo-bod .side,.solo-bod .scrim,.solo-bod .hamb{display:none!important}
 .solo-bod .app{grid-template-columns:minmax(0,1fr)!important}
 .solo-bod .page-h .mlogo{display:block!important;border-color:#38caeb}
-/* ---------- Bod: chat al estilo de Claude (fondo crema, respuestas sin globo, caja redonda abajo) ---------- */
+/* ---------- XIOM.IA: chat al estilo de Claude (fondo crema, respuestas sin globo, caja redonda abajo) ---------- */
 body:has(.botw) main{max-width:none;padding:0;background:#faf9f5}
 body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
 .botw{--crema:#faf9f5;--beige:#f0eee6;--borde:#e3dfd3;--tinta:#1f1e1d;--suave:#6f6b62;position:relative;display:flex;flex-direction:column;height:calc(100vh - 64px);height:calc(var(--vvh,100dvh) - 64px);min-height:200px;background:var(--crema);color:var(--tinta)}
@@ -711,7 +711,7 @@ body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
 /* Tus mensajes: globo beige a la derecha */
 .bot-m.yo{-webkit-font-smoothing:antialiased;align-self:flex-end;max-width:min(82%,560px);background:var(--beige);border-radius:20px;padding:10px 16px;font-size:15.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .bot-m.yo.nuevo{animation:botEntra .32s cubic-bezier(.2,.8,.2,1)}
-/* Respuestas de Bod: sin globo, letra serif como Claude */
+/* Respuestas de XIOM.IA: sin globo, letra serif como Claude */
 .bot-m.ia{display:block;max-width:100%}
 /* Letra de sistema (nítida en el celular). La serif fina se veía borrosa en pantallas de teléfono */
 .bot-b{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:400;line-height:1.6;color:#1f1e1d;padding-top:1px;overflow-wrap:anywhere;min-width:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -751,7 +751,7 @@ body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
 .bot-m.hablando .bot-oir svg:first-child,.bot-m.cargando .bot-oir svg:first-child{display:none}
 .bot-m.hablando .bot-oir svg+svg,.bot-m.cargando .bot-oir svg+svg{display:block}
 .bot-m.hablando .bot-oir,.bot-m.cargando .bot-oir{color:#b45309;background:#fef3c7}
-/* Mientras Bod habla, su respuesta se marca con una raya suave a la izquierda */
+/* Mientras XIOM.IA habla, su respuesta se marca con una raya suave a la izquierda */
 .bot-m.ia .bot-b{border-left:3px solid transparent;margin-left:-12px;padding-left:9px;transition:border-color .2s}
 .bot-m.hablando .bot-b{border-left-color:#167bc5}
 .bot-m.cargando .bot-b{border-left-color:#f3dfa6;animation:botCarga 1s ease-in-out infinite}
@@ -810,7 +810,7 @@ body:has(.botw) .page-h{background:#faf9f5;border-bottom-color:transparent}
 .bot-apr summary{cursor:pointer;font-weight:700;display:flex;align-items:center;gap:6px;color:#3d3b37}
 .bot-apr-f{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--borde)}
 .bot-apr-f:first-of-type{margin-top:8px}
-/* ---- Bod en el celular: barra de arriba en una sola fila (solo íconos), chat más amplio y botones fáciles de tocar ---- */
+/* ---- XIOM.IA en el celular: barra de arriba en una sola fila (solo íconos), chat más amplio y botones fáciles de tocar ---- */
 @media (max-width:640px){
   body:has(.botw) .page-h{flex-wrap:nowrap;padding:8px 10px;min-height:56px;gap:6px}
   body:has(.botw) .page-h h1{font-size:20px}
@@ -2337,7 +2337,7 @@ function vHistorial() {
 }
 
 
-/* ============ Bod: escribe o di lo que quieres hacer («agrega 10 de pollo y 10 de res») y la app lo hace ============
+/* ============ XIOM.IA: escribe o di lo que quieres hacer («agrega 10 de pollo y 10 de res») y la app lo hace ============
    La IA del servidor entiende la frase; aquí se hace la venta, el gasto o el inventario igual que a mano.
    Para cada venta pregunta el nombre del cliente y si confirma el pago. Aprende lo que le enseñas (se guarda para todos los aparatos).
    Con «Escuchar "bot"» encendido, basta decir «bot…» para darle una orden sin tocar nada. */
@@ -2354,7 +2354,7 @@ function clientesConocidos() {
   for (const c of S.contactos) if (c.tipo === 'venta' && c.nombre && !vistos.has(c.nombre.toLowerCase())) vistos.set(c.nombre.toLowerCase(), c.nombre);
   return [...vistos.values()].slice(0, 60);
 }
-/* Texto de Bod que va apareciendo palabra por palabra (como Claude al escribir).
+/* Texto de XIOM.IA que va apareciendo palabra por palabra (como Claude al escribir).
    El retraso se calcula desde que llegó el mensaje: si la pantalla se vuelve a pintar, sigue donde iba. */
 const BOT_PASO = 32;
 function botTextoVivo(m) {
@@ -2398,13 +2398,13 @@ function vBot() {
   const ejemplos = vacio ? `<div class="bot-ej">${BOT_EJEMPLOS.slice(0, TACTIL ? 8 : 6).map((e, i) => `<button class="chip" style="animation-delay:${120 + i * 60}ms" onclick="botEnviar(this.textContent)">${ic(BOT_EJ_IC[i] || 'bot', 15)}<span>${esc(e)}</span></button>`).join('')}</div>` : '';
   const voz = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   const ap = aprendido();
-  const acciones = (voz ? `<button class="btn ok sm" onclick="llamadaIniciar()" title="Hablar con Bod como en una llamada" aria-label="Llamar a Bod">${ic('mic', 16)}<span class="nc-t">Llamar</span></button>` : '')
-    + `<button class="btn gray sm${VOZ.siempre ? ' on' : ''}" onclick="audioAlternar()" aria-pressed="${VOZ.siempre}" title="Bod contesta en voz alta" aria-label="Audio ${VOZ.siempre ? 'encendido' : 'apagado'}">${ic('voz', 16)}<span class="nc-t">Audio ${VOZ.siempre ? 'sí' : 'no'}</span></button>`
-    + `<button class="btn gray sm" onclick="abrirVoz()" title="Elegir la voz de Bod" aria-label="Ajustes de voz">${ic('config', 16)}<span class="nc-t">Voz</span></button>`
+  const acciones = (voz ? `<button class="btn ok sm" onclick="llamadaIniciar()" title="Hablar con XIOM.IA como en una llamada" aria-label="Llamar a XIOM.IA">${ic('mic', 16)}<span class="nc-t">Llamar</span></button>` : '')
+    + `<button class="btn gray sm${VOZ.siempre ? ' on' : ''}" onclick="audioAlternar()" aria-pressed="${VOZ.siempre}" title="XIOM.IA contesta en voz alta" aria-label="Audio ${VOZ.siempre ? 'encendido' : 'apagado'}">${ic('voz', 16)}<span class="nc-t">Audio ${VOZ.siempre ? 'sí' : 'no'}</span></button>`
+    + `<button class="btn gray sm" onclick="abrirVoz()" title="Elegir la voz de XIOM.IA" aria-label="Ajustes de voz">${ic('config', 16)}<span class="nc-t">Voz</span></button>`
     + (BOT.msgs.length ? `<button class="btn gray sm" onclick="botNuevoChat()" title="Empezar una conversación nueva" aria-label="Nuevo chat">${ic('plus', 16)}<span class="nc-t">Nuevo chat</span></button>` : '');
   const borr = BOT.borrador || '';
-  const placeholder = BOT.escuchando ? 'Te escucho…' : BOT.flujo ? 'Escribe tu respuesta…' : vacio ? '¿Qué vendiste, gastaste o quieres saber?' : 'Responde a Bod…';
-  return { titulo: 'Bod', acciones,
+  const placeholder = BOT.escuchando ? 'Te escucho…' : BOT.flujo ? 'Escribe tu respuesta…' : vacio ? '¿Qué vendiste, gastaste o quieres saber?' : 'Responde a XIOM.IA…';
+  return { titulo: 'XIOM.IA', acciones,
     html: `<div class="botw${vacio ? ' vacio' : ''}${animHola ? ' anim' : ''}">
       <div class="bot-lista" id="botLista"><div class="bot-col">
         ${ordenes().length ? `<details class="bot-apr"><summary>${ic('escudo', 15)}Órdenes que me enseñaste (${ordenes().length})</summary>${ordenes().map((o, i) => `<div class="bot-apr-f"><span><b>${esc(o.frase)}</b>: ${esc(o.pasos.map(ordenTexto).join(' → '))}</span><button class="btn del sm" onclick="olvidarOrden(${i})">Olvidar</button></div>`).join('')}</details>` : ''}
@@ -2414,7 +2414,7 @@ function vBot() {
       <button class="bot-bajar" id="botBajar" onclick="botAbajo(true)" aria-label="Ir al último mensaje">${ic('abajo', 18)}</button>
       <div class="bot-pie"><div class="bot-col">
         <form class="bot-in" onsubmit="event.preventDefault();botMandarCaja()">
-          <textarea id="botTxt" rows="1" placeholder="${placeholder}" autocomplete="off" enterkeyhint="send" aria-label="Mensaje para Bod"
+          <textarea id="botTxt" rows="1" placeholder="${placeholder}" autocomplete="off" enterkeyhint="send" aria-label="Mensaje para XIOM.IA"
             oninput="botEscribe(this)" onfocus="botFoco(true)" onblur="botFoco(false)" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();botMandarCaja()}">${esc(borr)}</textarea>
           <div class="bot-in-f">
             ${voz ? `<button type="button" class="bot-pill${OIDO.on ? ' on' : ''}" onclick="cambiarOido()" title="Di «bod» y te escucha">${ic('mic', 14)}${OIDO.on ? 'Escuchando «bod»' : 'Di «bod»'}</button>` : '<span></span>'}
@@ -2426,7 +2426,7 @@ function vBot() {
           </div>
         </form>
         ${ejemplos}
-        <p class="bot-nota">Bod puede equivocarse. Todo lo que anota se puede deshacer.</p>
+        <p class="bot-nota">XIOM.IA puede equivocarse. Todo lo que anota se puede deshacer.</p>
       </div></div></div>` };
 }
 /* ---------- Teclado del celular/tableta ----------
@@ -2608,7 +2608,7 @@ function paraHablar(t) {
   if (s && !/[.?!]$/.test(s)) s += '.';
   return botPronunciar(s).slice(0, 900);
 }
-/* ---------- Voz de Bod ----------
+/* ---------- Voz de XIOM.IA ----------
    Voz natural de IA con acento latino. Empieza a sonar mientras se genera (enlace sellado del servidor),
    repetir una frase es instantáneo, varias respuestas seguidas se dicen en orden, y sin internet
    usa la mejor voz en español del teléfono. */
@@ -2630,7 +2630,7 @@ const vozRitmo = () => (VELOCIDADES.find(v => v[0] === VOZ.velocidad) || VELOCID
 const vozEl = new Audio(); vozEl.preload = 'auto';
 /* turno: cada vez que empieza otra cosa, lo anterior se ignora · k: qué está hablando (m3 = mensaje 3, pselena = muestra) */
 const VZ = { turno: 0, k: null, cargando: false, enlaces: new Map(), blob: '', cola: [], vuelta: -1, desbloqueado: false, avisado: false };
-/* Un sonido en silencio con el primer toque: así el teléfono deja que Bod hable después solo (el iPhone lo exige) */
+/* Un sonido en silencio con el primer toque: así el teléfono deja que XIOM.IA hable después solo (el iPhone lo exige) */
 const SILENCIO = (() => {
   const n = 1600, b = new ArrayBuffer(44 + n), v = new DataView(b), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
   w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
@@ -2659,7 +2659,7 @@ function vozCallar() {
   try { vozEl.pause(); } catch (e) {}
   try { speechSynthesis.cancel(); } catch (e) {}
 }
-/* Callar a Bod (botón parar, nuevo mensaje, micrófono) */
+/* Callar a XIOM.IA (botón parar, nuevo mensaje, micrófono) */
 function vozParar() {
   VZ.cola = []; vozCallar();
   if (VZ.k !== null) { VZ.k = null; VZ.cargando = false; vozMarcar(); }
@@ -2667,7 +2667,7 @@ function vozParar() {
 }
 const diaUTC = () => Math.floor(Date.now() / 86400000);
 /* Voz natural de IA APAGADA por ahora (pedido del dueño, 2026-12-19): es lo que más gasta la IA gratis del día.
-   Bod habla con la voz del teléfono, que es gratis y sin límite. Para volver a encenderla: VOZ_NATURAL = true
+   XIOM.IA habla con la voz del teléfono, que es gratis y sin límite. Para volver a encenderla: VOZ_NATURAL = true
    (y en el servidor quitar VOZ_CUPO_DIA = "0" de wrangler.toml). */
 const VOZ_NATURAL = false;
 const vozNaturalHoy = () => VOZ_NATURAL && +localStorage.getItem(KEY + '_vozcupo') !== diaUTC();
@@ -2714,7 +2714,7 @@ function vozSonar(src, turno) {
     const p = vozEl.play(); if (p) p.catch(e => fin(() => mal(e)));
   });
 }
-/* ---------- Bod aprende a ESCUCHAR y a HABLAR ----------
+/* ---------- XIOM.IA aprende a ESCUCHAR y a HABLAR ----------
    Oído: arregla lo que el micrófono suele entender mal («poyo» → pollo, «quipe» → kipe) y lo que tú le enseñas
          («cuando escuches X es Y», «no dije X, dije Y»). Elige, entre lo que pudo oír, lo que más se parece a tu negocio.
    Habla: pronuncia como tú le enseñes («kipe se dice quipe»), con el acento de la voz que elijas.
@@ -2812,7 +2812,7 @@ function botEnsenar(t) {
   }
   return false;
 }
-/* ---------- Personalidad: Bod habla como un joven alegre y amable, y pregunta lo que no sabe ---------- */
+/* ---------- Personalidad: XIOM.IA habla como un joven alegre y amable, y pregunta lo que no sabe ---------- */
 const botVar = l => l[Math.floor(Math.random() * l.length)];
 const BOT_ESTILO = {
   aprendi: ['¡Ahh, ya entendí!', '¡Eso! Aprendí algo nuevo.', '¡Ya me lo sé!', '¡Dale, anotado en mi cabeza!'],
@@ -2856,7 +2856,7 @@ function botRespuestaNino(crudo) {
   botDecir(`${botVarMio(BOT_ESTILO.aprendi)} «${d.palabra}» es «${sig}». Ya me lo aprendí. Ahora sí anoto lo que me dijiste.`);
   BOT.reintento = d; return true;
 }
-/* ---------- Bod copia tu forma de hablar: tu ritmo y tus expresiones ----------
+/* ---------- XIOM.IA copia tu forma de hablar: tu ritmo y tus expresiones ----------
    Mientras te escucha mide qué tan rápido hablas y qué expresiones usas («dale», «tato», «klk»…),
    y habla parecido: a tu ritmo y usando tus palabras. */
 const BOT_EXPR = ['dale', 'klk', 'que lo que', 'tato', 'ta bien', 'vaina', 'jefe', 'mi pana', 'manito', 'mano', 'loco', 'chevere', 'brutal', 'de una', 'ahorita', 'tranqui', 'perfecto', 'claro', 'oye', 'dimelo', 'mi hermano', 'mi amor', 'mi reina', 'nítido', 'nitido', 'bacano', 'heavy', 'fuego'];
@@ -2871,7 +2871,7 @@ function botAprenderHabla(texto, segundos) {
   if (cambio) guardar();
 }
 const botMisExpr = () => Object.entries(botHabla().expr).filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0]);
-/* Ritmo: si hablas rápido, Bod habla un poco más rápido; si hablas despacio, más despacio */
+/* Ritmo: si hablas rápido, XIOM.IA habla un poco más rápido; si hablas despacio, más despacio */
 const botRitmoMio = () => { const h = botHabla(); return VOZ.copiar === false || h.n < 3 ? 1 : Math.min(1.25, Math.max(0.85, h.wps / 2.6)); };
 /* A veces empieza con una expresión tuya («¡Tato!», «¡Dale!») */
 function botVarMio(l) {
@@ -2880,7 +2880,7 @@ function botVarMio(l) {
   if (!mias.length || VOZ.copiar === false || Math.random() > 0.45) return base;
   const e = botVar(mias); return '¡' + e[0].toUpperCase() + e.slice(1) + '! ' + base;
 }
-/* ---------- Bod piensa y propone, pero siempre pide permiso antes de hacer algo ---------- */
+/* ---------- XIOM.IA piensa y propone, pero siempre pide permiso antes de hacer algo ---------- */
 function botProponer(pensado, pregunta, hacer) {
   BOT.propuesta = { hacer };
   botDecir(`Estuve pensando: ${pensado} ${pregunta}`, { opciones: ['Sí, hazlo', 'No, gracias'], piensa: true });
@@ -2892,11 +2892,11 @@ function botRespuestaPropuesta(n) {
   if (/^(no|nop|nah|dejalo|olvidalo|despues|ahora no|mejor no)\b/.test(n)) { botDecir(botVar(BOT_ESTILO.tranqui) + ' No hice nada.'); return true; }
   return false; /* dijo otra cosa: la propuesta se descarta y sigue normal */
 }
-/* Después de una venta, Bod piensa si hay algo útil que hacer */
+/* Después de una venta, XIOM.IA piensa si hay algo útil que hacer */
 function botPensar(mov, cliNuevo) {
   if (BOT.flujo || BOT.duda || BOT.propuesta) return;
   if (cliNuevo) return botProponer(`${cliNuevo} no está en tus clientes.`, `¿Quieres que guarde a ${cliNuevo} para la próxima vez?`, () => {
-    if (!S.contactos.some(c => c.tipo === 'venta' && botNorm(c.nombre) === botNorm(cliNuevo))) { S.contactos.push({ id: uid(), tipo: 'venta', nombre: cliNuevo, nota: 'Agregado por Bod' }); guardar(); }
+    if (!S.contactos.some(c => c.tipo === 'venta' && botNorm(c.nombre) === botNorm(cliNuevo))) { S.contactos.push({ id: uid(), tipo: 'venta', nombre: cliNuevo, nota: 'Agregado por XIOM.IA' }); guardar(); }
     return `Listo, guardé a ${cliNuevo} en Clientes.`;
   });
   if (mov.estado === 'pendiente' && mov.cliente) {
@@ -2931,7 +2931,7 @@ function vozTelefono(texto, turno) {
       u.lang = v ? v.lang : 'es-US'; if (v) u.voice = v;
       u.rate = Math.min(1.6, vozRitmo() * 1.05 * botRitmoMio()); u.pitch = 1.12; /* tono de joven */
       u.onstart = () => { if (turno === VZ.turno) { VZ.cargando = false; vozMarcar(); } };
-      /* Algunos teléfonos nunca avisan que terminaron de hablar: sin esto Bod se quedaba «hablando» para siempre y el micrófono no volvía a abrir */
+      /* Algunos teléfonos nunca avisan que terminaron de hablar: sin esto XIOM.IA se quedaba «hablando» para siempre y el micrófono no volvía a abrir */
       let listo = false; const fin = () => { if (listo) return; listo = true; clearTimeout(vig); ok(); };
       const vig = setTimeout(() => { try { speechSynthesis.cancel(); } catch (e) {} fin(); }, Math.min(90000, 5000 + texto.length * 110 / Math.max(.6, u.rate)));
       u.onend = u.onerror = fin;
@@ -2974,11 +2974,11 @@ async function botHablar(t, k = null, voz = VOZ.voz) {
 function vozFin() {
   VZ.k = null; VZ.cargando = false; vozMarcar();
   OIDO.pausa = false; oidoIniciar();
-  /* Conversación por voz: si Bod acaba de preguntar algo, abre el micrófono para la respuesta */
+  /* Conversación por voz: si XIOM.IA acaba de preguntar algo, abre el micrófono para la respuesta */
   if (!CALL.on && BOT.flujo && BOT.porVoz && !OIDO.on && UI.vista === 'bot' && !BOT.rec && !document.hidden)
     setTimeout(() => { if (BOT.flujo && !BOT.rec && !BOT.ocupado && VZ.k === null) botVoz(true); }, 350);
 }
-/* Lo que dice Bod en una misma respuesta se oye en orden; un mensaje nuevo tuyo lo calla */
+/* Lo que dice XIOM.IA en una misma respuesta se oye en orden; un mensaje nuevo tuyo lo calla */
 function vozDecir(t, k) {
   if (VZ.k !== null && VZ.vuelta === BOT.vuelta) { VZ.cola.push([t, k]); return; }
   VZ.cola = []; VZ.vuelta = BOT.vuelta; botHablar(t, k);
@@ -2992,12 +2992,12 @@ function botOir(k) {
 function abrirVoz() {
   const nombre = SES ? SES.yo.nombre.split(' ')[0] : '';
   const vendidoHoy = totales(S.movimientos.filter(m => m.fecha.slice(0, 10) === hoy())).ventas;
-  const muestra = id => `Hola${nombre ? ' ' + nombre : ''}, soy ${VOCES.find(v => v[0] === id)[1]}, la voz de Bod. ${vendidoHoy ? 'Hoy llevas ' + money(vendidoHoy) + ' vendidos.' : 'Te ayudo a anotar tus ventas.'} Pago confirmado y agregado en el sistema.`;
-  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Voz de Bod')}<div class="dlg-b">
+  const muestra = id => `Hola${nombre ? ' ' + nombre : ''}, soy ${VOCES.find(v => v[0] === id)[1]}, la voz de XIOM.IA. ${vendidoHoy ? 'Hoy llevas ' + money(vendidoHoy) + ' vendidos.' : 'Te ayudo a anotar tus ventas.'} Pago confirmado y agregado en el sistema.`;
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Voz de XIOM.IA')}<div class="dlg-b">
     <button type="button" class="btn line sm" style="margin-bottom:10px" onclick="probarMic()">${ic('mic', 15)}Probar micrófono</button>
-    ${!VOZ_NATURAL ? `<div class="aviso-voz">${ic('voz', 16)}<span>Por ahora Bod habla con la <b>voz del teléfono</b>, que es gratis y no tiene límite. La voz natural está apagada para que la inteligencia artificial gratis alcance para entenderte.</span></div>
+    ${!VOZ_NATURAL ? `<div class="aviso-voz">${ic('voz', 16)}<span>Por ahora XIOM.IA habla con la <b>voz del teléfono</b>, que es gratis y no tiene límite. La voz natural está apagada para que la inteligencia artificial gratis alcance para entenderte.</span></div>
     <button type="button" class="btn line sm" style="margin-bottom:6px" onclick="VZ.cola=[];VZ.vuelta=-1;botHablar('Hola, así suena la voz del teléfono. Pago confirmado y agregado en el sistema.', null)">${ic('voz', 15)}Escuchar la voz</button>` : `<p class="small muted" style="margin:0 0 10px">Voces naturales de inteligencia artificial, con acento latino. Toca <b>Escuchar</b> y elige la que más te guste.</p>`}
-    ${!VOZ_NATURAL || vozNaturalHoy() ? '' : `<div class="aviso-voz">${ic('reloj', 16)}<span>Por hoy se acabó la voz natural: la inteligencia artificial gratis tiene un límite diario. Vuelve a las <b>${horaReinicioIA()}</b>. Mientras tanto Bod usa la voz del teléfono.</span></div>`}
+    ${!VOZ_NATURAL || vozNaturalHoy() ? '' : `<div class="aviso-voz">${ic('reloj', 16)}<span>Por hoy se acabó la voz natural: la inteligencia artificial gratis tiene un límite diario. Vuelve a las <b>${horaReinicioIA()}</b>. Mientras tanto XIOM.IA usa la voz del teléfono.</span></div>`}
     ${!VOZ_NATURAL ? '' : VOCES.map(([id, nom, desc]) => `<label class="voz-op${VOZ.voz === id ? ' sel' : ''}"><input type="radio" name="vozSel" value="${id}" ${VOZ.voz === id ? 'checked' : ''}><span><b>${nom}${id === 'selena' ? ' <em class="voz-rec">Recomendada</em>' : ''}</b><small>${desc}</small></span>
       <button type="button" class="btn line sm voz-prob" data-probar="${id}" data-vk="p${id}" ${vozNaturalHoy() ? '' : 'disabled'}><span class="vp-oir">${ic('voz', 15)}Escuchar</span><span class="vp-par">${ic('parar', 13)}Parar</span></button></label>`).join('')}
     ${!VOZ_NATURAL && vocesTelefono().length ? `<label class="f" style="margin-top:6px">Acento de la voz</label>
@@ -3008,7 +3008,7 @@ function abrirVoz() {
     <div class="voz-pal">${[...Object.entries(botPron()).map(([a, b]) => ['p', a, b, 'dice']), ...Object.entries(botOidoAp()).map(([a, b]) => ['o', a, b, 'entiende'])].map(([k, a, b, v]) => `<span class="chip">${esc(a)} <small>${v}</small> ${esc(b)}<button type="button" data-olv="${k}${esc(a)}" aria-label="Olvidar ${esc(a)}">×</button></span>`).join('') || '<small class="muted">Todavía ninguna.</small>'}</div>
     <label class="f" style="margin-top:14px">Velocidad al hablar</label>
     <div class="seg2" style="grid-template-columns:repeat(3,1fr)">${VELOCIDADES.map(([id, nom]) => `<button type="button" data-vel="${id}" class="${VOZ.velocidad === id ? 'on' : ''}">${nom}</button>`).join('')}</div>
-    <label class="row" style="gap:10px;margin-top:14px;cursor:pointer;align-items:flex-start"><input type="checkbox" id="vozSiempre" ${VOZ.siempre ? 'checked' : ''} style="width:20px;height:20px;margin-top:2px"><span>Hablar siempre<br><small class="muted">Si está apagado, Bod habla solo cuando tú le hablas.</small></span></label>
+    <label class="row" style="gap:10px;margin-top:14px;cursor:pointer;align-items:flex-start"><input type="checkbox" id="vozSiempre" ${VOZ.siempre ? 'checked' : ''} style="width:20px;height:20px;margin-top:2px"><span>Hablar siempre<br><small class="muted">Si está apagado, XIOM.IA habla solo cuando tú le hablas.</small></span></label>
   </div><div class="dlg-f"><button class="btn dark big" id="vozOk">${ic('check')}Listo</button></div></div>`;
   $('#dlg').showModal();
   const d = $('#dlg');
@@ -3045,7 +3045,7 @@ function botCadaUno(t) {
     return n + ' de pollo, ' + n + ' de res y ' + n + ' de pollo con queso';
   });
 }
-/* Llamada al servidor de Bod: 25 s como máximo por intento, 1 reintento solo si falló la red o el servidor (no si dijo que no),
+/* Llamada al servidor de XIOM.IA: 25 s como máximo por intento, 1 reintento solo si falló la red o el servidor (no si dijo que no),
    y se puede parar con el botón ■. Lanza errores con .tipo = 'parado' | 'tiempo' | 'red' para explicarlos claro. */
 const BOT_TIEMPO = 25000;
 async function botLlamar(datos) {
@@ -3077,9 +3077,9 @@ function botReintentar(k) {
   const t = m.reintentar; BOT.msgs.splice(k, 1); botGuardar();
   botEnviar(t, false, true);
 }
-/* Lo que se dijo antes, con lo que Bod anotó, para que entienda «otra igual» o «a ella también» */
-/* ---------- Memoria de Bod: aprende sin el viejo tope de 60 notas ----------
-   El servidor lee como máximo 60 líneas por mensaje (contando lo que Bod ya sabe del negocio).
+/* Lo que se dijo antes, con lo que XIOM.IA anotó, para que entienda «otra igual» o «a ella también» */
+/* ---------- Memoria de XIOM.IA: aprende sin el viejo tope de 60 notas ----------
+   El servidor lee como máximo 60 líneas por mensaje (contando lo que XIOM.IA ya sabe del negocio).
    Por eso a cada mensaje se le mandan las notas que tienen que ver con lo que pediste y siempre las más nuevas:
    lo último que aprendió nunca se queda fuera. */
 const BOT_MAX_NOTAS = 1000, BOT_LINEAS_SERVIDOR = 60, BOT_SIEMPRE_NUEVAS = 12;
@@ -3103,10 +3103,10 @@ function botLineasAprendido(pedido) {
   return [...fijo, ...botNotasParaEnviar(pedido, BOT_LINEAS_SERVIDOR - fijo.length)];
 }
 const botPrevio = () => BOT.msgs.slice(-9, -1).filter(m => !m.error).map(m => ({ de: m.de, texto: (m.texto + (m.hecho ? '\n(Anotado: ' + m.hecho.replace(/\n/g, '; ') + (m.deshecho ? ' — luego se deshizo' : '') + ')' : '')).slice(0, 300) }));
-/* ============ Órdenes que le enseñas a Bod ============
+/* ============ Órdenes que le enseñas a XIOM.IA ============
    Tú le dices cómo se hace algo, con pasos, y después basta escribir la frase:
      «aprende agrega cliente: ir a Clientes, tocar Crear cliente, escribir Nombre: {resto}, tocar Crear cliente»
-     «agrega cliente Pedro Pérez»   →   Bod va a Clientes, abre «Crear cliente», escribe «Pedro Pérez» en Nombre y guarda.
+     «agrega cliente Pedro Pérez»   →   XIOM.IA va a Clientes, abre «Crear cliente», escribe «Pedro Pérez» en Nombre y guarda.
    Pasos que entiende:  ir a X · tocar X · escribir CAMPO: valor   (el valor puede ser {resto} = lo que dices después de la orden, o {1} {2} = palabras sueltas)
    Por seguridad no aprende pasos que borren, eliminen, vacíen o cierren la caja: eso se hace a mano.
    Se guarda en la configuración (se queda en todos tus aparatos). */
@@ -3138,7 +3138,7 @@ function ordenGuardar(frase, pasos) {
 }
 function ordenResumen(o) { return o.pasos.map((p, i) => (i + 1) + ') ' + ordenTexto(p)).join('\n'); }
 function olvidarOrden(i) { const o = ordenes()[i]; if (!o) return; ordenes().splice(i, 1); guardar(); render(); toast('Olvidé la orden «' + o.frase + '»'); }
-/* ¿lo que escribió Bod/usuario es visible y se puede tocar? */
+/* ¿lo que escribió XIOM.IA/usuario es visible y se puede tocar? */
 const ordVisible = el => { const r = el.getBoundingClientRect(); const st = getComputedStyle(el); return r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && st.display !== 'none' && !el.disabled; };
 function ordPuntaje(texto, buscado) {
   const t = botNorm(texto), b = botNorm(buscado); if (!t || !b) return 0;
@@ -3236,7 +3236,7 @@ async function botOrdenes(t) {
     || x.match(/^(?:para|si digo)\s+[«"“]?(.+?)[»"”]?\s*(?:haz|haces|hace|debes hacer)\s*:?\s*(.+)$/i);
   if (enseña) {
     const frase = enseña[1].trim(), { pasos, malos } = ordenPasos(enseña[2]);
-    if (!pasos.length || malos.length || frase.split(/\s+/).length > 8) return false; /* si no parecen pasos, lo demás de Bod lo atiende */
+    if (!pasos.length || malos.length || frase.split(/\s+/).length > 8) return false; /* si no parecen pasos, lo demás de XIOM.IA lo atiende */
     if (ORD_PELIGRO.test(botNorm(enseña[2]))) { botDecir('No puedo aprender una orden que borre, elimine o cierre la caja. Eso lo haces tú a mano para no equivocarte. Dime una orden sin esos pasos.'); return true; }
     ordenGuardar(frase, pasos);
     botDecir('Aprendí «' + frase + '»:\n' + ordenResumen({ pasos }) + '\nPruébala: escribe «' + frase + '»' + (pasos.some(p => /\{resto\}/i.test(p.v || '')) ? ' y el dato (por ejemplo, un nombre).' : '.')); return true;
@@ -3277,7 +3277,7 @@ async function botEnviar(t, porVoz = false, repetir = false) {
     if (BOT.flujo) botPreguntar();
     return botPintar();
   }
-  /* Respuesta a una pregunta de Bod (nombre del cliente, confirmar pago) */
+  /* Respuesta a una pregunta de XIOM.IA (nombre del cliente, confirmar pago) */
   if (BOT.flujo && !/\d/.test(t) && botResponder(t)) return botPintar();
   const original = t;
   /* Preguntas («cuánto gané hoy», «resumen», «quién me debe») y «abre inventario»: aquí mismo, sin gastar IA */
@@ -3380,7 +3380,7 @@ function botCliente(t) {
   const m = String(t || '').match(/\b(?:a nombre de|para|fia[od]o? a|a)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/);
   return m ? m[1] : '';
 }
-/* Si la persona ya escribió todo (cliente y que pagó), Bod no vuelve a preguntar */
+/* Si la persona ya escribió todo (cliente y que pagó), XIOM.IA no vuelve a preguntar */
 const botDicePagado = t => /\b(ya pag|me pag|pagad|pago confirmad|confirm\w* (el )?pago|cobrad|ya cobr|pago completo|pago en (efectivo|transferencia|tarjeta)|pago con|pagaron|pago listo)/.test(botNorm(t)) && !/\b(no ha pagado|no pago|no ha pagao|sin pagar|no han pagado)\b/.test(botNorm(t));
 const botDiceFiado = t => /\b(fiad|fiao|a credito|por cobrar|me paga despues|paga despues|queda debiendo|no ha pagado|sin pagar)/.test(botNorm(t));
 const botDiceMetodo = t => /transfer/.test(botNorm(t)) ? 'Transferencia' : /tarjeta/.test(botNorm(t)) ? 'Tarjeta' : '';
@@ -3417,7 +3417,7 @@ function botHacer(acciones, respuesta, original) {
     } else if (a.tipo === 'gasto') {
       const total = redondear(+a.total || 0); if (!(total > 0)) continue;
       const mov = { id: uid(), tipo: 'gasto', fecha: ahora(), concepto: String(a.concepto || a.categoria || 'Gasto').slice(0, 80), categoria: CATS.includes(a.categoria) ? a.categoria : 'Otros', total,
-        metodo: METODOS.includes(a.metodo) ? a.metodo : 'Efectivo', estado: 'pagado', proveedor: String(botProveedorEn(original) || a.proveedor || '').trim().slice(0, 60), nota: 'Anotado con Bod' };
+        metodo: METODOS.includes(a.metodo) ? a.metodo : 'Efectivo', estado: 'pagado', proveedor: String(botProveedorEn(original) || a.proveedor || '').trim().slice(0, 60), nota: 'Anotado con XIOM.IA' };
       S.movimientos.push(mov);
       hechos.push('Gasto ' + money(total) + ' · ' + mov.concepto + ' (' + mov.categoria + ')');
       undos.push(() => { S.movimientos = S.movimientos.filter(x => x.id !== mov.id); });
@@ -3469,7 +3469,7 @@ function botResponder(t) {
     const nom = t.replace(/^(se llama|es|el cliente es|la cliente es|nombre)\s+/i, '').replace(/[.!?¿¡]+/g, '').trim().split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ').slice(0, 60);
     if (!nom) { botDecir('No entendí el nombre. Escríbelo otra vez.', { opciones: ['Cancelar'] }); return true; }
     const ya = S.contactos.find(c => c.tipo === 'venta' && botNorm(c.nombre) === botNorm(nom));
-    if (!ya) { S.contactos.push({ id: uid(), tipo: 'venta', nombre: nom, nota: 'Agregado por Bod' }); guardar(); }
+    if (!ya) { S.contactos.push({ id: uid(), tipo: 'venta', nombre: nom, nota: 'Agregado por XIOM.IA' }); guardar(); }
     v.cliente = ya ? ya.nombre : nom; v.paso = 'cliente';
     botDecir(ya ? `${v.cliente} ya estaba en tus clientes.` : `Listo, agregué a ${nom} a tus clientes.`, { hecho: ya ? '' : 'Cliente nuevo: ' + nom });
     botPreguntar(); return true;
@@ -3500,11 +3500,11 @@ function botCerrarVenta(pagado) {
   const its = v.items.map(({ p, cant }) => ({ productoId: p.id, nombre: p.nombre, cant, precio: p.precio, costo: p.costo || 0 }));
   const total = redondear(its.reduce((s, i) => s + i.cant * i.precio, 0));
   const mov = { id: uid(), tipo: 'venta', fecha: ahora(), items: its, libre: 0, libreDesc: '', descuento: 0, total, costo: redondear(its.reduce((s, i) => s + i.cant * (i.costo || 0), 0)),
-    metodo: v.metodo, estado: pagado ? 'pagado' : 'pendiente', cliente: v.cliente || '', nota: 'Anotada con Bod', recibido: 0, num: (S.config.numFactura = (S.config.numFactura || 0) + 1) };
+    metodo: v.metodo, estado: pagado ? 'pagado' : 'pendiente', cliente: v.cliente || '', nota: 'Anotada con XIOM.IA', recibido: 0, num: (S.config.numFactura = (S.config.numFactura || 0) + 1) };
   v.items.forEach(({ p, cant }) => { if (p.stock != null) p.stock -= cant; });
   S.movimientos.push(mov);
   /* Cliente nuevo: queda guardado en Clientes */
-  /* Cliente nuevo: Bod pregunta si lo guarda (no lo hace sin permiso) */
+  /* Cliente nuevo: XIOM.IA pregunta si lo guarda (no lo hace sin permiso) */
   const nuevoCli = null, cliNuevo = v.cliente && !S.contactos.some(c => c.tipo === 'venta' && botNorm(c.nombre) === botNorm(v.cliente)) ? v.cliente : '';
   guardar();
   botDecir(pagado ? 'Pago confirmado y agregado en el sistema.' : `Quedó por cobrar a nombre de ${v.cliente}.`, {
@@ -3518,14 +3518,14 @@ function botDeshacer(i) {
   m.deshacer.slice().reverse().forEach(f => f()); m.deshecho = true; guardar(); botGuardar(); botPintar(); toast('Deshecho');
 }
 function olvidarRegla(i) { const r = aprendido()[i]; if (r == null || !confirm('¿Olvidar esto?\n' + r)) return; aprendido().splice(i, 1); guardar(); render(); toast('Olvidado'); }
-/* ---------- Lo que Bod sabe del programa: contesta con los números reales de la app ---------- */
+/* ---------- Lo que XIOM.IA sabe del programa: contesta con los números reales de la app ---------- */
 const BOT_PERIODOS = { hoy: 'hoy', ayer: 'ayer', semana: 'esta semana', mes: 'este mes', anio: 'este año', todo: 'en total' };
 function botRango(periodo) {
   const hoyS = hoy(), d = new Date();
   const desde = { hoy: hoyS, ayer: ymd(new Date(d.getTime() - 86400000)), semana: ymd(new Date(d.getTime() - ((d.getDay() + 6) % 7) * 86400000)), mes: hoyS.slice(0, 8) + '01', anio: hoyS.slice(0, 5) + '01-01', todo: '0000' }[periodo] || hoyS;
   return { desde, hasta: periodo === 'ayer' ? desde : '9999', nom: BOT_PERIODOS[periodo] || 'hoy' };
 }
-const BOT_VISTAS = { vender: 'Vender', bot: 'Bod', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', supermercados: 'Supermercados', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones' };
+const BOT_VISTAS = { vender: 'Vender', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', supermercados: 'Supermercados', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones' };
 const plural_ = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
 function botConsulta(que, periodo, producto) {
   const { desde, hasta, nom } = botRango(periodo);
@@ -3622,7 +3622,7 @@ function botMatematica(t) {
   if (/^\([^()]*\)$/.test(bonito)) bonito = bonito.slice(1, -1);
   return `${bonito} = ${botNum(v)}`;
 }
-/* ---------- Clientes y proveedores: Bod los reconoce por su nombre ---------- */
+/* ---------- Clientes y proveedores: XIOM.IA los reconoce por su nombre ---------- */
 function botPersonas(t) {
   const n = ' ' + botNorm(t) + ' ', hall = [];
   for (const tipo of ['venta', 'gasto']) for (const c of contactos(tipo)) {
@@ -3738,7 +3738,7 @@ function botLeerGasto(t) {
   if (!montos.length) return null;
   return montos.map(o => ({ tipo: 'gasto', total: o.monto, concepto: con, categoria: cat, metodo, origen: 'local' }));
 }
-/* ============ Bod predice (sin IA y sin internet: cálculos con tu historial) ============
+/* ============ XIOM.IA predice (sin IA y sin internet: cálculos con tu historial) ============
    «¿Cuántas preparo mañana?», «¿qué día vendo más?», «¿hay gastos raros?», «¿qué clientes dejaron de venir?».
    No cuenta las facturas de supermercados (van por platos y tienen su propio pedido). */
 const BOT_DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -3922,7 +3922,7 @@ async function micRevisar() {
 }
 /* ----- Probar micrófono: revisa paso por paso y dice qué falla ----- */
 async function probarMic() {
-  const pasos = [['seg', 'Página segura'], ['nav', 'Navegador'], ['perm', 'Permiso del micrófono'], ['son', 'El teléfono capta sonido (habla o sopla)'], ['voz', 'Entiende lo que dices (di «hola Bod»)']];
+  const pasos = [['seg', 'Página segura'], ['nav', 'Navegador'], ['perm', 'Permiso del micrófono'], ['son', 'El teléfono capta sonido (habla o sopla)'], ['voz', 'Entiende lo que dices (di «hola XIOM.IA»)']];
   const estado = {}, nota = {};
   const pintar = (fin = '') => {
     $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Probar micrófono')}<div class="dlg-b">
@@ -3960,7 +3960,7 @@ async function probarMic() {
   } catch (e) {}
   stream.getTracks().forEach(t => t.stop());
   if (nivelMax < 0.04) return fallar('son', 'No se oyó nada.', 'El teléfono no capta sonido: revisa que el micrófono no esté tapado ni silenciado, que ninguna otra app lo use y que Chrome tenga permiso (Ajustes → Apps → Chrome → Permisos → Micrófono).');
-  estado.son = 'ok'; nota.son = 'Sí se oye.'; estado.voz = 'ahora'; nota.voz = 'Di: «hola Bod»'; pintar();
+  estado.son = 'ok'; nota.son = 'Sí se oye.'; estado.voz = 'ahora'; nota.voz = 'Di: «hola XIOM.IA»'; pintar();
   await new Promise(ok => setTimeout(ok, 500));
   let texto = '', err = '';
   await new Promise(ok => {
@@ -3981,7 +3981,7 @@ const IDIOMA_SIG = { 'es-DO': 'es-US', 'es-US': 'es-MX', 'es-MX': 'es' };
 /* Botón del micrófono: escucha una frase */
 async function botVoz(solo = false, idioma = 'es-DO', intento = 0) {
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!R) return aviso('Este navegador no permite hablarle a Bod. Usa Chrome o escribe tu mensaje.');
+  if (!R) return aviso('Este navegador no permite hablarle a XIOM.IA. Usa Chrome o escribe tu mensaje.');
   if (BOT.rec) { try { BOT.rec.stop(); } catch (e) {} return; }
   if (botVoz.revisando) return;
   botVoz.revisando = true;
@@ -4019,7 +4019,7 @@ async function botVoz(solo = false, idioma = 'es-DO', intento = 0) {
       else if (fallo !== 'aborted') {
         /* Se dice la causa real: sin sonido (el teléfono no capta), con sonido pero sin entender, o nadie habló */
         if (!oyo) toast(solo ? '' : 'El micrófono no arrancó. Cierra otras apps que lo usen e inténtalo otra vez.');
-        else if (!sono) { if (!solo) aviso('No llega sonido del micrófono. Revisa que no esté tapado o silenciado y que Chrome tenga permiso (Ajustes → Apps → Chrome → Permisos → Micrófono). Puedes probarlo en Voz de Bod → Probar micrófono.'); }
+        else if (!sono) { if (!solo) aviso('No llega sonido del micrófono. Revisa que no esté tapado o silenciado y que Chrome tenga permiso (Ajustes → Apps → Chrome → Permisos → Micrófono). Puedes probarlo en Voz de XIOM.IA → Probar micrófono.'); }
         else if (!solo) toast('Te oí pero no entendí. Habla un poco más cerca y más despacio.');
       }
     }
@@ -4034,12 +4034,12 @@ async function botVoz(solo = false, idioma = 'es-DO', intento = 0) {
     else { aviso('No pude abrir el micrófono. Cierra la app y ábrela otra vez, o escribe tu mensaje.'); oidoIniciar(); }
   }
 }
-/* ---------- Llamada con Bod: hablas, Bod contesta en voz alta y vuelve a escucharte solo ---------- */
+/* ---------- Llamada con XIOM.IA: hablas, XIOM.IA contesta en voz alta y vuelve a escucharte solo ---------- */
 const CALL = { on: false, mute: false, est: '', t0: 0, rec: null, ocioso: 0, vacias: 0, fallos: 0, lang: 'es-DO', reloj: 0, lazo: 0, texto: '' };
 function audioAlternar() {
   VOZ.siempre = !VOZ.siempre; vozGuardar();
   if (!VOZ.siempre) vozParar(); else vozCebar();
-  toast(VOZ.siempre ? 'Audio activado: Bod contesta en voz alta' : 'Audio desactivado');
+  toast(VOZ.siempre ? 'Audio activado: XIOM.IA contesta en voz alta' : 'Audio desactivado');
   render();
 }
 function llamadaPintar() {
@@ -4055,7 +4055,7 @@ function llamadaPintar() {
 }
 async function llamadaIniciar() {
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!R) return aviso('Este navegador no permite hablarle a Bod. Usa Chrome o escribe tu mensaje.');
+  if (!R) return aviso('Este navegador no permite hablarle a XIOM.IA. Usa Chrome o escribe tu mensaje.');
   if (CALL.on || llamadaIniciar.revisando) return;
   llamadaIniciar.revisando = true;
   let rev; try { rev = await micRevisar(); } finally { llamadaIniciar.revisando = false; }
@@ -4066,9 +4066,9 @@ async function llamadaIniciar() {
   if (BOT.rec) { try { BOT.rec.onend = null; BOT.rec.abort(); } catch (e) {} BOT.rec = null; BOT.escuchando = false; }
   Object.assign(CALL, { on: true, mute: false, est: 'conectando', t0: Date.now(), rec: null, ocioso: 0, vacias: 0, fallos: 0, texto: '' });
   BOT.porVoz = true;
-  const d = document.createElement('dialog'); d.id = 'llamada'; d.addEventListener('cancel', ev => { ev.preventDefault(); llamadaFin(); }); d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Llamada con Bod');
-  d.innerHTML = `<div class="ll-n">Bod</div><div class="ll-t">00:00</div>
-    <button type="button" class="ll-orb" onclick="llamadaToque()" aria-label="Interrumpir a Bod">${ic('bot', 56)}</button>
+  const d = document.createElement('dialog'); d.id = 'llamada'; d.addEventListener('cancel', ev => { ev.preventDefault(); llamadaFin(); }); d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Llamada con XIOM.IA');
+  d.innerHTML = `<div class="ll-n">XIOM.IA</div><div class="ll-t">00:00</div>
+    <button type="button" class="ll-orb" onclick="llamadaToque()" aria-label="Interrumpir a XIOM.IA">${ic('bot', 56)}</button>
     <div class="ll-est" aria-live="polite"></div><div class="ll-txt"></div>
     <div class="ll-b"><button type="button" class="ll-mute" onclick="llamadaMute()" aria-pressed="false">${ic('mic', 22)}<span>Silenciar</span></button>
     <button type="button" class="ll-fin" onclick="llamadaFin()" aria-label="Colgar">${ic('x', 24)}<span>Colgar</span></button></div>`;
@@ -4127,7 +4127,7 @@ function llamadaEscuchar(idioma) {
     const t = final.replace(/^\s*(oye\s+)?(bot|bod|bote|boot|vot|bood)\b[,.]?\s*/i, '').trim();
     if (!t) {
       CALL.mudas = sono ? 0 : (CALL.mudas || 0) + 1;
-      if (CALL.mudas >= 3) { llamadaFin(); return aviso('El teléfono no capta sonido del micrófono. Revisa el permiso y que no esté tapado, y prueba en Voz de Bod → Probar micrófono.'); }
+      if (CALL.mudas >= 3) { llamadaFin(); return aviso('El teléfono no capta sonido del micrófono. Revisa el permiso y que no esté tapado, y prueba en Voz de XIOM.IA → Probar micrófono.'); }
       if (++CALL.vacias >= 6) llamadaFin('Llamada terminada: no te escuché hablar');
       return;
     }
@@ -4166,7 +4166,7 @@ function oidoFrase(t) {
   if (OIDO.esperando > Date.now()) { OIDO.esperando = 0; return oidoMandar(m ? m[1] || '' : t); }
   if (m && !m[1]) { if (UI.vista !== 'bot') ir('bot'); OIDO.pausa = true; try { OIDO.rec?.stop(); } catch (e) {} setTimeout(() => botVoz(true), 250); return; }
   if (m) return oidoMandar(m[1]);
-  if (respondiendo) return oidoMandar(t); /* contestando una pregunta de Bod («sí», «Juana»…) */
+  if (respondiendo) return oidoMandar(t); /* contestando una pregunta de XIOM.IA («sí», «Juana»…) */
 }
 function oidoMandar(t) { if (!t.trim()) return; pitido(); if (UI.vista !== 'bot') ir('bot'); botEnviar(t, true); }
 function cambiarOido() {
@@ -4322,7 +4322,7 @@ const UI = { vista: VISTAS.includes(localStorage.getItem(KEY + '_vista')) ? loca
 { const v = new URLSearchParams(location.search).get('vista'); if (VISTAS.includes(v)) UI.vista = v; } /* accesos rápidos de la app instalada */
 const SOLO_BOD = document.documentElement.classList.contains('solo-bod');
 if (SOLO_BOD) UI.vista = 'bot';
-/* En modo solo Bod, las otras secciones se abren en la app completa */
+/* En modo solo XIOM.IA, las otras secciones se abren en la app completa */
 const abrirAppCompleta = (v = '') => { const u = 'index.html' + (v ? '?vista=' + v : ''); if (!window.open(u, '_blank')) location.href = u; };
 
 function rango() {
@@ -4394,7 +4394,7 @@ function abrirFiltro() {
 
 /* ============ Render principal ============ */
 const NAV = [
-  ['vender', 'vender', 'Vender'], ['bot', 'bot', 'Bod'], ['porcobrar', 'reloj', 'Por cobrar'], ['enlinea', 'web', 'Pedidos en línea'], ['balance', 'balance', 'Balance'], ['estadisticas', 'stats', 'Estadísticas'], ['inventario', 'caja', 'Inventario'], ['supermercados', 'tienda', 'Supermercados'],
+  ['vender', 'vender', 'Vender'], ['bot', 'bot', 'XIOM.IA'], ['porcobrar', 'reloj', 'Por cobrar'], ['enlinea', 'web', 'Pedidos en línea'], ['balance', 'balance', 'Balance'], ['estadisticas', 'stats', 'Estadísticas'], ['inventario', 'caja', 'Inventario'], ['supermercados', 'tienda', 'Supermercados'],
   '§Tu gente', ['clientes', 'clientes', 'Clientes'], ['proveedores', 'proveedores', 'Proveedores'], ['trabajadores', 'trabajadores', 'Trabajadores'], '—', ['historial', 'escudo', 'Historial'], ['config', 'config', 'Configuraciones'],
 ];
 function menu(on) { document.body.classList.toggle('menu', on); }
@@ -4461,10 +4461,10 @@ function render() {
     const extra = nWeb ? `<span class="cnt nuevo" title="Pedidos nuevos">${nWeb}</span>` : nSup ? `<span class="cnt" title="Pedidos de supermercados por cobrar">${nSup}</span>` : nPed ? `<span class="cnt" title="Pedidos por cobrar">${nPed}</span>` : k === 'clientes' && nCob ? `<span class="cnt" title="Clientes que te deben">${nCob}</span>` : k === 'proveedores' && nPag ? `<span class="cnt bad" title="Gastos por pagar">${nPag}</span>` : '';
     return `<button class="nav ${UI.vista === k ? 'on' : ''}" onclick="ir('${k}')" ${UI.vista === k ? 'aria-current="page"' : ''}><span class="ti">${ic(i, 19)}</span>${l}${extra}</button>`;
   }).join('') + (puedeInstalar() && TACTIL ? `<button class="nav" onclick="menu(false);instalarYa()"><span class="ti">${ic('descargar', 19)}</span>Instalar en el teléfono</button>` : '') + (NUEVA ? `<button class="actualizar" onclick="menu(false);abrirAvisoNueva()"><span class="ai">${ic('descargar', 18)}</span><span>Actualización lista<small>Versión ${esc(NUEVA.version)} · ${esc(NUEVA.nombre || '')}</small></span></button>` : '') + (puedeInstalar() ? `<button class="instalar" onclick="menu(false);${TACTIL ? 'abrirInstalar' : 'instalarYa'}()"><img src="iconos/logo-ig-192.png" alt=""><span>${TACTIL ? 'Instalar la app<small>Tenla en tu pantalla de inicio</small>' : 'Descargar app de escritorio<small>Tenla en tu laptop, a un clic</small>'}</span></button>` : '') + (pinActivo() ? `<button class="bloq" onclick="menu(false);bloquear()">${ic('candado', 16)}Bloquear</button>` : '') + `<button class="ver" onclick="menu(false);abrirNovedades()" title="Ver lo nuevo de esta versión">Versión ${VERSION.num} · ${VERSION.nombre}</button>`;
-  document.title = SOLO_BOD ? 'Bod · ' + S.config.negocio : S.config.negocio + ' · Ventas y gastos';
+  document.title = SOLO_BOD ? 'XIOM.IA · ' + S.config.negocio : S.config.negocio + ' · Ventas y gastos';
   $('#fav').href = logoSrc();
   const vista = { vender: vVender, porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, config: vConfig }[UI.vista]();
-  $('#pageH').innerHTML = `<button class="hamb" onclick="menu(true)" aria-label="${NUEVA ? 'Abrir menú (hay una actualización)' : 'Abrir menú'}" style="position:relative">${ic('menu', 24)}${NUEVA ? '<span class="burger-dot" aria-hidden="true"></span>' : ''}</button><img class="mlogo" src="${logoSrc()}" alt="" ${LOGO_ERR}><h1>${vista.titulo}</h1><div class="acts">${vista.acciones || ''}${SOLO_BOD ? (UI.vista !== 'bot' ? `<button class="btn gray sm" onclick="UI.vista='bot';render()" title="Volver al chat" aria-label="Volver a Bod">${ic('bot', 16)}<span class="nc-t">Bod</span></button>` : '') + `<button class="btn gray sm" onclick="abrirAppCompleta()" title="Abrir la app completa" aria-label="Abrir la app completa">${ic('menu', 16)}<span class="nc-t">App</span></button>` : ''}</div>`;
+  $('#pageH').innerHTML = `<button class="hamb" onclick="menu(true)" aria-label="${NUEVA ? 'Abrir menú (hay una actualización)' : 'Abrir menú'}" style="position:relative">${ic('menu', 24)}${NUEVA ? '<span class="burger-dot" aria-hidden="true"></span>' : ''}</button><img class="mlogo" src="${logoSrc()}" alt="" ${LOGO_ERR}><h1>${vista.titulo}</h1><div class="acts">${vista.acciones || ''}${SOLO_BOD ? (UI.vista !== 'bot' ? `<button class="btn gray sm" onclick="UI.vista='bot';render()" title="Volver al chat" aria-label="Volver a XIOM.IA">${ic('bot', 16)}<span class="nc-t">XIOM.IA</span></button>` : '') + `<button class="btn gray sm" onclick="abrirAppCompleta()" title="Abrir la app completa" aria-label="Abrir la app completa">${ic('menu', 16)}<span class="nc-t">App</span></button>` : ''}</div>`;
   if (!(UI.vista === 'bot' && botParcial(vista.html))) $('#main').innerHTML = vista.html;
   if (typeof cajaUsuario === 'function') $('#side').insertAdjacentHTML('beforeend', cajaUsuario());
   if (UI.vista === 'vender') { gridProds(); cartRender(); }
@@ -7715,7 +7715,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.75', nombre: 'Logo nuevo y Bod más listo' };
+const VERSION = { num: '1.75', nombre: 'Logo nuevo y XIOM.IA más listo' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
