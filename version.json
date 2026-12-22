@@ -1,12 +1,20 @@
 {
-  "version": "1.88",
-  "nombre": "Elige tu plan tocando",
+  "version": "1.89",
+  "nombre": "Ingresos en verde",
   "fecha": "2026-12-22",
   "novedades": [
-    "En «Planes» ahora eliges tocando: mes gratis, Básico o Con IA, y abajo ves qué incluye cada uno.",
-    "El botón «Continuar» muestra un resumen de lo que pagarías. Todavía no se cobra nada."
+    "Al agregar un ingreso, la casilla «¿Cuánto recibiste?» ahora sale en verde."
   ],
   "historial": [
+    {
+      "version": "1.88",
+      "nombre": "Elige tu plan tocando",
+      "fecha": "2026-12-22",
+      "novedades": [
+        "En «Planes» ahora eliges tocando: mes gratis, Básico o Con IA, y abajo ves qué incluye cada uno.",
+        "El botón «Continuar» muestra un resumen de lo que pagarías. Todavía no se cobra nada."
+      ]
+    },
     {
       "version": "1.87",
       "nombre": "Pedidos en línea en desarrollo",

@@ -552,6 +552,9 @@ html.sin-dialogo dialog.v3d[open]{left:0}
 .gmonto span{font-size:22px;font-weight:800;color:var(--bad)}
 .gmonto input{border:0;border-bottom:2px solid transparent;background:transparent;font:inherit;font-size:38px;font-weight:800;width:6.5ch;text-align:center;color:var(--ink);padding:0;letter-spacing:-.02em;border-radius:0}
 .gmonto input:focus{outline:none;border-bottom-color:var(--bad)}
+.gasto-tot.ing{background:var(--ok-bg)}
+.gasto-tot.ing label,.gasto-tot.ing .gmonto span{color:var(--ok)}
+.gasto-tot.ing .gmonto input:focus{border-bottom-color:var(--ok)}
 .gmonto input::-webkit-inner-spin-button,.gmonto input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.gmonto input{-moz-appearance:textfield}
 .gcaja.falta{background:var(--warn-bg);color:var(--warn)}
 .gcats{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -5591,7 +5594,7 @@ function abrirIngreso(id) {
   const m = id ? S.movimientos.find(x => x.id === id) : null;
   IG = { id: m ? m.id : null, concepto: m ? m.concepto || '' : '', total: m ? m.total : 0, categoria: m ? m.categoria || 'Salario' : 'Salario', fecha: m ? m.fecha.slice(0, 10) : hoy(), nota: m ? m.nota || '' : '' };
   $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(m ? 'Editar ingreso' : 'Nuevo ingreso')}<div class="dlg-b">
-    <div class="gasto-tot"><label for="iMonto">¿Cuánto recibiste?</label><div class="gmonto"><span>${esc(S.config.moneda)}</span><input class="num" id="iMonto" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="${IG.total || ''}" oninput="IG.total=num(this.value)"></div></div>
+    <div class="gasto-tot ing"><label for="iMonto">¿Cuánto recibiste?</label><div class="gmonto"><span>${esc(S.config.moneda)}</span><input class="num" id="iMonto" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="${IG.total || ''}" oninput="IG.total=num(this.value)"></div></div>
     <label class="f">¿De dónde?</label>
     <div class="metodos">${INGRESOS_P.map(c => `<button class="${IG.categoria === c ? 'on' : ''}" onclick="IG.categoria=this.dataset.c;marcar(this)" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <label class="f" for="iCon">Concepto (opcional)</label><input class="in" id="iCon" placeholder="Ej: Quincena, venta de ropa…" value="${esc(IG.concepto)}" oninput="IG.concepto=this.value">
@@ -9002,7 +9005,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.88', nombre: 'Elige tu plan tocando' };
+const VERSION = { num: '1.89', nombre: 'Ingresos en verde' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
