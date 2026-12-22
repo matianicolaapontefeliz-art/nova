@@ -7973,6 +7973,8 @@ setInterval(() => {
   estadoVisto = e;
 }, 30000);
 function vEnLinea() {
+  const enDesarrollo = true; /* poner false para volver a mostrar los pedidos */
+  if (enDesarrollo) return { titulo: 'Pedidos en línea', acciones: '', html: `<div class="empty"><div class="art">${ic('web', 28)}</div><b>Estamos desarrollando este apartado</b></div>` };
   const t = tienda(), lista = S.pedidosWeb || [], tab = UI.wtab || 'nuevos';
   setTimeout(revisarAvisosDueno, 0);
   const nuevos = lista.filter(w => w.estado === 'nuevo'), curso = lista.filter(w => ['aceptado', 'preparando', 'listo'].includes(w.estado) || faltaPagoWeb(w)), fin = lista.filter(w => ['entregado', 'rechazado'].includes(w.estado) && !faltaPagoWeb(w));
@@ -8981,7 +8983,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.86', nombre: 'Planes más claros' };
+const VERSION = { num: '1.87', nombre: 'Pedidos en línea en desarrollo' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
