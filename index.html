@@ -779,13 +779,7 @@ details.gmas summary{cursor:pointer;font-weight:700;color:var(--ink2);margin-top
 #entrada .ent:active{transform:scale(.99)}
 #entrada .ent:disabled{opacity:.6;cursor:progress}
 #entrada .lnk{border:0;background:none;padding:0;color:#15803d;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-#entrada .otra{border-top:1px solid #e4e4e7;margin-top:8px;padding-top:20px;display:flex;flex-direction:column;gap:10px}
-#entrada .otra p{margin:0;font-size:14px;color:#63636b}
-#entrada .sec{width:100%;min-height:48px;padding:8px 14px;border:1px solid #d4d4d8;border-radius:10px;background:#fff;color:#18181b;font-weight:800;font-size:15px}
-#entrada .sec:hover{background:#fafafa;border-color:#a1a1aa}
 #entrada .pie{text-align:center;font-size:14px;color:#63636b}
-#entrada .legal{display:flex;justify-content:center;gap:20px;font-size:13px}
-#entrada .legal button{border:0;background:none;padding:6px 0;color:#63636b;text-decoration:underline;text-underline-offset:3px}
 #entrada .modo2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#f4f4f5;border-radius:12px}
 #entrada .modo2 button{border:0;border-radius:9px;background:transparent;min-height:42px;font-weight:800;font-size:14.5px;color:#52525b}
 #entrada .modo2 button.on{background:#fff;color:#18181b;box-shadow:0 1px 3px rgba(0,0,0,.14)}
@@ -1602,6 +1596,172 @@ dialog.v3d,
 @media (min-width:900px){#entrada .bv-hero{padding-top:60px}#entrada .bv-foto img{width:min(860px,88vw);border-radius:16px}}
 @media (max-width:619px){#entrada .bv-fl{display:none}}
 @media (prefers-reduced-motion:reduce){#entrada.bv[open]{scroll-behavior:auto}#entrada .bv-paso{animation:none}#entrada .bv-faq summary::after{transition:none}}
+
+/* ---------- Iniciar sesión: pantalla oscura con intro (solo esta pantalla) ---------- */
+#entrada.cine{--e-texto:#f3fbf6;--e-suave:#b4d4c2;--e-verde:#4ade80;--e-verde2:#86efac;--e-linea:rgba(180,212,194,.28);--e-campo:rgba(2,17,11,.66);color:var(--e-texto);color-scheme:dark;background:radial-gradient(120% 90% at 50% 0%,#12593d 0%,#0a3928 34%,#062016 66%,#04160f 100%);scrollbar-color:rgba(134,239,172,.35) transparent;transition:background-color .35s}
+#entrada.cine::backdrop{background:#062016}
+html:has(#entrada.cine[open]),body:has(#entrada.cine[open]){overflow:hidden}
+#entrada.cine[open]{flex-direction:column;animation:none}
+#entrada.cine ::selection{background:var(--e-verde);color:#04210f}
+#entrada.cine :focus-visible{outline:3px solid #bbf7d0;outline-offset:2px}
+#entrada.cine:focus-visible{outline:none}
+.cine-col{position:relative;z-index:1;margin:auto;flex-shrink:0;display:flex;flex-direction:column;gap:1.25em;width:min(100%,30em);padding:max(1.5em,env(safe-area-inset-top)) 1.3em max(1.1em,env(safe-area-inset-bottom));font-size:clamp(15px,1.5vmin,30px)}
+.cine-marca{align-self:center;display:flex;flex-direction:column;align-items:center}
+.cine-marca svg{display:block;width:9.4em;height:auto;overflow:visible;fill:#f3fbf6}
+.cine-marca .cm-b,.cine-marca .cm-l{transform-box:fill-box;transform-origin:50% 100%}
+.cine-lema{margin:.6em 0 0;padding-left:.36em;font-size:.72em;font-weight:800;letter-spacing:.36em;text-transform:uppercase;color:var(--e-suave);white-space:nowrap}
+.cine-tarjeta{position:relative;display:flex;flex-direction:column;gap:1em}
+#entrada.cine h2{margin:0;font-size:2.7em;font-weight:800;letter-spacing:-.025em;line-height:1.08;text-align:center}
+#entrada.cine .sub{margin:-.5em 0 .2em;text-align:center;color:var(--e-suave);font-size:1.02em;text-wrap:balance}
+#entrada.cine .campo{gap:.45em;font-size:.95em;font-weight:800;color:var(--e-texto)}
+#entrada.cine .campo-w,#entrada.cine .ojo-w{position:relative;display:block}
+#entrada.cine .campo input{width:100%;height:3.35em;padding:0 1em;border:1.5px solid var(--e-linea);border-radius:.75em;background:var(--e-campo);color:var(--e-texto);caret-color:var(--e-verde);font-size:max(16px,1.14em);font-weight:700;transition:border-color .2s,box-shadow .2s,background-color .2s}
+#entrada.cine .ojo-w input{padding-right:3.4em}
+#entrada.cine .campo input::placeholder{color:#8fb39f;font-weight:600}
+#entrada.cine .campo input:focus{outline:none;border-color:var(--e-verde);box-shadow:0 0 0 4px rgba(74,222,128,.2);background:rgba(2,17,11,.85)}
+#entrada.cine input:-webkit-autofill{-webkit-text-fill-color:var(--e-texto);box-shadow:0 0 0 100px #0a2b1d inset;transition:background-color 100000s}
+#entrada.cine .campo-w::after,#entrada.cine .ojo-w::after{content:'';position:absolute;left:.8em;right:.8em;bottom:0;height:2px;border-radius:2px;background:var(--e-verde);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+#entrada.cine .campo-w:focus-within::after,#entrada.cine .ojo-w:focus-within::after{transform:scaleX(1)}
+.cine-pulso{position:absolute;left:.8em;right:.8em;bottom:-3px;height:7px;border-radius:7px;background:linear-gradient(90deg,transparent,#d9fce6 50%,transparent);opacity:0;pointer-events:none}
+#entrada.cine .ojo{top:50%;right:.3em;width:2.95em;height:2.95em;margin-top:-1.475em;color:var(--e-suave);transition:color .15s,background-color .15s}
+#entrada.cine .ojo svg{width:1.4em;height:1.4em}
+#entrada.cine .ojo.on{color:var(--e-verde);background:rgba(74,222,128,.14)}
+#entrada.cine .ojo.on::after{content:'';position:absolute;left:50%;top:50%;width:1.7em;margin-left:-.85em;height:2px;border-radius:2px;background:currentColor;transform:rotate(-42deg)}
+.cine-fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.2em 1em;margin:-.2em 0;font-size:.95em;font-weight:700}
+.cine-rec{display:flex;align-items:center;gap:.55em;min-height:40px;cursor:pointer}
+.cine-rec input{width:1.4em;height:1.4em;margin:0;accent-color:var(--e-verde)}
+.cine-lnk{border:0;background:none;min-height:40px;padding:0;color:var(--e-verde2);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.cine-ayuda{padding:.8em 1em;border:1px solid rgba(74,222,128,.32);border-radius:.75em;background:#0a3121;font-size:.93em;line-height:1.5}
+.cine-ayuda[hidden]{display:none}
+.cine-ayuda p{margin:0}.cine-ayuda p+p{margin-top:.55em}
+#entrada.cine .msg{text-align:center;color:var(--e-suave)}
+#entrada.cine .msg.mal,#entrada.cine .msg.aviso{display:flex;gap:.65em;align-items:flex-start;padding:.8em 1em;border:1px solid #f87171;border-radius:.75em;background:#3d1418;color:#ffe3e3;text-align:left;line-height:1.4}
+#entrada.cine .msg.aviso{border-color:#fbbf24;background:#33270a;color:#fdefc4}
+#entrada.cine .msg.mal::before,#entrada.cine .msg.aviso::before{content:'';flex:none;width:1.4em;height:1.4em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7v6M12 16.6v.2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7v6M12 16.6v.2'/%3E%3C/svg%3E") center/contain no-repeat}
+#entrada.cine .msg.mal{animation:cineAviso .35s cubic-bezier(.16,1,.3,1) both}
+.cine-tarjeta:has(.msg.mal){animation:cineNo .5s cubic-bezier(.36,.07,.19,.97)}
+#entrada.cine .ent{position:relative;flex-shrink:0;overflow:hidden;height:3.2em;border-radius:.65em;background:var(--e-verde);color:#04210f;font-size:1.18em;font-weight:800;box-shadow:0 14px 32px -14px rgba(74,222,128,.65);transition:background-color .2s,transform .14s}
+#entrada.cine .ent::after{content:'';position:absolute;top:0;bottom:0;left:0;width:42%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-140%);pointer-events:none}
+#entrada.cine .ent:active{transform:scale(.975)}
+.cine-prueba{display:flex;align-items:center;justify-content:center;gap:.4em;flex-shrink:0;min-height:3.2em;padding:0 1em;border:1.5px solid rgba(74,222,128,.75);border-radius:.75em;background:rgba(74,222,128,.09);color:#d9fce6;font-size:1.08em;font-weight:800;transition:background-color .2s,transform .14s}
+.cine-prueba .i{transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.cine-prueba:active{transform:scale(.98)}
+.cine-para{margin:0;text-align:center;color:var(--e-suave);font-size:.93em;line-height:1.5;text-wrap:balance}
+.cine-pie{display:flex;justify-content:center;gap:1.6em;font-size:.88em}
+.cine-pie button{border:0;background:none;min-height:36px;padding:0;color:var(--e-suave);text-decoration:underline;text-underline-offset:3px;text-shadow:0 0 6px #03140d,0 0 14px #03140d}
+@media (hover:hover){
+  #entrada.cine .campo input:hover:not(:focus){border-color:rgba(134,239,172,.55)}
+  #entrada.cine .ojo:hover{color:#fff;background:rgba(255,255,255,.09)}
+  #entrada.cine .ent:hover{background:#6ee79a}
+  #entrada.cine .ent:hover::after{transform:translateX(340%);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+  .cine-prueba:hover{background:rgba(74,222,128,.2)}
+  .cine-prueba:hover .i{transform:translateX(5px)}
+  .cine-lnk:hover,.cine-pie button:hover{color:#fff}
+}
+/* Carga: las barras del logo suben y bajan mientras se comprueba la contraseña */
+.cine-carga{position:absolute;inset:-.4em;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em;border-radius:1.2em;background:#05190f;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.cine-carga svg{width:6.6em;height:auto;fill:#f3fbf6}
+.cine-carga span{font-weight:800;color:var(--e-suave)}
+.cine-carga .cm-b{transform-box:fill-box;transform-origin:50% 100%}
+.cine-tarjeta:has(.ent:disabled) .cine-carga{opacity:1;visibility:visible;transition:opacity .2s}
+.cine-tarjeta:has(.ent:disabled) .cine-carga .cm-b{animation:cineOnda 1s ease-in-out calc(var(--i) * .14s) infinite}
+
+/* Fondo: luces y gráficas lentas. Casi todo se mueve solo con transform, para que sea ligero */
+.cine-fondo{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.cf-luz{position:absolute;width:90vmax;height:90vmax;border-radius:50%}
+.cf-luz.a{left:-42vmax;top:-46vmax;background:radial-gradient(closest-side,rgba(74,222,128,.22),transparent);animation:cfLuzA 24s ease-in-out infinite alternate}
+.cf-luz.b{right:-52vmax;top:8vh;background:radial-gradient(closest-side,rgba(45,212,191,.15),transparent);animation:cfLuzB 31s ease-in-out infinite alternate}
+.cf-luz.c{left:-22vmax;bottom:-62vmax;background:radial-gradient(closest-side,rgba(163,230,53,.12),transparent);animation:cfLuzA 37s ease-in-out -12s infinite alternate}
+.cf-rejilla{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 71px,rgba(180,212,194,.075) 71px 72px);-webkit-mask:linear-gradient(transparent 10%,#000 60%);mask:linear-gradient(transparent 10%,#000 60%)}
+.cf-serie{position:absolute;left:0;width:200%;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+.cf-serie .trazo{fill:none;stroke:#4ade80;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.cf-serie .area{fill:rgba(74,222,128,.16)}
+.cf-serie.s1{bottom:7vh;height:34vh;opacity:.4;animation:cfCorre 46s linear infinite}
+.cf-serie.s2{bottom:0;height:30vh;opacity:.24;animation:cfCorre 74s linear infinite reverse}
+.cf-barras{position:absolute;left:2vw;right:2vw;bottom:0;height:27vh;display:flex;align-items:flex-end;gap:clamp(4px,1.2vw,18px)}
+.cf-barras i{flex:1;height:var(--h);border-radius:999px 999px 0 0;background:linear-gradient(rgba(134,239,172,.17),rgba(134,239,172,0));transform-origin:bottom;animation:cfRespira var(--t) ease-in-out var(--d) infinite alternate}
+.cf-sube{position:absolute;inset:0;opacity:.34;transition:opacity 1.2s}
+.cf-sube svg{display:block;width:100%;height:100%}
+.cf-sube path{fill:none;stroke:#4ade80;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.cf-punto{position:absolute;left:95%;top:22%;width:11px;height:11px;margin:-6px 0 0 -6px;border-radius:50%;background:#d9fce6}
+.cf-punto::after{content:'';position:absolute;inset:-9px;border:1.5px solid #4ade80;border-radius:50%;animation:cfPulso 2.8s ease-out infinite}
+.cf-sombra{position:absolute;inset:0;background:radial-gradient(95% 80% at 50% 45%,rgba(2,14,9,0) 45%,rgba(2,14,9,.68) 100%)}
+
+/* Intro: el logo se arma en el centro mientras la línea sube por la pantalla */
+#entrada.cine.intro{overflow:hidden;cursor:pointer}
+.cine-saltar{position:fixed;top:max(14px,env(safe-area-inset-top));right:16px;z-index:4;min-height:40px;padding:0 16px;border:1px solid var(--e-linea);border-radius:999px;background:rgba(3,19,13,.7);color:var(--e-suave);font-size:14px;font-weight:800;animation:cineAparece .4s .45s both}
+.cine-tarjeta,.cine-pie{transition:opacity .65s ease .18s,transform .85s cubic-bezier(.16,1,.3,1) .18s,visibility 0s}
+.intro .cine-tarjeta,.intro .cine-pie{opacity:0;visibility:hidden;transform:translateY(28px);transition:none}
+.saltada .cine-tarjeta,.saltada .cine-pie{transition:opacity .25s,visibility 0s}
+.intro .cine-fondo{animation:cineFondo .8s ease both}
+.intro .cine-marca .cm-b{animation:cmSube .6s cubic-bezier(.16,1,.3,1) calc(.1s + var(--i) * .13s) both}
+.intro .cine-marca .cm-l{animation:cmLetra .55s cubic-bezier(.16,1,.3,1) calc(.45s + var(--i) * .14s) both}
+.intro .cm-brillo{animation:cmBrillo .8s cubic-bezier(.45,0,.2,1) 1.15s both}
+.intro .cine-lema{animation:cineAparece .55s cubic-bezier(.16,1,.3,1) 1.3s both}
+.intro .cf-sube{opacity:.95;transition:none}
+.intro .cf-sube svg{animation:cfDibuja 1.35s cubic-bezier(.5,0,.3,1) .45s both}
+.intro .cf-punto{animation:cfLlega .4s cubic-bezier(.16,1,.3,1) 1.7s both}
+@keyframes cineFondo{from{opacity:0}}
+@keyframes cineAparece{from{opacity:0;transform:translateY(9px)}}
+@keyframes cmSube{from{transform:scaleY(0)}}
+@keyframes cmLetra{from{opacity:0;transform:translateY(52px)}}
+@keyframes cmBrillo{from{transform:translateX(0)}to{transform:translateX(780px)}}
+@keyframes cfDibuja{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% -5% -5% 0)}}
+@keyframes cfLlega{from{opacity:0;transform:scale(0)}}
+@keyframes cfCorre{to{transform:translateX(-50%)}}
+@keyframes cfRespira{from{transform:scaleY(.8)}}
+@keyframes cfPulso{0%{opacity:.9;transform:scale(.4)}70%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes cfLuzA{to{transform:translate3d(14vmax,10vmax,0) scale(1.12)}}
+@keyframes cfLuzB{to{transform:translate3d(-16vmax,13vmax,0) scale(.9)}}
+@keyframes cineOnda{0%,100%{transform:scaleY(.42)}40%{transform:scaleY(1)}}
+@keyframes cineLatido{50%{opacity:.35}}
+@keyframes cineAviso{from{opacity:0;transform:translateY(-8px)}}
+@keyframes cineNo{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+
+@media (max-width:639px){.cf-sube{opacity:.22}}
+@media (min-width:640px){
+  .cine-tarjeta{padding:1.8em 2em 1.6em;border:1px solid rgba(180,212,194,.16);border-radius:1.3em;background:rgba(3,19,13,.78);box-shadow:0 40px 90px -34px rgba(0,0,0,.7)}
+  .cine-carga{inset:0}
+}
+/* Pantallas bajas (laptops de 768 de alto y teléfonos pequeños): todo un poco más junto */
+@media (max-height:820px){
+  .cine-col{gap:.85em;padding-top:max(1em,env(safe-area-inset-top));padding-bottom:max(.6em,env(safe-area-inset-bottom))}
+  .cine-marca svg{width:6.6em}
+  .cine-lema{font-size:.64em}
+  .cine-tarjeta{gap:.7em}
+  #entrada.cine h2{font-size:2.05em}
+  #entrada.cine .campo input{height:2.9em}
+  #entrada.cine .ent{height:2.75em}
+  .cine-prueba{min-height:2.7em}
+  .cine-pie button{min-height:30px}
+}
+@media (max-height:820px) and (min-width:640px){.cine-tarjeta{padding:1.1em 2em}}
+@media (max-height:700px){
+  .cine-col{gap:.65em;padding-top:max(.7em,env(safe-area-inset-top));padding-bottom:max(.4em,env(safe-area-inset-bottom))}
+  .cine-marca svg{width:5.6em}
+  .cine-lema{margin-top:.4em}
+  .cine-tarjeta{gap:.65em}
+  .cine-pie button{min-height:26px}
+}
+@media (max-height:700px) and (min-width:640px){.cine-tarjeta{padding:.9em 2em}}
+/* Pantalla ancha y muy baja (teléfono acostado o zoom grande): logo a un lado y formulario al otro */
+@media (orientation:landscape) and (max-height:620px) and (min-width:700px){
+  .cine-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,27em);column-gap:2.2em;width:min(100%,58em);align-items:center}
+  .cine-marca{grid-column:1;grid-row:1;align-self:end}
+  .cine-marca svg{width:8.6em}
+  .cine-lema{font-size:.72em}
+  .cine-pie{grid-column:1;grid-row:2;align-self:start;padding-top:1em}
+  .cine-tarjeta{grid-column:2;grid-row:1 / span 2}
+}
+@media (prefers-reduced-motion:reduce){
+  #entrada.cine[open]{animation:cineFondo .3s ease}
+  .cine-fondo *,.cine-fondo *::after{animation:none!important}
+  .cine-tarjeta:has(.msg.mal){animation:none}
+  #entrada.cine .msg.mal{animation:none}
+  .cine-tarjeta:has(.ent:disabled) .cine-carga .cm-b{animation:cineLatido 1.3s ease-in-out calc(var(--i) * .2s) infinite}
+  #entrada.cine .ent::after{display:none}
+  #entrada.cine .campo-w::after,#entrada.cine .ojo-w::after,.cine-prueba .i{transition:none}
+}
 </style>
 </head>
 <body>
@@ -2298,8 +2458,8 @@ function src3D(k) {
   if (IMG3D[k]) return IMG3D[k];
   if (!COLA3D.includes(k)) COLA3D.push(k);
   if (!src3D.t) src3D.t = setTimeout(function paso() {
-    /* mientras corre la animación del logo, esperar: no dibujar dos cosas 3D a la vez */
-    if ($('#intro')) { src3D.t = setTimeout(paso, 250); return; }
+    /* mientras corre la animación del logo o se ve la pantalla de entrar, esperar: que no se trabe */
+    if ($('#intro') || $('#entrada.cine')?.open) { src3D.t = setTimeout(paso, 250); return; }
     const k2 = COLA3D.shift();
     if (k2) {
       try { IMG3D[k2] = miniatura3D(k2); } catch (e) { console.error('3D', k2, e); IMG3D[k2] = dibSrc(k2); }
@@ -2921,8 +3081,8 @@ function textoSync() {
    Lo que cada uno hace queda en el Historial (lo escribe el servidor al recibir los cambios). */
 const SES_KEY = KEY + '_sesion', CUENTAS_KEY = KEY + '_cuentas';
 const URL_SERVIDOR = 'https://empanadas-whatsapp.whatsapp-servidor.workers.dev';
-let SES = null;
-try { const g = JSON.parse(localStorage.getItem(SES_KEY)); if (g && g.token && g.yo) SES = g; } catch (e) {}
+let SES = null, SES_TEMPORAL = false; /* temporal = sin «Recordarme»: la sesión se olvida al cerrar la app */
+try { const t = sessionStorage.getItem(SES_KEY), g = JSON.parse(t || localStorage.getItem(SES_KEY)); if (g && g.token && g.yo) { SES = g; SES_TEMPORAL = !!t; } } catch (e) {}
 if (SES && !S.config.waUrl) S.config.waUrl = URL_SERVIDOR;
 /* Si la cuenta se acaba de crear para uso personal, la app arranca ya en ese modo */
 function aplicarModoNuevo() {
@@ -2959,9 +3119,16 @@ async function apiPublica(ruta, datos) {
   if (!r.ok) throw new Error(j.error || 'El servidor respondió ' + r.status);
   return j;
 }
-function guardarSesion(s) {
+function guardarSesion(s, recordar) {
   SES = s;
-  try { if (s) { localStorage.setItem(SES_KEY, JSON.stringify(s)); localStorage.setItem(KEY + '_tuvoSesion', '1'); } else localStorage.removeItem(SES_KEY); } catch (e) {}
+  try {
+    if (recordar !== undefined) SES_TEMPORAL = !recordar;
+    if (s) {
+      (SES_TEMPORAL ? localStorage : sessionStorage).removeItem(SES_KEY);
+      (SES_TEMPORAL ? sessionStorage : localStorage).setItem(SES_KEY, JSON.stringify(s));
+      localStorage.setItem(KEY + '_tuvoSesion', '1');
+    } else { localStorage.removeItem(SES_KEY); sessionStorage.removeItem(SES_KEY); SES_TEMPORAL = false; }
+  } catch (e) {}
 }
 /* ¿Hay que pedir usuario y contraseña en este aparato? */
 const pideEntrar = () => !SES && !conClaveHoy() && localStorage.getItem(CUENTAS_KEY) === '1';
@@ -2976,6 +3143,8 @@ function campoClave(id, etiqueta, nombre, auto, ayuda = '') {
   return `<label class="campo"><span>${etiqueta}</span><span class="ojo-w"><input id="${id}" name="${nombre}" type="password" autocomplete="${auto}" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" class="ojo" aria-label="Ver la contraseña" aria-pressed="false" onclick="verClave(this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>${ayuda ? `<small>${ayuda}</small>` : ''}</label>`;
 }
 function verClave(b) { const i = b.previousElementSibling, ver = i.type === 'password'; i.type = ver ? 'text' : 'password'; b.classList.toggle('on', ver); b.setAttribute('aria-pressed', ver); }
+/* La contraseña se limpia igual al crearla y al entrar (el servidor hace lo mismo) */
+const claveNormal = v => String(v ?? '').replace(/[\u2010-\u2015\u2212]/g, '-').trim();
 /* Términos y privacidad: se leen encima del formulario, sin perder lo escrito */
 async function abrirLegal(doc) {
   let d = $('#legal');
@@ -3002,13 +3171,19 @@ let ALTA = { correo: '', nombre: '' };
 /* Quien ya entró en este aparato va directo a iniciar sesión; quien llega por primera vez ve la bienvenida */
 const tuvoSesion = () => !!localStorage.getItem(KEY + '_neg') || localStorage.getItem(KEY + '_tuvoSesion') === '1';
 const abrirPuerta = () => tuvoSesion() ? abrirEntrada() : abrirBienvenida();
+/* Color de la barra del teléfono: verde oscuro solo mientras se ve la pantalla de entrar */
+const colorBarra = c => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c);
 function puerta(nombre, clase) {
   let d = $('#entrada');
   if (!d) {
     d = document.createElement('dialog'); d.id = 'entrada'; document.body.appendChild(d);
     if (typeof arreglarDialogo === 'function') arreglarDialogo(d);
     d.addEventListener('cancel', e => e.preventDefault());
+    /* Sin esto, dos «Escape» seguidos cerraban la ventana de entrar */
+    d.addEventListener('keydown', e => { if (e.key === 'Escape') e.preventDefault(); });
+    d.addEventListener('close', () => setTimeout(() => { if (!d.open) colorBarra('#141414'); }));
   }
+  colorBarra('#141414');
   d.setAttribute('aria-label', nombre); d.className = clase || '';
   return d;
 }
@@ -3016,6 +3191,7 @@ function mostrarPuerta(d) {
   d.tabIndex = -1;
   if (!d.open) d.showModal();
   d.focus({ preventScroll: true }); d.scrollTop = 0;
+  $('#intro')?.click(); /* la pantalla de frases no debe quedar esperando detrás */
   /* Que ninguna otra ventana (menú, instalar la app) tape la de entrar */
   clearInterval(mostrarPuerta.vigila);
   mostrarPuerta.vigila = setInterval(() => {
@@ -3116,40 +3292,126 @@ function abrirPaso3() {
   mostrarPuerta(d);
 }
 function entrarAGrow() { localStorage.removeItem(KEY + '_paso3'); $('#entrada').close(); render(); }
+/* ---------- Iniciar sesión: la pantalla oscura con intro ---------- */
+/* El logo de Grow calcado a vector (las mismas formas de logo.png), para que se vea nítido en cualquier pantalla */
+const GROW_LETRAS = {
+  g: 'M225.6 455.8Q225.6 453.9 227.5 453.9H253.1Q255.1 453.9 255.1 455.9V563C255.1 591 236 606.3 206.4 606.3C177.5 606.3 156.8 594.2 152.4 574.2Q152 571.6 154.6 571.5H178.6C182.6 579.6 191.4 583.9 202.2 583.9C217.4 583.9 225.4 575.4 225.4 559.6V546.4C217.2 556.4 206.2 562.2 192.4 562.2C165.6 562.2 146.8 539.6 146.8 507.2C146.8 474.2 166.4 451.6 193.8 451.6C208 451.6 218.4 457.6 225 468ZM201.7 475.6C186.8 475.6 177.1 488.6 177.1 506.7C177.1 524.8 186.8 537.8 201.7 537.8C216.6 537.8 226.4 524.8 226.4 506.7C226.4 488.6 216.6 475.6 201.7 475.6Z',
+  r: 'M272.5 455.6Q272.5 453.8 274.4 453.8H299.4Q301.3 453.8 301.4 455.7L301.8 468.8C306.8 457.9 316 452.5 328.2 452.7C331 452.8 333.8 453.1 335.2 453.6Q336.9 454.3 336.9 456.1V477Q336.8 478.4 335.2 478.4H325.8C311.4 478.4 302.6 487.6 302.6 501.8V560Q302.5 562.1 300.4 562.1H274.6Q272.5 562.1 272.5 560Z',
+  o: 'M396.4 451.5C364.6 451.5 341.4 474.6 341.4 508C341.4 541.4 364.6 564.5 396.4 564.5C428 564.5 451.4 541.4 451.4 508C451.4 474.6 428 451.5 396.4 451.5ZM396.4 475.9C411.6 475.9 421.2 489 421.2 508C421.2 527 411.6 540.1 396.4 540.1C381.2 540.1 371.6 527 371.6 508C371.6 489 381.2 475.9 396.4 475.9Z',
+  w: 'M455.2 454.2H486L505.1 527.8L525.6 454.2H552.4L572.7 527.8L591.6 454.2H622.4V457L590 561.8H559.6L538.8 493L518.4 561.8H488Z',
+};
+const GROW_BARRAS = [[247.1, 274.4, 85.6], [351.4, 196.5, 163.5], [455.6, 118.5, 241.5]]; /* x, y, alto */
+const barrasGrow = () => GROW_BARRAS.map(([x, y, h], i) => `<rect class="cm-b" style="--i:${i}" x="${x}" y="${y}" width="62.5" height="${h}" rx="31.25"/>`).join('');
+const letrasGrow = atributos => Object.values(GROW_LETRAS).map((d, i) => `<path ${atributos} style="--i:${i}" d="${d}"/>`).join('');
+const marcaGrow = () => `<div class="cine-marca">
+  <svg viewBox="140 108 490 500" role="img" aria-label="grow">
+    <defs><clipPath id="cineTinta">${letrasGrow('clip-rule="evenodd"')}</clipPath>
+      <linearGradient id="cineBrillo"><stop offset="0" stop-color="#4ade80" stop-opacity="0"/><stop offset=".5" stop-color="#4ade80"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></linearGradient></defs>
+    ${barrasGrow()}<g fill-rule="evenodd">${letrasGrow('class="cm-l"')}</g>
+    <g clip-path="url(#cineTinta)"><g class="cm-brillo"><rect x="20" y="420" width="120" height="200" fill="url(#cineBrillo)" transform="skewX(-16)"/></g></g>
+  </svg>
+  <p class="cine-lema">Gestión de ventas</p>
+</div>`;
+/* Fondo de adorno. Cada curva repite su dibujo cada 600 unidades: al desplazarse no se nota dónde vuelve a empezar */
+function fondoCine() {
+  const curva = (base, alto, fase) => { let p = ''; for (let x = 0; x <= 1200; x += 40) { const t = x * Math.PI / 300; p += (x ? 'L' : 'M') + x + ' ' + (base - alto * (Math.sin(t + fase) + .5 * Math.sin(3 * t + fase * 2) + .3 * Math.sin(7 * t + fase))).toFixed(1); } return p; };
+  const serie = (clase, base, alto, fase) => { const c = curva(base, alto, fase); return `<svg class="cf-serie ${clase}" viewBox="0 0 1200 300" preserveAspectRatio="none"><path class="area" d="${c}L1200 300L0 300Z"/><path class="trazo" d="${c}"/></svg>`; };
+  const barras = [18, 26, 22, 34, 29, 41, 36, 47, 43, 38, 54, 49, 61, 57, 52, 68, 63, 76, 71, 84, 79, 92];
+  return `<div class="cine-fondo" aria-hidden="true">
+    <i class="cf-luz a"></i><i class="cf-luz b"></i><i class="cf-luz c"></i>
+    <div class="cf-rejilla"></div>
+    ${serie('s1', 150, 46, .6)}${serie('s2', 190, 34, 3.1)}
+    <div class="cf-barras">${barras.map((h, i) => `<i style="--h:${h}%;--t:${5 + (i * 7) % 5}s;--d:-${(i * 13) % 9}s"></i>`).join('')}</div>
+    <div class="cf-sube"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M-2 92L8 88L15 90L24 84L34 87L44 81L52 83L62 74L68 77L78 56L84 60L95 22"/></svg><i class="cf-punto"></i></div>
+    <div class="cf-sombra"></div>
+  </div>`;
+}
+function verOlvido(b) {
+  const a = $('#cineOlvido'), abrir = a.hidden;
+  a.hidden = !abrir; b.setAttribute('aria-expanded', abrir);
+  if (abrir) a.scrollIntoView({ block: 'nearest', behavior: MOV_REDUCIDO ? 'auto' : 'smooth' });
+}
+/* Al escribir, un destello recorre la base del campo */
+function pulsoCampo(e) {
+  if (MOV_REDUCIDO) return;
+  const caja = e.target.parentElement;
+  const p = caja.querySelector('.cine-pulso') || caja.appendChild(Object.assign(document.createElement('i'), { className: 'cine-pulso' }));
+  p.animate?.([{ opacity: 1, transform: 'scaleX(.12)' }, { opacity: 0, transform: 'scaleX(1)' }], { duration: 460, easing: 'cubic-bezier(.16,1,.3,1)' });
+}
+/* La intro: el logo se arma al centro y luego sube a su lugar. Se salta con un toque o una tecla */
+function introEntrada(d) {
+  try { sessionStorage.setItem(KEY + '_intro', '1'); } catch (e) {}
+  const marca = d.querySelector('.cine-marca'), r = marca.getBoundingClientRect();
+  const escala = Math.max(1, Math.min(innerWidth * .64, innerHeight * .4, 440) / marca.querySelector('svg').getBoundingClientRect().width);
+  marca.style.transform = `translate3d(${(innerWidth / 2 - r.left - r.width / 2).toFixed(1)}px, ${(innerHeight / 2 - r.top - r.height / 2).toFixed(1)}px, 0) scale(${escala.toFixed(3)})`;
+  let reloj = 0;
+  const fin = saltada => {
+    clearTimeout(reloj); d.removeEventListener('click', toque, true); d.removeEventListener('keydown', tecla, true);
+    if (!marca.isConnected || !d.classList.contains('intro')) return;
+    marca.style.transition = saltada ? 'none' : 'transform .85s cubic-bezier(.16,1,.3,1)';
+    marca.style.transform = '';
+    d.classList.toggle('saltada', saltada);
+    d.classList.remove('intro');
+    d.querySelector('.cine-saltar')?.remove();
+    if (!TACTIL) setTimeout(() => $('#entU')?.focus({ preventScroll: true }), saltada ? 30 : 650);
+    else if (!d.contains(document.activeElement)) d.focus({ preventScroll: true });
+  };
+  const toque = () => fin(true);
+  const tecla = e => { if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); fin(true); } };
+  /* En captura: así el mismo toque que abrió esta pantalla (desde la portada) no salta la intro */
+  d.addEventListener('click', toque, true); d.addEventListener('keydown', tecla, true);
+  reloj = setTimeout(() => fin(false), 2300);
+}
 function abrirEntrada(msg = '') {
   let d = $('#entrada');
   if (d && d.open && !msg && $('#entU')) return; /* ya está abierta: no borrar lo que la persona está escribiendo */
-  d = puerta('Iniciar sesión');
-  d.innerHTML = `<form class="cw" onsubmit="event.preventDefault();entrar()" autocomplete="on">
-    <div class="lg"><img src="${logoSrc()}" alt="" ${LOGO_ERR}></div>
-    <h2>Inicia sesión</h2>
-    <p class="sub">Entra a ${esc(S.config.negocio)} con tu correo y tu contraseña.</p>
-    <label class="campo"><span>Correo o usuario</span><input id="entU" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="tucorreo@ejemplo.com" required></label>
-    ${campoClave('entC', 'Contraseña', 'password', 'current-password')}
-    <div class="msg ${msg ? 'mal' : ''}" id="entMsg" role="status">${esc(msg)}</div>
-    <button class="ent" id="entOk" type="submit">Entrar</button>
-    <div class="otra">
-      <p>¿Todavía no tienes cuenta?</p>
-      <button type="button" class="sec" onclick="abrirPasoPlan('negocio')">Crear cuenta para mi negocio</button>
-      <button type="button" class="sec" onclick="abrirPasoPlan('personal')">Crear cuenta para mis finanzas</button>
-    </div>
-    <div class="legal"><button type="button" onclick="abrirBienvenida()">Ver planes</button><button type="button" onclick="abrirLegal('terminos')">Términos</button><button type="button" onclick="abrirLegal('privacidad')">Privacidad</button></div>
-  </form>`;
+  let vista = false; try { vista = sessionStorage.getItem(KEY + '_intro') === '1'; } catch (e) {}
+  const intro = !vista && !msg && !MOV_REDUCIDO; /* una sola vez por sesión, y nunca con «reducir movimiento» */
+  d = puerta('Iniciar sesión', 'cine' + (intro ? ' intro' : ''));
+  d.innerHTML = `${fondoCine()}
+  ${intro ? '<button type="button" class="cine-saltar">Saltar intro</button>' : ''}
+  <div class="cine-col">
+    ${marcaGrow()}
+    <form class="cine-tarjeta" onsubmit="event.preventDefault();entrar()" autocomplete="on">
+      <h2>Inicia sesión</h2>
+      <p class="sub">Entra a ${esc(S.config.negocio)} con tu correo y tu contraseña.</p>
+      <label class="campo"><span>Correo o usuario</span><span class="campo-w"><input id="entU" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="tucorreo@ejemplo.com" required></span></label>
+      ${campoClave('entC', 'Contraseña', 'password', 'current-password')}
+      <div class="cine-fila">
+        <label class="cine-rec"><input type="checkbox" id="entRec" checked><span>Recordarme</span></label>
+        <button type="button" class="cine-lnk" aria-expanded="false" aria-controls="cineOlvido" onclick="verOlvido(this)">¿Olvidaste tu contraseña?</button>
+      </div>
+      <div class="cine-ayuda" id="cineOlvido" hidden><p><b>Si trabajas en el negocio:</b> pídele al dueño que te ponga una contraseña nueva en «Usuarios y contraseñas».</p><p><b>Si eres el dueño:</b> todavía no se puede recuperar desde la app.</p></div>
+      <div class="msg${msg ? ' aviso' : ''}" id="entMsg" role="status">${esc(msg)}</div>
+      <button class="ent" id="entOk" type="submit">Entrar</button>
+      <button type="button" class="cine-prueba" onclick="elegirPlan('gratis');abrirPasoPlan('negocio')">Prueba 1 mes gratis${ic('adelante', 20)}</button>
+      <p class="cine-para">Grow sirve para tu negocio y para llevar tus cuentas personales.</p>
+      <div class="cine-carga" aria-hidden="true"><svg viewBox="140 108 490 500">${barrasGrow()}<g fill-rule="evenodd">${letrasGrow('')}</g></svg><span>Entrando…</span></div>
+    </form>
+    <nav class="cine-pie" aria-label="Más información"><button type="button" onclick="abrirBienvenida()">Ver planes</button><button type="button" onclick="abrirLegal('terminos')">Términos</button><button type="button" onclick="abrirLegal('privacidad')">Privacidad</button></nav>
+  </div>`;
   mostrarPuerta(d);
-  setTimeout(() => $('#entU')?.focus(), 50);
+  colorBarra('#062016');
+  d.querySelectorAll('.campo input').forEach(i => i.addEventListener('input', pulsoCampo));
+  if (intro) introEntrada(d); else if (!TACTIL) setTimeout(() => $('#entU')?.focus({ preventScroll: true }), 50);
 }
 async function entrar() {
   /* Los teclados de teléfono a veces ponen espacios al final o cambian el guion «-» por una raya «—» */
-  const u = $('#entU').value.trim().replace(/^@/, ''), c = $('#entC').value.trim().replace(/[\u2010-\u2015\u2212]/g, '-'), b = $('#entOk'), m = $('#entMsg');
+  const u = $('#entU').value.trim().replace(/^@/, ''), cruda = $('#entC').value, c = claveNormal(cruda), b = $('#entOk'), m = $('#entMsg');
   if (!u || !c) return;
+  const recordar = $('#entRec')?.checked !== false;
   b.disabled = true; m.className = 'msg'; m.textContent = 'Entrando…';
   try {
-    const j = await apiPublica('/app/entrar', { usuario: u, clave: c, aparato: nombreAparato() });
-    guardarSesion({ token: j.token, yo: j.yo });
+    /* claveCruda: solo sirve a cuentas guardadas antes con espacios o rayas */
+    const j = await apiPublica('/app/entrar', { usuario: u, clave: c, ...(cruda !== c ? { claveCruda: cruda } : {}), aparato: nombreAparato() });
+    guardarSesion({ token: j.token, yo: j.yo }, recordar);
     localStorage.setItem(CUENTAS_KEY, '1');
-    if (cambiarNegocioLocal(j.yo.negocio)) { location.reload(); return; }
+    if (cambiarNegocioLocal(j.yo.negocio)) { try { sessionStorage.setItem(KEY + '_sinFrase', '1'); } catch (e) {} location.reload(); return; }
     if (!S.config.waUrl) S.config.waUrl = URL_SERVIDOR;
-    guardar(); $('#entrada').close(); render(); syncAhora();
+    guardar();
+    const abrirApp = () => { const d = $('#entrada'); d.close(); d.innerHTML = ''; render(); };
+    if (document.startViewTransition && !MOV_REDUCIDO) document.startViewTransition(abrirApp); else abrirApp();
+    syncAhora();
     toast('Hola, ' + j.yo.nombre.split(' ')[0]);
   } catch (e) {
     m.className = 'msg mal'; m.textContent = /fetch|network|Failed/i.test(e.message) ? 'Sin internet. Para entrar necesitas conexión.' : e.message.replace('El usuario o la contraseña', 'El correo o la contraseña');
@@ -3187,7 +3449,7 @@ function elegirModo(k) {
   document.querySelectorAll('#entrada .modo2 button').forEach(b => { const si = b.dataset.m === k; b.classList.toggle('on', si); b.setAttribute('aria-checked', si); });
 }
 async function registrar() {
-  const nombre = $('#regN').value.trim(), correo = $('#regU').value.trim(), c = $('#regC').value, c2 = $('#regC2').value, b = $('#entOk'), m = $('#entMsg');
+  const nombre = $('#regN').value.trim(), correo = $('#regU').value.trim(), c = claveNormal($('#regC').value), c2 = claveNormal($('#regC2').value), b = $('#entOk'), m = $('#entMsg');
   const mal = t => { m.className = 'msg mal'; m.textContent = t; };
   if (c.length < 6) return mal('La contraseña debe tener 6 caracteres o más.');
   if (c !== c2) return mal('Las contraseñas no son iguales.');
@@ -3195,7 +3457,7 @@ async function registrar() {
   b.disabled = true; m.className = 'msg'; m.textContent = 'Creando tu cuenta…';
   try {
     const j = await apiPublica('/app/registro', { nombre, correo, clave: c, aparato: nombreAparato() });
-    guardarSesion({ token: j.token, yo: j.yo });
+    guardarSesion({ token: j.token, yo: j.yo }, true);
     localStorage.setItem(CUENTAS_KEY, '1');
     try { localStorage.setItem(KEY + '_modoNuevo', REG_MODO); localStorage.setItem(KEY + '_paso3', '1'); } catch (e) {}
     if (cambiarNegocioLocal(j.yo.negocio)) { location.reload(); return; }
@@ -3223,7 +3485,7 @@ async function eliminarCuenta() {
   const c = $('#elC').value, m = $('#elMsg'), b = $('#elOk'); if (!c) return;
   b.disabled = true; m.className = 'msg'; m.textContent = 'Eliminando…';
   try {
-    await waApi('/app/eliminar-cuenta', { clave: c });
+    await waApi('/app/eliminar-cuenta', { clave: claveNormal(c), ...(c !== claveNormal(c) ? { claveCruda: c } : {}) });
     const neg = SES.yo.negocio || '';
     guardarSesion(null);
     ['', neg].forEach(n => localStorage.removeItem(KEY + '_d_' + n));
@@ -3323,11 +3585,11 @@ function abrirUsuario(dueno) {
   </div><div class="dlg-f"><button class="btn dark big" id="uOk">${ic('check')}${dueno ? 'Crear y entrar' : 'Crear cuenta'}</button></div></div>`;
   $('#dlg').showModal();
   $('#uOk').onclick = async () => {
-    const nombre = $('#uNom').value.trim(), correo = $('#uCor').value.trim().toLowerCase(), clave = $('#uCla').value;
+    const nombre = $('#uNom').value.trim(), correo = $('#uCor').value.trim().toLowerCase(), clave = claveNormal($('#uCla').value);
     if (nombre.length < 2) return aviso('Escribe el nombre.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return aviso('Escribe un correo válido, por ejemplo nombre@correo.com');
     if (clave.length < 6) return aviso('La contraseña debe tener 6 caracteres o más.');
-    if (clave !== $('#uCla2').value) return aviso('Las dos contraseñas no son iguales.');
+    if (clave !== claveNormal($('#uCla2').value)) return aviso('Las dos contraseñas no son iguales.');
     const ok = $('#uOk'); ok.disabled = true;
     try {
       await waApi('/app/usuario', { nuevo: true, nombre, correo, clave, rol: dueno || $('#uDue')?.checked ? 'dueno' : 'empleado' });
@@ -3348,8 +3610,9 @@ async function cambiarCorreoUsuario(usuario, actual) {
   try { await waApi('/app/usuario', { usuario, correo }); toast(correo ? 'Correo guardado' : 'Correo quitado'); USU = null; render(); } catch (e) { aviso(e.message); }
 }
 async function cambiarClaveUsuario(usuario) {
-  const nueva = prompt('Nueva contraseña para @' + usuario + ' (6 caracteres o más):');
-  if (nueva == null) return;
+  const escrita = prompt('Nueva contraseña para @' + usuario + ' (6 caracteres o más):');
+  if (escrita == null) return;
+  const nueva = claveNormal(escrita);
   if (nueva.length < 6) return aviso('La contraseña debe tener 6 caracteres o más.');
   try { await waApi('/app/usuario', { usuario, clave: nueva }); toast('Contraseña cambiada. Se cerró su sesión en sus otros aparatos.'); USU = null; render(); } catch (e) { aviso(e.message); }
 }
@@ -9330,7 +9593,7 @@ async function abrirNovedades(recien) {
 (function iniciarVersiones() {
   let recien = ''; try { recien = localStorage.getItem(KEY + '_reciénActualizada') || ''; localStorage.removeItem(KEY + '_reciénActualizada'); } catch (e) {}
   if (recien && recien === VERSION.num) {
-    const intento = n => { const intro = $('#intro'); if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#dlg').open) { if (n < 240) setTimeout(() => intento(n + 1), 500); return; } abrirNovedades(true); };
+    const intento = n => { const intro = $('#intro'); if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#entrada')?.open || $('#dlg').open) { if (n < 240) setTimeout(() => intento(n + 1), 500); return; } abrirNovedades(true); };
     setTimeout(() => intento(0), 800);
   }
   setTimeout(() => buscarVersion(false), 1500);
@@ -9492,7 +9755,7 @@ setTimeout(ofrecerTipo, 1200);
   if (hecho || S.productos.length || S.config.nuevoGrow) return;
   const intento = n => {
     const intro = $('#intro');
-    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#dlg').open) { if (n < 600) setTimeout(() => intento(n + 1), 500); return; }
+    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#entrada')?.open || $('#dlg').open) { if (n < 600) setTimeout(() => intento(n + 1), 500); return; }
     abrirRestaurar();
   };
   setTimeout(() => intento(0), 1500);
@@ -9502,7 +9765,7 @@ setTimeout(ofrecerTipo, 1200);
   if (hecho || !S.productos.length || S.config.nuevoGrow) return;
   const intento = (n) => {
     const intro = $('#intro');
-    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#dlg').open) { if (n < 600) setTimeout(() => intento(n + 1), 500); return; }
+    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#entrada')?.open || $('#dlg').open) { if (n < 600) setTimeout(() => intento(n + 1), 500); return; }
     abrirMenuReal();
   };
   setTimeout(() => intento(0), 1500);
@@ -9523,7 +9786,9 @@ setTimeout(ofrecerTipo, 1200);
 })();
 render();
 if (pideEntrar()) abrirPuerta(); else if (SES && localStorage.getItem(KEY + '_paso3') === '1') abrirPaso3();
-if (bloquearAlIniciar()) introPendiente = true; else introLogo();
+/* La pantalla de frases no sale encima de la de entrar, ni justo después de entrar */
+let sinFrase = false; try { sinFrase = sessionStorage.getItem(KEY + '_sinFrase') === '1'; sessionStorage.removeItem(KEY + '_sinFrase'); } catch (e) {}
+if (bloquearAlIniciar()) introPendiente = true; else if (!sinFrase && !$('#entrada')?.open) introLogo();
 revisarWa(false);
 revisarEntrada();
 /* Si el dueño pone contraseña, los aparatos que ya estaban abiertos también la piden (cada minuto y al volver a la app) */
