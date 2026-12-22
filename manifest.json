@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Nova",
-  "short_name": "Nova",
-  "description": "Nova · Gestión de ventas: ventas, caja, inventario y gastos",
+  "name": "Grow",
+  "short_name": "Grow",
+  "description": "Grow · Gestión de ventas: ventas, caja, inventario, clientes y gastos para cualquier negocio",
   "lang": "es",
   "dir": "ltr",
   "start_url": "./",
@@ -10,7 +10,7 @@
   "display": "standalone",
   "orientation": "any",
   "background_color": "#ffffff",
-  "theme_color": "#0d132d",
+  "theme_color": "#141414",
   "categories": [
     "business",
     "finance",
@@ -50,6 +50,19 @@
   ],
   "shortcuts": [
     {
+      "name": "Inicio",
+      "short_name": "Inicio",
+      "description": "Resumen del día",
+      "url": "./?vista=inicio",
+      "icons": [
+        {
+          "src": "iconos/atajos/atajo-vender.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Vender",
       "short_name": "Vender",
       "description": "Registrar una venta",
@@ -87,49 +100,36 @@
           "type": "image/png"
         }
       ]
-    },
-    {
-      "name": "Inventario",
-      "short_name": "Inventario",
-      "description": "Cantidad de cada producto",
-      "url": "./?vista=inventario",
-      "icons": [
-        {
-          "src": "iconos/atajos/atajo-inventario.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
     }
   ],
   "screenshots": [
     {
-      "src": "capturas/foto-app-1.jpg",
-      "sizes": "1080x1920",
+      "src": "capturas/grow-cel-1.jpg",
+      "sizes": "540x960",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "Vende en un toque: tus empanadas con su precio"
+      "label": "Tu día de un vistazo: ventas, gastos y caja"
     },
     {
-      "src": "capturas/foto-app-2.jpg",
-      "sizes": "1080x1920",
+      "src": "capturas/grow-cel-2.jpg",
+      "sizes": "540x960",
       "type": "image/jpeg",
       "form_factor": "narrow",
-      "label": "Tu inventario siempre al día"
+      "label": "Inventario con fotos y diseños para tu negocio"
     },
     {
-      "src": "capturas/foto-app-pc-1.jpg",
+      "src": "capturas/grow-pc-1.jpg",
       "sizes": "1280x800",
       "type": "image/jpeg",
       "form_factor": "wide",
-      "label": "Vende en un clic y cobra con la caja abierta"
+      "label": "Panel de inicio con ventas de la semana"
     },
     {
-      "src": "capturas/foto-app-pc-2.jpg",
+      "src": "capturas/grow-pc-2.jpg",
       "sizes": "1280x800",
       "type": "image/jpeg",
       "form_factor": "wide",
-      "label": "Los pedidos en línea de tus clientes"
+      "label": "Controla tu inventario y tu ganancia"
     }
   ],
   "launch_handler": {
@@ -144,5 +144,9 @@
       "url": "https://matianicolaapontefeliz-art.github.io/nova/manifest.json"
     }
   ],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ]
 }

@@ -1,12 +1,26 @@
 {
-  "version": "1.79",
-  "nombre": "XIOM.IA dentro de Nova",
+  "version": "1.84",
+  "nombre": "Nueva pantalla para entrar y crear tu cuenta",
   "fecha": "2026-12-22",
   "novedades": [
-    "El asistente ahora se llama XIOM.IA. Para ti (dueño), XIOM.IA contesta las charlas con su memoria y sus mentes, y las ventas y gastos las sigue anotando igual.",
-    "Nova guarda todo en dos bases de datos que se respaldan entre sí (Turso y D1): si una falla, la app sigue con la otra."
+    "Pantalla nueva para entrar y crear tu cuenta: fondo blanco, más clara, y los términos y la privacidad se leen sin salir de la app.",
+    "Nuevo: iniciar «Para mí» para llevar tus ingresos, gastos y ahorros personales (sin clientes ni inventario).",
+    "Metas de ahorro con plan mensual, predicciones («si sigues así en 10 meses tendrás…») y consejos con IA.",
+    "Página para instalar Grow en Android, iPhone, Windows y Mac (instalar.html), con código QR y pasos para cada aparato.",
+    "Política de privacidad y términos de uso dentro de la app, y opción de eliminar tu cuenta con todos tus datos (Configuraciones → Mi cuenta).",
+    "Crea tus propios productos con tus fotos: sube la foto desde la galería o tómala con la cámara, y usa «Guardar y agregar otro» para cargar varios seguidos.",
+    "Cada cuenta es su propio negocio: puedes crear tu cuenta con tu correo y tus productos, ventas, clientes e historial quedan guardados aparte de los demás. Si dos cuentas usan el mismo teléfono o computadora, tampoco se mezclan."
   ],
   "historial": [
+    {
+      "version": "1.79",
+      "nombre": "XIOM.IA dentro de Nova",
+      "fecha": "2026-12-22",
+      "novedades": [
+        "El asistente ahora se llama XIOM.IA. Para ti (dueño), XIOM.IA contesta las charlas con su memoria y sus mentes, y las ventas y gastos las sigue anotando igual.",
+        "Nova guarda todo en dos bases de datos que se respaldan entre sí (Turso y D1): si una falla, la app sigue con la otra."
+      ]
+    },
     {
       "version": "1.78",
       "nombre": "Enséñale órdenes a Bod",
