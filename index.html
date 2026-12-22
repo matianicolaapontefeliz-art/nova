@@ -1475,13 +1475,41 @@ dialog.v3d,
 #llamada .ll-b button:not(.ll-fin){background:#fff!important;color:#111827!important;box-shadow:0 0 0 1px #d1d5db}
 #llamada .ll-b .ll-mute[aria-pressed=true]{background:#d1d5db!important}
 /* Planes */
-.planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:1000px}
-.plan{display:flex;flex-direction:column;gap:10px;margin:0}
-.plan .ai{width:48px;height:48px;border-radius:14px;background:#f3f4f6;display:grid;place-items:center}
-.plan h3,.plan .plan-p{margin:0}
-.plan-p b{font-size:32px;font-weight:800}
-.plan ul{margin:0 0 8px;padding-left:20px;display:grid;gap:6px;flex:1;align-content:start}
-.plan .btn{justify-content:center;text-decoration:none;min-height:48px;align-items:center;display:flex}
+.planes-w{max-width:1040px;margin:0 auto;display:grid;gap:22px}
+.planes-h{text-align:center;padding-top:4px}
+.planes-h h2{margin:0 0 6px;font-size:26px;font-weight:800;text-wrap:balance}
+.planes-h p{margin:0;color:var(--muted)}
+.planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:var(--shadow)}
+.plan.gratis{background:#f9fafb;border-style:dashed;border-color:#c7ccd4}
+.plan.top{border:2px solid #15803d;box-shadow:0 14px 34px rgba(21,128,61,.14)}
+.plan-cinta{position:absolute;top:-12px;left:20px;background:#15803d;color:#fff;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:800}
+.plan-t{display:flex;gap:12px;align-items:center}
+.plan .ai{flex:none;width:46px;height:46px;border-radius:14px;background:#f3f4f6;display:grid;place-items:center}
+.plan.top .ai{background:#dcfce7;color:#15803d}
+.plan h3{margin:0;font-size:17px;line-height:1.25}
+.plan small{color:var(--muted);font-size:13px}
+.plan-p{margin:0;display:flex;align-items:baseline;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.plan-p b{font-size:42px;font-weight:900;letter-spacing:-.02em;line-height:1}
+.plan-p span{color:var(--muted);font-weight:700}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;align-content:start}
+.plan li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.plan li svg{flex:none;color:#15803d;margin-top:1px}
+.plan-b{min-height:48px;border-radius:12px;border:1px solid var(--line2);background:#f3f4f6;color:var(--muted);font:inherit;font-weight:800}
+.plan.top .plan-b{background:#dcfce7;border-color:#86efac;color:#166534}
+.plan-c{margin:0}
+.plan-c table{width:100%;border-collapse:collapse}
+.plan-c th,.plan-c td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:center}
+.plan-c th:first-child{text-align:left}
+.plan-c thead th{font-size:13px;color:var(--muted)}
+.plan-c tbody th{font-weight:600}
+.plan-c tbody tr:last-child>*{border-bottom:0}
+.plan-c .si{color:#15803d;display:inline-grid}
+.plan-c .no{color:var(--muted)}
+.plan-pasos{margin:0;padding:0;list-style:none;counter-reset:paso;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.plan-pasos li{counter-increment:paso;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center}
+.plan-pasos li::before{content:counter(paso);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:#dcfce7;color:#166534;display:grid;place-items:center;font-weight:800}
+.plan-pasos span{color:var(--muted);font-size:13.5px}
 </style>
 </head>
 <body>
@@ -3145,17 +3173,26 @@ async function cargarHistorial(mas) {
 const ICO_HIST = { venta: 'billete', gasto: 'gasto', pago: 'check', borrar: 'basura', editar: 'herramienta', producto: 'empanada', caja: 'caja', entrar: 'entra', usuario: 'clientes', aparato: 'girar', otro: 'herramienta' };
 /* ---------- Planes de suscripción: el pago dentro de la app todavía no está conectado ---------- */
 const PLANES = [
-  { nombre: 'Mes gratis', precio: 0, ico: 'billete', lleva: ['El primer mes no pagas', 'Incluye todo, también XIOM.IA', 'Después eliges tu plan'] },
-  { nombre: 'Básico', precio: 20, ico: 'vender', lleva: ['Ventas y caja', 'Inventario', 'Por cobrar y clientes', 'Balance y estadísticas'] },
-  { nombre: 'Con inteligencia artificial', precio: 40, ico: 'bot', lleva: ['Todo lo del plan Básico', 'XIOM.IA anota ventas y gastos por texto o voz', 'XIOM.IA responde preguntas de tu negocio'] },
+  { nombre: 'Mes gratis', precio: 0, ico: 'billete', para: 'Para probar Grow sin pagar', lleva: ['El primer mes no pagas', 'Incluye todo, también XIOM.IA', 'Después eliges tu plan'] },
+  { nombre: 'Básico', precio: 20, ico: 'vender', para: 'Para llevar tu negocio al día', lleva: ['Ventas y caja', 'Inventario', 'Por cobrar y clientes', 'Balance y estadísticas'] },
+  { nombre: 'Con inteligencia artificial', precio: 40, ico: 'bot', para: 'Para anotar hablando y preguntar', top: true, lleva: ['Todo lo del plan Básico', 'XIOM.IA anota ventas y gastos por texto o voz', 'XIOM.IA responde preguntas de tu negocio'] },
 ];
+const COMPARA = [['Ventas y caja', 1], ['Inventario', 1], ['Por cobrar y clientes', 1], ['Balance y estadísticas', 1], ['XIOM.IA anota por texto o voz', 0], ['XIOM.IA responde preguntas', 0]];
 function vPlanes() {
-  return { titulo: 'Planes', acciones: '', html: `<div class="planes">${PLANES.map(p => `<div class="card plan">
-    <span class="ai">${ic(p.ico, 26)}</span><h3>${p.nombre}</h3>
-    <p class="plan-p"><b class="num">US$${p.precio}</b> <span class="muted">${p.precio ? 'al mes' : 'el primer mes'}</span></p>
-    <ul>${p.lleva.map(x => `<li>${x}</li>`).join('')}</ul>
-    ${p.precio ? '<button type="button" class="btn line" disabled>Pago con Visa: muy pronto</button>' : ''}
-  </div>`).join('')}</div>` };
+  const si = `<span class="si" role="img" aria-label="Incluido">${ic('check', 18)}</span>`, no = '<span class="no" role="img" aria-label="No incluido">—</span>';
+  return { titulo: 'Planes', acciones: '', html: `<div class="planes-w">
+  <header class="planes-h"><h2>Elige cómo quieres usar Grow</h2><p>Empieza con un mes gratis y después quédate con el plan que te sirva.</p></header>
+  <div class="planes">${PLANES.map(p => `<section class="plan${p.top ? ' top' : ''}${p.precio ? '' : ' gratis'}">
+    ${p.top ? '<span class="plan-cinta">El más completo</span>' : ''}
+    <div class="plan-t"><span class="ai">${ic(p.ico, 24)}</span><div><h3>${p.nombre}</h3><small>${p.para}</small></div></div>
+    <p class="plan-p"><b class="num">US$${p.precio}</b><span>${p.precio ? 'al mes' : 'el primer mes'}</span></p>
+    <ul>${p.lleva.map(x => `<li>${ic('check', 18)}<span>${x}</span></li>`).join('')}</ul>
+    ${p.precio ? '<button type="button" class="plan-b" disabled>Pago con Visa: muy pronto</button>' : ''}
+  </section>`).join('')}</div>
+  <section class="card plan-c"><h3>Compara los planes</h3><table><thead><tr><th scope="col">Qué incluye</th><th scope="col">Básico</th><th scope="col">Con IA</th></tr></thead>
+    <tbody>${COMPARA.map(([t, b]) => `<tr><th scope="row">${t}</th><td>${b ? si : no}</td><td>${si}</td></tr>`).join('')}</tbody></table></section>
+  <ol class="plan-pasos"><li><b>Mes gratis</b><span>Usas todo el primer mes sin pagar.</span></li><li><b>Eliges tu plan</b><span>Básico o con inteligencia artificial.</span></li><li><b>Pagas con Visa</b><span>Dentro de la app, muy pronto.</span></li></ol>
+</div>` };
 }
 
 function vHistorial() {
@@ -8944,7 +8981,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.85', nombre: 'Más cómoda y en blanco' };
+const VERSION = { num: '1.86', nombre: 'Planes más claros' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }

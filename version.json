@@ -1,17 +1,26 @@
 {
-  "version": "1.85",
-  "nombre": "Más cómoda y en blanco",
+  "version": "1.86",
+  "nombre": "Planes más claros",
   "fecha": "2026-12-22",
   "novedades": [
-    "En el teléfono hay una barra abajo: Inicio, Por cobrar, Vender, Balance y Más.",
-    "Vender muestra más productos, y las listas y los montos ya no salen cortados.",
-    "Configuraciones ordenada en secciones.",
-    "Colores nuevos: blanco y gris claro, productos sobre blanco y la gráfica de 7 días en verde.",
-    "Nueva pantalla «Planes»: mes gratis, US$20 y US$40 con inteligencia artificial. El pago con Visa llega pronto.",
-    "En el teléfono, eliminar una venta o un gasto está al abrir su detalle.",
-    "Arreglado: el nombre de tu negocio ya no se cambia solo."
+    "La pantalla «Planes» tiene un diseño nuevo, con el plan de inteligencia artificial resaltado.",
+    "Una tabla para comparar los planes y los pasos de cómo funciona el mes gratis."
   ],
   "historial": [
+    {
+      "version": "1.85",
+      "nombre": "Más cómoda y en blanco",
+      "fecha": "2026-12-22",
+      "novedades": [
+        "En el teléfono hay una barra abajo: Inicio, Por cobrar, Vender, Balance y Más.",
+        "Vender muestra más productos, y las listas y los montos ya no salen cortados.",
+        "Configuraciones ordenada en secciones.",
+        "Colores nuevos: blanco y gris claro, productos sobre blanco y la gráfica de 7 días en verde.",
+        "Nueva pantalla «Planes»: mes gratis, US$20 y US$40 con inteligencia artificial. El pago con Visa llega pronto.",
+        "En el teléfono, eliminar una venta o un gasto está al abrir su detalle.",
+        "Arreglado: el nombre de tu negocio ya no se cambia solo."
+      ]
+    },
     {
       "version": "1.84",
       "nombre": "Nueva pantalla para entrar y crear tu cuenta",
