@@ -1,24 +1,38 @@
 {
-  "version": "1.84",
-  "nombre": "Nueva pantalla para entrar y crear tu cuenta",
+  "version": "1.85",
+  "nombre": "Más cómoda y en blanco",
   "fecha": "2026-12-22",
   "novedades": [
-    "Pantalla nueva para entrar y crear tu cuenta: fondo blanco, más clara, y los términos y la privacidad se leen sin salir de la app.",
-    "Nuevo: iniciar «Para mí» para llevar tus ingresos, gastos y ahorros personales (sin clientes ni inventario).",
-    "Metas de ahorro con plan mensual, predicciones («si sigues así en 10 meses tendrás…») y consejos con IA.",
-    "Página para instalar Grow en Android, iPhone, Windows y Mac (instalar.html), con código QR y pasos para cada aparato.",
-    "Política de privacidad y términos de uso dentro de la app, y opción de eliminar tu cuenta con todos tus datos (Configuraciones → Mi cuenta).",
-    "Crea tus propios productos con tus fotos: sube la foto desde la galería o tómala con la cámara, y usa «Guardar y agregar otro» para cargar varios seguidos.",
-    "Cada cuenta es su propio negocio: puedes crear tu cuenta con tu correo y tus productos, ventas, clientes e historial quedan guardados aparte de los demás. Si dos cuentas usan el mismo teléfono o computadora, tampoco se mezclan."
+    "En el teléfono hay una barra abajo: Inicio, Por cobrar, Vender, Balance y Más.",
+    "Vender muestra más productos, y las listas y los montos ya no salen cortados.",
+    "Configuraciones ordenada en secciones.",
+    "Colores nuevos: blanco y gris claro, productos sobre blanco y la gráfica de 7 días en verde.",
+    "Nueva pantalla «Planes»: mes gratis, US$20 y US$40 con inteligencia artificial. El pago con Visa llega pronto.",
+    "En el teléfono, eliminar una venta o un gasto está al abrir su detalle.",
+    "Arreglado: el nombre de tu negocio ya no se cambia solo."
   ],
   "historial": [
     {
+      "version": "1.84",
+      "nombre": "Nueva pantalla para entrar y crear tu cuenta",
+      "fecha": "2026-12-22",
+      "novedades": [
+        "Pantalla nueva para entrar y crear tu cuenta: fondo blanco, más clara, y los términos y la privacidad se leen sin salir de la app.",
+        "Nuevo: iniciar «Para mí» para llevar tus ingresos, gastos y ahorros personales (sin clientes ni inventario).",
+        "Metas de ahorro con plan mensual, predicciones («si sigues así en 10 meses tendrás…») y consejos con IA.",
+        "Página para instalar Grow en Android, iPhone, Windows y Mac (instalar.html), con código QR y pasos para cada aparato.",
+        "Política de privacidad y términos de uso dentro de la app, y opción de eliminar tu cuenta con todos tus datos (Configuraciones → Mi cuenta).",
+        "Crea tus propios productos con tus fotos: sube la foto desde la galería o tómala con la cámara, y usa «Guardar y agregar otro» para cargar varios seguidos.",
+        "Cada cuenta es su propio negocio: puedes crear tu cuenta con tu correo y tus productos, ventas, clientes e historial quedan guardados aparte de los demás. Si dos cuentas usan el mismo teléfono o computadora, tampoco se mezclan."
+      ]
+    },
+    {
       "version": "1.79",
-      "nombre": "XIOM.IA dentro de Nova",
+      "nombre": "XIOM.IA dentro de Grow",
       "fecha": "2026-12-22",
       "novedades": [
         "El asistente ahora se llama XIOM.IA. Para ti (dueño), XIOM.IA contesta las charlas con su memoria y sus mentes, y las ventas y gastos las sigue anotando igual.",
-        "Nova guarda todo en dos bases de datos que se respaldan entre sí (Turso y D1): si una falla, la app sigue con la otra."
+        "Grow guarda todo en dos bases de datos que se respaldan entre sí (Turso y D1): si una falla, la app sigue con la otra."
       ]
     },
     {
@@ -33,20 +47,20 @@
     },
     {
       "version": "1.77",
-      "nombre": "Nova: menú sin azul",
+      "nombre": "Grow: menú sin azul",
       "fecha": "2026-12-21",
       "novedades": [
         "El menú lateral ahora es blanco, gris y negro: sin azul en la cabecera, la fila activa, las insignias y el cuadro de actualización.",
-        "Los botones y las etiquetas usan el azul del logo de Nova."
+        "Los botones y las etiquetas usan el azul del logo de Grow."
       ]
     },
     {
       "version": "1.76",
-      "nombre": "Nova: nuevo nombre, logo y colores",
+      "nombre": "Grow: nuevo nombre, logo y colores",
       "fecha": "2026-12-21",
       "novedades": [
-        "La app ahora se llama Nova (Gestión de ventas): nombre, logo e ícono nuevos en el teléfono, la pantalla de inicio y el menú de accesos directos.",
-        "Colores nuevos: azul marino y celeste, tomados del logo de Nova."
+        "La app ahora se llama Grow (Gestión de ventas): nombre, logo e ícono nuevos en el teléfono, la pantalla de inicio y el menú de accesos directos.",
+        "Colores nuevos: azul marino y celeste, tomados del logo de Grow."
       ]
     },
     {
