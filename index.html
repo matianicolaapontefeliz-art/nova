@@ -3135,6 +3135,7 @@ async function apiPublica(ruta, datos) {
 }
 function guardarSesion(s, recordar) {
   SES = s;
+  RESUMEN = null;
   try {
     if (recordar !== undefined) SES_TEMPORAL = !recordar;
     if (s) {
@@ -3553,6 +3554,23 @@ function cajaUsuario() {
 
 /* ---------- Configuraciones → Usuarios (solo el dueño) ---------- */
 let USU = null; /* lista del servidor */
+/* Cuántas cuentas tiene Grow en total. El servidor solo se lo responde a quien creó la app; a los demás no les sale nada. */
+let RESUMEN = null; /* null = sin pedir · false = no es para esta cuenta */
+function pedirResumen() {
+  const de = SES?.token;
+  RESUMEN = 0;
+  waApi('/app/creador').then(r => { if (SES?.token !== de) return; RESUMEN = typeof r.cuentas === 'number' ? r : false; if (RESUMEN && UI.vista === 'config') render(); }).catch(() => { RESUMEN = false; });
+}
+function tarjetaCreador() {
+  if (!SES || SES.yo.negocio || SES.yo.rol !== 'dueno') return '';
+  if (RESUMEN === null) pedirResumen();
+  if (!RESUMEN) return '';
+  const dato = (n, t) => `<div><b style="display:block;font-size:30px;line-height:1.1">${+n || 0}</b><small class="muted">${t}</small></div>`;
+  return `<div class="card" style="max-width:720px"><h3>Usuarios de Grow</h3>
+    <p class="small muted" style="margin-top:0">Toda la app. Solo tú ves esta tarjeta.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:12px">${dato(RESUMEN.cuentas, 'cuentas activas')}${dato(RESUMEN.negocios, 'negocios')}${dato(RESUMEN.nuevas, 'nuevas en 7 días')}${dato(RESUMEN.usaron, 'entraron o se crearon en 7 días')}</div>
+    <button class="btn line" onclick="pedirResumen()">Actualizar</button></div>`;
+}
 function tarjetaCuenta() {
   if (SES) return `<div class="card" style="max-width:720px"><h3>Mi cuenta</h3>
     <p class="small muted" style="margin-top:0">Entraste como <b>${esc(SES.yo.nombre)}</b> (${SES.yo.rol === 'dueno' ? 'dueño' : 'empleado'}). ${SES.yo.negocio ? 'Tus datos están guardados aparte de los de otros negocios.' : ''}</p>
@@ -8049,7 +8067,7 @@ function vConfig() {
       <div style="margin-top:16px"><button class="btn dark" onclick="guardarCfg()">Guardar cambios</button></div>
     </div>`)
     + grupoCfg('cuenta', 'escudo', 'Cuenta y seguridad', esPersonal() ? 'PIN y tu cuenta' : 'PIN, tu cuenta y usuarios', `<div class="card" style="max-width:720px"><h3>Seguridad</h3>${tarjetaSeguridad()}</div>
-    ${tarjetaCuenta()}${esPersonal() ? '' : tarjetaConectados() + tarjetaUsuarios()}`)
+    ${tarjetaCreador()}${tarjetaCuenta()}${esPersonal() ? '' : tarjetaConectados() + tarjetaUsuarios()}`)
     + grupoCfg('conexion', 'mensaje', esPersonal() ? 'Tus aparatos' : 'WhatsApp y tus aparatos', esPersonal() ? 'Sincronización' : 'Pedidos en línea y sincronización', `${esDueno() && !esPersonal() ? `<div class="card" style="max-width:720px"><h3>WhatsApp automático</h3>
       <p class="small muted" style="margin-top:0">Conecta la línea de WhatsApp del negocio: los pedidos de los clientes llegan solos a <b>Vender → Pedidos</b> y las facturas se envían sin abrir WhatsApp. Necesita el servidor de la carpeta <b>whatsapp-servidor</b> (ver GUIA-WHATSAPP.txt).</p>
       <label class="f">Dirección del servidor</label>
