@@ -1,11 +1,20 @@
 {
-  "version": "1.92",
-  "nombre": "Entrar más seguro",
+  "version": "1.93",
+  "nombre": "Inglés y mejor en el celular",
   "fecha": "2026-12-22",
   "novedades": [
-    "Más seguridad: después de 6 contraseñas equivocadas hay que esperar 15 minutos, y ya no se aceptan contraseñas fáciles."
+    "Grow ahora se puede usar en inglés: toca «English» en la pantalla de entrar o en el menú.",
+    "En el celular, los campos ya no hacen zoom al tocarlos y las etiquetas de abajo se leen mejor."
   ],
   "historial": [
+    {
+      "version": "1.92",
+      "nombre": "Entrar más seguro",
+      "fecha": "2026-12-22",
+      "novedades": [
+        "Más seguridad: después de 6 contraseñas equivocadas hay que esperar 15 minutos, y ya no se aceptan contraseñas fáciles."
+      ]
+    },
     {
       "version": "1.91",
       "nombre": "Nueva pantalla para entrar",

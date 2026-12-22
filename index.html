@@ -1776,6 +1776,14 @@ html:has(#entrada.cine[open]),body:has(#entrada.cine[open]){overflow:hidden}
   #entrada.cine .ent::after{display:none}
   #entrada.cine .campo-w::after,#entrada.cine .ojo-w::after,.cine-prueba .i{transition:none}
 }
+
+/* ---------- Celular: campos sin zoom automático y botones fáciles de tocar ---------- */
+@media (pointer:coarse){
+  html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),html body select,html body textarea{font-size:max(16px,1em)!important}
+  .yo-s{min-width:44px;min-height:44px}
+}
+@media (max-width:700px){#tabbar button,#tabbar a{font-size:12px}}
+.idioma-fijo{position:absolute;left:50%;transform:translateX(-50%);top:max(12px,env(safe-area-inset-top));z-index:9;min-height:40px;padding:0 14px;border:1px solid #d4d4d8;border-radius:999px;background:#fff;color:#18181b;font-weight:800}
 </style>
 </head>
 <body>
@@ -9498,7 +9506,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.92', nombre: 'Entrar más seguro' };
+const VERSION = { num: '1.93', nombre: 'Inglés y mejor en el celular' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -9827,6 +9835,345 @@ revisarEntrada();
 /* Si el dueño pone contraseña, los aparatos que ya estaban abiertos también la piden (cada minuto y al volver a la app) */
 setInterval(revisarEntrada, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarEntrada(); });
+</script>
+<script>
+/* ---------- Inglés: se traduce lo que se ve; los datos de la persona no se tocan. Lo que no esté aquí sale en español. ---------- */
+(() => {
+const LLAVE = 'grow_idioma';
+let idioma = ''; try { idioma = localStorage.getItem(LLAVE) || ''; } catch (e) {}
+if (!idioma) idioma = /^en\b/i.test(navigator.language || '') ? 'en' : 'es';
+const EN = idioma === 'en';
+const T = `Gestión de ventas|Sales manager
+Inicio|Home
+Vender|Sell
+Por cobrar|Unpaid
+Pedidos en línea|Online orders
+Balance|Balance
+Estadísticas|Statistics
+Inventario|Inventory
+Tu gente|Your people
+Clientes|Customers
+Proveedores|Suppliers
+Trabajadores|Staff
+Historial|History
+Planes|Plans
+Configuraciones|Settings
+Mis finanzas|My finances
+Más|More
+Instalar en el teléfono|Install on phone
+Instalar la app|Install the app
+Tenla en tu pantalla de inicio|Keep it on your home screen
+Buenos días|Good morning
+Buenas tardes|Good afternoon
+Buenas noches|Good evening
+Empieza por tus productos|Start with your products
+Agrega lo que vendes con su precio y ya puedes hacer tu primera venta.|Add what you sell with its price and you can make your first sale.
+Agregar productos|Add products
+Nueva venta|New sale
+Nuevo gasto|New expense
+Abrir caja|Open register
+Preguntar a XIOM.IA|Ask XIOM.IA
+Vendido hoy|Sold today
+Ventas de hoy|Today's sales
+Gastos de hoy|Today's expenses
+Caja|Register
+Cerrada|Closed
+Ventas de los últimos 7 días|Sales, last 7 days
+mié|Wed
+jue|Thu
+vie|Fri
+sáb|Sat
+dom|Sun
+lun|Mon
+mar|Tue
+hoy|today
+Lo más vendido hoy|Today's best sellers
+Todavía no hay ventas hoy.|No sales yet today.
+Nadie te debe nada.|Nobody owes you anything.
+Se está acabando|Running low
+Todo tiene existencias.|Everything is in stock.
+Inicia sesión|Sign in
+Iniciar sesión|Sign in
+Correo o usuario|Email or username
+Contraseña|Password
+Recordarme|Remember me
+¿Olvidaste tu contraseña?|Forgot your password?
+Si trabajas en el negocio:|If you work at the business:
+pídele al dueño que te ponga una contraseña nueva en «Usuarios y contraseñas».|ask the owner to set a new password for you in “Users and passwords”.
+Si eres el dueño:|If you are the owner:
+todavía no se puede recuperar desde la app.|it can't be recovered from the app yet.
+Entrar|Sign in
+Prueba 1 mes gratis|Try 1 month free
+Grow sirve para tu negocio y para llevar tus cuentas personales.|Grow works for your business and for your personal finances.
+Entrando…|Signing in…
+Ver planes|See plans
+Términos|Terms
+Privacidad|Privacy
+Ver la contraseña|Show password
+Más información|More information
+Saltar intro|Skip intro
+El correo o la contraseña no coinciden.|Email or password don't match.
+Sin internet. Para entrar necesitas conexión.|No internet. You need a connection to sign in.
+Lleva tu negocio claro y al día|Keep your business clear and up to date
+El primer mes es gratis. Después, desde US$20 al mes.|First month free. Then from US$20 a month.
+Escribe tu correo para crear tu cuenta. Hoy no pedimos tarjeta.|Enter your email to create your account. No card needed today.
+Comenzar|Get started
+Todo tu negocio en un solo lugar|Your whole business in one place
+Vende en segundos|Sell in seconds
+Toca el producto, elige cómo te pagan y listo.|Tap the product, choose how they pay, done.
+Tu inventario al día|Inventory always current
+Cada venta se descuenta sola y ves lo que se está acabando.|Each sale updates stock and you see what's running low.
+Nada se queda sin cobrar|Nothing goes uncollected
+Anota lo fiado y mira quién te debe y cuánto.|Record credit sales and see who owes you and how much.
+Sabes cuánto ganas|Know what you earn
+Balance y gráficas de tus ventas y gastos.|Balance and charts of your sales and expenses.
+Anota hablando|Record by voice
+Con el plan de IA, dile a XIOM.IA lo que vendiste o gastaste.|With the AI plan, tell XIOM.IA what you sold or spent.
+Teléfono y computadora|Phone and computer
+Entra con tu cuenta y tus datos te siguen de un aparato a otro.|Sign in and your data follows you across devices.
+Míralo por dentro|Take a look inside
+Pantallas con datos de ejemplo.|Screens with sample data.
+Tu día de un vistazo|Your day at a glance
+En la computadora|On the computer
+Tu inventario|Your inventory
+Inventario en grande|Inventory on a big screen
+Elige tu plan|Choose your plan
+Todos empiezan con un mes gratis.|Every plan starts with a free month.
+Mes gratis|Free month
+el 1.er mes|1st month
+Empezar gratis|Start free
+Ventas y caja|Sales and register
+Por cobrar y clientes|Unpaid and customers
+Balance y estadísticas|Balance and statistics
+XIOM.IA anota ventas y gastos por texto o voz|XIOM.IA records sales and expenses by text or voice
+XIOM.IA responde preguntas de tu negocio|XIOM.IA answers questions about your business
+Plan Básico|Basic plan
+al mes|a month
+Elegir Básico|Choose Basic
+Recomendado|Recommended
+Con inteligencia artificial|With artificial intelligence
+Elegir con IA|Choose AI
+Preguntas frecuentes|Frequently asked questions
+¿Qué es Grow?|What is Grow?
+Una app para llevar tu negocio: anotas ventas y gastos, controlas tu inventario, sabes quién te debe y ves cuánto ganas.|An app to run your business: record sales and expenses, track inventory, know who owes you and see what you earn.
+¿Cuánto cuesta?|How much is it?
+El primer mes es gratis. Después, el plan Básico cuesta US$20 al mes y el plan con inteligencia artificial, US$40 al mes.|The first month is free. Then Basic is US$20 a month and the AI plan US$40 a month.
+¿Tengo que poner una tarjeta para empezar?|Do I need a card to start?
+No. Hoy no pedimos tarjeta ni se cobra nada. El pago con Visa dentro de la app se activará muy pronto.|No. No card and no charge today. In-app Visa payment is coming soon.
+¿Dónde puedo usarlo?|Where can I use it?
+En el teléfono, la tableta y la computadora, desde el navegador. También puedes|On phone, tablet and computer, in the browser. You can also
+instalarlo como app|install it as an app
+¿Sirve para mis finanzas personales?|Does it work for personal finances?
+Sí. Al crear tu cuenta elige «Para mí» y llevas tus ingresos, gastos y ahorros.|Yes. Choose “For me” when you create your account to track income, expenses and savings.
+¿Se mezclan mis datos con los de otros?|Is my data mixed with others'?
+No. Cada cuenta es su propio negocio, con sus productos, ventas y clientes guardados aparte.|No. Each account is its own business, with its data stored separately.
+Términos de uso|Terms of use
+Bienvenida a Grow|Welcome to Grow
+Paso|Step
+de|of
+Elige el plan para ti|Choose your plan
+Gratis|Free
+Básico|Basic
+Con IA|With AI
+Precio|Price
+US$40 al mes|US$40 a month
+Primer mes|First month
+Incluido|Included
+El primer mes es gratis y hoy no se cobra nada.|The first month is free; nothing is charged today.
+Siguiente|Next
+Volver|Back
+Crea tu cuenta|Create your account
+Tu negocio tendrá sus propios datos, separados de los demás.|Your business gets its own separate data.
+Con inteligencia artificial:|With artificial intelligence:
+Cambiar|Change
+Mi negocio|My business
+Para mí|For me
+Tu nombre|Your name
+Correo|Email
+Mínimo 6 caracteres.|At least 6 characters.
+Repite la contraseña|Repeat the password
+Acepto los|I accept the
+y la|and the
+Política de privacidad|Privacy policy
+Crear mi cuenta|Create my account
+¿Ya tienes cuenta?|Already have an account?
+Crear cuenta|Create account
+Para qué la usarás|What you'll use it for
+Tu cuenta está lista|Your account is ready
+Tu plan|Your plan
+Hoy pagas|You pay today
+Después del mes gratis|After the free month
+Forma de pago|Payment method
+Visa, muy pronto|Visa, coming soon
+No te pedimos tarjeta ahora. El pago con Visa dentro de la app se activará muy pronto.|No card needed now. In-app Visa payment is coming soon.
+Entrar a Grow|Enter Grow
+Dueño|Owner
+Salir|Sign out
+Salir de la cuenta|Sign out
+Cerrar|Close
+Pedidos|Orders
+La caja está cerrada|The register is closed
+Ábrela con el efectivo con que empiezas y al final del día sabrás si todo cuadra.|Open it with your starting cash and at day's end you'll know if it all adds up.
+Arrastra los productos para cambiar su orden|Drag products to reorder them
+Listo|Done
+Aún no tienes productos. Créalos en Inventario, o usa "Otro monto" en la venta.|No products yet. Create them in Inventory, or use "Other amount" in the sale.
+Venta actual|Current sale
+Toca un producto para agregarlo a la venta.|Tap a product to add it to the sale.
+Otro monto, descuento o fecha|Other amount, discount or date
+Otro monto|Other amount
+Descripción|Description
+Descuento|Discount
+Fecha (vacío = ahora)|Date (empty = now)
+Cobrar|Charge
+0 productos|0 products
+Cobrar RD$0 ›|Charge RD$0 ›
+Buscar producto...|Search product...
+Total por cobrar|Total unpaid
+Pedidos sin pagar|Unpaid orders
+Clientes que deben|Customers who owe
+No hay pedidos por cobrar.|No unpaid orders.
+Confirmar pago|Confirm payment
+Ver reporte|View report
+Transacciones|Transactions
+Cierres de caja|Register closings
+Filtrar|Filter
+Diario|Daily
+Semanal|Weekly
+Mensual|Monthly
+Anual|Yearly
+Todo|All
+Personalizado|Custom
+Ventas totales|Total sales
+Gastos totales|Total expenses
+Ingresos|Income
+Egresos|Outgoing
+Por pagar|To pay
+No hay ventas en este período.|No sales in this period.
+Registra la primera con|Record the first one with
+Período|Period
+Período anterior|Previous period
+Período siguiente|Next period
+Anterior|Previous
+Fecha|Date
+Buscar concepto...|Search...
+Crear producto|Create product
+Productos|Products
+Unidades que hay|Units in stock
+Costo del inventario|Inventory cost
+Contar inventario|Count inventory
+Tu negocio|Your business
+Nombre, logo, moneda y avisos|Name, logo, currency and alerts
+Subir logo|Upload logo
+Imágenes de productos|Product images
+Dibujo 2D|2D drawing
+Activada|On
+Apagada|Off
+Activado|On
+Apagado|Off
+Verla ahora|See it now
+Tipo de negocio|Business type
+Nombre del negocio|Business name
+Moneda|Currency
+Decimales|Decimals
+Guardar cambios|Save changes
+Cuenta y seguridad|Account and security
+PIN, tu cuenta y usuarios|PIN, your account and users
+Seguridad|Security
+Pon un PIN para que nadie más pueda abrir la app si agarra este aparato.|Set a PIN so nobody else can open the app on this device.
+Poner PIN|Set PIN
+Usuarios de Grow|Grow users
+Toda la app. Solo tú ves esta tarjeta.|Whole app. Only you see this card.
+cuentas activas|active accounts
+negocios|businesses
+nuevas en 7 días|new in 7 days
+entraron o se crearon en 7 días|signed in or created in 7 days
+Actualizar|Refresh
+Mi cuenta|My account
+Entraste como|Signed in as
+En línea ahora|Online now
+Usuarios y contraseñas|Users and passwords
+Intentar otra vez|Try again
+Respaldo y datos|Backup and data
+Copia de seguridad y borrado|Backup and deletion
+Respaldo de tus datos|Back up your data
+Descargar copia de seguridad|Download backup
+Restaurar copia|Restore backup
+Borrar datos|Delete data
+Borrar ventas y gastos|Delete sales and expenses
+Versión de la app|App version
+Buscar actualización|Check for update
+Ver lo nuevo|What's new
+Actualizaciones y privacidad|Updates and privacy
+Crear cliente|Create customer
+Te deben|Owed to you
+Total vendido|Total sold
+Todavía no tienes clientes.|You have no customers yet.
+Ganancia|Profit
+Unidades vendidas|Units sold
+N.º de ventas|Number of sales
+Venta promedio|Average sale
+Margen bruto (est.)|Gross margin (est.)
+Ventas y gastos|Sales and expenses
+Ventas|Sales
+Gastos|Expenses
+Productos más vendidos|Best-selling products
+Sin ventas de productos en este período.|No product sales in this period.
+Gastos por categoría|Expenses by category
+Sin gastos.|No expenses.
+Ventas por medio de pago|Sales by payment method
+Sin ventas.|No sales.
+Crear proveedor|Create supplier
+Debes|You owe
+Total comprado|Total bought
+Todavía no tienes proveedores.|You have no suppliers yet.
+Agregar trabajador|Add staff member
+Trabajadores activos|Active staff
+Nómina al mes (aprox.)|Monthly payroll (approx.)
+Pagado este mes|Paid this month
+Todavía no tienes trabajadores.|You have no staff yet.
+Persona|Person
+Todos|All
+Llamar|Call
+Voz|Voice
+Hablar|Talk
+Enviar|Send
+Estamos desarrollando este apartado|We are still building this section
+Abrir menú|Open menu
+Accesos rápidos|Quick actions
+Más opciones|More options
+Guardar|Save
+Cancelar|Cancel
+Eliminar|Delete
+Editar|Edit
+Efectivo|Cash
+Transferencia|Transfer
+Tarjeta|Card`;
+const D = new Map(T.split('\n').map(l => l.split('|')));
+const R = [[/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], [/^(RD\$[\d,.]+) en la semana$/, '$1 this week'],
+  [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (.+) ›$/, 'Charge $1 ›'], [/^(\d+) productos?$/, '$1 products']];
+const tr = s => { const k = s.replace(/\s+/g, ' ').trim(); if (!k) return s; let v = D.get(k); if (v === undefined) { const r = R.find(x => x[0].test(k)); if (r) v = k.replace(r[0], r[1]); } return v === undefined || v === k ? s : s.replace(s.trim(), () => v); };
+const NO = 'script,style,textarea,[translate=no]';
+function traduce(n) {
+  if (n.nodeType === 3) { if (!n.parentElement?.closest(NO)) { const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } return; }
+  if (n.nodeType !== 1 || n.matches('script,style')) return;
+  for (const a of ['placeholder', 'aria-label', 'title']) { const x = n.getAttribute(a); if (x) { const v = tr(x); if (v !== x) n.setAttribute(a, v); } }
+  n.childNodes.forEach(traduce);
+}
+const cambiar = () => { try { localStorage.setItem(LLAVE, EN ? 'es' : 'en'); } catch (e) {} location.reload(); };
+function boton(donde, clase) {
+  if (!donde || donde.querySelector(':scope > .idioma')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'idioma ' + clase; b.setAttribute('translate', 'no'); b.lang = EN ? 'es' : 'en';
+  b.textContent = EN ? 'Español' : 'English'; b.onclick = cambiar; donde.appendChild(b);
+}
+function botones() { boton(document.querySelector('.cine-pie'), ''); boton(document.querySelector('#side'), 'nav'); boton(document.querySelector('#entrada.bv'), 'idioma-fijo'); }
+if (EN) document.documentElement.lang = 'en';
+new MutationObserver(l => {
+  if (EN) for (const m of l) m.type === 'childList' ? m.addedNodes.forEach(traduce) : traduce(m.target);
+  botones();
+}).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'title'] });
+if (EN) traduce(document.body);
+botones();
+})();
 </script>
 </body>
 </html>
