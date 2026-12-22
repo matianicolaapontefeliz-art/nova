@@ -1,13 +1,21 @@
 {
-  "version": "1.91",
-  "nombre": "Nueva pantalla para entrar",
+  "version": "1.92",
+  "nombre": "Entrar más seguro",
   "fecha": "2026-12-22",
   "novedades": [
-    "Pantalla de iniciar sesión nueva: intro con el logo, fondo verde con gráficas en movimiento y avisos más claros.",
-    "Nuevo «Recordarme»: si lo desmarcas, al cerrar la app se te vuelve a pedir la contraseña.",
-    "En la misma pantalla: «¿Olvidaste tu contraseña?» te dice cómo recuperarla y «Prueba 1 mes gratis» abre el registro."
+    "Más seguridad: después de 6 contraseñas equivocadas hay que esperar 15 minutos, y ya no se aceptan contraseñas fáciles."
   ],
   "historial": [
+    {
+      "version": "1.91",
+      "nombre": "Nueva pantalla para entrar",
+      "fecha": "2026-12-22",
+      "novedades": [
+        "Pantalla de iniciar sesión nueva: intro con el logo, fondo verde con gráficas en movimiento y avisos más claros.",
+        "Nuevo «Recordarme»: si lo desmarcas, al cerrar la app se te vuelve a pedir la contraseña.",
+        "En la misma pantalla: «¿Olvidaste tu contraseña?» te dice cómo recuperarla y «Prueba 1 mes gratis» abre el registro."
+      ]
+    },
     {
       "version": "1.90",
       "nombre": "Nueva entrada con planes",
