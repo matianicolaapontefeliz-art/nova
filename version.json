@@ -1,13 +1,23 @@
 {
-  "version": "1.90",
-  "nombre": "Nueva entrada con planes",
+  "version": "1.91",
+  "nombre": "Nueva pantalla para entrar",
   "fecha": "2026-12-22",
   "novedades": [
-    "Nueva portada para quien todavía no ha entrado: planes, pantallas de la app y preguntas frecuentes.",
-    "Crear una cuenta ahora es en 3 pasos: eliges el plan, creas la cuenta y ves el resumen del pago. Todavía no se pide tarjeta.",
-    "Arreglado: el formulario de crear cuenta ya no se borra solo, y al abrir ya no se pierde el primer espacio o «Enter»."
+    "Pantalla de iniciar sesión nueva: intro con el logo, fondo verde con gráficas en movimiento y avisos más claros.",
+    "Nuevo «Recordarme»: si lo desmarcas, al cerrar la app se te vuelve a pedir la contraseña.",
+    "En la misma pantalla: «¿Olvidaste tu contraseña?» te dice cómo recuperarla y «Prueba 1 mes gratis» abre el registro."
   ],
   "historial": [
+    {
+      "version": "1.90",
+      "nombre": "Nueva entrada con planes",
+      "fecha": "2026-12-22",
+      "novedades": [
+        "Nueva portada para quien todavía no ha entrado: planes, pantallas de la app y preguntas frecuentes.",
+        "Crear una cuenta ahora es en 3 pasos: eliges el plan, creas la cuenta y ves el resumen del pago. Todavía no se pide tarjeta.",
+        "Arreglado: el formulario de crear cuenta ya no se borra solo, y al abrir ya no se pierde el primer espacio o «Enter»."
+      ]
+    },
     {
       "version": "1.89",
       "nombre": "Ingresos en verde",
