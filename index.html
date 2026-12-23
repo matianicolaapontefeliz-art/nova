@@ -1892,19 +1892,8 @@ html:has(#entrada.cine[open]),body:has(#entrada.cine[open]){overflow:hidden}
   .ini-acc .pri.d-sal:hover{border-color:#840b1d;background:linear-gradient(135deg,#ad1329,#840b1d)}
   .ini-acc .d-ia:hover{border-color:var(--ia-l)}
 }
-/* Menú: cada icono con el color de lo suyo */
-.side button.nav[data-k=vender] .ti,.side button.nav[data-k=balance] .ti,.side button.nav[data-k=ahorros] .ti{color:var(--ent-f)}
-.side button.nav[data-k=porcobrar] .ti{color:#a86400}
-.side button.nav[data-k=bot] .ti,.side button.nav[data-k=consejos] .ti{color:var(--ia-f)}
-.side button.nav:is([data-k=clientes],[data-k=inventario],[data-k=estadisticas],[data-k=creador]) .ti{color:var(--azul-f)}
-.side button.nav[data-k=porcobrar] .cnt,.tabbar .tab[data-k=porcobrar] .cnt{background:var(--deb-s)!important;color:var(--deb)!important}
+/* Menú: neutro (pedido 2026-12-23). Los iconos y contadores van en gris y negro; solo un pago vencido a proveedores sigue en rojo */
 .side button.nav[data-k=proveedores] .cnt.bad{background:var(--sal-s);color:var(--sal)}
-@media (max-width:899px){
-  .tabbar .tab.principal .ti,.tabbar .tab.principal:not(.on) .ti{background:linear-gradient(180deg,var(--ent-f),var(--ent-o));color:#fff}
-  .tabbar .tab.principal:not(.on) .ti{box-shadow:0 .375rem .875rem -.25rem rgba(6,102,56,.6)}
-  .tabbar .tab.on[data-k=porcobrar] .ti{background:var(--deb-s);color:var(--deb)}
-  .tabbar .tab.on[data-k=balance] .ti,.tabbar .tab.on[data-k=ahorros] .ti{background:var(--ent-s);color:var(--ent)}
-}
 /* Vender va en verde y XIOM.IA en violeta */
 body[data-v=vender] #main{--verde:var(--ent-f);--verde-h:var(--ent);--verde-o:var(--ent);--verde-s:var(--ent-s);--verde-s2:#f3fbf7;--verde-l:var(--ent-l)}
 body:is([data-v=bot],[data-v=consejos]) :is(#main,#pageH){--verde:var(--ia-f);--verde-h:var(--ia);--verde-o:var(--ia);--verde-s:var(--ia-s);--verde-s2:#f8f5ff;--verde-l:var(--ia-l)}
@@ -1953,11 +1942,32 @@ body:is([data-v=bot],[data-v=consejos]) :is(#main,#pageH) :is(.btn.dark,.btn.ok)
 .res.d-ent h3 .fle{color:var(--ent)}.res.d-sal h3 .fle{color:var(--sal)}
 .hist-f.h-deb .hist-i{background:var(--deb-s);color:var(--deb)}
 [data-v=consejos] .cons:not(.bien,.mal) .cons-i{background:var(--ia-s);color:var(--ia)}
-.side button.nav[data-k=clientes] .cnt{background:var(--deb-s);color:var(--deb)}
 @media (max-width:899px){.kpi .fle{width:auto;height:auto;margin-right:.25rem;background:none!important;vertical-align:-2px}}
 .fle,.kpi .fle{vertical-align:middle!important;margin-top:-2px}
 .res .res-f .fle{width:auto;height:auto;margin-right:.3125rem;background:none}
 .res-f dt:has(.fle){display:flex;align-items:center}.res-f dt .fle{flex:none;margin-top:0!important}
+/* Cada monto en su marca de color: verde claro lo que se gana, rojo claro lo que se gasta, ámbar claro lo pendiente */
+:root{--ent-m:#d9f3e5;--sal-m:#fbdfe2;--deb-m:#ffecc2;--ent-v:#0b9259;--sal-v:#d92c42}
+.num:is(.pos,.neg,.d-ent,.d-sal,.d-deb):not(.val,.cifra,td),.caja-stats .ef b,.caja-mini b{width:fit-content;padding:1px .4375rem;border-radius:.4375rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.num:is(.pos,.d-ent):not(.val,.cifra,td),.caja-stats .ef b,.caja-mini b{background:var(--ent-m)}
+.num:is(.neg,.d-sal):not(.val,.cifra,td){background:var(--sal-m)}
+.num.d-deb:not(.val,.cifra,td){background:var(--deb-m)}
+.trow :is(.c-val,.num.r):is(.pos,.neg,.d-ent,.d-sal,.d-deb){justify-self:end;margin-right:-.4375rem}
+dd.num:is(.pos,.neg,.d-ent,.d-sal,.d-deb){margin-right:-.4375rem}
+.caja-stats b:is(.pos,.neg,.d-ent,.d-sal),.caja-stats .ef b{margin-left:-.4375rem;max-width:calc(100% + .875rem)}
+td>.num:is(.pos,.neg,.d-ent,.d-sal,.d-deb),[data-l]>.num{display:inline-block}
+.barras b.num{justify-self:end;margin-left:.5625rem;align-self:center}
+/* Las cifras grandes, en un verde y un rojo más vivos */
+.res.d-ent .res-n,.res.d-ent .res-n small,.cobro-tot>b{color:var(--ent-v)}
+.res.d-sal .res-n,.res.d-sal .res-n small{color:var(--sal-v)}
+@media (min-width:900px){.kpi .val.d-ent{color:var(--ent-v)}.kpi .val.d-sal{color:var(--sal-v)}}
+@media (max-width:899px){
+  .res.d-ent .res-n small{color:var(--ent)}.res.d-sal .res-n small{color:var(--sal)}
+  .res>*{min-width:0}
+  .res-f>div{flex-wrap:wrap}.res-f dd{margin-left:auto}
+}
+@media (max-width:380px){.num:is(.pos,.neg,.d-ent,.d-sal,.d-deb):not(.val,.cifra,td){padding-inline:.25rem}}
+@media (max-width:699px){.res{grid-template-columns:minmax(0,1fr)}}
 
 /* ============ TOQUE, MOVIMIENTO Y PANTALLAS GRANDES ============ */
 /* Botones fáciles de tocar en teléfonos y tabletas */
@@ -6008,11 +6018,11 @@ function dinero(n) {
   return i < 0 ? esc(t) : `<small>${i ? '−' : ''}${esc(m)}</small>${t.slice(i + m.length)}`;
 }
 /* Resumen de una pantalla: una cifra principal, las demás en filas alineadas y, si la hay, su gráfica al lado.
-   filas = grupos de [texto, valor, clase]. Todo llega ya escapado. */
+   filas = grupos de [texto, valor, clase, icono si no es el de la clase]. Todo llega ya escapado. */
 function resumen({ t, v, mal, bien, nota, filas, al }) {
   return `<section class="card res${al ? ' con-g' : ' g' + filas.length}${mal ? ' d-sal' : bien ? ' d-ent' : ''}">
     <div class="res-p"><h3>${mal || bien ? `<span class="fle ${mal ? 'd-sal' : 'd-ent'}">${ic(mal ? 'sale' : 'entra', 14)}</span>` : ''}${t}</h3><div class="res-n${mal ? ' neg' : ''}">${v}</div>${nota ? `<p class="res-d">${nota}</p>` : ''}</div>
-    ${filas.map(g => `<dl class="res-f">${g.map(([l, x, c]) => `<div><dt>${{ 'd-ent': 1, 'd-sal': 1, 'd-deb': 1 }[c] ? `<span class="fle ${c}">${ic(c === 'd-ent' ? 'entra' : c === 'd-sal' ? 'sale' : 'reloj', 14)}</span>` : ''}${l}</dt><dd class="num ${c || ''}">${x}</dd></div>`).join('')}</dl>`).join('')}
+    ${filas.map(g => `<dl class="res-f">${g.map(([l, x, c, i]) => `<div><dt>${{ 'd-ent': 1, 'd-sal': 1, 'd-deb': 1 }[c] ? `<span class="fle ${c}">${ic(i || (c === 'd-ent' ? 'entra' : c === 'd-sal' ? 'sale' : 'reloj'), 14)}</span>` : ''}${l}</dt><dd class="num ${c || ''}">${x}</dd></div>`).join('')}</dl>`).join('')}
     ${al ? `<div class="res-g">${al}</div>` : ''}</section>`;
 }
 /* Negocio o cuenta nueva: los pasos para arrancar, marcados según lo que ya existe */
@@ -6027,7 +6037,7 @@ function barras(obj, cls = '', max = 99) {
   const e = Object.entries(obj).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
   if (!e.length) return '';
   const mayor = e[0][1], tot = e.reduce((a, x) => a + x[1], 0);
-  return `<ul class="barras ${cls}">${e.slice(0, max).map(([k, v]) => `<li><span class="nm">${esc(k)}</span><span class="pc num">${Math.round(v / tot * 100)}%</span><b class="num">${money(v)}</b><i class="${k === 'Por cobrar' ? 'pend' : ''}" style="width:${Math.max(1, v / mayor * 100)}%"></i></li>`).join('')}</ul>`;
+  return `<ul class="barras ${cls}">${e.slice(0, max).map(([k, v]) => `<li><span class="nm">${esc(k)}</span><span class="pc num">${Math.round(v / tot * 100)}%</span><b class="num ${k === 'Por cobrar' ? 'd-deb' : cls === 'sale' ? 'd-sal' : 'd-ent'}">${money(v)}</b><i class="${k === 'Por cobrar' ? 'pend' : ''}" style="width:${Math.max(1, v / mayor * 100)}%"></i></li>`).join('')}</ul>`;
 }
 
 /* ---------- Gráficas ----------
@@ -6697,7 +6707,7 @@ function cierres(movs) {
     <div class="thead t5"><div>Turno</div><div class="r">Vendido</div><div class="r">Debía haber</div><div class="r">Contado</div><div class="r">Resultado</div></div>
     ${cs.map(c => `<div class="trow t5" onclick="verCierre('${c.id}')">
       <div><span class="may">${esc(fechaLarga(c.cierre.slice(0, 10)))}</span> <span class="muted small">${c.apertura.slice(11, 16)} a ${c.cierre.slice(11, 16)}</span></div>
-      <div class="num r pos" data-l="Vendido" style="font-weight:600">${money(c.vendido)}</div>
+      <div class="num r" data-l="Vendido" style="font-weight:600"><span class="num pos">${money(c.vendido)}</span></div>
       <div class="num r" data-l="Debía haber">${money(c.esperado)}</div>
       <div class="num r" data-l="Contado" style="font-weight:600">${money(c.contado)}</div>
       <div class="r" data-l="Resultado"><span class="badge ${Math.abs(c.diferencia) < 0.005 ? '' : c.diferencia > 0 ? 'y' : 'r'} num">${Math.abs(c.diferencia) < 0.005 ? 'Cuadra' : (c.diferencia > 0 ? 'Sobran ' : 'Faltan ') + money(Math.abs(c.diferencia))}</span></div>
@@ -6709,9 +6719,9 @@ function cierres(movs) {
     <div class="thead t5"><div>Día</div><div class="r">Ventas</div><div class="r">Gastos</div><div class="r">Balance</div><div class="r">Efectivo neto</div></div>
     ${filas.map(([d, x]) => `<div class="trow t5 nohover">
       <div><span class="may">${esc(fechaLarga(d))}</span> <span class="muted small">${fechaCorta(d)}</span></div>
-      <div class="num r pos" data-l="Ventas" style="font-weight:600">${money(x.v)}</div>
-      <div class="num r${x.g ? ' d-sal' : ''}" data-l="Gastos" style="font-weight:600">${x.g ? '−' : ''}${money(x.g)}</div>
-      <div class="num r ${tonoN(x.v - x.g)}" data-l="Balance" style="font-weight:700">${cifra(x.v - x.g)}</div>
+      <div class="num r" data-l="Ventas" style="font-weight:600"><span class="num pos">${money(x.v)}</span></div>
+      <div class="num r" data-l="Gastos" style="font-weight:600"><span class="num${x.g ? ' d-sal' : ''}">${x.g ? '−' : ''}${money(x.g)}</span></div>
+      <div class="num r" data-l="Balance" style="font-weight:700"><span class="num ${tonoN(x.v - x.g)}">${cifra(x.v - x.g)}</span></div>
       <div class="num r" data-l="Efectivo neto" style="font-weight:600">${money(x.ef)}</div>
     </div>`).join('')}
   </div>`;
@@ -7849,7 +7859,7 @@ function pdfFacturaSuper(id) {
   const kpis = [['Cliente', sp.nombre], ['Fecha del pedido', fechaCorta(f.fecha)]];
   if (sp.rnc) kpis.push(['RNC', sp.rnc]);
   if (sp.direccion) kpis.push(['Dirección', sp.direccion]);
-  kpis.push(['Estado', pend ? 'Pedido aprobado' : 'Pago (' + f.metodo + ', ' + fechaCorta(f.fechaPago) + ')'], ['TOTAL', money(f.total)]);
+  kpis.push(['Estado', pend ? 'Pedido aprobado' : 'Pago (' + f.metodo + ', ' + fechaCorta(f.fechaPago) + ')', pend ? 'p' : 'e'], ['TOTAL', money(f.total)]);
   const nombre = 'factura-' + numFS(f) + '-' + sp.nombre.replace(/[^\w]+/g, '-').toLowerCase();
   descargar(nombre + '.pdf', pdfDoc({ titulo: 'Factura ' + numFS(f), sub: LEMA, kpis, seccion: 'Detalle',
     cols: [{ t: 'Cantidad', w: 80 }, { t: 'Descripción', w: 235 }, { t: 'Precio', w: 95, der: true }, { t: 'Importe', w: 105, der: true }],
@@ -7942,7 +7952,7 @@ function vInventario() {
           <input class="num" data-id="${p.id}" type="number" inputmode="numeric" step="1" value="${p.stock}" aria-label="Cantidad de ${esc(p.nombre)}" onfocus="this.select()" onkeydown="if(event.key==='Enter')this.blur()" onchange="ponerStock('${p.id}',this.value)">
           <button onclick="sumarStock('${p.id}',1)" aria-label="Agregar una unidad de ${esc(p.nombre)}">${ic('plus', 16)}</button></div>`;
     return `<div class="trow" onclick="abrirProducto('${p.id}')">
-      <div class="c-con">${avatar(p.nombre, p.id)}<div><div class="t">${esc(p.nombre)}</div><div class="s">${extrasTxt(p) ? `<span class="${venceMal(p) ? 'venc' : ''}">${esc(extrasTxt(p))}</span> · ` : ''}${vendidos[p.id] || 0} ${invT().usaStock ? 'vendidas' : 'hechos'} este mes</div><div class="inv-p num"><b>${money(p.precio)}</b><span class="small ${margen < 0 ? 'neg' : 'pos'}">ganas ${money(margen)}</span></div></div></div>
+      <div class="c-con">${avatar(p.nombre, p.id)}<div><div class="t">${esc(p.nombre)}</div><div class="s">${extrasTxt(p) ? `<span class="${venceMal(p) ? 'venc' : ''}">${esc(extrasTxt(p))}</span> · ` : ''}${vendidos[p.id] || 0} ${invT().usaStock ? 'vendidas' : 'hechos'} este mes</div><div class="inv-p num"><b>${money(p.precio)}</b><span class="small num ${margen < 0 ? 'neg' : 'pos'}">ganas ${money(margen)}</span></div></div></div>
       <div class="d-only num r" style="font-weight:600">${money(p.precio)}</div>
       <div class="d-only num r muted col-f">${money(p.costo || 0)}</div>
       <div class="d-only num r ${margen < 0 ? 'neg' : 'pos'}" style="font-weight:600">${money(margen)} <span class="small muted">(${pct}%)</span></div>
@@ -8264,7 +8274,7 @@ function vTrabajadores() {
     acciones: `<button class="btn dark" onclick="abrirTrabajador()">${ic('plus', 18)}Agregar trabajador</button>`,
     html: `<div class="kpis">
       <div class="kpi"><div><div class="lbl">Trabajadores activos</div><div class="val num">${activos.length}</div></div></div>
-      <div class="kpi d-sal"><div><div class="lbl"><span class="fle">${ic('sale', 14)}</span>Nómina al mes (aprox.)</div><div class="val num">${money(Math.round(nomina))}</div></div></div>
+      <div class="kpi d-sal"><div><div class="lbl"><span class="fle">${ic('sale', 14)}</span>Nómina al mes (aprox.)</div><div class="val num d-sal">${money(Math.round(nomina))}</div></div></div>
       <div class="kpi d-sal"><div><div class="lbl"><span class="fle">${ic('sale', 14)}</span>Pagado este mes</div><div class="val num d-sal">${money(pagadoMes)}</div></div></div>
     </div>
     <div class="tabla">${filas ? `<div class="thead"><div>Trabajador</div><div class="r">Sueldo</div><div class="r">Pagado este mes</div><div class="col-f">Último pago</div><div class="c-r"></div></div>${filas}`
@@ -8354,7 +8364,7 @@ function abrirPagoSueldo(id) {
 function vEstadisticas() {
   const yo = esPersonal(), r = rango(), movs = movsPeriodo(), t = totales(movs);
   const ventas = movs.filter(m => m.tipo === 'venta'), gastosM = movs.filter(m => m.tipo === 'gasto' && !pendiente(m));
-  const ingTot = t.ventas + t.porCobrar, ticket = t.nVentas ? ingTot / t.nVentas : 0;
+  const ingTot = t.ventas + t.porCobrar, ticket = t.nVentas ? ingTot / t.nVentas : 0, margen = ingTot ? Math.round((ingTot - t.costo) / ingTot * 100) : 0;
   const prod = {};
   ventas.forEach(m => (m.items || []).forEach(i => {
     const p = prod[i.nombre] ||= { n: i.nombre, id: i.productoId, u: 0, ing: 0, cos: 0 };
@@ -8367,8 +8377,8 @@ function vEstadisticas() {
   const nueva = yo ? ['Agregar ingreso', 'abrirIngreso()'] : ['Nueva venta', 'nuevaVenta()'], gasto = [yo ? 'Agregar gasto' : 'Nuevo gasto', 'abrirGasto()', 'minus', 'suave'];
   const cifras = yo
     ? resumen({ t: 'Te quedó', v: dinero(t.balance), mal: t.balance < 0, bien: t.balance > 0, nota: 'Ingresos menos gastos', filas: [[['Ingresos', money(t.ventas), t.ventas ? 'd-ent' : ''], ['Gastos', money(t.gastos), t.gastos ? 'd-sal' : '']], [['Ingresos anotados', t.nVentas], ['Gastos anotados', gastosM.length]]] })
-    : resumen({ t: 'Ganancia', v: dinero(t.balance), mal: t.balance < 0, bien: t.balance > 0, nota: 'Ventas cobradas menos gastos', filas: [[['Ventas totales', money(t.ventas), t.ventas ? 'd-ent' : ''], ['Gastos totales', money(t.gastos), t.gastos ? 'd-sal' : ''], ['Por cobrar', money(t.porCobrar), t.porCobrar ? 'd-deb' : ''], ['Venta promedio', money(redondear(ticket))]],
-      [['N.º de ventas', t.nVentas], ['Unidades vendidas', t.unid], ['Margen bruto (est.)', (ingTot ? Math.round((ingTot - t.costo) / ingTot * 100) : 0) + '%']]] });
+    : resumen({ t: 'Ganancia', v: dinero(t.balance), mal: t.balance < 0, bien: t.balance > 0, nota: 'Ventas cobradas menos gastos', filas: [[['Ventas totales', money(t.ventas), t.ventas ? 'd-ent' : ''], ['Gastos totales', money(t.gastos), t.gastos ? 'd-sal' : ''], ['Por cobrar', money(t.porCobrar), t.porCobrar ? 'd-sal' : '', 'reloj'], ['Venta promedio', money(redondear(ticket)), ticket ? 'd-ent' : '']],
+      [['N.º de ventas', t.nVentas, t.nVentas ? 'd-ent' : ''], ['Unidades vendidas', t.unid, t.unid ? 'd-ent' : ''], ['Margen bruto (est.)', margen + '%', margen > 0 ? 'd-ent' : margen < 0 ? 'd-sal' : '']]] });
   return {
     titulo: 'Estadísticas',
     acciones: `<button class="btn gray" onclick="exportarCSV(movsPeriodo())">${ic('pdf', 18)}Ver reporte</button>`,
@@ -8376,7 +8386,7 @@ function vEstadisticas() {
     <section class="card"><div class="gf-h"><h3>${yo ? 'Ingresos y gastos' : 'Ventas y gastos'}</h3>${ventas.length || gastosM.length ? leyenda(series) : ''}</div>
       ${ventas.length || gastosM.length ? grafica('periodo', { tit: yo ? 'Ingresos y gastos del período' : 'Ventas y gastos del período', alto: innerWidth < 640 ? 240 : 300, series, puntos: puntosPeriodo(r, movs) }) : vacio('stats', yo ? 'No hay nada anotado en este período.' : 'No hay ventas ni gastos en este período.', nueva, gasto)}</section>
     ${yo || !ventas.length ? '' : `<section class="card"><h3>Productos más vendidos</h3>${top.length ? `<table class="tbl"><tr><th>Producto</th><th class="r d-only">Unid.</th><th class="r d-only">Vendido</th><th class="r">Ganancia est.</th></tr>
-      ${top.map(p => `<tr><td><span class="pn">${avatar(p.n, p.id)}<span><span>${esc(p.n)}</span><span class="m-only num">${p.u} unid. · ${money(p.ing)}</span></span></span></td><td class="r num d-only">${p.u}</td><td class="r num d-only d-ent">${money(p.ing)}</td><td class="r num ${tonoN(p.ing - p.cos)}" style="font-weight:700">${cifra(p.ing - p.cos)}</td></tr>`).join('')}</table>`
+      ${top.map(p => `<tr><td><span class="pn">${avatar(p.n, p.id)}<span><span>${esc(p.n)}</span><span class="m-only num">${p.u} unid. · ${money(p.ing)}</span></span></span></td><td class="r num d-only">${p.u}</td><td class="r num d-only"><span class="num ${p.ing ? 'd-ent' : ''}">${money(p.ing)}</span></td><td class="r num" style="font-weight:700"><span class="num ${tonoN(p.ing - p.cos)}">${cifra(p.ing - p.cos)}</span></td></tr>`).join('')}</table>`
       : vacio(tipoAct().ico, 'Sin ventas de productos en este período.')}</section>`}
     ${ventas.length || gastosM.length ? `<div class="cols">
       <section class="card"><h3>${yo ? 'En qué gastas' : 'Gastos por categoría'}</h3>${barras(porCat, 'sale') || vacio('gasto', 'Sin gastos en este período.', gasto)}</section>
@@ -8557,7 +8567,7 @@ function exportarCSV(movs) {
     <div class="rep-h"><img src="${logoSrc()}" alt="" ${LOGO_ERR}><div><h2>${esc(S.config.negocio)}</h2><div class="muted">Reporte de ventas y gastos · ${esc(REP.periodo)}</div></div></div>
     <div class="rep-k"><div><span>Ingresos</span><b class="num pos">${money(ing)}</b></div><div><span>Gastos</span><b class="num neg">${money(egr)}</b></div><div><span>Ganancia</span><b class="num ${tonoN(ing - egr)}">${cifra(ing - egr)}</b></div><div><span>Movimientos</span><b class="num">${movs.length}</b></div></div>
     <table class="rep-t"><thead><tr><th>Fecha</th><th>Tipo</th><th>Concepto</th><th>Cliente / Proveedor</th><th>Pago</th><th class="r">Valor</th></tr></thead><tbody>
-    ${ms.map(m => { const v = m.tipo === 'venta'; return `<tr><td class="num">${fechaCorta(m.fecha.slice(0, 10))} ${m.fecha.slice(11, 16)}</td><td>${v ? 'Venta' : 'Gasto'}</td><td>${esc(v ? resumenItems(m) : m.concepto)}</td><td>${esc((v ? m.cliente : m.proveedor) || '')}</td><td>${esc(pendiente(m) ? (v ? 'Por cobrar' : 'Por pagar') : m.metodo || '')}</td><td class="r num ${!v ? 'neg' : pendiente(m) ? 'd-deb' : 'pos'}">${!v ? '−' : pendiente(m) ? '' : '+'}${money(m.total)}</td></tr>`; }).join('')}
+    ${ms.map(m => { const v = m.tipo === 'venta'; return `<tr><td class="num">${fechaCorta(m.fecha.slice(0, 10))} ${m.fecha.slice(11, 16)}</td><td>${v ? 'Venta' : 'Gasto'}</td><td>${esc(v ? resumenItems(m) : m.concepto)}</td><td>${esc((v ? m.cliente : m.proveedor) || '')}</td><td>${esc(pendiente(m) ? (v ? 'Por cobrar' : 'Por pagar') : m.metodo || '')}</td><td class="r num"><span class="num ${!v ? 'neg' : pendiente(m) ? 'd-deb' : 'pos'}">${!v ? '−' : pendiente(m) ? '' : '+'}${money(m.total)}</span></td></tr>`; }).join('')}
     </tbody></table>
     <p class="small muted">Generado el ${fechaCorta(hoy())} a las ${hora12(ahora())}</p></div>`;
   $('#dlg').innerHTML = `<div class="dlg ancho">
@@ -8570,30 +8580,33 @@ function exportarCSV(movs) {
   $('#dlg').showModal();
 }
 /* PDF de verdad, descargado directo (se abre en cualquier tableta o celular) */
-const COLS_PDF = [{ t: 'Fecha', w: 82 }, { t: 'Tipo', w: 42 }, { t: 'Concepto', w: 168 }, { t: 'Cliente / Proveedor', w: 98 }, { t: 'Pago', w: 62 }, { t: 'Valor', w: 63, der: true }];
+/* Los mismos colores de la pantalla: e entra, s sale, p pendiente. En papel también van con signo y con una marca */
+const TONO_PDF = { e: ['0.031 0.455 0.263', '0.851 0.953 0.898'], s: ['0.706 0.078 0.169', '0.984 0.875 0.886'], p: ['0.498 0.29 0', '1 0.925 0.761'] };
+const tonoPdf = n => n > 0 ? 'e' : n < 0 ? 's' : '';
+const COLS_PDF = [{ t: 'Fecha', w: 82 }, { t: 'Tipo', w: 42 }, { t: 'Concepto', w: 156 }, { t: 'Cliente / Proveedor', w: 98 }, { t: 'Pago', w: 63 }, { t: 'Valor', w: 74, der: true }];
 function filasPdf(movs, soloHora) {
   return [...movs].sort((a, b) => a.fecha.localeCompare(b.fecha)).map(m => {
     const v = m.tipo === 'venta';
     const f = [soloHora ? hora12(m.fecha) : fechaCorta(m.fecha.slice(0, 10)) + ' ' + m.fecha.slice(11, 16), v ? 'Venta' : 'Gasto', v ? resumenItems(m) : m.concepto,
-      (v ? m.cliente : m.proveedor) || '', pendiente(m) ? (v ? 'Por cobrar' : 'Por pagar') : m.metodo || '', (v ? '' : '-') + money(m.total)];
-    f.color = v ? '0.09 0.5 0.24' : '0.75 0.1 0.1';
+      (v ? m.cliente : m.proveedor) || '', pendiente(m) ? (v ? 'Por cobrar' : 'Por pagar') : m.metodo || '', (!v ? '-' : pendiente(m) ? '' : '+') + money(m.total)];
+    f.tono = !v ? 's' : pendiente(m) ? 'p' : 'e';
     return f;
   });
 }
 function pdfReporte() {
   const r = REP;
   descargar(r.nombre + '.pdf', pdfDoc({ titulo: 'Reporte de ventas y gastos', sub: r.periodo,
-    kpis: [['Ingresos', money(r.ing)], ['Gastos', money(r.egr)], ['Ganancia', money(r.ing - r.egr)], ['Movimientos', String(r.movs.length)]],
+    kpis: [['Ingresos', money(r.ing), tonoPdf(r.ing)], ['Gastos', money(r.egr), tonoPdf(-r.egr)], ['Ganancia', money(r.ing - r.egr), tonoPdf(r.ing - r.egr)], ['Movimientos', String(r.movs.length)]],
     cols: COLS_PDF, filas: filasPdf(r.movs), pie: 'Generado el ' + fechaCorta(hoy()) + ' a las ' + hora12(ahora()) }), '');
   cerrar(); toast('PDF descargado: ' + r.nombre + '.pdf');
 }
 /* Reporte del cierre de caja en PDF (se descarga solo al cerrar la caja) */
 function pdfCierre(c) {
   const movs = S.movimientos.filter(m => m.fecha >= c.apertura && m.fecha <= c.cierre);
-  const kpis = [['Vendido', money(c.vendido)], ['Ventas', c.n + ' (' + c.unid + ' unidades)'], ['Base inicial', money(c.base)], ['Ventas y cobros en efectivo', money(c.efVentas)],
-    ['Gastos en efectivo', money(c.efGastos)], ['Debía haber en caja', money(c.esperado)], ['Contado', money(c.contado)], ['Resultado', textoDif(c.diferencia).replace(/^\w/, x => x.toUpperCase())]];
+  const kpis = [['Vendido', money(c.vendido), tonoPdf(c.vendido)], ['Ventas', c.n + ' (' + c.unid + ' unidades)'], ['Base inicial', money(c.base)], ['Ventas y cobros en efectivo', money(c.efVentas), tonoPdf(c.efVentas)],
+    ['Gastos en efectivo', money(c.efGastos), tonoPdf(-c.efGastos)], ['Debía haber en caja', money(c.esperado), tonoPdf(c.esperado)], ['Contado', money(c.contado)], ['Resultado', textoDif(c.diferencia).replace(/^\w/, x => x.toUpperCase()), Math.abs(c.diferencia) < .005 ? 'e' : c.diferencia < 0 ? 's' : 'p']];
   for (const [k, v] of Object.entries(c.metodos || {})) if (k !== 'Efectivo') kpis.push([k + ' (no entra a la caja)', money(v)]);
-  if (c.porCobrar) kpis.push(['Fiado (por cobrar)', money(c.porCobrar)]);
+  if (c.porCobrar) kpis.push(['Fiado (por cobrar)', money(c.porCobrar), 'p']);
   const dia = c.apertura.slice(0, 10) === c.cierre.slice(0, 10);
   const nombre = 'cierre-caja-' + c.cierre.slice(0, 10) + '-' + c.cierre.slice(11, 16).replace(':', '');
   descargar(nombre + '.pdf', pdfDoc({ titulo: 'Cierre de caja', sub: fechaCorta(c.apertura.slice(0, 10)) + ' · ' + hora12(c.apertura) + ' a ' + (dia ? '' : fechaCorta(c.cierre.slice(0, 10)) + ' ') + hora12(c.cierre),
@@ -8605,22 +8618,24 @@ function pdfDoc(o) {
   const W = 595, H = 842, M = 40, AN = W - 2 * M;
   const lat = s => String(s ?? '').replace(/[−–—]/g, '-').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/[^\x00-\xff]/g, '?');
   const pe = s => lat(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
-  const ancho = (s, z) => [...lat(s)].reduce((a, c) => a + (c === ' ' ? .28 : /[0-9A-Z$]/.test(c) ? .64 : /[il.,:;'|!]/.test(c) ? .26 : /[mwMW]/.test(c) ? .84 : .53), 0) * z;
+  const ancho = (s, z, b) => [...lat(s)].reduce((a, c) => a + (c === ' ' ? .28 : /[0-9$]/.test(c) ? .556 : c === '-' ? .333 : c === '+' ? .584 : /[A-Z]/.test(c) ? .7 : /[il.,:;'|!]/.test(c) ? .26 : /[mwMW]/.test(c) ? .84 : b ? .58 : .53), 0) * z;
   const corta = (s, z, max) => { s = lat(s); if (ancho(s, z) <= max) return s; while (s && ancho(s + '...', z) > max) s = s.slice(0, -1); return s + '...'; };
   const paginas = []; let ops, y;
   const nueva = () => { ops = []; paginas.push(ops); y = H - M; };
-  const txt = (s, x, yy, z = 10, b = false, col = '0 0 0', der = false) => { if (der) x -= ancho(s, z); ops.push(`BT ${col} rg /${b ? 'F2' : 'F1'} ${z} Tf ${x.toFixed(1)} ${yy.toFixed(1)} Td (${pe(s)}) Tj ET`); };
+  const txt = (s, x, yy, z = 10, b = false, col = '0 0 0', der = false) => { if (der) x -= ancho(s, z, b); ops.push(`BT ${col} rg /${b ? 'F2' : 'F1'} ${z} Tf ${x.toFixed(1)} ${yy.toFixed(1)} Td (${pe(s)}) Tj ET`); };
   const linea = (yy, g = .87, w = .6) => ops.push(`${g} G ${w} w ${M} ${yy.toFixed(1)} m ${W - M} ${yy.toFixed(1)} l S`);
   nueva();
   ops.push(`0.07 0.07 0.07 rg ${M} ${H - M - 21} 4 22 re f`);
-  txt(S.config.negocio, M + 12, y - 16, 18, true, '0.56 0.08 0.08'); y -= 40;
+  txt(S.config.negocio, M + 12, y - 16, 18, true, '0.07 0.07 0.07'); y -= 40;
   txt(o.titulo, M, y, 13, true); y -= 16;
   txt(o.sub, M, y, 10, false, '0.4 0.4 0.4'); y -= 12; linea(y, .56, 1.2); y -= 18;
   const mitad = AN / 2;
-  o.kpis.forEach(([l, v], i) => {
-    const c = i % 2, x = M + c * mitad;
-    if (c === 0 && i) y -= 17;
-    txt(l, x, y, 10, false, '0.35 0.35 0.35'); txt(v, x + mitad - 16, y, 10.5, true, '0 0 0', true);
+  const marca = (t, x, yy) => ops.push(TONO_PDF[t][0] + ' rg ' + (t === 'e' ? `${x} ${yy} m ${x + 7} ${yy} l ${x + 3.5} ${yy + 6} l f` : t === 's' ? `${x} ${yy + 6} m ${x + 7} ${yy + 6} l ${x + 3.5} ${yy} l f` : `${x + 3.5} ${yy - .5} m ${x + 7} ${yy + 3} l ${x + 3.5} ${yy + 6.5} l ${x} ${yy + 3} l f`));
+  o.kpis.forEach(([l, v, t], i) => {
+    const c = i % 2, x = M + c * (mitad + 5), an = mitad - 5;
+    if (c === 0 && i) y -= 23;
+    if (t) { ops.push(`${TONO_PDF[t][1]} rg ${x} ${(y - 6).toFixed(1)} ${an} 19 re f`); marca(t, x + 8, y); }
+    txt(l, x + (t ? 20 : 8), y, 10, false, '0.35 0.35 0.35'); txt(v, x + an - 8, y, 10.5, true, t ? TONO_PDF[t][0] : '0 0 0', true);
   });
   y -= 28;
   const cab = () => { let x = M; o.cols.forEach(c => { txt(c.t, c.der ? x + c.w : x, y, 9, true, '0.35 0.35 0.35', c.der); x += c.w; }); y -= 5; linea(y, .5, .9); y -= 13; };
@@ -8629,7 +8644,12 @@ function pdfDoc(o) {
   o.filas.forEach(f => {
     if (y < M + 24) { nueva(); cab(); }
     let x = M;
-    o.cols.forEach((c, i) => { txt(corta(f[i], 9, c.w - 6), c.der ? x + c.w : x, y, 9, i === o.cols.length - 1, i === o.cols.length - 1 && f.color ? f.color : '0.12 0.12 0.12', c.der); x += c.w; });
+    o.cols.forEach((c, i) => {
+      /* Un monto nunca se corta: si no cabe, baja de tamaño */
+      const fin = i === o.cols.length - 1, tono = fin && TONO_PDF[f.tono], z = c.der && f[i] ? Math.min(9, 9 * (c.w - (tono ? 10 : 4)) / ancho(f[i], 9)) : 9, xd = x + c.w - (tono ? 4 : 0);
+      if (tono) { const an = ancho(f[i], z) + 8; ops.push(`${tono[1]} rg ${(x + c.w - an).toFixed(1)} ${(y - 3).toFixed(1)} ${an.toFixed(1)} 12.5 re f`); }
+      txt(c.der ? f[i] : corta(f[i], 9, c.w - 6), c.der ? xd : x, y, +z.toFixed(2), fin, tono ? tono[0] : '0.12 0.12 0.12', c.der); x += c.w;
+    });
     y -= 5; linea(y); y -= 12;
   });
   if (o.pie) { if (y < M + 10) nueva(); y -= 6; txt(corta(o.pie, 8.5, AN), M, y, 8.5, false, '0.5 0.5 0.5'); }
@@ -9848,7 +9868,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '2.3', nombre: 'Tu dinero a color' };
+const VERSION = { num: '2.4', nombre: 'Cada monto en su color' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -11565,6 +11585,10 @@ ver detalle|see details
 Ahorros|Savings
 Diseño nuevo|New design
 Blanco y negro|Black and white
+Cada monto en su color|Every amount in its color
+Cada monto lleva su marca de color: verde claro lo que entra, rojo claro lo que sale y ámbar lo que te deben.|Every amount has its own color mark: light green for what comes in, light red for what goes out and amber for what people owe you.
+El menú ahora es neutro, en gris y negro, y Estadísticas tiene todas sus cifras a color.|The menu is now neutral, in gray and black, and every figure in Statistics is in color.
+Los PDF de reportes, cierres de caja y facturas llevan los mismos colores, y los montos largos ya no se cortan.|The PDFs for reports, register closings and invoices use the same colors, and long amounts are no longer cut off.
 Tu dinero a color|Your money in color
 Tu dinero se entiende de un vistazo: verde lo que entra y rojo lo que sale, con flechas y signos.|Your money at a glance: green for what comes in and red for what goes out, with arrows and signs.
 Lo que te deben y lo que se está acabando van en ámbar, y XIOM.IA en violeta.|What people owe you and what is running low are in amber, and XIOM.IA is in violet.

@@ -1,14 +1,25 @@
 {
-  "version": "2.3",
-  "nombre": "Tu dinero a color",
+  "version": "2.4",
+  "nombre": "Cada monto en su color",
   "fecha": "2026-12-23",
   "novedades": [
-    "Tu dinero se entiende de un vistazo: verde lo que entra y rojo lo que sale, con flechas y signos.",
-    "Lo que te deben y lo que se está acabando van en ámbar, y XIOM.IA en violeta.",
-    "En los gráficos, ventas y gastos van lado a lado.",
+    "Cada monto lleva su marca de color: verde claro lo que entra, rojo claro lo que sale y ámbar lo que te deben.",
+    "El menú ahora es neutro, en gris y negro, y Estadísticas tiene todas sus cifras a color.",
+    "Los PDF de reportes, cierres de caja y facturas llevan los mismos colores, y los montos largos ya no se cortan.",
     "Tus ventas, productos y cuentas siguen igual."
   ],
   "historial": [
+    {
+      "version": "2.3",
+      "nombre": "Tu dinero a color",
+      "fecha": "2026-12-23",
+      "novedades": [
+        "Tu dinero se entiende de un vistazo: verde lo que entra y rojo lo que sale, con flechas y signos.",
+        "Lo que te deben y lo que se está acabando van en ámbar, y XIOM.IA en violeta.",
+        "En los gráficos, ventas y gastos van lado a lado.",
+        "Tus ventas, productos y cuentas siguen igual."
+      ]
+    },
     {
       "version": "2.2",
       "nombre": "Mejoras internas",
