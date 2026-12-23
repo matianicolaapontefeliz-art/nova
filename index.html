@@ -2000,6 +2000,68 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
 .it-mes .btn{border-color:var(--ent-l);background:var(--ent-s);color:var(--ent)}
 .btn.azul-s{border-color:transparent;background:var(--azul-s);color:var(--azul)}
 @media (hover:hover){.btn.azul-s:hover{border-color:var(--azul-l);background:#d9e6fc}}
+/* Planes a color (pedido 2026-12-23): Gratis verde, Básico azul, Con IA violeta. --c texto, --cf botón, --co oscuro, --cs fondo, --cl borde */
+.planes-w,.planes-w .pt-c,.plan-dlg{--c:var(--ent);--cf:var(--ent-f);--co:var(--ent-o);--cs:var(--ent-s);--cl:var(--ent-l)}
+:is(.planes-w,.planes-w .pt-c,.plan-dlg)[data-p=basico]{--c:var(--azul);--cf:var(--azul-f);--co:#164399;--cs:var(--azul-s);--cl:var(--azul-l)}
+:is(.planes-w,.planes-w .pt-c,.plan-dlg)[data-p=ia]{--c:var(--ia);--cf:var(--ia-f);--co:#461fa6;--cs:var(--ia-s);--cl:var(--ia-l)}
+.planes-w{max-width:47.5rem;scroll-margin-top:5.625rem}
+.planes-w .planes-h h2{color:var(--c);transition:color .25s}
+.planes-w .pt-c{padding:1.375rem .375rem 1rem;border:2px solid var(--cl);background:linear-gradient(170deg,var(--cs),#fff);transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+.planes-w .pt-i{display:grid;place-items:center;width:3rem;height:3rem;margin-bottom:.5rem;border-radius:.9375rem;background:linear-gradient(145deg,var(--cf),var(--co));color:#fff;transition:transform .3s var(--ease)}
+.planes-w .pt-pr{color:var(--c)}
+.planes-w .pt-c small{color:var(--ink2)}
+.planes-w .pt-ok{border-color:var(--cl);background:#fff}
+.planes-w .pt-cinta{background:var(--co);color:#fff}
+@media (hover:hover){.planes-w .ptile:hover .pt-c{border-color:var(--cf);transform:translateY(-.25rem);box-shadow:var(--s2)}.planes-w .ptile:hover .pt-i{transform:rotate(-6deg) scale(1.06)}}
+.planes-w .ptile input:checked+.pt-c{border-color:var(--co);background:linear-gradient(160deg,var(--cf),var(--co));box-shadow:var(--s2);color:#fff}
+.planes-w .ptile input:checked+.pt-c :is(.pt-pr,small){color:#fff}
+.planes-w .ptile input:checked+.pt-c .pt-i{background:#fff;color:var(--c)}
+.planes-w .ptile input:checked+.pt-c .pt-ok{border-color:#fff;background:#fff;color:var(--c);animation:plOk .32s var(--ease)}
+.planes-w .ptile input:focus-visible+.pt-c{outline-color:var(--co)}
+@keyframes plOk{from{transform:scale(.4)}60%{transform:scale(1.2)}}
+.planes-w .plan-d{padding:0;border-color:var(--cl);overflow:hidden}
+.planes-w .pd-t{padding:1.25rem;border:0;background:linear-gradient(120deg,var(--cf),var(--co));color:#fff}
+.planes-w .pd-t p{color:#fff}
+.planes-w .pd-ico{flex:none;display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:1rem;background:#fff;color:var(--c);animation:plOk .32s var(--ease)}
+.pd-c{flex:none;display:grid;justify-items:center;margin-left:auto;line-height:1.15}
+.pd-c b{font-size:var(--t5)}
+.pd-c small{font-size:var(--t1)}
+.pd-w{padding:1rem 1.25rem 1.25rem}
+.pd-g{margin:0;color:var(--ink2);font-size:var(--t2)}
+.planes-w .plan-d ul{gap:.5rem;margin:.75rem 0 1.125rem}
+.planes-w .plan-d li{display:block}
+.planes-w summary{display:flex;align-items:center;gap:.75rem;min-height:3.25rem;padding:.375rem .75rem .375rem .5rem;border-radius:.8125rem;cursor:pointer;list-style:none}
+.planes-w summary::-webkit-details-marker{display:none}
+.planes-w summary:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.planes-w details{border:var(--b) solid var(--line);border-radius:.875rem;transition:border-color .18s,background-color .18s}
+.planes-w details[open]{border-color:var(--cl);background:var(--cs)}
+@media (hover:hover){.planes-w details:hover{border-color:var(--cl);background:var(--cs)}}
+.pd-f{flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:.6875rem;background:var(--cs);color:var(--c)}
+.planes-w details[open] .pd-f{background:var(--cf);color:#fff}
+.pd-x{flex:1;min-width:0;font-weight:500;line-height:1.35}
+.planes-w .pd-m{flex:none;background:var(--cf);color:#fff}
+.planes-w .pd-no :is(.pd-f,.pd-m){background:var(--suave);color:var(--ink2)}
+.pd-e{padding:0 .875rem .875rem 3.5rem;animation:subir .22s var(--ease)}
+.pd-e p{margin:0;color:var(--ink2);line-height:1.45}
+.pd-e button{display:inline-flex;align-items:center;gap:.375rem;min-height:2.75rem;margin-top:.25rem;padding:0;border:0;background:none;color:var(--c);font-weight:600;cursor:pointer}
+.pd-demo{margin-bottom:1.125rem;padding:1rem;border-radius:1rem;background:var(--ia-s)}
+.pd-demo>b{color:var(--ia)}
+.pd-demo .chips{margin:.625rem 0 .875rem}
+.pd-demo .chips button.on{border-color:var(--ia);background:var(--ia);color:#fff}
+.pd-demo small{color:var(--ink2)}
+#pdChat{display:grid;gap:.5rem;margin-bottom:.625rem}
+#pdChat p{width:fit-content;max-width:88%;margin:0;padding:.5625rem .8125rem;border-radius:.9375rem;line-height:1.4;animation:subir .28s var(--ease) backwards}
+.pd-tu{justify-self:end;border-bottom-right-radius:.3125rem!important;background:var(--ia);color:#fff}
+.pd-ia{display:flex;gap:.5rem;border-bottom-left-radius:.3125rem!important;background:#fff;animation-delay:.22s!important}
+.pd-ia svg{flex:none;margin-top:2px;color:var(--ia)}
+.planes-w .pd-b{display:flex;align-items:center;justify-content:center;gap:.5rem;background:var(--cf);cursor:pointer}
+.planes-w .pd-b:hover{background:var(--co)}
+.plan-dlg .plan-pago{padding:2px 1rem;border-radius:.875rem;background:var(--cs)}
+.plan-dlg .plan-pago div{border-color:var(--cl)}
+.plan-dlg .plan-pago div:last-child{border:0}
+.plan-dlg .plan-pago dd{color:var(--c)}
+.plan-dlg .btn.ok{border-color:var(--co);background:linear-gradient(180deg,var(--cf),var(--co))}
+@media (max-width:480px){.planes-w .pd-t{gap:.75rem;padding:1rem}.pd-w{padding:.875rem .875rem 1.125rem}.pd-e{padding-left:.875rem}.planes-w .pt-i{width:2.625rem;height:2.625rem}}
 
 /* ============ TOQUE, MOVIMIENTO Y PANTALLAS GRANDES ============ */
 /* Botones fáciles de tocar en teléfonos y tabletas */
@@ -3990,24 +4052,37 @@ const PLANES = [
 const PLAN_LLEVA = [['Ventas y caja'], ['Inventario'], ['Por cobrar y clientes'], ['Balance y estadísticas'],
   ['XIOM.IA anota ventas y gastos por texto o voz', 'basico'], ['XIOM.IA responde preguntas de tu negocio', 'basico']];
 const planElegido = () => PLANES.find(p => p.id === (UI.plan || localStorage.getItem(KEY + '_plan'))) || PLANES[2];
+/* Al tocar cada función se abre qué hace: [icono, explicación, apartado] en el orden de PLAN_LLEVA */
+const PLAN_MAS = [['vender', 'Cobra tocando los productos, abre y cierra tu caja y manda la factura al cliente.', 'vender'], ['caja', 'Tus productos con foto, precio y cuántos quedan. Te avisa cuando algo se está acabando.', 'inventario'],
+  ['reloj', 'Quién te debe, cuánto y desde cuándo, con el historial de cada cliente.', 'porcobrar'], ['stats', 'Cuánto entró, cuánto salió y cuánto te quedó, con gráficas por día y por mes.', 'balance'],
+  ['bot', 'Escribe o di «vendí 2 camisetas a Ana» y queda anotado.', 'bot'], ['mensaje', 'Pregunta cuánto ganaste, quién te debe o qué queda, y te responde con tus datos.', 'bot']];
+const PLAN_DEMO = [['Vendí 2 camisetas a Ana', 'Listo, anoté la venta de 2 camisetas a Ana. ¿Ya pagó?'], ['Gasté 450 en transporte', 'Anotado: un gasto de 450 en Transporte.'], ['¿Cuánto gané hoy?', 'Sumo tus ventas de hoy, les quito los gastos y te digo cuánto te quedó.']];
+const demoPlan = n => `<p class="pd-tu">${PLAN_DEMO[n][0]}</p><p class="pd-ia">${ic('bot', 18)}<span>${PLAN_DEMO[n][1]}</span></p>`;
+function verDemoPlan(b, n) { marcar(b); $('#pdChat').innerHTML = demoPlan(n); }
+function cambiarPlan(id) { const r = $(`#main .ptile input[value="${id}"]`); if (!r) return; r.checked = true; elegirPlan(id); r.focus({ preventScroll: true }); $('.planes-w').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
 function detallePlan(p) {
-  return `<div class="pd-t"><span class="pd-ico">${ic(p.ico, 24)}</span><div><h3>${p.nombre}</h3><p>${p.para}</p></div></div>
-    <ul>${PLAN_LLEVA.map(([t, sin], i) => { const si = sin !== p.id; return `<li class="${si ? 'pd-si' : 'pd-no'}" style="--i:${i}"><span class="pd-m" aria-hidden="true">${si ? ic('check', 16) : '—'}</span><span>${t}${si ? '' : '<span class="pd-vh"> (no incluido)</span>'}</span></li>`; }).join('')}</ul>
-    <button type="button" class="pd-b" onclick="continuarPlan()">${p.precio ? 'Continuar con ' + (p.id === 'ia' ? 'IA' : p.corto) : 'Empezar gratis'}</button>
-    <p class="pd-n">${p.precio ? `El primer mes es gratis. Después, US$${p.precio} al mes.` : 'Incluye todo. Después eliges tu plan.'}</p>`;
+  const n = PLAN_LLEVA.filter(([, sin]) => sin !== p.id).length;
+  return `<div class="pd-t"><span class="pd-ico">${ic(p.ico, 26)}</span><div><h3>${p.nombre}</h3><p>${p.para}</p></div><span class="pd-c"><b class="num">${n}/${PLAN_LLEVA.length}</b><small>funciones</small></span></div>
+    <div class="pd-w"><p class="pd-g">Toca cada función para ver qué hace</p>
+    <ul>${PLAN_LLEVA.map(([t, sin], i) => { const si = sin !== p.id, [ico, x, v] = PLAN_MAS[i], ver = si && !(esPersonal() && SOLO_NEGOCIO.includes(v)); return `<li class="${si ? 'pd-si' : 'pd-no'}" style="--i:${i}"><details name="planf"><summary><span class="pd-f">${ic(ico, 18)}</span><span class="pd-x">${t}${si ? '' : '<span class="pd-vh"> (no incluido)</span>'}</span><span class="pd-m" aria-hidden="true">${si ? ic('check', 14) : '—'}</span></summary>
+      <div class="pd-e"><p>${x}</p>${ver ? `<button type="button" onclick="ir('${v}')">Abrir${ic('adelante', 16)}</button>` : si ? '' : `<button type="button" onclick="cambiarPlan('ia')">Viene en Con IA${ic('adelante', 16)}</button>`}</div></details></li>`; }).join('')}</ul>
+    ${p.id === 'basico' ? '' : `<div class="pd-demo"><b>Mira cómo te ayuda XIOM.IA</b><div class="chips">${PLAN_DEMO.map(([t], k) => `<button type="button" class="${k ? '' : 'on'}" onclick="verDemoPlan(this,${k})">${t}</button>`).join('')}</div><div id="pdChat" aria-live="polite">${demoPlan(0)}</div><small>Es un ejemplo: no anota nada.</small></div>`}
+    <button type="button" class="pd-b" onclick="continuarPlan()">${p.precio ? 'Continuar con ' + (p.id === 'ia' ? 'IA' : p.corto) : 'Empezar gratis'}${ic('adelante', 18)}</button>
+    <p class="pd-n">${p.precio ? `El primer mes es gratis. Después, US$${p.precio} al mes.` : 'Incluye todo. Después eliges tu plan.'}</p></div>`;
 }
 const fichasPlan = (sel, grupo) => `<div class="ptiles" role="radiogroup" aria-label="Planes">${PLANES.map(p => `<label class="ptile">
     <input type="radio" name="${grupo}" value="${p.id}"${p.id === sel.id ? ' checked' : ''} onchange="elegirPlan(this.value)">
-    <span class="pt-c">${p.top ? '<span class="pt-cinta">Recomendado</span>' : ''}<b>${p.corto}</b><span class="pt-pr num">US$${p.precio}</span><small>${p.cada}</small><span class="pt-ok" aria-hidden="true">${ic('check', 13)}</span></span>
+    <span class="pt-c" data-p="${p.id}">${grupo === 'plan' ? `<span class="pt-i">${ic(p.ico, 24)}</span>` : ''}${p.top ? '<span class="pt-cinta">Recomendado</span>' : ''}<b>${p.corto}</b><span class="pt-pr num">US$${p.precio}</span><small>${p.cada}</small><span class="pt-ok" aria-hidden="true">${ic('check', 13)}</span></span>
   </label>`).join('')}</div>`;
 function elegirPlan(id) {
   UI.plan = id; localStorage.setItem(KEY + '_plan', id);
-  const caja = $('#planDet'); if (caja) caja.innerHTML = detallePlan(planElegido());
+  const caja = $('#planDet'); if (caja) caja.closest('.planes-w').dataset.p = planElegido().id;
+  if (caja) caja.innerHTML = detallePlan(planElegido());
   const tabla = $('#bvTabla'); if (tabla) tabla.innerHTML = filasPlan(planElegido());
 }
 function continuarPlan() {
   const p = planElegido();
-  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(p.nombre)}<div class="dlg-b">
+  $('#dlg').innerHTML = `<div class="dlg plan-dlg" data-p="${p.id}">${cabeceraDlg(p.nombre)}<div class="dlg-b">
     <dl class="plan-pago"><div><dt>Hoy pagas</dt><dd class="num">US$0</dd></div><div><dt>Después del mes gratis</dt><dd class="num">${p.precio ? 'US$' + p.precio + ' al mes' : 'Eliges tu plan'}</dd></div></dl>
     <p class="muted">${p.precio ? 'Todavía no se cobra nada. El pago con Visa dentro de la app se activará muy pronto.' : 'Ya puedes usar Grow completo sin pagar.'}</p></div>
     <div class="dlg-f"><button type="button" class="btn ok big" onclick="cerrar()">Entendido</button></div></div>`;
@@ -4015,7 +4090,7 @@ function continuarPlan() {
 }
 function vPlanes() {
   const sel = planElegido();
-  return { titulo: 'Planes', acciones: '', html: `<div class="planes-w">
+  return { titulo: 'Planes', acciones: '', html: `<div class="planes-w" data-p="${sel.id}">
   <header class="planes-h"><h2>Elige tu plan</h2><p>El primer mes es gratis. Toca un plan para ver qué incluye.</p></header>
   ${fichasPlan(sel, 'plan')}
   <section class="plan-d" id="planDet">${detallePlan(sel)}</section>
@@ -10260,7 +10335,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '2.6', nombre: 'Impuestos a color' };
+const VERSION = { num: '2.7', nombre: 'Planes a color' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -10591,7 +10666,27 @@ const LLAVE = 'grow_idioma';
 let idioma = ''; try { idioma = localStorage.getItem(LLAVE) || ''; } catch (e) {}
 if (!idioma) idioma = 'es'; /* español por defecto; el inglés, solo si la persona lo elige */
 const EN = idioma === 'en';
-const T = `Impuestos a color|Taxes in color
+const T = `En el teléfono, la animación del logo ya puede oírse: tócala al abrir la app y empieza otra vez con sonido.|On your phone, the logo animation can now be heard: tap it when you open the app and it starts again with sound.
+Los precios no cambian.|Prices stay the same.
+Toca cada función para ver qué hace|Tap a feature to see what it does
+funciones|features
+Viene en Con IA|Included in With AI
+Cobra tocando los productos, abre y cierra tu caja y manda la factura al cliente.|Charge by tapping products, open and close your register and send the customer the invoice.
+Tus productos con foto, precio y cuántos quedan. Te avisa cuando algo se está acabando.|Your products with photo, price and how many are left. It tells you when something is running out.
+Quién te debe, cuánto y desde cuándo, con el historial de cada cliente.|Who owes you, how much and since when, with each customer's history.
+Cuánto entró, cuánto salió y cuánto te quedó, con gráficas por día y por mes.|What came in, what went out and what you kept, with daily and monthly charts.
+Escribe o di «vendí 2 camisetas a Ana» y queda anotado.|Type or say “I sold 2 T-shirts to Ana” and it is recorded.
+Pregunta cuánto ganaste, quién te debe o qué queda, y te responde con tus datos.|Ask how much you earned, who owes you or what is left, and it answers with your data.
+Mira cómo te ayuda XIOM.IA|See how XIOM.IA helps you
+Es un ejemplo: no anota nada.|This is an example: nothing is recorded.
+Vendí 2 camisetas a Ana|I sold 2 T-shirts to Ana
+Listo, anoté la venta de 2 camisetas a Ana. ¿Ya pagó?|Done, I recorded the sale of 2 T-shirts to Ana. Is it paid?
+Gasté 450 en transporte|I spent 450 on transport
+Anotado: un gasto de 450 en Transporte.|Recorded: an expense of 450 in Transport.
+Sumo tus ventas de hoy, les quito los gastos y te digo cuánto te quedó.|I add up today's sales, subtract the expenses and tell you what you kept.
+Planes a color|Plans in color
+Planes con más color: cada plan tiene el suyo, y al tocar una función ves qué hace. También puedes probar ejemplos de XIOM.IA.|Plans with more color: each plan has its own, and tapping a feature shows what it does. You can also try XIOM.IA examples.
+Impuestos a color|Taxes in color
 Impuestos ahora tiene color: en verde lo que te toca entregar a la DGII, en rojo el ITBIS de tus ventas y en azul tu saldo a favor de antes.|Taxes now has color: green for what you owe the DGII, red for the ITBIS on your sales and blue for your previous balance in your favor.
 Impuestos|Taxes
 Escanear|Scan

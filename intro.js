@@ -242,12 +242,14 @@ class Escena {
 }
 
 /* ---------- Sonido: un golpe grave con cola de cristal, hecho con osciladores ---------- */
+/* ya(): nunca antes de «ahora». En el teléfono el reloj del audio empieza en cero al permitirse, con la animación ya en marcha */
 function componer(ac, t0, vol = 1) {
+  const ya = t => Math.max(t, ac.currentTime);
   const sal = ac.createGain(), comp = ac.createDynamicsCompressor(), g0 = t0 + T.golpe; sal.gain.value = vol * .68; comp.threshold.value = -9; comp.ratio.value = 6; sal.connect(comp); comp.connect(ac.destination);
-  const env = (pts, d = sal) => { const g = ac.createGain(); g.gain.setValueAtTime(.0001, t0); pts.forEach(([t, v]) => g.gain.exponentialRampToValueAtTime(Math.max(v, .0001), t)); g.connect(d); return g; };
-  const osc = (tipo, f, g, t, dur) => { const o = ac.createOscillator(); o.type = tipo; o.frequency.setValueAtTime(f[0], t); if (f[1]) o.frequency.exponentialRampToValueAtTime(f[1], t + f[2]); o.connect(g); o.start(t); o.stop(t + dur); };
+  const env = (pts, d = sal) => { const g = ac.createGain(); g.gain.setValueAtTime(.0001, ya(t0)); pts.forEach(([t, v]) => g.gain.exponentialRampToValueAtTime(Math.max(v, .0001), ya(t))); g.connect(d); return g; };
+  const osc = (tipo, f, g, t, dur) => { t = ya(t); const o = ac.createOscillator(); o.type = tipo; o.frequency.setValueAtTime(f[0], t); if (f[1]) o.frequency.exponentialRampToValueAtTime(f[1], t + f[2]); o.connect(g); o.start(t); o.stop(t + dur); };
   const n = ac.createBuffer(1, ac.sampleRate * 2.6, ac.sampleRate), d = n.getChannelData(0); let s = 11; for (let i = 0; i < d.length; i++) d[i] = (s = s * 16807 % 2147483647) / 1073741823.5 - 1;
-  const soplo = (t, dur, f, q, g) => { const b = ac.createBufferSource(), l = ac.createBiquadFilter(); b.buffer = n; l.type = 'lowpass'; l.Q.value = q; f.forEach(([tt, v], i) => i ? l.frequency.exponentialRampToValueAtTime(v, tt) : l.frequency.setValueAtTime(v, tt)); b.connect(l); l.connect(g); b.start(t); b.stop(t + dur); };
+  const soplo = (t, dur, f, q, g) => { t = ya(t); const b = ac.createBufferSource(), l = ac.createBiquadFilter(); b.buffer = n; l.type = 'lowpass'; l.Q.value = q; f.forEach(([tt, v], i) => i ? l.frequency.exponentialRampToValueAtTime(v, ya(tt)) : l.frequency.setValueAtTime(v, ya(tt))); b.connect(l); l.connect(g); b.start(t); b.stop(t + dur); };
   /* Sala: eco corto y oscuro */
   const sala = ac.createConvolver(), ir = ac.createBuffer(2, ac.sampleRate * 2, ac.sampleRate); for (let c = 0; c < 2; c++) { const x = ir.getChannelData(c); let p = 0; for (let i = 0; i < x.length; i++) { s = s * 16807 % 2147483647; p += ((s / 1073741823.5 - 1) - p) * .22; x[i] = p * Math.pow(1 - i / x.length, 3); } } sala.buffer = ir; const gs = ac.createGain(); gs.gain.value = .5; sala.connect(gs); gs.connect(sal);
   /* Aire que crece mientras suben las barras */
@@ -262,10 +264,14 @@ function componer(ac, t0, vol = 1) {
 }
 function sonar() {
   const AC = window.AudioContext || window.webkitAudioContext; let ac; try { ac = AC && new AC(); } catch (e) {} if (!ac) return null;
-  let sal = null, cerrado = false; const o = {
+  let sal = null, cerrado = false, pedido = false, antes = null; const o = {
+    /* Los teléfonos no dejan sonar nada hasta que la persona toca la pantalla */
+    mudo: () => !cerrado && !sal && !pedido && ac.state !== 'running', falta: () => !cerrado && !sal && !pedido,
+    /* Tocó para oír: en el iPhone suena aunque esté en silencio, porque lo pidió; al cerrar queda como estaba */
+    abre() { pedido = true; try { if (navigator.audioSession) { antes = navigator.audioSession.type; navigator.audioSession.type = 'playback'; } } catch (e) {} return Promise.resolve(ac.resume?.()).catch(() => {}); },
     /* Solo suena si el navegador ya lo permite; si no, la intro corre en silencio */
-    empieza(t) { if (!cerrado && !sal && ac.state === 'running' && t < T.golpe - .25) sal = componer(ac, ac.currentTime - t + .02); },
-    apaga(s) { if (cerrado) return; cerrado = true; if (sal) { sal.gain.setTargetAtTime(0, ac.currentTime, s / 3); setTimeout(() => ac.close(), s * 1000 + 100); } else ac.close(); },
+    empieza(t) { if (!cerrado && !sal && ac.state === 'running' && t < T.golpe - .25) try { sal = componer(ac, ac.currentTime - t + .02); } catch (e) { pedido = true; sal = ac.createGain(); } /* si el sonido falla, la animación sigue */ },
+    apaga(s) { if (cerrado) return; cerrado = true; const cierra = () => { ac.close(); try { if (antes) navigator.audioSession.type = antes; } catch (e) {} }; if (sal) { sal.gain.setTargetAtTime(0, ac.currentTime, s / 3); setTimeout(cierra, s * 1000 + 100); } else cierra(); },
   };
   ac.resume?.().catch?.(() => {}); return o;
 }
@@ -293,6 +299,7 @@ function dibujo(quieto) {
 const CSS = `#growIntro{display:block;visibility:visible;animation:none;border-radius:0;box-shadow:none;transform:none;position:fixed;inset:0;z-index:2147483000;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#fff;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:0;user-select:none;-webkit-user-select:none}
 #growIntro::backdrop{background:none;animation:none}
 #growIntro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#growIntro .gi-o{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9vh);display:flex;align-items:center;gap:8px;transform:translateX(-50%);padding:11px 18px;border-radius:99px;background:#111;color:#fff;font:600 16px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;animation:giA .3s ease both}
 #growIntro.gi-f{opacity:0;transition:opacity var(--gi,.65s) cubic-bezier(.4,0,.6,1);pointer-events:none}
 #growIntro.gi-a canvas,#growIntro.gi-a svg{animation:giA .8s ease both}@keyframes giA{from{opacity:0}}
 .gi-svg{position:absolute;inset:0;margin:auto;width:min(86vw,72vh);height:auto;max-height:92vh;overflow:visible}
@@ -312,16 +319,20 @@ function abrir({ alTerminar, sonido = true, calidad = 'auto', quieto = matchMedi
   const arriba = () => { if (d.showModal) { if (d.open) d.close(); d.showModal(); } }, vigia = new MutationObserver(l => { if (d.isConnected && l.some(m => m.target !== d && m.target.open)) arriba(); });
   d.addEventListener('cancel', e => e.preventDefault()); arriba(); vigia.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['open'] });
   let esc = null, raf = 0, viva = true, saliendo = false, listo; const relojes = [], info = { modo: '', ms: 0, ancho: 0, alto: 0, cuadros: [] }, fin = new Promise(r => { listo = r; });
-  const luego = (f, s) => relojes.push(setTimeout(f, s * 1000)), son = sonido && !quieto ? sonar() : null;
+  const luego = (f, s) => relojes.push(setTimeout(f, s * 1000)), son = sonido && !quieto && ritmo === 1 ? sonar() : null;
+  /* Si el teléfono la dejó muda, se ofrece oírla: el toque la empieza otra vez con sonido, y el siguiente la salta */
+  let otra = null, pista = null; const ofrece = () => { if (pista || saliendo || !son?.mudo()) return; pista = document.createElement('span'); pista.className = 'gi-o'; pista.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>' + (document.documentElement.lang === 'en' ? 'Tap for sound' : 'Toca para oír'); d.append(pista); };
+  /* Mientras el audio despierta no se cierra; si en 2 s no despierta, termina normal */
+  let espero = false; const oir = () => { pista?.remove(); const va = () => { relojes.splice(0).forEach(clearTimeout); luego(acaba, 9); }; if (otra) { va(); espero = true; luego(() => { espero = false; sal(.6); }, 2); } son.abre().then(() => { espero = false; if (!viva || saliendo || !otra) return; va(); otra(); son.empieza(0); }); };
   const acaba = () => { if (!viva) return; viva = false; cancelAnimationFrame(raf); relojes.forEach(clearTimeout); removeEventListener('keydown', tecla, true); removeEventListener('resize', cambia); esc?.suelta(); vigia.disconnect(); if (d.open && d.close) d.close(); d.remove(); activa = null; alTerminar?.(info); listo(info); };
   const sal = s => { if (saliendo) return; saliendo = true; d.style.setProperty('--gi', s + 's'); d.classList.add('gi-f'); luego(acaba, s + .05); };
   const saltar = () => { if (!saliendo) { info.saltada = true; son?.apaga(.18); sal(.22); } };
   const tecla = e => { if (saliendo || ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key) || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); e.stopPropagation(); saltar(); };
   /* Se salta con «click» y no al apoyar el dedo: así el toque no le llega a la app que está detrás */
-  d.addEventListener('click', e => { e.stopPropagation(); saltar(); }); addEventListener('keydown', tecla, true);
+  d.addEventListener('click', e => { e.stopPropagation(); if (!saliendo && (son?.mudo() || pista && son?.falta())) oir(); else saltar(); }); addEventListener('keydown', tecla, true);
   const escala = () => { const w = innerWidth, h = innerHeight, r = devicePixelRatio || 1, lleno = w * h * r * r; const f = Math.sqrt(Math.min(1, 8.3e6 / lleno, info.puede / lleno)); return [w * r * f, h * r * f]; };
   const cambia = () => { if (esc?.b && viva) { try { esc.tamano(...escala()); if (quieto) esc.pinta(2.95); } catch (e) { acaba(); } } }; addEventListener('resize', cambia);
-  const conDibujo = () => { esc?.suelta(); esc = null; info.modo = quieto ? 'dibujo quieto' : 'dibujo'; d.innerHTML = dibujo(quieto); if (quieto) { d.classList.add('gi-a'); luego(() => sal(.6), 1.7); return; } const t0 = performance.now(), v = () => { if (!viva) return; son?.empieza((performance.now() - t0) / 1000); if (!saliendo) raf = requestAnimationFrame(v); }; v(); luego(() => { sal(T.fin - T.fundido); son?.apaga(2); }, T.fundido); };
+  const conDibujo = () => { esc?.suelta(); esc = null; info.modo = quieto ? 'dibujo quieto' : 'dibujo'; d.innerHTML = dibujo(quieto); if (quieto) { d.classList.add('gi-a'); luego(() => sal(.6), 1.7); return; } let t0; const v = () => { if (!viva) return; son?.empieza((performance.now() - t0) / 1000); if (!saliendo) raf = requestAnimationFrame(v); }, pasa = () => { t0 = performance.now(); luego(() => { sal(T.fin - T.fundido); son?.apaga(2); }, T.fundido); }; pasa(); v(); luego(ofrece, .35); otra = () => { d.innerHTML = dibujo(false); pasa(); }; };
   const corre = () => {
     const [w, h] = escala(); esc.tamano(w, h); info.ancho = esc.w; info.alto = esc.h; info.modo = (esc.fino ? 'completa' : 'ligera') + (quieto ? ' quieta' : '');
     if (quieto) { d.classList.add('gi-a'); esc.pinta(2.95); luego(() => sal(.6), 1.7); return; }
@@ -331,8 +342,8 @@ function abrir({ alTerminar, sonido = true, calidad = 'auto', quieto = matchMedi
       /* Si el equipo se queda atrás, baja un poco la nitidez en vez de dar tirones */
       if (dt && calidad !== 'alta') { n++; if (dt > .0225) lentos++; if (n >= 14) { if (lentos > 5 && info.puede > 4.5e5) { info.puede = esc.w * esc.h * .62; info.bajo = (info.bajo || 0) + 1; esc.tamano(...escala()); info.ancho = esc.w; info.alto = esc.h; } n = lentos = 0; } }
       if (ritmo === 1) son?.empieza(t); if (esc.gl.isContextLost()) return acaba();
-      esc.pinta(t); if (t >= T.fundido && !saliendo) { sal((T.fin - T.fundido) / ritmo); son?.apaga(2); } raf = requestAnimationFrame(cuadro);
-    }; raf = requestAnimationFrame(cuadro);
+      esc.pinta(t); if (t >= T.fundido && !saliendo && !espero) { sal((T.fin - T.fundido) / ritmo); son?.apaga(2); } raf = requestAnimationFrame(cuadro);
+    }; raf = requestAnimationFrame(cuadro); luego(ofrece, .35); otra = () => { t = ant = 0; };
   };
   const poco = calidad === 'ligera' || calidad === 'auto' && ((navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2);
   if (calidad === 'svg') conDibujo();

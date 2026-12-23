@@ -1,12 +1,22 @@
 {
-  "version": "2.6",
-  "nombre": "Impuestos a color",
+  "version": "2.7",
+  "nombre": "Planes a color",
   "fecha": "2026-12-23",
   "novedades": [
-    "Impuestos ahora tiene color: en verde lo que te toca entregar a la DGII, en rojo el ITBIS de tus ventas y en azul tu saldo a favor de antes.",
-    "Las cuentas y tus datos siguen igual."
+    "Planes con más color: cada plan tiene el suyo, y al tocar una función ves qué hace. También puedes probar ejemplos de XIOM.IA.",
+    "En el teléfono, la animación del logo ya puede oírse: tócala al abrir la app y empieza otra vez con sonido.",
+    "Los precios no cambian."
   ],
   "historial": [
+    {
+      "version": "2.6",
+      "nombre": "Impuestos a color",
+      "fecha": "2026-12-23",
+      "novedades": [
+        "Impuestos ahora tiene color: en verde lo que te toca entregar a la DGII, en rojo el ITBIS de tus ventas y en azul tu saldo a favor de antes.",
+        "Las cuentas y tus datos siguen igual."
+      ]
+    },
     {
       "version": "2.5",
       "nombre": "Impuestos y catálogo",
