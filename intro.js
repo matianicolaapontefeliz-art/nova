@@ -320,8 +320,8 @@ class Escena {
   mide() {
     /* El mejor de tres: una demora suelta mientras la app carga no cuenta como equipo lento */
     const una = (w, h) => { let m = 1e9; this.tamano(w, h); this.pinta(1.9); this.espera(); for (let i = 0; i < 3; i++) { const a = performance.now(); this.pinta(1.9 + i * .02); this.espera(); m = Math.min(m, performance.now() - a); } return m; };
-    const a = una(480, 270); if (a > 32) { this.ms = a; return 0; } if (a > 11) { this.ms = a; return 2.6e5; }
-    const b = this.ms = una(960, 540), porPunto = Math.max(.2, b - a) / (960 * 540 - 480 * 270); return Math.max(2.6e5, 960 * 540 + (11.5 - b) / porPunto);
+    const a = una(480, 270); if (a > 32) { this.ms = a; return 0; } if (a > 11) { this.ms = a; return 6.2e5; }
+    const b = this.ms = una(960, 540), porPunto = Math.max(.2, b - a) / (960 * 540 - 480 * 270); return Math.max(6.2e5, 960 * 540 + (11.5 - b) / porPunto);
   }
   suelta() { this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
 }
