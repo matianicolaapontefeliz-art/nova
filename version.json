@@ -1,12 +1,23 @@
 {
-  "version": "1.93",
-  "nombre": "Inglés y mejor en el celular",
-  "fecha": "2026-12-22",
+  "version": "2.0",
+  "nombre": "Diseño nuevo",
+  "fecha": "2026-12-23",
   "novedades": [
-    "Grow ahora se puede usar en inglés: toca «English» en la pantalla de entrar o en el menú.",
-    "En el celular, los campos ya no hacen zoom al tocarlos y las etiquetas de abajo se leen mejor."
+    "Grow se ve nuevo: letras más claras, botones y tarjetas iguales en todas las pantallas, y cifras de dinero más grandes.",
+    "Panel de inicio, gráficas y menú mejorados. En pantallas grandes y 4K, todo crece para que se lea bien.",
+    "El inglés ahora cambia toda la app, no solo la entrada.",
+    "Tus ventas, productos y cuentas siguen igual."
   ],
   "historial": [
+    {
+      "version": "1.93",
+      "nombre": "Inglés y mejor en el celular",
+      "fecha": "2026-12-22",
+      "novedades": [
+        "Grow ahora se puede usar en inglés: toca «English» en la pantalla de entrar o en el menú.",
+        "En el celular, los campos ya no hacen zoom al tocarlos y las etiquetas de abajo se leen mejor."
+      ]
+    },
     {
       "version": "1.92",
       "nombre": "Entrar más seguro",

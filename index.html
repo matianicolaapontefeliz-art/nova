@@ -483,7 +483,7 @@ select.in{appearance:none;padding-right:2.5rem;background:#fff url("data:image/s
   .tabla.inv .c-con>div:last-child{flex:1}
   .tabla.inv .trow .c-est{grid-column:2;grid-row:1;align-self:end}
   .tbl .d-only{display:none}
-  .inv-p{display:flex;flex-direction:column;justify-content:center;min-height:2.625rem;margin-top:.5rem;line-height:1.35}
+  .inv-p{display:flex;flex-direction:column;justify-content:center;min-height:2.625rem;max-width:calc(100% - 9.75rem);margin-top:.5rem;line-height:1.35}
   .tabla.sup .trow .c-est{grid-column:1/-1;grid-row:auto}
 }
 
@@ -594,14 +594,14 @@ dialog:has(.dlg.ancho){width:min(57.5rem,100%)}
 .ordbtn{flex:none;min-height:2.875rem}
 @media (max-width:640px){.ordbtn span{display:none}.ordbtn{padding:0 .875rem}}
 @media (min-width:1050px){
-  .pv{grid-template-columns:minmax(0,1fr) 24.5rem;padding-bottom:0}
+  .pv{grid-template-columns:minmax(0,1fr) clamp(20.625rem,28vw,24.5rem);padding-bottom:0}
   .cart{position:sticky;top:5.5rem;display:flex;flex-direction:column;max-height:calc(100vh - 6.75rem);max-height:calc(var(--vvh,100dvh) - 6.75rem)}
   .cart-body{flex:1;min-height:0;padding:1.25rem 1.25rem .375rem;overflow:auto}
   .cart-foot{padding:0 1.25rem 1.25rem}
   .cart-bar{display:none!important}
 }
 /* Productos: fondo blanco, para que se vea lo que vendes */
-.prods{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(9.375rem,1fr));gap:.75rem}
+.prods{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(9.125rem,1fr));gap:.75rem}
 .prod{position:relative;display:flex;flex-direction:column;border:var(--b) solid var(--line);border-radius:var(--r3);background:#fff;text-align:left;overflow:hidden;cursor:pointer;user-select:none;-webkit-touch-callout:none;box-shadow:var(--s1);transition:border-color .16s,box-shadow .2s,transform .18s var(--ease)}
 .prod .pwrap{position:relative;display:block;margin-bottom:.5rem}
 .prod .pimg{display:grid;place-items:center;height:7.75rem;font-size:2.125rem}
@@ -683,6 +683,7 @@ img.av{object-fit:cover}
 .ci .n{font-weight:500;line-height:1.35}
 .ci .s{font-size:var(--t1);color:var(--muted)}
 .ci .sub{min-width:5rem;font-weight:600;text-align:right}
+@media (min-width:1050px) and (max-width:1399px){.ci{grid-template-columns:minmax(0,1fr) auto;row-gap:.5rem}.ci>:first-child{grid-column:1/-1}.ci .qty{justify-self:start}}
 .qty{display:flex;align-items:center;border:var(--b) solid var(--line2);border-radius:var(--r2)}
 .qty button{display:grid;place-items:center;width:2.125rem;height:2.125rem;border:0;border-radius:var(--r2);background:none;color:var(--ink2)}
 .qty button:active{background:var(--suave)}
@@ -1868,6 +1869,9 @@ html:has(#entrada.cine[open]),body:has(#entrada.cine[open]){overflow:hidden}
   .chips button,.sugs button,.cats button{min-height:2.75rem}
   .qty button{width:2.5rem;height:2.5rem}
   .stk button{width:2.625rem;height:2.625rem}.stk input{height:2.625rem}
+  .seg2 button,.vista-seg button,.bot-pill{min-height:2.5rem}
+  .pstep input,.qty input{height:2.5rem}
+  .prod .ver3d{min-width:2.5rem;height:2.5rem}
   .dlg-h .x,.yo-s{min-width:2.75rem;height:2.75rem}
 }
 /* Quien pide menos movimiento en su equipo ve todo de una vez */
@@ -9771,7 +9775,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '1.93', nombre: 'Inglés y mejor en el celular' };
+const VERSION = { num: '2.0', nombre: 'Diseño nuevo' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -11481,14 +11485,16 @@ Venta eliminada|Sale deleted
 Ver más|See more
 Mostrar menos|Show less
 inventario|inventory
-ver detalle|see details`;
+ver detalle|see details
+Ahorros|Savings
+Diseño nuevo|New design`;
 const D = new Map(T.split('\n').map(l => l.split('|')));
 const R = [[/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
   [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (\D{0,5}[\d,.]+)$/, 'Charge $1'], [/^(\d+) productos?$/, '$1 products'],
   [/^(\d+) ventas? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid sale' : ' unpaid sales')], [/^(\d+) ventas?$/, (m, a) => a + (a === '1' ? ' sale' : ' sales')], [/^(\d+) unid\.$/, '$1 units'], [/^(\d+) quedan?$/, '$1 left'],
   [/^En (\d+) meses$/, 'In $1 months'], [/^de (\D{0,5}[\d,.]+)$/, 'of $1'], [/^Te quedaron (.+)$/, '$1 left over'], [/^Te faltaron (.+)$/, 'Short by $1'],
   [/^(\d+) disponibles?$/, '$1 available'], [/^desde (\d.*)$/, 'since $1'], [/^Vendido desde (.+)$/, 'Sold since $1'], [/^· (\d+) vendidas? este mes$/, '· $1 sold this month'],
-  [/^ganas (.+)$/, 'you make $1'], [/^Tallas (.+)$/, 'Sizes $1'], [/^Vence en (\d+) días$/, 'Expires in $1 days'], [/^Vence (.+)$/, 'Expires $1'], [/^Antes: (.+)$/, 'Before: $1'],
+  [/^ganas (.+)$/, 'profit $1'], [/^(\S+) c\/u$/, '$1 each'], [/^Tallas (.+)$/, 'Sizes $1'], [/^Vence en (\d+) días$/, 'Expires in $1 days'], [/^Vence (.+)$/, 'Expires $1'], [/^Antes: (.+)$/, 'Before: $1'],
   [/^(\d+) compras?$/, (m, a) => a + (a === '1' ? ' purchase' : ' purchases')], [/^(\d+) gastos?$/, (m, a) => a + (a === '1' ? ' expense' : ' expenses')], [/^(\d+) unidades$/, '$1 units'],
   [/^(\d+) movimientos$/, '$1 transactions'], [/^(\d+) productos registrados\.$/, '$1 products recorded.'], [/^(\d+) mes(?:es)?$/, (m, a) => a + (a === '1' ? ' month' : ' months')], [/^1 año$/, '1 year'], [/^Del (\d+ \S+) al (\d+ \S+)$/, '$1 to $2'],
   [/^(\d+) pedidos? sin pagar$/, '$1 unpaid'], [/^(\d+) platos$/, '$1 plates'], [/^(\d+) empanadas$/, '$1 empanadas'],

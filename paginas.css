@@ -123,6 +123,7 @@ html:not([data-idioma=en]) .legal>[data-i=es],html[data-idioma=en] .legal>[data-
   .marca{gap:.5rem}
   .m-b{width:2rem}
 }
+@media (max-width:385px){.cab .bt{display:none}}
 @media (min-width:1800px) and (min-height:800px){html{font-size:112.5%}}
 @media (min-width:2400px) and (min-height:1150px){html{font-size:131.25%}}
 @media (min-width:3400px) and (min-height:1700px){html{font-size:200%}}
