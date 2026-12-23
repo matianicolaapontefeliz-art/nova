@@ -3,7 +3,7 @@
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url("fuentes/plus-jakarta-sans-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url("fuentes/plus-jakarta-sans-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Páginas sueltas de Grow: instalar, privacidad y términos. Mismas letras, colores y medidas que la app. */
-:root{color-scheme:light;--titulo:"Plus Jakarta Sans","Inter",system-ui,sans-serif;--texto:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#f5f8f6;--suave:#edf2ef;--line:#e1e8e4;--line2:#bccac2;--ink:#10201a;--ink2:#3a4a42;--muted:#586a60;--verde:#15803d;--verde-h:#126c34;--verde-o:#14532d;--verde-s:#e2f5e9;--verde-s2:#f1faf4;--verde-l:#a5dcb8;--ease:cubic-bezier(.23,1,.32,1);--sombra:0 24px 64px -16px rgba(16,32,26,.36)}
+:root{color-scheme:light;--titulo:"Plus Jakarta Sans","Inter",system-ui,sans-serif;--texto:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#ffffff;--suave:#f3f3f3;--line:#e3e3e3;--line2:#bfbfbf;--ink:#111111;--ink2:#3d3d3d;--muted:#5f5f5f;--verde:#111111;--verde-h:#2e2e2e;--verde-o:#111111;--verde-s:#ebebeb;--verde-s2:#f6f6f6;--verde-l:#bdbdbd;--ease:cubic-bezier(.23,1,.32,1);--sombra:0 24px 64px -16px rgba(17,17,17,.36)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:6rem}
 body{margin:0;background:#fff;color:var(--ink);font:1rem/1.6 var(--texto);-webkit-font-smoothing:antialiased}
@@ -77,7 +77,7 @@ html:not([data-idioma=en]) .legal>[data-i=es],html[data-idioma=en] .legal>[data-
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;padding:.25rem;border-radius:1rem;background:var(--suave)}
 .tabs button{padding:.625rem .375rem;border:0;border-radius:.8125rem;background:none;color:var(--ink2);font:600 .9375rem/1.3 var(--texto);cursor:pointer;transition:background-color .16s,color .16s,box-shadow .16s}
 .tabs small{display:block;color:var(--muted);font-size:.875rem;font-weight:400}
-.tabs button[aria-selected=true]{background:#fff;color:var(--verde-o);box-shadow:0 1px 3px rgba(16,32,26,.16)}
+.tabs button[aria-selected=true]{background:#fff;color:var(--verde-o);box-shadow:0 1px 3px rgba(17,17,17,.16)}
 .inst section{padding-top:1.75rem}
 .inst section h2{font-size:1.375rem;font-weight:700}
 .inst ol{margin:.875rem 0 0;padding:0;list-style:none;counter-reset:paso}
