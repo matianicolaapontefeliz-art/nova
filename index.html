@@ -1389,74 +1389,12 @@ body:has(.botw) main{max-width:none;padding:0}
 #legal footer button{width:100%;height:3.125rem;border:0;border-radius:.75rem;background:var(--verde);color:#fff;font-size:var(--t3);font-weight:600}
 #legal footer button:hover{background:var(--verde-h)}
 
-/* ---------- Portada y alta en 3 pasos ---------- */
-#entrada.bv[open]{display:block;scroll-behavior:smooth}
-#entrada .bv-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:max(.625rem,env(safe-area-inset-top)) max(1.25rem,calc((100% - 67.5rem)/2)) .625rem;border-bottom:var(--b) solid var(--line);background:#fff}
-#entrada .bv-marca{display:flex;align-items:center;gap:.75rem;font-family:var(--titulo);font-size:var(--t5);letter-spacing:-.025em}
-#entrada .bv-marca b{font-weight:800}
-#entrada .bv-marca img{width:2.75rem;height:2.75rem;object-fit:contain}
-#entrada .bv-entrar{min-height:2.75rem;padding:0 1.125rem;border:var(--b) solid var(--verde);border-radius:var(--r2);background:#fff;color:var(--verde-h);font-weight:600;transition:background-color .15s}
-#entrada .bv-entrar:hover{background:var(--verde-s2)}
-#entrada .bv-hero{display:grid;justify-items:center;gap:2.25rem;padding:2.5rem 1.25rem 2.75rem;background:linear-gradient(180deg,var(--verde-s2) 0%,var(--verde-s2) 45%,#fff 100%);text-align:center}
-#entrada .bv-hero>div{width:100%;max-width:43.75rem}
-#entrada .bv-hero h1{margin:0;font-size:clamp(2.125rem,8vw,3.5rem);line-height:1.08;font-weight:800;letter-spacing:-.035em}
-#entrada .bv-precio{margin:1rem 0 0;font-size:var(--t4);font-weight:600;color:var(--verde-h);text-wrap:balance}
-#entrada .bv-alta{display:grid;gap:.625rem;max-width:35rem;margin:1.375rem auto 0;text-align:center}
-#entrada .bv-alta label{color:var(--ink2);text-wrap:balance}
-#entrada .bv-alta div{display:grid;gap:.625rem}
-#entrada .bv-alta input{width:100%;min-width:0;height:3.5rem;padding:0 1rem;border:var(--b) solid var(--line2);border-radius:.75rem;background:#fff;font-size:var(--t3);font-weight:500}
-#entrada .bv-alta input:focus{outline:none;border-color:var(--verde);box-shadow:var(--foco)}
-#entrada .bv-cta{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.5rem;padding:0 1.625rem;border:0;border-radius:.75rem;background:var(--verde);color:#fff;font-size:var(--t3);font-weight:600;transition:background-color .16s,transform .16s var(--ease)}
-#entrada .bv-cta:hover{background:var(--verde-h)}
-#entrada .bv-cta:active{transform:scale(.985)}
-#entrada .bv-cta.suave{background:var(--verde-s);color:var(--verde-o)}
-#entrada .bv-cta.suave:hover{background:#cfeeda}
-#entrada .bv-cta.grande{flex:none;width:100%}
-#entrada .bv-foto img{display:block;width:min(16.25rem,68vw);height:auto;border:var(--b) solid var(--line);border-radius:1.625rem;box-shadow:var(--s3)}
-#entrada .bv-sec{max-width:67.5rem;margin:0 auto;padding:2.75rem 1.25rem}
-#entrada .bv-sec>h2{margin:0 0 .625rem;font-size:clamp(1.625rem,5.5vw,2.125rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;text-align:center}
-#entrada .bv-sec>p{margin:0 0 1.5rem;color:var(--ink2);font-size:var(--t3);text-align:center}
-#entrada .bv-motivos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17.5rem,100%),1fr));gap:1.625rem 1.875rem;margin-top:1.625rem}
-#entrada .bv-motivos>div{display:grid;grid-template-columns:3rem 1fr;gap:.25rem 1rem;align-content:start}
-#entrada .bv-motivos .ico{grid-row:span 2;display:grid;place-items:center;width:3rem;height:3rem;border-radius:.875rem;background:var(--verde-s);color:var(--verde-h)}
-#entrada .bv-motivos h3{margin:0;font-size:var(--t3)}
-#entrada .bv-motivos p{margin:0;color:var(--ink2)}
-#entrada .bv-carril{position:relative}
-#entrada .bv-tira{display:flex;align-items:flex-start;gap:1rem;padding:.25rem .25rem .875rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;touch-action:pan-x pan-y}
-#entrada .bv-tira figure{flex:none;margin:0;scroll-snap-align:center}
-#entrada .bv-tira img{display:block;width:auto;height:22.5rem;border:var(--b) solid var(--line);border-radius:var(--r3);box-shadow:var(--s2)}
-#entrada .bv-tira img[width="1280"]{width:min(35rem,82vw);height:auto}
-#entrada .bv-tira figcaption{margin-top:.75rem;font-weight:600;text-align:center}
-#entrada .bv-fl{position:absolute;top:9.375rem;z-index:2;display:grid;place-items:center;width:3rem;height:3rem;border:var(--b) solid var(--line);border-radius:50%;background:#fff;box-shadow:var(--s2)}
-#entrada .bv-fl.ant{left:-.5rem}
-#entrada .bv-fl.sig{right:-.5rem}
-#entrada .bv-planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16.25rem,100%),1fr));gap:1.125rem;margin-top:.875rem}
-#entrada .bv-plan{position:relative;display:flex;flex-direction:column;gap:.875rem;padding:1.75rem 1.375rem 1.5rem;border:var(--b) solid var(--line);border-radius:var(--r4);background:#fff;text-align:center}
-#entrada .bv-plan.top{border-color:var(--verde);box-shadow:0 0 0 var(--b) var(--verde),var(--s2)}
-#entrada .bv-cinta{position:absolute;top:-.875rem;left:50%;transform:translateX(-50%);padding:.1875rem .875rem;border-radius:var(--rp);background:var(--verde);color:#fff;font-size:var(--t1);font-weight:600;white-space:nowrap}
-#entrada .bv-plan h3{margin:0}
-#entrada .bv-plan .pr{display:grid;gap:.25rem;margin:0}
-#entrada .bv-plan .pr b{font-size:var(--t7);font-weight:700;letter-spacing:-.035em;line-height:1.05}
-#entrada .bv-plan .pr span{color:var(--ink2)}
-#entrada .bv-plan .bv-cta{min-height:3.125rem}
-#entrada .bv-plan ul{display:grid;gap:.75rem;margin:.25rem 0 0;padding:1.125rem 0 0;border-top:var(--b) solid var(--line);list-style:none;text-align:left}
-#entrada .bv-plan li{display:flex;align-items:flex-start;gap:.625rem;line-height:1.45}
-#entrada .bv-plan li svg{margin-top:1px;color:var(--verde)}
-#entrada .bv-faq{display:grid;gap:.5rem;max-width:48.75rem;margin:1.25rem auto 0}
-#entrada .bv-faq details{border-radius:.75rem;background:var(--bg)}
-#entrada .bv-faq summary{display:flex;align-items:center;justify-content:space-between;gap:.875rem;padding:1.125rem;font-size:var(--t3);font-weight:600;line-height:1.4;list-style:none;cursor:pointer}
-#entrada .bv-faq summary::-webkit-details-marker{display:none}
-#entrada .bv-faq summary::after{content:'';flex:none;width:1.125rem;height:1.125rem;background:linear-gradient(currentColor,currentColor) center/1.125rem 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 1.125rem no-repeat;transition:transform .22s var(--ease)}
-#entrada .bv-faq details[open] summary::after{transform:rotate(45deg)}
-#entrada .bv-faq p{margin:0;padding:0 1.125rem 1.125rem;color:var(--ink2);font-size:var(--t3);line-height:1.6}
-#entrada .bv-faq a{font-weight:600}
-#entrada .bv-pie{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.5rem;padding:1.5rem 1.25rem max(1.75rem,env(safe-area-inset-bottom));border-top:var(--b) solid var(--line)}
-#entrada .bv-pie :is(button,a){min-height:2.5rem;padding:.5rem 0;border:0;background:none;color:var(--ink2);font:inherit;text-decoration:underline;text-underline-offset:.1875rem}
+/* ---------- Alta en 3 pasos ---------- */
 #entrada .bv-paso{display:flex;flex-direction:column;gap:1rem;max-width:30rem;margin:0 auto;padding:1.75rem 1.25rem max(2rem,env(safe-area-inset-bottom));animation:entSube .34s var(--ease) both}
 #entrada .bv-abajo{position:sticky;bottom:0;z-index:2;margin:0 -1.25rem;padding:.875rem 1.25rem max(.75rem,env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff .75rem)}
 #entrada .bv-n{margin:0;color:var(--ink2)}
 #entrada .bv-paso h2,#entrada.bv .cw h2{margin:-.375rem 0 0;font-weight:800}
-#entrada.bv .cw{margin:0 auto;padding-top:1.75rem}
+#entrada.bv .cw{max-width:30rem;margin:0 auto;padding:1.75rem 1.25rem max(2rem,env(safe-area-inset-bottom))}
 #entrada .bv-tabla{margin:0}
 #entrada .bv-tabla>div{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.875rem 0;border-bottom:var(--b) solid var(--line)}
 #entrada .bv-tabla dt{color:var(--ink2)}
@@ -1467,10 +1405,181 @@ body:has(.botw) main{max-width:none;padding:0}
 #entrada .bv-volver{align-self:center;min-height:2.75rem;padding:0 .75rem;border:0;background:none;color:var(--ink2);font-weight:600;text-decoration:underline;text-underline-offset:.1875rem}
 #entrada .bv-ok{display:grid;place-items:center;width:4rem;height:4rem;border-radius:50%;background:var(--verde-s);color:var(--verde-h)}
 #entrada .bv-elegido{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.8125rem 1rem;border:var(--b) solid var(--verde-l);border-radius:.75rem;background:var(--verde-s2)}
-.idioma-fijo{position:absolute;left:50%;top:max(.75rem,env(safe-area-inset-top));z-index:9;min-height:2.625rem;padding:0 .875rem;border:var(--b) solid var(--line2);border-radius:var(--r2);background:#fff;color:var(--ink2);font-weight:600;transform:translateX(-50%)}
-@media (min-width:620px){#entrada .bv-alta div{grid-template-columns:minmax(0,1fr) auto}}
-@media (min-width:900px){#entrada .bv-hero{padding-top:4rem}#entrada .bv-foto img{width:min(62.5rem,88vw);border-radius:var(--r3)}}
-@media (max-width:619px){#entrada .bv-fl{display:none}}
+#entrada .bv-paso .bv-cta.grande{flex:none;width:100%}
+
+/* ============ PORTADA ============ */
+#entrada.bv{--lado:max(1.25rem,calc((100% - 77.5rem)/2))}
+#entrada.bv[open]{display:block;scroll-behavior:smooth}
+#entrada .bv-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:.625rem;padding:max(.75rem,env(safe-area-inset-top)) var(--lado) .75rem;border-bottom:var(--b) solid var(--line);background:#fff}
+/* El logo acostado: el lema se lee porque es texto de 14 px, no parte de un dibujo */
+.bv-marca{display:inline-flex;align-items:center;gap:.625rem;color:var(--ink)}
+.bv-mb{flex:none;display:block;width:2.5rem;height:auto;fill:var(--verde)}
+.bv-ml{display:block;width:4.75rem;height:auto;fill:currentColor}
+.bv-marca small{display:block;color:var(--ink2);font-size:var(--t1);font-weight:500;line-height:1.15;white-space:nowrap}
+.bv-der{display:flex;align-items:center;gap:.5rem}
+.bv-der .idioma{min-height:2.75rem;padding:0 .875rem;border:0;border-radius:var(--r2);background:none;color:var(--ink2);font-weight:500;transition:background-color .15s,color .15s}
+#entrada .bv-entrar{min-height:2.75rem;padding:0 1.125rem;border:var(--b) solid var(--verde);border-radius:var(--r2);background:#fff;color:var(--verde-h);font-weight:600;white-space:nowrap;transition:background-color .15s}
+@media (hover:hover){.bv-der .idioma:hover{background:var(--suave);color:var(--ink)}#entrada .bv-entrar:hover{background:var(--verde-s2)}}
+/* Botones grandes de la portada y del alta */
+#entrada .bv-cta{word-spacing:.08em;display:inline-flex;align-items:center;justify-content:center;gap:.625rem;min-height:3.25rem;padding:0 1.5rem;border:0;border-radius:.875rem;background:var(--verde);color:#fff;font-size:var(--t3);font-weight:600;transition:background-color .16s,box-shadow .16s,transform .16s var(--ease)}
+#entrada .bv-cta.grande{min-height:3.75rem;padding:0 1.75rem;font-size:var(--t4)}
+#entrada .bv-cta svg{transition:transform .22s var(--ease)}
+#entrada .bv-cta:active{transform:scale(.985)}
+#entrada .bv-cta.suave{background:var(--verde-s);color:var(--verde-o)}
+#entrada .bv-cta.clara{background:#fff;color:var(--verde-o);box-shadow:inset 0 0 0 var(--b) var(--line2)}
+#entrada .bv-cta.blanca{background:#fff;color:var(--verde-o)}
+@media (hover:hover){
+  #entrada .bv-cta:hover{background:var(--verde-h)}
+  #entrada .bv-cta:hover svg{transform:translateX(.1875rem)}
+  #entrada .bv-cta.suave:hover{background:#cfeeda}
+  #entrada .bv-cta.clara:hover{background:var(--verde-s2);box-shadow:inset 0 0 0 var(--b) var(--verde)}
+  #entrada .bv-cta.blanca:hover{background:var(--verde-s)}
+}
+/* Las tres barras del logo, enormes, creciendo detrás del sistema */
+.bv-barras{position:absolute;inset:0;display:block;pointer-events:none}
+.bv-barras i{position:absolute;bottom:0;width:23%;border-radius:62.4375rem 62.4375rem 0 0}
+.bv-barras i:nth-child(1){left:4%;height:62%;background:var(--verde-s)}
+.bv-barras i:nth-child(2){left:38.5%;height:78%;background:var(--verde-l)}
+.bv-barras i:nth-child(3){left:73%;height:95%;background:var(--verde)}
+#entrada .bv-hero{position:relative;display:grid;overflow:hidden;background:#fff}
+#entrada .bv-hero .bv-dice{padding:2.25rem var(--lado) 0}
+#entrada .bv-hero h1{margin:0;font-size:clamp(2.625rem,5vw,4.5rem);line-height:1.04;font-weight:800;letter-spacing:-.032em;word-spacing:.04em}
+#entrada .bv-hero .bv-dice>p{max-width:32em;margin:1.125rem 0 1.625rem;color:var(--ink2);font-size:var(--t4);line-height:1.5}
+#entrada .bv-hero .bv-cta,#entrada .bv-uso .bv-cta,#entrada .bv-cierre .bv-cta{width:100%}
+#entrada .bv-hero .bv-dice>.bv-nota{text-wrap:balance;margin:.875rem 0 0;color:var(--ink2);font-size:var(--t2)}
+.bv-escena{position:relative;height:28.75rem;margin-top:1.25rem}
+.bv-pc,.bv-cel{position:absolute}
+#entrada picture,#entrada .bv-hero img,#entrada .bv-duo img,#entrada .bv-tour img{display:block}
+.bv-pc{display:none}
+.bv-cel{left:50%;top:2.75rem;width:min(66vw,18.125rem);margin-left:calc(min(66vw,18.125rem)/-2)}
+.bv-cel picture,.bv-foto picture,.bv-parte picture{padding:.375rem;border-radius:2.375rem;background:#fff;box-shadow:0 0 0 var(--b) var(--line2),var(--s3)}
+.bv-cel img,.bv-foto img,.bv-parte img{width:100%;height:auto;border-radius:2rem}
+.bv-pc img{width:100%;height:auto;border-radius:1.125rem 0 0 0;background:#fff;box-shadow:0 0 0 var(--b) var(--line2),var(--s3)}
+#entrada[open] .bv-hero .bv-barras i{animation:bvSube 1s var(--ease) both}
+#entrada[open] .bv-hero .bv-barras i:nth-child(2){animation-delay:.09s}
+#entrada[open] .bv-hero .bv-barras i:nth-child(3){animation-delay:.18s}
+#entrada[open] .bv-pc,#entrada[open] .bv-cel{animation:bvEntra .8s var(--ease) .16s both}
+#entrada[open] .bv-cel{animation-delay:.28s}
+@keyframes bvSube{from{transform:translateY(100%)}}
+@keyframes bvEntra{from{opacity:0;transform:translateY(2.25rem)}}
+@media (min-width:560px){#entrada .bv-hero .bv-cta,#entrada .bv-uso .bv-cta,#entrada .bv-cierre .bv-cta{width:auto}}
+@media (min-width:900px){
+  #entrada .bv-hero{grid-template-columns:42% 58%;min-height:min(52.5rem,calc(100svh - 4.3125rem))}
+  #entrada .bv-hero .bv-dice{align-self:center;padding:3.5rem 2rem 3.5rem var(--lado)}
+  #entrada.bv .bv-hero .bv-dice{padding-left:max(1.25rem,calc((100vw - 77.5rem)/2))}
+  #entrada .bv-hero .bv-dice>p{margin:1.5rem 0 2rem;font-size:clamp(1.0625rem,1.45vw,1.3125rem)}
+  .bv-escena{height:auto;margin:0}
+  .bv-pc{display:block;left:0;top:max(32%,calc(100% - 37.5vw));width:60vw}
+  .bv-cel{left:auto;right:4%;top:auto;bottom:-6%;width:min(17vw,18.75rem);margin:0}
+  .bv-barras i:nth-child(1){height:74%}
+  .bv-barras i:nth-child(2){height:85%}
+  .bv-barras i:nth-child(3){height:96%}
+}
+/* Secciones */
+#entrada .bv-sec{padding:4rem var(--lado) 0}
+#entrada .bv-sec h2,#entrada .bv-cierre h2{margin:0;font-size:clamp(1.875rem,3.4vw,2.875rem);font-weight:800;letter-spacing:-.03em;word-spacing:.04em;line-height:1.1}
+#entrada .bv-sec>p{max-width:38em;margin:.875rem 0 0;color:var(--ink2);font-size:var(--t4);line-height:1.5}
+/* Para el negocio y para uno: dos paneles con su propia pantalla */
+.bv-duo{display:grid;gap:1.125rem;margin-top:1.75rem}
+.bv-uso{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:1.75rem;background:var(--verde-s)}
+.bv-uso.personal{background:var(--suave)}
+.bv-uso .bv-dice{padding:1.75rem 1.5rem 1.625rem}
+#entrada .bv-uso h3{margin:0;font-size:clamp(1.5rem,2.2vw,1.875rem);font-weight:700;letter-spacing:-.022em;line-height:1.15}
+.bv-uso .bv-dice>p{max-width:30em;margin:.625rem 0 0;color:var(--ink2);font-size:var(--t4);line-height:1.45}
+.bv-uso ul{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.125rem 0 1.5rem;padding:0;list-style:none}
+.bv-uso li{display:flex;align-items:center;gap:.4375rem;font-size:var(--t3);font-weight:500}
+.bv-uso li svg{color:var(--verde)}
+.bv-foto{height:21.25rem;margin-top:auto}
+.bv-foto picture{width:min(76%,18.125rem);margin:0 auto}
+@media (min-width:900px){
+  .bv-duo{grid-template-columns:7fr 5fr;gap:1.25rem;margin-top:2.25rem}
+  .bv-uso .bv-dice{padding:2.5rem 2.5rem 2.125rem}
+  .bv-foto{height:25rem}
+  .bv-uso.negocio .bv-foto{padding-left:2.5rem}
+  .bv-uso.negocio .bv-foto picture{width:calc(100% + 6.875rem);margin:0;padding:0;border-radius:1rem 0 0 0}
+  .bv-uso.negocio .bv-foto img{border-radius:1rem 0 0 0}
+}
+/* Míralo por dentro: en el teléfono se pasa con el dedo */
+.bv-tour{display:flex;gap:1rem;margin:1.75rem calc(var(--lado)*-1) 0;padding:.25rem var(--lado) 1.75rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:1.25rem;scrollbar-width:none;touch-action:pan-x pan-y}
+.bv-tour::-webkit-scrollbar{display:none}
+.bv-parte{flex:0 0 min(18.125rem,70vw);display:flex;flex-direction:column;scroll-snap-align:start}
+.bv-parte picture{order:-1}
+.bv-parte picture{box-shadow:0 0 0 var(--b) var(--line2),var(--s2)}
+.bv-parte>button{margin-top:1.125rem;padding:0;border:0;background:none;color:var(--ink);font-family:var(--titulo);font-size:var(--t5);font-weight:700;letter-spacing:-.02em;line-height:1.2;text-align:left;pointer-events:none}
+.bv-det p{margin:.375rem 0 0;color:var(--ink2);font-size:var(--t3);line-height:1.5}
+@media (min-width:900px){
+  .bv-tour{--foto:66%;position:relative;flex-direction:column;justify-content:center;gap:0;min-height:calc(min(77.5rem,100vw - 2.5rem)*.66*.625);margin:2.5rem 0 0;padding:0 calc(var(--foto) + 3rem) 0 0;overflow:visible;scroll-snap-type:none}
+  .bv-parte{flex:none;border-bottom:var(--b) solid var(--line)}
+  .bv-parte:last-child{border-bottom:0}
+  .bv-parte>button{margin:0;padding:1.1875rem 0;color:var(--muted);font-size:clamp(1.25rem,1.8vw,1.5625rem);pointer-events:auto;transition:color .18s,padding .3s var(--ease)}
+  .bv-parte.on>button{padding-bottom:.375rem;color:var(--ink)}
+  .bv-det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+  .bv-parte.on .bv-det{grid-template-rows:1fr}
+  .bv-det p{min-height:0;margin:0;overflow:hidden}
+  .bv-parte.on .bv-det p{padding-bottom:1.25rem}
+  .bv-parte picture{position:absolute;top:0;right:0;display:none;width:var(--foto);aspect-ratio:1200/750;padding:0;border-radius:1.125rem;background:var(--bg);box-shadow:0 0 0 var(--b) var(--line2),var(--s2)}
+  #entrada .bv-parte:not(.on) picture{display:none}
+  .bv-parte.on picture{animation:bvVer .42s var(--ease)}
+  .bv-parte img{border-radius:1.125rem}
+}
+@media (hover:hover) and (min-width:900px){.bv-parte:not(.on)>button:hover{color:var(--verde-h)}}
+@keyframes bvVer{from{opacity:0;transform:translateY(.625rem)}}
+/* Planes */
+#entrada .bv-planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16.875rem,100%),1fr));gap:1.5rem 1.125rem;margin-top:2rem}
+#entrada .bv-plan{position:relative;display:flex;flex-direction:column;gap:1rem;padding:1.875rem 1.625rem 1.75rem;border:var(--b) solid var(--line2);border-radius:1.5rem;background:#fff}
+#entrada .bv-plan.top{border-color:var(--verde);box-shadow:0 0 0 var(--b) var(--verde),var(--s2)}
+#entrada .bv-cinta{position:absolute;top:-.875rem;left:1.625rem;padding:.25rem .875rem;border-radius:var(--rp);background:var(--verde);color:#fff;font-size:var(--t1);font-weight:600;white-space:nowrap}
+#entrada .bv-plan h3{margin:0;font-size:var(--t4)}
+#entrada .bv-plan .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .625rem;margin:0}
+#entrada .bv-plan .pr b{font-size:2.875rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+#entrada .bv-plan .pr span{color:var(--ink2);font-size:var(--t3)}
+#entrada .bv-plan ul{display:grid;gap:.75rem;margin:.25rem 0 0;padding:1.25rem 0 0;border-top:var(--b) solid var(--line);list-style:none}
+#entrada .bv-plan li{display:flex;align-items:flex-start;gap:.625rem;font-size:var(--t3);line-height:1.45}
+#entrada .bv-plan li svg{margin-top:2px;color:var(--verde)}
+/* Preguntas */
+#entrada .bv-dudas{padding-bottom:4.5rem}
+#entrada .bv-faq{margin-top:1.125rem;border-top:var(--b) solid var(--line)}
+#entrada .bv-faq details{border-bottom:var(--b) solid var(--line)}
+#entrada .bv-faq summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0;font-size:var(--t4);font-weight:600;line-height:1.35;list-style:none;cursor:pointer;transition:color .15s}
+#entrada .bv-faq summary::-webkit-details-marker{display:none}
+#entrada .bv-faq summary::after{content:'';flex:none;width:1.125rem;height:1.125rem;margin-right:.25rem;background:linear-gradient(currentColor,currentColor) center/1.125rem 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 1.125rem no-repeat;color:var(--verde);transition:transform .22s var(--ease)}
+#entrada .bv-faq details[open] summary::after{transform:rotate(45deg)}
+#entrada .bv-faq p{max-width:44em;margin:0;padding:0 2.5rem 1.375rem 0;color:var(--ink2);font-size:var(--t3);line-height:1.6}
+#entrada .bv-faq a{font-weight:600}
+@media (hover:hover){#entrada .bv-faq summary:hover{color:var(--verde-h)}}
+@media (min-width:900px){
+  #entrada .bv-sec{padding-top:6.5rem}
+  #entrada .bv-dudas{display:grid;grid-template-columns:4fr 8fr;gap:3rem;align-items:start;padding-bottom:7rem}
+  #entrada .bv-dudas h2{position:sticky;top:6.5rem}
+  #entrada .bv-faq{margin-top:0}
+}
+/* Cierre en verde, con las mismas barras */
+#entrada .bv-cierre{position:relative;overflow:hidden;padding:4rem var(--lado) 4.5rem;background:var(--verde);color:#fff}
+#entrada .bv-cierre .bv-dice{position:relative;z-index:1;max-width:40rem}
+#entrada .bv-cierre p{text-wrap:balance;max-width:30em;margin:1rem 0 1.75rem;font-size:var(--t4);line-height:1.5;color:#e9f8ee}
+#entrada .bv-cierre .bv-barras{display:none}
+#entrada .bv-cierre :focus-visible{outline-color:#fff}
+@media (min-width:900px){
+  #entrada .bv-cierre{padding-block:6rem}
+  #entrada .bv-cierre .bv-barras{left:auto;right:var(--lado);display:block;width:27.5rem}
+  #entrada .bv-cierre .bv-barras i{width:26%;background:rgba(255,255,255,.14)}
+  #entrada .bv-cierre .bv-barras i:nth-child(1){left:0;height:34%}
+  #entrada .bv-cierre .bv-barras i:nth-child(2){left:37%;height:62%}
+  #entrada .bv-cierre .bv-barras i:nth-child(3){left:74%;height:90%}
+}
+#entrada .bv-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:1.75rem var(--lado) max(2rem,env(safe-area-inset-bottom))}
+#entrada .bv-pie nav{display:flex;flex-wrap:wrap;gap:.25rem 1.625rem}
+#entrada .bv-pie :is(button,a){display:inline-flex;align-items:center;min-height:2.75rem;padding:.625rem 0;border:0;background:none;color:var(--ink2);font:inherit;text-decoration:none}
+@media (hover:hover){#entrada .bv-pie :is(button,a):hover{color:var(--verde-h);text-decoration:underline}}
+/* Teléfonos: el logo completo, el idioma como «EN» o «ES» e «Iniciar sesión» caben en una línea */
+@media (max-width:480px){
+  #entrada .bv-bar{gap:.25rem;padding-inline:1rem}
+  .bv-marca{gap:.5rem}.bv-mb{width:2.125rem}.bv-ml{width:4.375rem}
+  .bv-der{gap:.25rem}
+  .bv-der .idioma{width:2.75rem;padding:0;justify-content:center;font-weight:600}.bv-der .idioma>*{display:none}.bv-der .idioma::before{content:attr(data-corto)}
+  #entrada .bv-entrar{padding:0 .8125rem}
+}
+@media (max-width:374px){.bv-bar .bv-marca small{display:none}}
 
 /* ---------- Iniciar sesión: pantalla oscura con intro (solo esta pantalla) ---------- */
 #entrada.cine{--e-texto:#f3fbf6;--e-suave:#b4d4c2;--e-verde:#4ade80;--e-verde2:#86efac;--e-linea:rgba(180,212,194,.28);--e-campo:rgba(2,17,11,.66);color:var(--e-texto);color-scheme:dark;background:radial-gradient(120% 90% at 50% 0%,#12593d 0%,#0a3928 34%,#062016 66%,#04160f 100%);scrollbar-color:rgba(134,239,172,.35) transparent;transition:background-color .35s}
@@ -3109,13 +3218,18 @@ function mostrarPuerta(d) {
     const otra = $('#dlg'); if (otra && otra.open) { otra.close(); e.close(); e.showModal(); }
   }, 700);
 }
-const MOTIVOS = [
+/* Lo que Grow hace, contado con su propia pantalla: [captura, título, texto] */
+const PARTES = [
   ['vender', 'Vende en segundos', 'Toca el producto, elige cómo te pagan y listo.'],
-  ['cubo', 'Tu inventario al día', 'Cada venta se descuenta sola y ves lo que se está acabando.'],
-  ['reloj', 'Nada se queda sin cobrar', 'Anota lo fiado y mira quién te debe y cuánto.'],
-  ['stats', 'Sabes cuánto ganas', 'Balance y gráficas de tus ventas y gastos.'],
-  ['mic', 'Anota hablando', 'Con el plan de IA, dile a XIOM.IA lo que vendiste o gastaste.'],
-  ['girar', 'Teléfono y computadora', 'Entra con tu cuenta y tus datos te siguen de un aparato a otro.'],
+  ['inventario', 'Tu inventario al día', 'Cada venta se descuenta sola y ves lo que se está acabando.'],
+  ['cobrar', 'Nada se queda sin cobrar', 'Anota lo fiado y mira quién te debe y cuánto.'],
+  ['ganancia', 'Sabes cuánto ganas', 'Balance y gráficas de tus ventas y gastos.'],
+  ['xiomia', 'Anota hablando', 'Con el plan de IA, dile a XIOM.IA lo que vendiste o gastaste.'],
+];
+/* Para quién es: [modo de la cuenta, captura, título, texto, lo que lleva, botón] */
+const USOS = [
+  ['negocio', 'inventario', 'Para tu negocio', 'Registra cada venta, cuida tu inventario y mira cuánto ganas.', ['Ventas y caja', 'Inventario', 'Por cobrar y clientes', 'Balance y estadísticas'], 'Empezar con mi negocio'],
+  ['personal', 'personal', 'Para tus cuentas personales', 'Anota lo que entra y lo que sale, y separa para tus metas.', ['Ingresos y gastos', 'Metas de ahorro', 'Consejos con IA'], 'Empezar con mis cuentas'],
 ];
 const PREGUNTAS = [
   ['¿Qué es Grow?', 'Una app para llevar tu negocio: anotas ventas y gastos, controlas tu inventario, sabes quién te debe y ves cuánto ganas.'],
@@ -3125,42 +3239,84 @@ const PREGUNTAS = [
   ['¿Sirve para mis finanzas personales?', 'Sí. Al crear tu cuenta elige «Para mí» y llevas tus ingresos, gastos y ahorros.'],
   ['¿Se mezclan mis datos con los de otros?', 'No. Cada cuenta es su propio negocio, con sus productos, ventas y clientes guardados aparte.'],
 ];
-const FOTOS = [['grow-cel-1', 'Tu día de un vistazo', 540, 960], ['grow-pc-1', 'En la computadora', 1280, 800], ['grow-cel-2', 'Tu inventario', 540, 960], ['grow-pc-2', 'Inventario en grande', 1280, 800]];
-const barraPuerta = entrar => `<header class="bv-bar"><span class="bv-marca"><img src="iconos/favicon.svg" alt=""><b>Grow</b></span>${entrar ? '<button type="button" class="bv-entrar" onclick="abrirEntrada()">Iniciar sesión</button>' : ''}</header>`;
-const formAlta = id => `<form class="bv-alta" onsubmit="event.preventDefault();comenzarAlta()">
-  <label for="${id}">Escribe tu correo para crear tu cuenta. Hoy no pedimos tarjeta.</label>
-  <div><input id="${id}" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="tucorreo@ejemplo.com" value="${esc(ALTA.correo)}" oninput="ALTA.correo=this.value.trim()"><button type="submit" class="bv-cta">Comenzar ${ic('adelante', 18)}</button></div>
-</form>`;
+/* Capturas de la portada: en español y en inglés, de computadora y de teléfono, a 1x, 2x y 3x. El navegador baja solo la que necesita. */
+const MEDIDA = { pc: [1200, 750], cel: [390, 800] };
+const enIngles = () => { try { return localStorage.getItem('grow_idioma') === 'en'; } catch (e) { return false; } };
+/* `pc` y `cel` dicen cuánto ocupa en pantalla. Con las dos, la de computadora sale desde 900 px de ancho */
+function captura(nombre, alt, { pc = '', cel = '', ya = false } = {}) {
+  const dir = 'capturas/' + (enIngles() ? 'en/' : 'es/') + nombre;
+  const lista = (a, f) => [1, 2, 3].map(k => `${dir}-${a}-${MEDIDA[a][0] * k}.${f} ${MEDIDA[a][0] * k}w`).join(', ');
+  const fuente = (a, f, sizes, media) => `<source${media} type="image/${f}" srcset="${lista(a, f)}" sizes="${sizes}" width="${MEDIDA[a][0]}" height="${MEDIDA[a][1]}">`;
+  const a = cel ? 'cel' : 'pc', media = cel ? ' media="(min-width:900px)"' : '';
+  return `<picture>${pc ? fuente('pc', 'avif', pc, media) + fuente('pc', 'webp', pc, media) : ''}${cel ? fuente('cel', 'avif', cel, '') : ''}<img src="${dir}-${a}-${MEDIDA[a][0] * 2}.webp" srcset="${lista(a, 'webp')}" sizes="${cel || pc}" width="${MEDIDA[a][0]}" height="${MEDIDA[a][1]}" alt="${alt}" decoding="async" ${ya ? 'fetchpriority="high"' : 'loading="lazy"'}></picture>`;
+}
+/* El logo acostado: barras, la palabra grow y el lema escrito como texto, para que se lea y se traduzca */
+const marcaBarra = () => `<span class="bv-marca"><svg class="bv-mb" viewBox="247 118 272 243" aria-hidden="true">${barrasGrow()}</svg><span><svg class="bv-ml" viewBox="146 451 477 156" role="img" aria-label="grow"><g fill-rule="evenodd">${letrasGrow('')}</g></svg><small>Gestión de ventas</small></span></span>`;
+/* El botón de idioma lo pone la parte de inglés, al final del archivo, dentro de .bv-der */
+const barraPuerta = entrar => `<header class="bv-bar">${marcaBarra()}<span class="bv-der">${entrar ? '<button type="button" class="bv-entrar" onclick="abrirEntrada()">Iniciar sesión</button>' : ''}</span></header>`;
+const BARRAS_CRECEN = '<span class="bv-barras" aria-hidden="true"><i></i><i></i><i></i></span>';
+const botonGratis = clase => `<button type="button" class="bv-cta ${clase}" onclick="elegirPlan('gratis');abrirPasoPlan('negocio')">Prueba 1 mes gratis${ic('adelante', 20)}</button>`;
 function abrirBienvenida() {
   const d = puerta('Bienvenida a Grow', 'bv');
   d.innerHTML = `${barraPuerta(true)}
   <section class="bv-hero">
-    <div><h1>Lleva tu negocio claro y al día</h1><p class="bv-precio">El primer mes es gratis. Después, desde US$20 al mes.</p>${formAlta('bvCorreo')}</div>
-    <picture class="bv-foto"><source media="(min-width:900px)" srcset="capturas/grow-pc-1.jpg" width="1280" height="800"><img src="capturas/grow-cel-1.jpg" width="540" height="960" alt="Pantalla de inicio de Grow con las ventas del día, con datos de ejemplo"></picture>
+    <div class="bv-dice">
+      <h1>Tu negocio y tus cuentas, al día</h1>
+      <p>Anota lo que vendes y lo que gastas, controla tu inventario y mira cuánto ganas.</p>
+      ${botonGratis('grande')}
+      <p class="bv-nota">Hoy no pedimos tarjeta. Después, desde US$20 al mes.</p>
+    </div>
+    <div class="bv-escena">${BARRAS_CRECEN}
+      <div class="bv-pc">${captura('inicio', 'Inicio de Grow en la computadora: lo vendido hoy, la caja y las ventas de la semana, con datos de ejemplo', { pc: '60vw' })}</div>
+      <div class="bv-cel">${captura('vender', 'Grow en el teléfono: una venta lista para cobrar, con datos de ejemplo', { cel: '(min-width:900px) 18vw, 66vw', ya: true })}</div>
+    </div>
   </section>
-  <section class="bv-sec"><h2>Todo tu negocio en un solo lugar</h2>
-    <div class="bv-motivos">${MOTIVOS.map(([i, t, p]) => `<div><span class="ico">${ic(i, 24)}</span><h3>${t}</h3><p>${p}</p></div>`).join('')}</div></section>
-  <section class="bv-sec"><h2>Míralo por dentro</h2><p>Pantallas con datos de ejemplo.</p>
-    <div class="bv-carril">
-      <button type="button" class="bv-fl ant" onclick="moverTira(-1)" aria-label="Ver la pantalla anterior">${ic('atras', 22)}</button>
-      <div class="bv-tira" id="bvTira" tabindex="0">${FOTOS.map(([f, t, w, h]) => `<figure><img src="capturas/${f}.jpg" width="${w}" height="${h}" loading="lazy" alt="${t}"><figcaption>${t}</figcaption></figure>`).join('')}</div>
-      <button type="button" class="bv-fl sig" onclick="moverTira(1)" aria-label="Ver la pantalla siguiente">${ic('adelante', 22)}</button>
-    </div></section>
-  <section class="bv-sec"><h2>Elige tu plan</h2><p>Todos empiezan con un mes gratis.</p>
+  <section class="bv-sec">
+    <h2>Para tu negocio y también para ti</h2>
+    <div class="bv-duo">${USOS.map(([modo, foto, t, p, lleva, b]) => `<article class="bv-uso ${modo}">
+      <div class="bv-dice"><h3>${t}</h3><p>${p}</p>
+        <ul>${lleva.map(x => `<li>${ic('check', 18)}<span>${x}</span></li>`).join('')}</ul>
+        <button type="button" class="bv-cta ${modo === 'negocio' ? '' : 'clara'}" onclick="abrirPasoPlan('${modo}')">${b}</button></div>
+      <div class="bv-foto">${captura(foto, modo === 'negocio' ? 'Inventario de una tienda en Grow, con datos de ejemplo' : 'Ingresos, gastos y ahorros de una persona en Grow, con datos de ejemplo', modo === 'negocio' ? { pc: '54vw', cel: '74vw' } : { cel: '(min-width:900px) 24vw, 74vw' })}</div>
+    </article>`).join('')}</div>
+  </section>
+  <section class="bv-sec">
+    <h2>Míralo por dentro</h2>
+    <p>Entra con tu cuenta y tus datos te siguen del teléfono a la computadora. Son pantallas con datos de ejemplo.</p>
+    <div class="bv-tour" id="bvTour" role="group" aria-label="Pantallas de Grow">${PARTES.map(([foto, t, p], i) => `<div class="bv-parte${i ? '' : ' on'}">
+      <button type="button" aria-expanded="${!i}" onclick="verParte(this)" onpointerenter="cargarParte(this)" onfocus="cargarParte(this)">${t}</button>
+      <div class="bv-det"><p>${p}</p></div>
+      ${captura(foto, t + ', con datos de ejemplo', { pc: '(min-width:1300px) 900px, 62vw', cel: '64vw' })}
+    </div>`).join('')}</div>
+  </section>
+  <section class="bv-sec">
+    <h2>Elige tu plan</h2><p>Todos empiezan con un mes gratis.</p>
     <div class="bv-planes">${PLANES.map(p => `<article class="bv-plan${p.top ? ' top' : ''}">${p.top ? '<span class="bv-cinta">Recomendado</span>' : ''}
       <h3>${p.precio ? p.nombre : 'Mes gratis'}</h3>
       <p class="pr"><b class="num">US$${p.precio}</b><span>${p.cada}</span></p>
       <button type="button" class="bv-cta${p.top ? '' : ' suave'}" onclick="elegirAlta('${p.id}')">${p.precio ? 'Elegir ' + (p.id === 'ia' ? 'con IA' : p.corto) : 'Empezar gratis'}</button>
       <ul>${PLAN_LLEVA.filter(([, sin]) => sin !== p.id).map(([t]) => `<li>${ic('check', 18)}<span>${t}</span></li>`).join('')}</ul>
-    </article>`).join('')}</div></section>
-  <section class="bv-sec"><h2>Preguntas frecuentes</h2>
-    <div class="bv-faq">${PREGUNTAS.map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</div></section>
-  <section class="bv-sec">${formAlta('bvCorreo2')}</section>
-  <footer class="bv-pie"><button type="button" onclick="abrirLegal('terminos')">Términos de uso</button><button type="button" onclick="abrirLegal('privacidad')">Privacidad</button><a href="instalar.html" target="_blank" rel="noopener">Instalar la app</a></footer>`;
+    </article>`).join('')}</div>
+  </section>
+  <section class="bv-sec bv-dudas">
+    <h2>Preguntas frecuentes</h2>
+    <div class="bv-faq">${PREGUNTAS.map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</div>
+  </section>
+  <section class="bv-cierre"><div class="bv-dice">
+      <h2>Empieza hoy.<br>El primer mes es gratis.</h2>
+      <p>Crea tu cuenta y anota tu primera venta. Hoy no pedimos tarjeta.</p>
+      ${botonGratis('blanca grande')}
+    </div>${BARRAS_CRECEN}</section>
+  <footer class="bv-pie">${marcaBarra()}<nav aria-label="Más información"><button type="button" onclick="abrirLegal('terminos')">Términos de uso</button><button type="button" onclick="abrirLegal('privacidad')">Privacidad</button><a href="instalar.html" target="_blank" rel="noopener">Instalar la app</a></nav></footer>`;
   mostrarPuerta(d);
 }
-function moverTira(s) { const t = $('#bvTira'); if (t) t.scrollBy({ left: s * t.clientWidth * .8, behavior: 'smooth' }); }
-function comenzarAlta() { abrirPasoPlan(); }
+/* «Míralo por dentro»: en la computadora se elige de la lista; en el teléfono se pasa con el dedo */
+function verParte(b) {
+  cargarParte(b);
+  document.querySelectorAll('#bvTour .bv-parte').forEach(x => { const si = x.contains(b); x.classList.toggle('on', si); x.firstElementChild.setAttribute('aria-expanded', si); });
+}
+/* La captura se pide al acercarse a su título, para que ya esté lista al tocarlo */
+const cargarParte = b => { const i = b.parentElement.querySelector('img'); if (i.loading === 'lazy') i.loading = 'eager'; };
 function elegirAlta(id) { elegirPlan(id); abrirRegistro(''); }
 /* Paso 1: el plan */
 function filasPlan(p) {
@@ -9733,9 +9889,9 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) revi
 (() => {
 const LLAVE = 'grow_idioma';
 let idioma = ''; try { idioma = localStorage.getItem(LLAVE) || ''; } catch (e) {}
-if (!idioma) idioma = /^en\b/i.test(navigator.language || '') ? 'en' : 'es';
+if (!idioma) idioma = 'es'; /* español por defecto; el inglés, solo si la persona lo elige */
 const EN = idioma === 'en';
-const T = `Gestión de ventas|Sales manager
+const T = `Gestión de ventas|Sales management
 Inicio|Home
 Vender|Sell
 Por cobrar|Unpaid
@@ -9806,29 +9962,44 @@ Más información|More information
 Saltar intro|Skip intro
 El correo o la contraseña no coinciden.|Email or password don't match.
 Sin internet. Para entrar necesitas conexión.|No internet. You need a connection to sign in.
-Lleva tu negocio claro y al día|Keep your business clear and up to date
-El primer mes es gratis. Después, desde US$20 al mes.|First month free. Then from US$20 a month.
-Escribe tu correo para crear tu cuenta. Hoy no pedimos tarjeta.|Enter your email to create your account. No card needed today.
-Comenzar|Get started
-Todo tu negocio en un solo lugar|Your whole business in one place
+Tu negocio y tus cuentas, al día|Your business and budget, up to date
+Anota lo que vendes y lo que gastas, controla tu inventario y mira cuánto ganas.|Record what you sell and what you spend, track your stock and see how much you make.
+Hoy no pedimos tarjeta. Después, desde US$20 al mes.|No card needed today. After that, from US$20 a month.
+Inicio de Grow en la computadora: lo vendido hoy, la caja y las ventas de la semana, con datos de ejemplo|Grow's home screen on a computer: today's sales, the register and the week's sales, with sample data
+Grow en el teléfono: una venta lista para cobrar, con datos de ejemplo|Grow on a phone: a sale ready to charge, with sample data
+Para tu negocio y también para ti|For your business, and for you too
+Para tu negocio|For your business
+Registra cada venta, cuida tu inventario y mira cuánto ganas.|Record every sale, look after your stock and see how much you make.
+Empezar con mi negocio|Start with my business
+Inventario de una tienda en Grow, con datos de ejemplo|A shop's inventory in Grow, with sample data
+Para tus cuentas personales|For your personal finances
+Anota lo que entra y lo que sale, y separa para tus metas.|Write down what comes in and what goes out, and set money aside for your goals.
+Ingresos y gastos|Income and expenses
+Metas de ahorro|Savings goals
+Consejos con IA|AI tips
+Empezar con mis cuentas|Start with my finances
+Ingresos, gastos y ahorros de una persona en Grow, con datos de ejemplo|One person's income, expenses and savings in Grow, with sample data
+Entra con tu cuenta y tus datos te siguen del teléfono a la computadora. Son pantallas con datos de ejemplo.|Sign in and your data follows you from phone to computer. These screens use sample data.
+Pantallas de Grow|Grow screens
+Vende en segundos, con datos de ejemplo|Sell in seconds, with sample data
+Tu inventario al día, con datos de ejemplo|Your stock, always up to date, with sample data
+Nada se queda sin cobrar, con datos de ejemplo|Never forget who owes you, with sample data
+Sabes cuánto ganas, con datos de ejemplo|Know how much you make, with sample data
+Anota hablando, con datos de ejemplo|Record by voice, with sample data
+Empieza hoy.|Start today.
+El primer mes es gratis.|The first month is free.
+Crea tu cuenta y anota tu primera venta. Hoy no pedimos tarjeta.|Create your account and record your first sale. No card needed today.
 Vende en segundos|Sell in seconds
 Toca el producto, elige cómo te pagan y listo.|Tap the product, choose how they pay, done.
-Tu inventario al día|Inventory always current
+Tu inventario al día|Your stock, always up to date
 Cada venta se descuenta sola y ves lo que se está acabando.|Each sale updates stock and you see what's running low.
-Nada se queda sin cobrar|Nothing goes uncollected
+Nada se queda sin cobrar|Never forget who owes you
 Anota lo fiado y mira quién te debe y cuánto.|Record credit sales and see who owes you and how much.
-Sabes cuánto ganas|Know what you earn
+Sabes cuánto ganas|Know how much you make
 Balance y gráficas de tus ventas y gastos.|Balance and charts of your sales and expenses.
 Anota hablando|Record by voice
 Con el plan de IA, dile a XIOM.IA lo que vendiste o gastaste.|With the AI plan, tell XIOM.IA what you sold or spent.
-Teléfono y computadora|Phone and computer
-Entra con tu cuenta y tus datos te siguen de un aparato a otro.|Sign in and your data follows you across devices.
 Míralo por dentro|Take a look inside
-Pantallas con datos de ejemplo.|Screens with sample data.
-Tu día de un vistazo|Your day at a glance
-En la computadora|On the computer
-Tu inventario|Your inventory
-Inventario en grande|Inventory on a big screen
 Elige tu plan|Choose your plan
 Todos empiezan con un mes gratis.|Every plan starts with a free month.
 Mes gratis|Free month
@@ -10048,16 +10219,16 @@ const NO = 'script,style,textarea,[translate=no]';
 function traduce(n) {
   if (n.nodeType === 3) { if (!n.parentElement?.closest(NO)) { const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } return; }
   if (n.nodeType !== 1 || n.matches('script,style')) return;
-  for (const a of ['placeholder', 'aria-label', 'title']) { const x = n.getAttribute(a); if (x) { const v = tr(x); if (v !== x) n.setAttribute(a, v); } }
+  for (const a of ['placeholder', 'aria-label', 'title', 'alt']) { const x = n.getAttribute(a); if (x) { const v = tr(x); if (v !== x) n.setAttribute(a, v); } }
   n.childNodes.forEach(traduce);
 }
 const cambiar = () => { try { localStorage.setItem(LLAVE, EN ? 'es' : 'en'); } catch (e) {} location.reload(); };
-function boton(donde, clase) {
+function boton(donde, clase, primero) {
   if (!donde || donde.querySelector(':scope > .idioma')) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'idioma ' + clase; b.setAttribute('translate', 'no'); b.lang = EN ? 'es' : 'en';
-  b.innerHTML = ic('idioma', 18) + (EN ? 'Español' : 'English'); b.onclick = cambiar; donde.appendChild(b);
+  b.innerHTML = ic('idioma', 18) + '<span>' + (EN ? 'Español' : 'English') + '</span>'; b.setAttribute('aria-label', EN ? 'Español' : 'English'); b.dataset.corto = EN ? 'ES' : 'EN'; b.onclick = cambiar; if (primero) donde.prepend(b); else donde.appendChild(b);
 }
-function botones() { boton(document.querySelector('.cine-pie'), ''); boton(document.querySelector('.side-ver'), ''); boton(document.querySelector('#entrada.bv'), 'idioma-fijo'); }
+function botones() { boton(document.querySelector('.cine-pie'), ''); boton(document.querySelector('.side-ver'), ''); boton(document.querySelector('#entrada .bv-der'), '', true); }
 if (EN) document.documentElement.lang = 'en';
 new MutationObserver(l => {
   if (EN) for (const m of l) m.type === 'childList' ? m.addedNodes.forEach(traduce) : traduce(m.target);
