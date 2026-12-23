@@ -376,7 +376,8 @@ function dibujo(quieto) {
   <ellipse class="gi-h" cy="-20" rx="300" ry="290" fill="url(#giH)"/><g clip-path="url(#giS)">${b}</g><g clip-path="url(#giP)"><use href="#giT"/></g>
   <g class="gi-re" transform="matrix(1 0 0 -1 0 500)"><g mask="url(#giK)"><use href="#giT"/></g></g><rect class="gi-z" x="-60" y="-1500" width="120" height="1760" fill="url(#giZ)" mask="url(#giF)" transform="skewX(-12)"/></svg>`;
 }
-const CSS = `#growIntro{position:fixed;inset:0;z-index:2147483000;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#010302;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:0;user-select:none;-webkit-user-select:none}
+const CSS = `#growIntro{display:block;visibility:visible;animation:none;border-radius:0;box-shadow:none;transform:none;position:fixed;inset:0;z-index:2147483000;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#010302;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:0;user-select:none;-webkit-user-select:none}
+#growIntro::backdrop{background:none;animation:none}
 #growIntro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #growIntro.gi-f{opacity:0;transition:opacity var(--gi,.65s) cubic-bezier(.4,0,.6,1);pointer-events:none}
 #growIntro.gi-a canvas,#growIntro.gi-a svg{animation:giA .8s ease both}@keyframes giA{from{opacity:0}}
@@ -393,10 +394,13 @@ let activa = null;
 function abrir({ alTerminar, sonido = true, calidad = 'auto', quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, ritmo = 1 } = {}) {
   if (activa) return activa;
   if (!document.getElementById('growIntroCss')) document.head.append(Object.assign(document.createElement('style'), { id: 'growIntroCss', textContent: CSS }));
-  const d = document.createElement('div'); d.id = 'growIntro'; d.tabIndex = -1; d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'grow'); document.body.append(d);
+  const d = document.createElement('dialog'); d.id = 'growIntro'; d.tabIndex = -1; d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'grow'); document.body.append(d);
+  /* Es una ventana del navegador: así tapa también las de entrar y el PIN. Si se abre otra mientras tanto, la intro vuelve arriba */
+  const arriba = () => { if (d.showModal) { if (d.open) d.close(); d.showModal(); } }, vigia = new MutationObserver(l => { if (d.isConnected && l.some(m => m.target !== d && m.target.open)) arriba(); });
+  d.addEventListener('cancel', e => e.preventDefault()); arriba(); vigia.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['open'] });
   let esc = null, raf = 0, viva = true, saliendo = false, listo; const relojes = [], info = { modo: '', ms: 0, ancho: 0, alto: 0, cuadros: [] }, fin = new Promise(r => { listo = r; });
   const luego = (f, s) => relojes.push(setTimeout(f, s * 1000)), son = sonido && !quieto ? sonar() : null;
-  const acaba = () => { if (!viva) return; viva = false; cancelAnimationFrame(raf); relojes.forEach(clearTimeout); removeEventListener('keydown', tecla, true); removeEventListener('resize', cambia); esc?.suelta(); d.remove(); activa = null; alTerminar?.(info); listo(info); };
+  const acaba = () => { if (!viva) return; viva = false; cancelAnimationFrame(raf); relojes.forEach(clearTimeout); removeEventListener('keydown', tecla, true); removeEventListener('resize', cambia); esc?.suelta(); vigia.disconnect(); if (d.open && d.close) d.close(); d.remove(); activa = null; alTerminar?.(info); listo(info); };
   const sal = s => { if (saliendo) return; saliendo = true; d.style.setProperty('--gi', s + 's'); d.classList.add('gi-f'); luego(acaba, s + .05); };
   const saltar = () => { if (!saliendo) { info.saltada = true; son?.apaga(.18); sal(.22); } };
   const tecla = e => { if (saliendo || ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key) || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); e.stopPropagation(); saltar(); };
@@ -424,7 +428,7 @@ function abrir({ alTerminar, sonido = true, calidad = 'auto', quieto = matchMedi
     const t0 = performance.now(); esc = new Escena(c, !poco);
     const espera = () => {
       if (!viva || saliendo) return;
-      if (!esc.listo()) { if (performance.now() - t0 > 1500) return conDibujo(); luego(espera, .016); return; }
+      if (!esc.listo()) { if (performance.now() - t0 > 2400) return conDibujo(); luego(espera, .016); return; }
       try {
         esc.enlaza(); info.puede = esc.mide(); info.ms = esc.ms; if (calidad === 'alta') info.puede = 1e9; else if (poco) info.puede = Math.min(info.puede, 9e5);
         if (calidad !== 'alta' && info.puede < 1.6e5) return conDibujo();

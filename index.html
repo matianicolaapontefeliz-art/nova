@@ -16,6 +16,9 @@
 <link rel="manifest" href="manifest.json">
 <script>/* Modo «solo XIOM.IA» (?solo=bod): solo el chat de XIOM.IA a pantalla completa, sin menú. Lo usa el programa de escritorio de XIOM.IA */
 if(new URLSearchParams(location.search).get('solo')==='bod')document.documentElement.classList.add('solo-bod');</script>
+<script>/* Intro de Grow: una sola vez por visita. Se descarga aparte, sin frenar la app; si no llega o algo falla, la app se muestra igual */
+(() => { const K = 'empanadas_app_v1', h = document.documentElement; try { if (sessionStorage.getItem(K + '_intro') === '1' || /"intro":false/.test(localStorage.getItem(K) || '')) return; } catch (e) { return; }
+const ver = () => h.classList.remove('con-intro'), s = document.createElement('script'); h.classList.add('con-intro'); s.src = 'intro.js'; s.onerror = ver; document.head.append(s); setTimeout(ver, 6000); })();</script>
 <link rel="apple-touch-icon" href="iconos/apple-logo-ig-180.png">
 <link rel="apple-touch-icon" sizes="167x167" href="iconos/apple-logo-ig-167.png">
 <link rel="apple-touch-icon" sizes="152x152" href="iconos/apple-logo-ig-152.png">
@@ -203,24 +206,11 @@ body.menu .side{transform:none}
   .side-pie{padding-block:.5rem}
 }
 
-/* ---------- Frase al abrir la app ---------- */
-#intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:var(--card);color:var(--ink);cursor:pointer;transition:opacity .5s var(--ease),transform .5s var(--ease)}
-#intro.fuera{opacity:0;transform:scale(1.03);pointer-events:none}
-#intro .fr-in{position:relative;width:min(92vw,40rem);margin-top:-4vh;padding:0 1.375rem;text-align:center}
-#intro .fr-logo{width:min(40vw,9.5rem);aspect-ratio:1;margin:0 auto}
-#intro .fr-logo img{display:block;width:100%;height:100%;object-fit:contain;opacity:0;animation:frLogo .7s var(--ease) .1s forwards}
-#intro .fr-marca{margin-top:1.25rem;font-size:var(--t3);font-weight:600;color:var(--verde-h);opacity:0;animation:frSube .5s var(--ease) .5s forwards}
-#intro .fr-q{margin:.875rem 0 0;font-family:var(--titulo);font-size:clamp(1.375rem,5.4vw,2rem);line-height:1.3;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
-#intro .fr-q .w{display:inline-block;opacity:0;transform:translateY(.625rem);animation:frPalabra .5s var(--ease) forwards;animation-delay:calc(1s + var(--i)*60ms)}
-#intro .fr-autor{margin-top:1.25rem;font-size:var(--t2);color:var(--muted);opacity:0;animation:frSube .5s var(--ease) forwards;animation-delay:var(--fin)}
-#intro .fr-pie{position:absolute;left:0;right:0;bottom:calc(1.5rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:.75rem;pointer-events:none}
-#intro .fr-barra{width:8.5rem;height:.25rem;border-radius:.25rem;background:var(--suave);overflow:hidden}
-#intro .fr-barra i{display:block;height:100%;border-radius:inherit;background:var(--verde);transform-origin:left;transform:scaleX(0);animation:frLlena var(--dur) linear forwards}
-#intro .saltar{font-size:var(--t1);font-weight:500;color:var(--muted)}
-@keyframes frLogo{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
-@keyframes frSube{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
-@keyframes frPalabra{to{opacity:1;transform:none}}
-@keyframes frLlena{to{transform:scaleX(1)}}
+/* ---------- Intro al abrir la app (la escena está en intro.js) ---------- */
+/* Mientras llega la intro: fondo negro, sin que se asome la app */
+html.con-intro{background:#010302}
+html.con-intro body{visibility:hidden;background:#010302}
+
 
 /* ============ PIEZAS ============ */
 /* ---------- Botones ----------
@@ -1690,7 +1680,7 @@ body:has(.botw) main{max-width:none;padding:0}
 }
 @media (max-width:374px){.bv-bar .bv-marca small{display:none}}
 
-/* ---------- Iniciar sesión: pantalla oscura con intro (solo esta pantalla) ---------- */
+/* ---------- Iniciar sesión: pantalla oscura (solo esta pantalla) ---------- */
 #entrada.cine{--e-texto:#f3fbf6;--e-suave:#b4d4c2;--e-verde:#4ade80;--e-verde2:#86efac;--e-linea:rgba(180,212,194,.28);--e-campo:rgba(2,17,11,.66);color:var(--e-texto);color-scheme:dark;background:radial-gradient(120% 90% at 50% 0%,#12593d 0%,#0a3928 34%,#062016 66%,#04160f 100%);scrollbar-color:rgba(134,239,172,.35) transparent;transition:background-color .35s}
 #entrada.cine::backdrop{background:#062016}
 html:has(#entrada.cine[open]),body:has(#entrada.cine[open]){overflow:hidden}
@@ -1784,27 +1774,6 @@ html:has(#entrada.cine[open]),body:has(#entrada.cine[open]){overflow:hidden}
 .cf-punto::after{content:'';position:absolute;inset:-.5625rem;border:1.5px solid #4ade80;border-radius:50%;animation:cfPulso 2.8s ease-out infinite}
 .cf-sombra{position:absolute;inset:0;background:radial-gradient(95% 80% at 50% 45%,rgba(2,14,9,0) 45%,rgba(2,14,9,.68) 100%)}
 
-/* Intro: el logo se arma en el centro mientras la línea sube por la pantalla */
-#entrada.cine.intro{overflow:hidden;cursor:pointer}
-.cine-saltar{position:fixed;top:max(.875rem,env(safe-area-inset-top));right:1rem;z-index:4;min-height:2.9em;padding:0 1.15em;border:var(--b) solid var(--e-linea);border-radius:62.4375rem;background:rgba(3,19,13,.7);color:var(--e-suave);font-size:clamp(.875rem,1.3vmin,1.625rem);font-weight:600;animation:cineAparece .4s .45s both}
-.cine-tarjeta,.cine-pie{transition:opacity .65s ease .18s,transform .85s cubic-bezier(.16,1,.3,1) .18s,visibility 0s}
-.intro .cine-tarjeta,.intro .cine-pie{opacity:0;visibility:hidden;transform:translateY(1.75rem);transition:none}
-.saltada .cine-tarjeta,.saltada .cine-pie{transition:opacity .25s,visibility 0s}
-.intro .cine-fondo{animation:cineFondo .8s ease both}
-.intro .cine-marca .cm-b{animation:cmSube .6s cubic-bezier(.16,1,.3,1) calc(.1s + var(--i) * .13s) both}
-.intro .cine-marca .cm-l{animation:cmLetra .55s cubic-bezier(.16,1,.3,1) calc(.45s + var(--i) * .14s) both}
-.intro .cm-brillo{animation:cmBrillo .8s cubic-bezier(.45,0,.2,1) 1.15s both}
-.intro .cine-lema{animation:cineAparece .55s cubic-bezier(.16,1,.3,1) 1.3s both}
-.intro .cf-sube{opacity:.95;transition:none}
-.intro .cf-sube svg{animation:cfDibuja 1.35s cubic-bezier(.5,0,.3,1) .45s both}
-.intro .cf-punto{animation:cfLlega .4s cubic-bezier(.16,1,.3,1) 1.7s both}
-@keyframes cineFondo{from{opacity:0}}
-@keyframes cineAparece{from{opacity:0;transform:translateY(.5625rem)}}
-@keyframes cmSube{from{transform:scaleY(0)}}
-@keyframes cmLetra{from{opacity:0;transform:translateY(3.25rem)}}
-@keyframes cmBrillo{from{transform:translateX(0)}to{transform:translateX(48.75rem)}}
-@keyframes cfDibuja{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% -5% -5% 0)}}
-@keyframes cfLlega{from{opacity:0;transform:scale(0)}}
 @keyframes cfCorre{to{transform:translateX(-50%)}}
 @keyframes cfRespira{from{transform:scaleY(.8)}}
 @keyframes cfPulso{0%{opacity:.9;transform:scale(.4)}70%,100%{opacity:0;transform:scale(1.6)}}
@@ -2595,7 +2564,7 @@ function src3D(k) {
   if (!COLA3D.includes(k)) COLA3D.push(k);
   if (!src3D.t) src3D.t = setTimeout(function paso() {
     /* mientras corre la animación del logo o se ve la pantalla de entrar, esperar: que no se trabe */
-    if ($('#intro') || $('#entrada.cine')?.open) { src3D.t = setTimeout(paso, 250); return; }
+    if (introAbierta() || $('#entrada.cine')?.open) { src3D.t = setTimeout(paso, 250); return; }
     if (!window.THREE && COLA3D.length) { /* sin internet o sin 3D: se quedan los dibujos 2D */
       cargar3D().then(paso, () => { COLA3D.splice(0).forEach(k => document.querySelectorAll(`img[data-k="${k}"]`).forEach(i => { i.src = dibSrc(k); i.classList.add('listo'); })); src3D.t = 0; });
       return;
@@ -3321,7 +3290,7 @@ let ALTA = { correo: '', nombre: '' };
 const tuvoSesion = () => !!localStorage.getItem(KEY + '_neg') || localStorage.getItem(KEY + '_tuvoSesion') === '1';
 const abrirPuerta = () => tuvoSesion() ? abrirEntrada() : abrirBienvenida();
 /* Color de la barra del teléfono: verde oscuro solo mientras se ve la pantalla de entrar */
-const colorBarra = c => document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c);
+const colorBarra = c => { colorBarra.c = c; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', introAbierta() ? '#010302' : c); };
 function puerta(nombre, clase) {
   let d = $('#entrada');
   if (!d) {
@@ -3340,7 +3309,6 @@ function mostrarPuerta(d) {
   d.tabIndex = -1;
   if (!d.open) d.showModal();
   d.focus({ preventScroll: true }); d.scrollTop = 0;
-  $('#intro')?.click(); /* la pantalla de frases no debe quedar esperando detrás */
   /* Que ninguna otra ventana (menú, instalar la app) tape la de entrar */
   clearInterval(mostrarPuerta.vigila);
   mostrarPuerta.vigila = setInterval(() => {
@@ -3487,7 +3455,7 @@ function abrirPaso3() {
   mostrarPuerta(d);
 }
 function entrarAGrow() { localStorage.removeItem(KEY + '_paso3'); $('#entrada').close(); render(); }
-/* ---------- Iniciar sesión: la pantalla oscura con intro ---------- */
+/* ---------- Iniciar sesión: la pantalla oscura ---------- */
 /* El logo de Grow calcado a vector (las mismas formas de logo.png), para que se vea nítido en cualquier pantalla */
 const GROW_LETRAS = {
   g: 'M225.6 455.8Q225.6 453.9 227.5 453.9H253.1Q255.1 453.9 255.1 455.9V563C255.1 591 236 606.3 206.4 606.3C177.5 606.3 156.8 594.2 152.4 574.2Q152 571.6 154.6 571.5H178.6C182.6 579.6 191.4 583.9 202.2 583.9C217.4 583.9 225.4 575.4 225.4 559.6V546.4C217.2 556.4 206.2 562.2 192.4 562.2C165.6 562.2 146.8 539.6 146.8 507.2C146.8 474.2 166.4 451.6 193.8 451.6C208 451.6 218.4 457.6 225 468ZM201.7 475.6C186.8 475.6 177.1 488.6 177.1 506.7C177.1 524.8 186.8 537.8 201.7 537.8C216.6 537.8 226.4 524.8 226.4 506.7C226.4 488.6 216.6 475.6 201.7 475.6Z',
@@ -3533,39 +3501,11 @@ function pulsoCampo(e) {
   const p = caja.querySelector('.cine-pulso') || caja.appendChild(Object.assign(document.createElement('i'), { className: 'cine-pulso' }));
   p.animate?.([{ opacity: 1, transform: 'scaleX(.12)' }, { opacity: 0, transform: 'scaleX(1)' }], { duration: 460, easing: 'cubic-bezier(.16,1,.3,1)' });
 }
-/* La intro: el logo se arma al centro y luego sube a su lugar. Se salta con un toque o una tecla */
-function introEntrada(d) {
-  try { sessionStorage.setItem(KEY + '_intro', '1'); } catch (e) {}
-  const marca = d.querySelector('.cine-marca'), r = marca.getBoundingClientRect();
-  const escala = Math.max(1, Math.min(innerWidth * .64, innerHeight * .4, 440) / marca.querySelector('svg').getBoundingClientRect().width);
-  marca.style.transform = `translate3d(${(innerWidth / 2 - r.left - r.width / 2).toFixed(1)}px, ${(innerHeight / 2 - r.top - r.height / 2).toFixed(1)}px, 0) scale(${escala.toFixed(3)})`;
-  let reloj = 0;
-  const fin = saltada => {
-    clearTimeout(reloj); d.removeEventListener('click', toque, true); d.removeEventListener('keydown', tecla, true);
-    if (!marca.isConnected || !d.classList.contains('intro')) return;
-    marca.style.transition = saltada ? 'none' : 'transform .85s cubic-bezier(.16,1,.3,1)';
-    marca.style.transform = '';
-    d.classList.toggle('saltada', saltada);
-    d.classList.remove('intro');
-    d.querySelector('.cine-saltar')?.remove();
-    /* El cursor va al correo, salvo que la persona ya esté en otro campo del formulario */
-    if (!TACTIL) setTimeout(() => { if (!d.querySelector('.cine-tarjeta')?.contains(document.activeElement)) $('#entU')?.focus({ preventScroll: true }); }, saltada ? 30 : 650);
-    else if (!d.contains(document.activeElement)) d.focus({ preventScroll: true });
-  };
-  const toque = () => fin(true);
-  const tecla = e => { if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); fin(true); } };
-  /* En captura: así el mismo toque que abrió esta pantalla (desde la portada) no salta la intro */
-  d.addEventListener('click', toque, true); d.addEventListener('keydown', tecla, true);
-  reloj = setTimeout(() => fin(false), 2300);
-}
 function abrirEntrada(msg = '') {
   let d = $('#entrada');
   if (d && d.open && !msg && $('#entU')) return; /* ya está abierta: no borrar lo que la persona está escribiendo */
-  let vista = false; try { vista = sessionStorage.getItem(KEY + '_intro') === '1'; } catch (e) {}
-  const intro = !vista && !msg && !MOV_REDUCIDO; /* una sola vez por sesión, y nunca con «reducir movimiento» */
-  d = puerta('Iniciar sesión', 'cine' + (intro ? ' intro' : ''));
+  d = puerta('Iniciar sesión', 'cine');
   d.innerHTML = `${fondoCine()}
-  ${intro ? '<button type="button" class="cine-saltar">Saltar intro</button>' : ''}
   <div class="cine-col">
     ${marcaGrow()}
     <form class="cine-tarjeta" onsubmit="event.preventDefault();entrar()" autocomplete="on">
@@ -3589,7 +3529,7 @@ function abrirEntrada(msg = '') {
   mostrarPuerta(d);
   colorBarra('#062016');
   d.querySelectorAll('.campo input').forEach(i => i.addEventListener('input', pulsoCampo));
-  if (intro) introEntrada(d); else if (!TACTIL) setTimeout(() => $('#entU')?.focus({ preventScroll: true }), 50);
+  if (!TACTIL) setTimeout(() => $('#entU')?.focus({ preventScroll: true }), 50);
 }
 async function entrar() {
   /* Los teclados de teléfono a veces ponen espacios al final o cambian el guion «-» por una raya «—» */
@@ -3602,7 +3542,7 @@ async function entrar() {
     const j = await apiPublica('/app/entrar', { usuario: u, clave: c, ...(cruda !== c ? { claveCruda: cruda } : {}), aparato: nombreAparato() });
     guardarSesion({ token: j.token, yo: j.yo }, recordar);
     localStorage.setItem(CUENTAS_KEY, '1');
-    if (cambiarNegocioLocal(j.yo.negocio)) { try { sessionStorage.setItem(KEY + '_sinFrase', '1'); } catch (e) {} location.reload(); return; }
+    if (cambiarNegocioLocal(j.yo.negocio)) { location.reload(); return; }
     if (!S.config.waUrl) S.config.waUrl = URL_SERVIDOR;
     guardar();
     const abrirApp = () => { const d = $('#entrada'); d.close(); d.innerHTML = ''; render(); };
@@ -6142,7 +6082,7 @@ function render() {
   const nCob = new Set(S.movimientos.filter(m => m.tipo === 'venta' && pendiente(m)).map(m => m.cliente)).size;
   const nPag = S.movimientos.filter(m => m.tipo === 'gasto' && pendiente(m)).length;
   const altoMenu = $('.side-nav')?.scrollTop || 0;
-  $('#side').innerHTML = `<button class="brand" onclick="introLogo(true)" title="Ver la animación del logo">
+  $('#side').innerHTML = `<button class="brand" onclick="introGrow(true)" title="Ver la animación del logo">
     <span class="bl"><img class="logo" src="${logoSrc()}" alt="" ${LOGO_ERR}></span>
     <span class="bt"><span class="bn">${esc(S.config.negocio)}</span><span class="b3">${esPersonal() ? 'Mis finanzas' : 'Gestión de ventas'}</span></span></button><div class="side-nav">` + (esPersonal() ? NAV_PERSONAL : NAV).map(n => {
     if (n === '—') return '<hr>';
@@ -8327,10 +8267,10 @@ function vConfig() {
         </div></div>
       ${HAY3D && !esPersonal() ? `<label class="f">Imágenes de productos</label>
       <div class="seg2" style="max-width:20rem"><button class="${estilo3D() ? 'on' : ''}" onclick="S.config.estiloImg='3d';guardar();render()">${ic('cubo', 16)} 3D</button><button class="${estilo3D() ? '' : 'on'}" onclick="S.config.estiloImg='2d';guardar();render()">Dibujo 2D</button></div>` : ''}
-      <label class="f">Logo y frase motivadora al abrir la app</label>
+      <label class="f">Intro con el logo al abrir la app</label>
       <div class="row" style="flex-wrap:wrap">
         <div class="seg2" style="width:13.75rem"><button class="${S.config.intro === false ? '' : 'on'}" onclick="S.config.intro=true;guardar();marcar(this)">Activada</button><button class="${S.config.intro === false ? 'on' : ''}" onclick="S.config.intro=false;guardar();marcar(this)">Apagada</button></div>
-        <button class="btn line sm" onclick="introLogo(true)">${ic('girar', 16)}Verla ahora</button></div>
+        <button class="btn line sm" onclick="introGrow(true)">${ic('girar', 16)}Verla ahora</button></div>
       ${esPersonal() ? '' : `      <label class="f">Enviar la factura por WhatsApp al terminar cada venta</label>
       <div class="seg2" style="width:13.75rem"><button class="${S.config.autoFactura === false ? '' : 'on'}" onclick="S.config.autoFactura=true;guardar();marcar(this)">Activado</button><button class="${S.config.autoFactura === false ? 'on' : ''}" onclick="S.config.autoFactura=false;guardar();marcar(this)">Apagado</button></div>
       <p class="small muted" style="margin:.375rem 0 0">Solo a clientes con número guardado. ${waListo() ? 'Sale sola desde la línea del negocio.' : 'Se abre WhatsApp con la factura lista y tú tocas Enviar.'}</p>
@@ -8629,66 +8569,29 @@ $('#dlg').addEventListener('keydown', e => {
   if (ok) { e.preventDefault(); ok.click(); }
 });
 
-/* ============ Animación 3D del logo al abrir la aplicación ============ */
-/* Empieza oscuro, se ilumina a amarillo mientras el logo crece, y termina escribiendo
-   "La calidad que buscas" a mano debajo del nombre. */
-const LEMA = 'La calidad que buscas';
-/* 20 frases de agradecimiento al cliente: sale una distinta cada vez que se abre la app */
-const FRASES = [
-  'Gracias por elegirnos. Es un gusto atenderte.',
-  'Qué bueno verte de nuevo. Aquí estamos para ti.',
-  'Gracias por confiar en nosotros. Cada pedido lo hacemos con cariño.',
-  'Tu preferencia es lo que nos impulsa a seguir creciendo.',
-  'Nos alegra tenerte aquí. Estamos para servirte.',
-  'Gracias por apoyar un negocio hecho con esfuerzo y dedicación.',
-  'Cada cliente es parte de nuestra familia. ¡Gracias por serlo!',
-  'Tu confianza nos compromete a dar lo mejor cada día.',
-  'Gracias por darnos la oportunidad de atenderte.',
-  'Atenderte bien es nuestra mejor forma de agradecerte.',
-  'Qué alegría tenerte de vuelta. ¿En qué te podemos ayudar hoy?',
-  'Gracias por recomendarnos con tu familia y tus amigos.',
-  'Trabajamos cada día para que tu experiencia sea excelente.',
-  'Contigo, nuestro negocio crece. ¡Gracias de corazón!',
-  'Tu satisfacción es nuestra prioridad. Gracias por preferirnos.',
-  'Gracias por escogernos entre tantas opciones. No te vamos a fallar.',
-  'Aquí cada cliente cuenta. Gracias por estar con nosotros.',
-  'Hacemos todo con calidad y con el cariño de siempre. ¡Gracias por elegirnos!',
-  'Tu sonrisa al recibir tu pedido es lo que nos mueve.',
-  'Gracias por tu confianza. Siempre a tu servicio.',
-];
-function siguienteFrase() {
-  let i; try { i = parseInt(localStorage.getItem(KEY + '_frase'), 10); } catch (e) {}
-  i = Number.isInteger(i) ? (i + 1) % FRASES.length : Math.floor(Math.random() * FRASES.length);
-  try { localStorage.setItem(KEY + '_frase', i); } catch (e) {}
-  return FRASES[i];
+const LEMA = 'La calidad que buscas'; /* sale en facturas y mensajes */
+/* ============ Intro de Grow al abrir la aplicación (la escena está en intro.js) ============ */
+const introAbierta = () => !!$('#growIntro') || document.documentElement.classList.contains('con-intro');
+const cargarIntro = () => window.GrowIntro ? Promise.resolve() : new Promise((listo, falla) => {
+  const s = document.createElement('script'); s.src = 'intro.js'; s.onload = () => listo(); s.onerror = () => { s.remove(); falla(new Error('sin intro')); }; document.head.append(s);
+});
+function introGrow(aPedido) {
+  const raiz = document.documentElement;
+  if (!window.GrowIntro) { if (aPedido) cargarIntro().then(() => introGrow(true), () => toast('No se pudo abrir la intro. Revisa tu internet y prueba otra vez.')); return; }
+  try { sessionStorage.setItem(KEY + '_intro', '1'); } catch (e) {}
+  const alFinal = () => { raiz.classList.remove('con-intro'); colorBarra(colorBarra.c || '#ffffff'); };
+  try {
+    GrowIntro.abrir({ alTerminar() { alFinal(); if (!TACTIL && $('#entrada')?.open) $('#entU')?.focus({ preventScroll: true }); } });
+    raiz.classList.remove('con-intro'); colorBarra(colorBarra.c || '#ffffff'); /* la intro ya tapa todo: la app queda lista detrás */
+  } catch (e) { $('#growIntro')?.remove(); alFinal(); }
 }
-function introLogo(forzar) {
-  if (!forzar && S.config.intro === false) return;
-  const viejo = $('#intro'); if (viejo) { if (!viejo.classList.contains('fuera')) return; viejo.remove(); }
-  const src = logoSrc(true), frase = siguienteFrase(), palabras = frase.split(' ');
-  const fin = 1 + palabras.length * .06 + .35, dur = Math.min(10.5, Math.max(6, fin + 1.6 + frase.length * .028));
-  const d = document.createElement('div');
-  d.id = 'intro'; d.className = 'frase'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', frase);
-  d.style.setProperty('--dur', dur + 's'); d.style.setProperty('--fin', fin + 's');
-  d.innerHTML = `<div class="fr-in">
-      <div class="fr-logo"><img src="${src}" alt="" ${LOGO_ERR}></div>
-      <div class="fr-marca">${esc(S.config.negocio)}</div>
-      <p class="fr-q">${palabras.map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ')}</p>
-      <div class="fr-autor">Siempre a tu servicio</div>
-    </div>
-    <div class="fr-pie"><div class="fr-barra"><i></i></div><span class="saltar">Toca para entrar</span></div>`;
-  document.body.appendChild(d);
-  let listo = false;
-  const tecla = e => { if ($('#entrada')?.open) return; /* esas teclas son para lo que se escribe al entrar */ if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); salir(); } };
-  const salir = () => {
-    if (listo) return; listo = true; d.classList.add('fuera');
-    document.removeEventListener('keydown', tecla); clearTimeout(t);
-    setTimeout(() => d.remove(), 650);
-  };
-  d.addEventListener('click', salir); document.addEventListener('keydown', tecla);
-  const t = setTimeout(salir, (MOV_REDUCIDO ? Math.max(4, dur - 2) : dur) * 1000);
+/* Al abrir: espera a intro.js solo si viene en camino; si tarda más que eso, la app se ve sin intro */
+function introAlAbrir(n = 0) {
+  if (!document.documentElement.classList.contains('con-intro')) return;
+  if (window.GrowIntro) return introGrow();
+  if (n > 50) return document.documentElement.classList.remove('con-intro');
+  setTimeout(() => introAlAbrir(n + 1), 40);
 }
-
 
 /* ============ Pedidos en línea (página para clientes) ============ */
 const URL_PEDIR = 'https://matianicolaapontefeliz-art.github.io/nova/pedir/';
@@ -9624,7 +9527,7 @@ async function guardarPin(pin) {
   localStorage.setItem(PIN_KEY, JSON.stringify({ sal, vueltas, hash: await hashPin(pin, sal, vueltas), largo: pin.length }));
 }
 const minutosBloqueo = () => S.config.pinMin === undefined ? 15 : +S.config.pinMin; /* 0 = solo al cerrar la app */
-let BLOQ = false, PINTXT = '', ultimaAct = Date.now(), introPendiente = false;
+let BLOQ = false, PINTXT = '', ultimaAct = Date.now();
 const bloqueada = () => BLOQ;
 function marcarActividad() {
   ultimaAct = Date.now();
@@ -9685,7 +9588,6 @@ async function teclaPin(t) {
 function desbloquear() {
   BLOQ = false; marcarActividad.t = 0; marcarActividad();
   const d = $('#candado'); if (d) { d.close(); d.innerHTML = ''; }
-  if (introPendiente) { introPendiente = false; introLogo(); }
   ofrecerTipo();
 }
 function olvidePin() {
@@ -9822,8 +9724,7 @@ function ofrecerAvisoNueva() {
   let visto = ''; try { visto = localStorage.getItem(KEY + '_avisoVer') || ''; } catch (e) {}
   if (!NUEVA || visto === NUEVA.version) return;
   const intento = n => {
-    const intro = $('#intro');
-    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#entrada')?.open || $('#dlg').open || ventaEnCurso()) { if (n < 1200) setTimeout(() => intento(n + 1), 500); return; }
+    if (BLOQ || introAbierta() || $('#entrada')?.open || $('#dlg').open || ventaEnCurso()) { if (n < 1200) setTimeout(() => intento(n + 1), 500); return; }
     try { localStorage.setItem(KEY + '_avisoVer', NUEVA.version); } catch (e) {}
     abrirAvisoNueva();
   };
@@ -9861,8 +9762,7 @@ function usarTipo() {
 function ofrecerTipo() {
   if (S.config.tipo || SOLO_BOD || !esDueno()) return;
   const intento = n => {
-    const intro = $('#intro');
-    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#entrada')?.open || $('#dlg').open) { if (n < 1200) setTimeout(() => intento(n + 1), 500); return; }
+    if (BLOQ || introAbierta() || $('#entrada')?.open || $('#dlg').open) { if (n < 1200) setTimeout(() => intento(n + 1), 500); return; }
     if (!S.config.tipo) elegirTipo(true);
   };
   intento(0);
@@ -9903,7 +9803,7 @@ async function abrirNovedades(recien) {
 (function iniciarVersiones() {
   let recien = ''; try { recien = localStorage.getItem(KEY + '_reciénActualizada') || ''; localStorage.removeItem(KEY + '_reciénActualizada'); } catch (e) {}
   if (recien && recien === VERSION.num) {
-    const intento = n => { const intro = $('#intro'); if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#entrada')?.open || $('#dlg').open) { if (n < 240) setTimeout(() => intento(n + 1), 500); return; } abrirNovedades(true); };
+    const intento = n => { if (BLOQ || introAbierta() || $('#entrada')?.open || $('#dlg').open) { if (n < 240) setTimeout(() => intento(n + 1), 500); return; } abrirNovedades(true); };
     setTimeout(() => intento(0), 800);
   }
   setTimeout(() => buscarVersion(false), 1500);
@@ -10064,8 +9964,7 @@ setTimeout(ofrecerTipo, 1200);
   let hecho = ''; try { hecho = localStorage.getItem(KEY + '_restOrig'); } catch (e) {}
   if (hecho || S.productos.length || S.config.nuevoGrow) return;
   const intento = n => {
-    const intro = $('#intro');
-    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#entrada')?.open || $('#dlg').open) { if (n < 600) setTimeout(() => intento(n + 1), 500); return; }
+    if (BLOQ || introAbierta() || $('#entrada')?.open || $('#dlg').open) { if (n < 600) setTimeout(() => intento(n + 1), 500); return; }
     abrirRestaurar();
   };
   setTimeout(() => intento(0), 1500);
@@ -10074,8 +9973,7 @@ setTimeout(ofrecerTipo, 1200);
   let hecho = ''; try { hecho = localStorage.getItem(KEY + '_menuReal'); } catch (e) {}
   if (hecho || !S.productos.length || S.config.nuevoGrow) return;
   const intento = (n) => {
-    const intro = $('#intro');
-    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#entrada')?.open || $('#dlg').open) { if (n < 600) setTimeout(() => intento(n + 1), 500); return; }
+    if (BLOQ || introAbierta() || $('#entrada')?.open || $('#dlg').open) { if (n < 600) setTimeout(() => intento(n + 1), 500); return; }
     abrirMenuReal();
   };
   setTimeout(() => intento(0), 1500);
@@ -10086,8 +9984,7 @@ setTimeout(ofrecerTipo, 1200);
   let visto = 0; try { visto = +localStorage.getItem(KEY + '_ofrecioInstalar') || 0; } catch (e) {}
   if (!qr && (!TACTIL || Date.now() - visto < 7 * 864e5)) return;
   const intento = (n) => {
-    const intro = $('#intro');
-    if (BLOQ || (intro && !intro.classList.contains('fuera')) || $('#entrada')?.open || $('#dlg').open) { if (n < 240) setTimeout(() => intento(n + 1), 500); return; }
+    if (BLOQ || introAbierta() || $('#entrada')?.open || $('#dlg').open) { if (n < 240) setTimeout(() => intento(n + 1), 500); return; }
     if (yaInstalada()) return;
     try { localStorage.setItem(KEY + '_ofrecioInstalar', Date.now()); } catch (e) {}
     abrirInstalar();
@@ -10096,9 +9993,8 @@ setTimeout(ofrecerTipo, 1200);
 })();
 render();
 if (pideEntrar()) abrirPuerta(); else if (SES && localStorage.getItem(KEY + '_paso3') === '1') abrirPaso3();
-/* La pantalla de frases no sale encima de la de entrar, ni justo después de entrar */
-let sinFrase = false; try { sinFrase = sessionStorage.getItem(KEY + '_sinFrase') === '1'; sessionStorage.removeItem(KEY + '_sinFrase'); } catch (e) {}
-if (bloquearAlIniciar()) introPendiente = true; else if (!sinFrase && !$('#entrada')?.open) introLogo();
+bloquearAlIniciar();
+introAlAbrir();
 revisarWa(false);
 revisarEntrada();
 /* Si el dueño pone contraseña, los aparatos que ya estaban abiertos también la piden (cada minuto y al volver a la app) */
@@ -10267,7 +10163,6 @@ Términos|Terms
 Privacidad|Privacy
 Ver la contraseña|Show password
 Más información|More information
-Saltar intro|Skip intro
 El correo o la contraseña no coinciden.|Email or password don't match.
 Sin internet. Para entrar necesitas conexión.|No internet. You need a connection to sign in.
 Tu negocio y tus cuentas, al día|Your business and budget, up to date
@@ -10866,7 +10761,8 @@ Este es el logo de Grow. Si quieres otro, súbelo aquí (PNG o JPG).|This is the
 Cambiar logo|Change logo
 Logo actualizado|Logo updated
 Configuración guardada|Settings saved
-Logo y frase motivadora al abrir la app|Logo and motivational quote when the app opens
+Intro con el logo al abrir la app|Logo intro when the app opens
+No se pudo abrir la intro. Revisa tu internet y prueba otra vez.|The intro could not be opened. Check your internet and try again.
 Enviar la factura por WhatsApp al terminar cada venta|Send the receipt by WhatsApp after each sale
 Solo a clientes con número guardado. Sale sola desde la línea del negocio.|Only to customers with a saved number. It is sent automatically from the business line.
 Descargar el reporte (PDF) cada vez que cierras la caja|Download the report (PDF) every time you close the register
@@ -11471,8 +11367,6 @@ Cuando te pague, búscalo en|When they pay you, find it in
 Avisar por WhatsApp|Notify on WhatsApp
 Orden de productos guardado|Product order saved
 Arrastra cada producto a su lugar. Toca Listo al terminar.|Drag each product into place. Tap Done when you finish.
-Siempre a tu servicio|Always at your service
-Toca para entrar|Tap to enter
 Ocultar|Hide
 Ver|View
 Quitar|Remove
