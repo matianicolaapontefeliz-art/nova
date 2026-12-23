@@ -1429,6 +1429,29 @@ body:has(.botw) main{max-width:none;padding:0}
   .nudge .btn{flex:none}
   .nudge .hide-m{display:none}
 }
+/* ---------- Impuestos y catálogo virtual ---------- */
+.it-mes{display:flex;align-items:center;gap:.5rem;margin-bottom:.875rem}
+.it-mes b{min-width:10.5rem;text-align:center;font-size:var(--t3)}
+.it-mes .btn:disabled{opacity:.35}
+.it-b{flex-wrap:wrap;gap:.5rem;margin-bottom:1.125rem}
+.enviada.fac-no{background:var(--warn-bg);color:var(--warn)}
+.enviada.fac-no svg{color:var(--warn)}
+.enviada.fac-sal{background:var(--sal-s);color:var(--sal)}
+.enviada.fac-sal svg{color:var(--sal)}
+.fac-lee{display:flex;flex-direction:column;align-items:center;gap:.375rem;padding:3rem 0;text-align:center}
+.fac-g{width:2.5rem;height:2.5rem;margin-bottom:.625rem;border:.25rem solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:facGira .9s linear infinite}
+@keyframes facGira{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.fac-g{animation-duration:3s}}
+.ct-qr{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ct-qr canvas{width:13.75rem;height:13.75rem;border:var(--b) solid var(--line);border-radius:.875rem;image-rendering:pixelated}
+.ct-qr p{margin:.5rem 0 0}
+.ct-qr .link{color:var(--ink2);font-size:var(--t1);word-break:break-all}
+.ct-b{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.875rem 0 .25rem}
+.ct-b .btn{padding-inline:.5rem}
+.ct-l{display:flex;flex-direction:column;max-height:18.75rem;overflow-y:auto}
+.ct-l label{display:flex;align-items:center;gap:.75rem;min-height:2.75rem;border-bottom:var(--b) solid var(--line);cursor:pointer}
+.ct-l span{flex:1;min-width:0;overflow-wrap:anywhere}
+@media (max-width:420px){.ct-b{grid-template-columns:1fr}}
 
 /* ============ ENTRADA ============ */
 /* ---------- Clave del servidor, registro y pasos: blanco y en una sola columna ---------- */
@@ -3073,8 +3096,12 @@ function textoRecibo(m, esPedido) {
   if (m.libre) linea(1, m.libreDesc || 'Otro', m.libre);
   t.push(raya);
   const sub = m.items.reduce((a, i) => a + i.cant * i.precio, 0) + (m.libre || 0);
-  if (m.descuento) { t.push(fila('SUBTOTAL', money(sub))); t.push(fila('DESCUENTO', '-' + money(m.descuento))); }
-  t.push(fila('TOTAL', money(m.total)));
+  const fi = m.fiscal, plata = n => fi ? mc(n) : money(n);
+  if (m.descuento || fi && fi.suma) t.push(fila('SUBTOTAL', plata(sub)));
+  if (m.descuento) t.push(fila('DESCUENTO', '-' + plata(m.descuento)));
+  if (fi && fi.suma) t.push(fila('ITBIS', plata(fi.itbis)));
+  t.push(fila('TOTAL', plata(m.total)));
+  if (fi && !fi.suma && fi.itbis) t.push(fila('ITBIS incluido', plata(fi.itbis)));
   const l = [
     '*' + S.config.negocio.toUpperCase() + '*', '_' + LEMA + '_', '',
     esPedido ? '¡Hola' + (nom ? ' ' + nom : '') + '! 👋 Recibimos tu pedido, muchas gracias por escribirnos. Este es el detalle:'
@@ -3083,6 +3110,7 @@ function textoRecibo(m, esPedido) {
     '📅 ' + fechaCorta(m.fecha) + ' · ' + hora12(m.fecha),
   ];
   if (m.cliente) l.push('👤 Cliente: ' + m.cliente);
+  if (fi) { if (cfgFiscal().rnc) l.push('RNC del negocio: ' + cfgFiscal().rnc); l.push('NCF: ' + fi.ncf + ' (' + ncfTipo(fi.ncf) + ')'); if (fi.rnc) l.push('RNC del cliente: ' + fi.rnc); }
   l.push('', '```' + t.join('\n') + '```', '');
   if (esPedido) l.push('💰 *Total a pagar:* ' + money(m.total), 'Te avisamos cuando esté listo. ¡Gracias por tu confianza!');
   else if (pendiente(m)) l.push('⏳ *Pendiente de pago:* ' + money(m.total), 'Puedes pagarnos cuando te sea cómodo. ¡Gracias por tu confianza!');
@@ -3104,7 +3132,7 @@ function enviarRecibo(id) {
 const waListo = () => !!(S.config.waUrl && (S.config.waClave || (typeof SES !== 'undefined' && SES)));
 async function waApi(ruta, datos, opc = {}) {
   /* Una cuenta nueva solo usa lo suyo (datos, equipo, asistente y voz); WhatsApp, pedidos en línea y bóveda son del primer negocio */
-  if (SES && SES.yo.negocio && !/^\/(sync|bot|voz|app\/|historial)/.test(ruta)) { const e = new Error('Esa función todavía no está disponible en tu cuenta.'); e.status = 403; throw e; }
+  if (SES && SES.yo.negocio && !/^\/(sync|bot|voz|app\/|historial|consejo|factura|catalogo)/.test(ruta)) { const e = new Error('Esa función todavía no está disponible en tu cuenta.'); e.status = 403; throw e; }
   const r = await fetch(S.config.waUrl.replace(/\/+$/, '') + ruta, {
     method: datos ? 'POST' : 'GET', signal: opc.signal,
     headers: { Authorization: SES ? 'Usuario ' + SES.token : 'Bearer ' + S.config.waClave, ...(datos ? { 'Content-Type': 'application/json' } : {}) },
@@ -5536,7 +5564,7 @@ function botEntender(t) {
   const ir = n.match(/^(?:bo[td] )?(?:abre|abrir|abreme|ve a|vete a|ir a|llevame a|entra a|entrar a|pasame a|quiero ver|ensename|muestrame)\s+(?:la |el |los |las |a )?(?:seccion (?:de )?|pantalla (?:de )?|parte (?:de )?)?(.+)$/);
   if (ir) {
     const w = ir[1], v = /vend/.test(w) ? 'vender' : /por cobrar|cobrar|deben/.test(w) ? 'porcobrar' : /linea|pedidos/.test(w) ? 'enlinea' : /super/.test(w) ? 'supermercados' : /balance/.test(w) ? 'balance'
-      : /estadistic|grafic/.test(w) ? 'estadisticas' : /inventario|stock|productos/.test(w) ? 'inventario' : /cliente/.test(w) ? 'clientes' : /proveedor/.test(w) ? 'proveedores' : /trabajador|empleado/.test(w) ? 'trabajadores'
+      : /impuesto|itbis/.test(w) ? 'impuestos' : /estadistic|grafic/.test(w) ? 'estadisticas' : /inventario|stock|productos/.test(w) ? 'inventario' : /cliente/.test(w) ? 'clientes' : /proveedor/.test(w) ? 'proveedores' : /trabajador|empleado/.test(w) ? 'trabajadores'
       : /historial/.test(w) ? 'historial' : /config|ajuste/.test(w) ? 'config' : '';
     if (v) return [{ tipo: 'ir', vista: v }];
   }
@@ -6112,7 +6140,7 @@ document.addEventListener('pointerdown', e => document.querySelectorAll('#main .
 document.fonts?.ready.then(() => { document.querySelectorAll('#main .gf').forEach(el => { el._w = 0; }); pintarGraficas(); });
 
 /* ============ Estado de la interfaz ============ */
-const VISTAS = ['inicio', 'vender', 'bot', 'porcobrar', 'enlinea', 'supermercados', 'balance', 'estadisticas', 'inventario', 'clientes', 'proveedores', 'trabajadores', 'historial', 'config', 'ahorros', 'consejos', 'planes'];
+const VISTAS = ['inicio', 'vender', 'bot', 'porcobrar', 'enlinea', 'supermercados', 'balance', 'estadisticas', 'impuestos', 'inventario', 'clientes', 'proveedores', 'trabajadores', 'historial', 'config', 'ahorros', 'consejos', 'planes'];
 const UI = { vista: 'inicio', per: 'dia', ref: hoy(), desde: hoy(), hasta: hoy(), met: '', sub: 'trans', tab: 'ing', buscar: '', bprod: '', cat: 'Todos', cajaVer: false, cfgAb: new Set() };
 { const v = new URLSearchParams(location.search).get('vista'); if (VISTAS.includes(v)) UI.vista = v; } /* accesos rápidos de la app instalada */
 const SOLO_BOD = document.documentElement.classList.contains('solo-bod');
@@ -6189,7 +6217,7 @@ function abrirFiltro() {
 
 /* ============ Render principal ============ */
 const NAV = [
-  ['inicio', 'inicio', 'Inicio'], ['vender', 'vender', 'Vender'], ['bot', 'bot', 'XIOM.IA'], ['porcobrar', 'reloj', 'Por cobrar'], ['enlinea', 'web', 'Pedidos en línea'], ['balance', 'balance', 'Balance'], ['estadisticas', 'stats', 'Estadísticas'], ['inventario', 'caja', 'Inventario'], ['supermercados', 'tienda', 'Supermercados'],
+  ['inicio', 'inicio', 'Inicio'], ['vender', 'vender', 'Vender'], ['bot', 'bot', 'XIOM.IA'], ['porcobrar', 'reloj', 'Por cobrar'], ['enlinea', 'web', 'Pedidos en línea'], ['balance', 'balance', 'Balance'], ['estadisticas', 'stats', 'Estadísticas'], ['impuestos', 'banco', 'Impuestos'], ['inventario', 'caja', 'Inventario'], ['supermercados', 'tienda', 'Supermercados'],
   '§Tu gente', ['clientes', 'clientes', 'Clientes'], ['proveedores', 'proveedores', 'Proveedores'], ['trabajadores', 'trabajadores', 'Trabajadores'], '—', ['historial', 'escudo', 'Historial'], ['planes', 'billete', 'Planes'], ['config', 'config', 'Configuraciones'],
 ];
 function menu(on) { document.body.classList.toggle('menu', on); if (on) document.querySelector('.side .nav.on')?.scrollIntoView({ block: 'nearest' }); }
@@ -6266,7 +6294,7 @@ function render() {
   $('.side-nav').scrollTop = altoMenu;
   document.title = SOLO_BOD ? 'XIOM.IA · ' + S.config.negocio : S.config.negocio + (esPersonal() ? ' · Mis finanzas' : ' · Gestión de ventas');
   $('#fav').href = S.config.logo || 'iconos/favicon.svg';
-  const vista = { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador }[UI.vista]();
+  const vista = { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, impuestos: vImpuestos, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador }[UI.vista]();
   $('#pageH').innerHTML = `<button class="hamb" onclick="menu(true)" aria-label="${NUEVA ? 'Abrir menú (hay una actualización)' : 'Abrir menú'}">${ic('menu', 24)}${NUEVA ? '<span class="burger-dot" aria-hidden="true"></span>' : ''}</button><img class="mlogo" src="${logoSrc()}" alt="" ${LOGO_ERR}><h1>${vista.titulo}</h1><div class="acts">${vista.acciones || ''}${SOLO_BOD ? (UI.vista !== 'bot' ? `<button class="btn gray sm" onclick="UI.vista='bot';render()" title="Volver al chat" aria-label="Volver a XIOM.IA">${ic('bot', 16)}<span class="nc-t">XIOM.IA</span></button>` : '') + `<button class="btn gray sm" onclick="abrirAppCompleta()" title="Abrir la app completa" aria-label="Abrir la app completa">${ic('menu', 16)}<span class="nc-t">App</span></button>` : ''}</div>`;
   $('#pageH').classList.toggle('una', !SOLO_BOD && ((vista.acciones || '').match(/<button|<a /g) || []).length === 1);
   if (!(UI.vista === 'bot' && botParcial(vista.html))) $('#main').innerHTML = vista.html;
@@ -6384,7 +6412,7 @@ function vInicio() {
    Ingresos, gastos, ahorros por metas, predicciones y consejos con IA. Usa los mismos movimientos de la app
    (ingreso = «venta», gasto = «gasto») pero sin clientes, productos ni caja. */
 const esPersonal = () => S.config.tipo === 'personal';
-const SOLO_NEGOCIO = ['vender', 'porcobrar', 'enlinea', 'inventario', 'supermercados', 'clientes', 'proveedores', 'trabajadores', 'historial', 'bot'];
+const SOLO_NEGOCIO = ['impuestos', 'vender', 'porcobrar', 'enlinea', 'inventario', 'supermercados', 'clientes', 'proveedores', 'trabajadores', 'historial', 'bot'];
 const NAV_PERSONAL = [
   ['inicio', 'inicio', 'Inicio'], ['balance', 'balance', 'Ingresos y gastos'], ['ahorros', 'billete', 'Mis ahorros'], ['consejos', 'bot', 'Consejos con IA'], ['estadisticas', 'stats', 'Estadísticas'],
   '—', ['planes', 'billete', 'Planes'], ['config', 'config', 'Configuraciones'],
@@ -6735,6 +6763,7 @@ function estadoVenta(m) {
     libre: m ? m.libre || 0 : 0, libreDesc: m ? m.libreDesc || '' : '', descuento: m ? m.descuento || 0 : 0,
     metodo: m ? m.metodo : 'Efectivo', estado: m ? m.estado : 'pagado', cliente: m ? m.cliente || '' : '',
     fecha: m ? m.fecha : '', nota: m ? m.nota || '' : '', encargo: m ? m.encargo || '' : '', recibido: 0,
+    fis: m && m.fiscal ? { ...m.fiscal, tasa: m.fiscal.tasa ?? 'otro' } : null,
   };
   if (m) for (const i of m.items) {
     if (S.productos.some(p => p.id === i.productoId)) {
@@ -7002,7 +7031,7 @@ function fijarVenta(id, v) {
 function itemsVenta() {
   return S.productos.filter(p => V.cant[p.id] > 0).map(p => ({ productoId: p.id, nombre: p.nombre, cant: V.cant[p.id], precio: p.precio, costo: p.costo || 0 })).concat(V.huerfanos);
 }
-function totalVenta() { return redondear(itemsVenta().reduce((a, i) => a + i.cant * i.precio, 0) + (V.libre || 0) - (V.descuento || 0)); }
+function totalVenta() { return redondear(baseVenta() + (V.fis && V.fis.suma ? itbisVenta() : 0)); }
 function totVenta() {
   const t = totalVenta(), n = itemsVenta().reduce((a, i) => a + i.cant, 0);
   $('#vTotal').textContent = money(t);
@@ -7018,17 +7047,16 @@ function cobrar() {
   if (!items.length && !V.libre) return aviso('Agrega al menos un producto o un monto.');
   if (total <= 0) return aviso('El total debe ser mayor que cero.');
   const n = items.reduce((a, i) => a + i.cant, 0), pago = V.estado === 'pendiente' ? 'Por cobrar' : V.metodo;
-  const sug = [...new Set([total, ...[100, 500, 1000].map(b => Math.ceil(total / b) * b), 200, 500, 1000, 2000].filter(v => v >= total))].sort((a, b) => a - b).slice(0, 5);
   $('#dlg').innerHTML = `<div class="dlg">
     ${cabeceraDlg(V.id ? 'Guardar venta' : 'Cobrar')}
     <div class="dlg-b">
-      <div class="cobro-tot"><span>Total a cobrar</span><b class="num">${money(total)}</b>${detalleCobro(items, n)}</div>
+      <div class="cobro-tot"><span>Total a cobrar</span><b class="num" id="kTot">${money(total)}</b>${detalleCobro(items, n)}</div>
       <label class="f">¿Cómo te paga?</label>
       <div class="metodos m5">${[...METODOS, 'Por cobrar'].map(x => `<button class="${pago === x ? 'on' : ''} ${x === 'Por cobrar' ? 'pc' : ''}" data-m="${x}" onclick="elegirPago(this)">${ic(MET_IC[x], 22)}${x === 'Por cobrar' ? 'Fiado (por cobrar)' : x}</button>`).join('')}</div>
       <div id="kEf" style="${pago === 'Efectivo' ? '' : 'display:none'}">
         <label class="f">¿Con cuánto paga?</label>
         <input class="in monto num" id="kRec" type="number" min="0" step="any" inputmode="decimal" placeholder="${money(total)}" oninput="V.recibido=num(this.value);devuelta()">
-        <div class="chips" style="margin-top:.5rem">${sug.map(v => `<button onclick="$('#kRec').value=${v};V.recibido=${v};devuelta()">${v === total ? 'Exacto' : money(v)}</button>`).join('')}</div>
+        <div class="chips" id="kSug" style="margin-top:.5rem">${chipsPago(total)}</div>
         <div id="kDev"></div>
       </div>
       <label class="f">Cliente <span class="muted" style="font-weight:400" id="kCliReq">${pago === 'Por cobrar' ? '(obligatorio si es fiado)' : '(opcional)'}</span></label>
@@ -7038,12 +7066,14 @@ function cobrar() {
       <label class="encargo-c"><input type="checkbox" id="kEnc" ${V.encargo ? 'checked' : ''} onchange="alternarEncargo(this.checked)"><span><b>Pedido por encargo</b><small>Marca si el cliente lo pidió con tiempo para otro día</small></span></label>
       <div id="kEncF" style="${V.encargo ? '' : 'display:none'}"><label class="f">¿Para cuándo lo quiere?</label>
         <input class="in" id="kEncFecha" type="datetime-local" value="${esc(V.encargo)}" oninput="V.encargo=this.value"></div>
+      <label class="encargo-c"><input type="checkbox" id="kFisOn" ${V.fis ? 'checked' : ''} onchange="alternarFis(this.checked)"><span><b>Con comprobante fiscal</b><small>Guarda el NCF y el ITBIS en Impuestos</small></span></label>
+      <div id="kFis"></div>
       <label class="f">Nota</label>
       <input class="in" placeholder="Opcional" value="${esc(V.nota)}" oninput="V.nota=this.value">
     </div>
     <div class="dlg-f"><button class="btn ent big" onclick="guardarVenta()">${ic('check')}${V.id ? 'Guardar cambios' : 'Confirmar venta'}</button></div></div>`;
   V.recibido = 0;
-  $('#dlg').showModal(); pistaTel(); sugClientes();
+  $('#dlg').showModal(); pistaTel(); sugClientes(); if (V.fis) pintarFis();
   if (pago === 'Efectivo' && !V.id && !TACTIL) setTimeout(() => $('#kRec')?.focus(), 50);
 }
 /* Lo que se está cobrando, a un toque, para revisarlo antes de confirmar */
@@ -7084,12 +7114,14 @@ function guardarVenta() {
   if (V.estado === 'pendiente' && !V.cliente) { $('#kCli')?.focus(); return aviso('Escribe el nombre del cliente para dejarla fiada.'); }
   const efectivo = V.estado !== 'pendiente' && V.metodo === 'Efectivo';
   if (efectivo && V.recibido && V.recibido < total) return aviso('El cliente paga menos del total. Corrige el monto o déjala fiada.');
+  const fiscal = V.fis ? { ncf: V.fis.ncf, rnc: V.fis.rnc || '', itbis: itbisVenta(), tasa: V.fis.tasa, ...(V.fis.suma ? { suma: true } : {}) } : null;
+  if (fiscal) { const mal = errorFiscal(fiscal, 'venta', total, V.id); if (mal) { $('#kNcf')?.focus(); return aviso(mal); } }
   for (const p of S.productos) if (p.stock != null) p.stock = p.stock + (V.orig[p.id] || 0) - (V.cant[p.id] || 0);
   const mov = {
     id: V.id || uid(), tipo: 'venta', fecha: V.fecha || ahora(), items, libre: V.libre || 0, libreDesc: V.libreDesc.trim(),
     descuento: V.descuento || 0, total, costo: redondear(items.reduce((a, i) => a + i.cant * (i.costo || 0), 0)),
     metodo: V.metodo, estado: V.estado, cliente: V.cliente, nota: V.nota.trim(),
-    ...(V.encargo && encargoTxt(V.encargo) ? { encargo: V.encargo } : {}),
+    ...(V.encargo && encargoTxt(V.encargo) ? { encargo: V.encargo } : {}), ...(fiscal ? { fiscal } : {}),
     recibido: efectivo && V.recibido > total ? V.recibido : 0,
   };
   const i = S.movimientos.findIndex(x => x.id === mov.id);
@@ -7474,15 +7506,17 @@ function verCierre(id) {
 /* ---------- Gasto ---------- */
 let G = null;
 function cabeceraDlg(titulo) { return `<div class="dlg-h"><h3>${titulo}</h3><button class="x" onclick="cerrar()" aria-label="Cerrar">${ic('x', 18)}</button></div>`; }
-function abrirGasto(id) {
+function abrirGasto(id, pre) {
   const m = id ? S.movimientos.find(x => x.id === id) : null;
-  G = { id: m ? m.id : null, concepto: m ? m.concepto : '', total: m ? m.total : 0, categoria: m ? m.categoria : (CATS[0] || 'Otros'), metodo: m ? m.metodo : 'Efectivo', estado: m && pendiente(m) ? 'pendiente' : 'pagado', proveedor: m ? m.proveedor || '' : '', fecha: m ? m.fecha : ahora(), nota: m ? m.nota || '' : '', trabajadorId: m ? m.trabajadorId || '' : '' };
+  if (m && m.fiscal) return abrirFiscal('gasto', id);
+  G = { id: m ? m.id : null, concepto: m ? m.concepto : '', total: m ? m.total : 0, categoria: m ? m.categoria : (CATS[0] || 'Otros'), metodo: m ? m.metodo : 'Efectivo', estado: m && pendiente(m) ? 'pendiente' : 'pagado', proveedor: m ? m.proveedor || '' : '', fecha: m ? m.fecha : ahora(), nota: m ? m.nota || '' : '', trabajadorId: m ? m.trabajadorId || '' : '', itbisMes: m ? m.itbisMes || '' : '', ...pre };
   const conceptos = [...new Set(S.movimientos.filter(x => x.tipo === 'gasto').map(x => x.concepto).filter(Boolean))].sort();
   const provs = nombresContactos('gasto');
   const sinMas = !G.proveedor && !G.nota && G.estado !== 'pendiente';
   $('#dlg').innerHTML = `<div class="dlg">
     ${cabeceraDlg(m ? 'Editar gasto' : 'Nuevo gasto')}
     <div class="dlg-b">
+      ${m || pre || esPersonal() ? '' : `<button type="button" class="btn line" style="width:100%;margin-top:.875rem" onclick="escanearFactura()">${ic('foto', 18)}Escanear factura con ITBIS</button>`}
       <div class="gasto-tot sale"><label for="gMonto">¿Cuánto gastaste?</label>
         <div class="gmonto"><span>${esc(S.config.moneda)}</span><input class="num" id="gMonto" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="${G.total || ''}" oninput="G.total=num(this.value);gastoInfo()"></div></div>
       <label class="f">¿En qué?</label>
@@ -7555,6 +7589,7 @@ function guardarGasto() {
   if (G.estado === 'pendiente' && !G.proveedor) return aviso('Escribe a quién le debes (proveedor).');
   const mov = { id: G.id || uid(), tipo: 'gasto', fecha: G.fecha, concepto: G.concepto.trim() || G.categoria, categoria: G.categoria, total: redondear(G.total), metodo: G.metodo, estado: G.estado, proveedor: G.proveedor, nota: G.nota.trim() };
   if (G.trabajadorId) mov.trabajadorId = G.trabajadorId;
+  if (G.itbisMes) mov.itbisMes = G.itbisMes;
   const i = S.movimientos.findIndex(x => x.id === mov.id);
   /* Al editar, no se pierde de qué gasto del delivery viene ni cuándo salió de la caja */
   const viejo = i >= 0 ? S.movimientos[i] : null;
@@ -7963,7 +7998,7 @@ function vInventario() {
   const nVence = S.productos.filter(venceMal).length;
   return {
     titulo: invT().nav,
-    acciones: `${S.productos.length && invT().usaStock ? `<button class="btn line" onclick="contarInventario()">${ic('caja', 18)}<span>Contar<span class="hide-m">&nbsp;inventario</span></span></button>` : ''}${faltanOriginales().length && !S.config.nuevoGrow ? `<button class="btn line" onclick="abrirRestaurar()">${ic('girar', 18)}<span>Restaurar<span class="hide-m">&nbsp;productos</span></span></button>` : ''}<button class="btn dark" onclick="abrirProducto()">${ic('plus', 18)}Crear producto</button>`,
+    acciones: `${waListo() ? `<button class="btn line" onclick="abrirCatalogo()">${ic('web', 18)}<span>Catálogo<span class="hide-m">&nbsp;virtual</span></span></button>` : ''}${S.productos.length && invT().usaStock ? `<button class="btn line" onclick="contarInventario()">${ic('caja', 18)}<span>Contar<span class="hide-m">&nbsp;inventario</span></span></button>` : ''}${faltanOriginales().length && !S.config.nuevoGrow ? `<button class="btn line" onclick="abrirRestaurar()">${ic('girar', 18)}<span>Restaurar<span class="hide-m">&nbsp;productos</span></span></button>` : ''}<button class="btn dark" onclick="abrirProducto()">${ic('plus', 18)}Crear producto</button>`,
     html: `${tabsInv()}<div class="kpis">
       <div class="kpi d-azul"><div><div class="lbl"><span class="fle">${ic('caja', 14)}</span>${invT().plural}</div><div class="val num">${S.productos.length}</div></div></div>
       ${invT().usaStock || conStock.length ? `<div class="kpi d-azul"><div><div class="lbl"><span class="fle">${ic('stats', 14)}</span>Unidades que hay</div><div class="val num d-azul">${conStock.length ? unid : '—'}</div></div></div>
@@ -8782,6 +8817,354 @@ function introAlAbrir(n = 0) {
   if (window.GrowIntro) return introGrow();
   if (n > 50) return document.documentElement.classList.remove('con-intro');
   setTimeout(() => introAlAbrir(n + 1), 40);
+}
+
+/* ============ Impuestos (ITBIS) ============
+   Lo fiscal vive dentro de cada venta o gasto: m.fiscal = { ncf, rnc, itbis, tasa, suma, negocio }. El total siempre incluye el ITBIS.
+   ITBIS de las ventas − ITBIS de las compras con crédito fiscal − saldo a favor de antes = lo que toca entregar a la DGII.
+   Reglas (guías de la DGII): 18 % o 16 %; las facturas de consumo no dan crédito; lo que sobra pasa a los meses siguientes; se declara hasta el día 20. */
+const NCF_TIPOS = { '01': 'Crédito fiscal', '02': 'Consumo', '03': 'Nota de débito', '04': 'Nota de crédito', '11': 'Comprobante de compras', '12': 'Registro único de ingresos', '13': 'Gastos menores', '14': 'Régimen especial', '15': 'Gubernamental', '16': 'Exportación', '17': 'Pagos al exterior',
+  '31': 'Crédito fiscal', '32': 'Consumo', '33': 'Nota de débito', '34': 'Nota de crédito', '41': 'Comprobante de compras', '43': 'Gastos menores', '44': 'Régimen especial', '45': 'Gubernamental', '46': 'Exportación', '47': 'Pagos al exterior' };
+const ncfLimpio = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 13);
+const ncfOk = n => /^(B(0[1-4]|1[1-7])\d{8}|E(3[1-4]|4[13-7])\d{10})$/.test(n);
+const ncfTipo = n => NCF_TIPOS[String(n || '').slice(1, 3)] || '';
+const rncLimpio = t => String(t || '').replace(/\D/g, '').slice(0, 11);
+const rncOk = r => r.length === 9 || r.length === 11;
+const daCredito = n => /^(B01|E31)/.test(n || '');
+/* En impuestos los centavos cuentan: siempre con dos decimales */
+const mc = n => (n < 0 ? '−' : '') + S.config.moneda + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const itbisDe = (total, tasa) => redondear(total - total / (1 + tasa / 100));
+const cfgFiscal = () => S.config.fiscal || {};
+const enRST = () => cfgFiscal().reg === 'rst';
+const sumaMes = (ym, n) => { const [y, m] = ym.split('-').map(Number); return ymMes(new Date(y, m - 1 + n, 1)); };
+const mesLargo = ym => mayus(parseYmd(ym + '-01').toLocaleDateString(LOC, { month: 'long', year: 'numeric' }));
+/* Por qué una compra no rebaja la deuda ('' = sí la rebaja) */
+function sinCredito(f) {
+  if (!daCredito(f.ncf)) return 'Es una factura de ' + (ncfTipo(f.ncf) || 'otro tipo').toLowerCase() + '. Solo rebajan las de crédito fiscal (B01 o E31).';
+  if (f.negocio === false) return 'Marcaste que no es una compra para el negocio.';
+  if (!(f.itbis > 0)) return 'La factura no tiene ITBIS.';
+  return '';
+}
+/* Las cuentas de un mes. El saldo a favor viene arrastrado mes por mes desde el primero que haya anotado */
+function itbisMes(ym) {
+  const c = cfgFiscal(), por = {};
+  for (const m of S.movimientos) if (m.fiscal) {
+    const k = m.fecha.slice(0, 7), x = por[k] ||= { cob: 0, ade: 0 };
+    if (m.tipo === 'venta') x.cob += +m.fiscal.itbis || 0; else if (!sinCredito(m.fiscal)) x.ade += +m.fiscal.itbis || 0;
+  }
+  const meses = Object.keys(por).filter(k => k <= ym); if (c.saldoYm && c.saldoYm <= ym) meses.push(c.saldoYm);
+  let k = meses.sort()[0] || ym, ant = 0;
+  for (let i = 0; i < 600; i++, k = sumaMes(k, 1)) {
+    if (k === c.saldoYm) ant = +c.saldo || 0;
+    const x = por[k] || { cob: 0, ade: 0 }, neto = redondear(x.cob - x.ade - ant);
+    if (k >= ym) return { cob: redondear(x.cob), ade: redondear(x.ade), ant: redondear(ant), pagar: Math.max(0, neto), favor: Math.max(0, -neto) };
+    ant = Math.max(0, -neto);
+  }
+}
+const movsFiscales = ym => S.movimientos.filter(m => m.fecha.slice(0, 7) === ym).sort((a, b) => b.fecha.localeCompare(a.fecha));
+const pagoItbis = ym => S.movimientos.find(m => m.itbisMes === ym);
+
+function vImpuestos() {
+  const ym = UI.itMes ||= ymMes(), x = itbisMes(ym), movs = movsFiscales(ym), rst = enRST(), c = cfgFiscal();
+  const ventas = movs.filter(m => m.tipo === 'venta' && m.fiscal), compras = movs.filter(m => m.tipo === 'gasto' && m.fiscal);
+  const sin = movs.filter(m => m.tipo === 'venta' && !m.fiscal), noReb = compras.filter(m => sinCredito(m.fiscal) && m.fiscal.itbis > 0);
+  const pago = pagoItbis(ym), limite = parseYmd(sumaMes(ym, 1) + '-20'), dias = Math.round((limite - parseYmd(hoy())) / 864e5), actual = ym === ymMes();
+  const vence = fechaCorta(ymd(limite)), tab = UI.itTab === 'com' ? 'com' : 'ven', lista = tab === 'com' ? compras : ventas;
+  const grande = n => `<small>${esc(S.config.moneda)}</small>${mc(n).slice(S.config.moneda.length)}`;
+  const nota = rst ? 'En el Régimen Simplificado (RST) el ITBIS no se calcula así. Usa esta pantalla para guardar tus facturas.'
+    : x.pagar ? (pago ? 'Pago anotado el ' + fechaCorta(pago.fecha.slice(0, 10)) : dias < 0 ? 'La fecha para pagar era el ' + vence : 'Se declara y se paga hasta el ' + vence)
+    : x.favor ? 'Este saldo se rebaja de lo que toque en los meses siguientes' : 'Todavía no hay ITBIS en este mes';
+  const filas = lista.map(m => {
+    const f = m.fiscal, no = m.tipo === 'gasto' ? sinCredito(f) : '', nom = m.tipo === 'venta' ? m.cliente || resumenItems(m) : m.proveedor || m.concepto;
+    return `<div class="trow tr-mov solo" onclick="abrirFiscal('${m.tipo}','${esc(m.id)}')">
+      <div class="c-con"><span class="tic ${m.tipo === 'venta' ? 'g' : no ? '' : 'v'}">${ic(m.tipo === 'venta' ? 'sale' : no ? 'otro' : 'entra', 18)}</span><div><div class="t">${esc(nom)}</div><div class="s"><span>${esc(ncfTipo(f.ncf))}</span> · <span class="num">${esc(f.ncf)}</span></div><div class="s m-only"><span>${fechaCorta(m.fecha.slice(0, 10))}</span>${no ? ' · <span>No rebaja</span>' : ''}</div></div></div>
+      <div class="c-val num ${m.tipo === 'venta' ? 'd-sal' : no ? 'muted' : 'd-ent'}">${mc(+f.itbis || 0)}</div>
+      <div class="d-only num col-f">${mc(m.total)}</div>
+      <div class="d-only muted">${fechaCorta(m.fecha.slice(0, 10))}</div>
+      <div class="c-r c-est"><span class="badge ${no || m.tipo === 'venta' ? 'n' : ''}">${m.tipo === 'venta' ? 'Se entrega' : no ? 'No rebaja' : 'Rebaja'}</span></div></div>`;
+  }).join('');
+  return {
+    titulo: 'Impuestos',
+    acciones: `<button class="btn dark" onclick="escanearFactura()">${ic('foto', 18)}<span>Escanear<span class="hide-m">&nbsp;factura</span></span></button><button class="btn line" onclick="abrirFiscal('venta')">${ic('plus', 18)}<span>Venta<span class="hide-m">&nbsp;con comprobante</span></span></button>`,
+    html: `<div class="pnav it-mes"><button class="btn line" onclick="UI.itMes=sumaMes(UI.itMes,-1);render()" aria-label="Mes anterior">${ic('atras', 18)}</button><b>${esc(mesLargo(ym))}</b><button class="btn line" ${actual ? 'disabled' : ''} onclick="UI.itMes=sumaMes(UI.itMes,1);render()" aria-label="Mes siguiente">${ic('adelante', 18)}</button></div>
+    ${c.rnc || c.reg ? '' : `<div class="hint nudge"><span>Pon el RNC de tu negocio para revisar que las facturas estén a tu nombre.</span><button class="btn sm dark" onclick="abrirDatosFiscales()">Poner mi RNC</button></div>`}
+    ${resumen({ t: rst ? 'ITBIS de tus ventas' : x.favor ? 'Saldo a tu favor' : actual ? 'Llevas por entregar a la DGII' : 'Por entregar a la DGII', v: grande(rst ? x.cob : x.favor || x.pagar), mal: !rst && x.pagar > 0 && !pago, bien: !rst && x.favor > 0, nota: `<span>${esc(nota)}</span>`,
+      filas: rst ? [[['ITBIS de tus compras', mc(redondear(compras.reduce((a, m) => a + (+m.fiscal.itbis || 0), 0)))]]] : [[['ITBIS de tus ventas', mc(x.cob), x.cob ? 'd-sal' : ''], ['ITBIS de tus compras', (x.ade ? '−' : '') + mc(x.ade), x.ade ? 'd-ent' : ''], ['Saldo a favor de antes', (x.ant ? '−' : '') + mc(x.ant), x.ant ? 'd-ent' : '']]] })}
+    <div class="row it-b">${!rst && x.pagar && !pago && !actual ? `<button class="btn dark" onclick="pagarItbis('${ym}')">${ic('check', 18)}Anotar el pago</button>` : ''}
+      ${ventas.length || compras.length ? `<button class="btn line" onclick="reporteItbis('pdf')">${ic('pdf', 18)}PDF para el contador</button><button class="btn line" onclick="reporteItbis('xls')">${ic('descargar', 18)}Excel</button>` : ''}
+      <button class="btn line" onclick="abrirDatosFiscales()">${ic('config', 18)}Mis datos fiscales</button></div>
+    <div class="utabs"><button class="${tab === 'ven' ? 'on' : ''}" onclick="UI.itTab='ven';render()">Ventas${ventas.length ? ` <span class="c">${ventas.length}</span>` : ''}</button><button class="${tab === 'com' ? 'on' : ''}" onclick="UI.itTab='com';render()">Compras${compras.length ? ` <span class="c">${compras.length}</span>` : ''}</button></div>
+    <div style="margin-top:.75rem">${filas ? `<div class="tabla"><div class="thead"><div>${tab === 'com' ? 'Proveedor' : 'Cliente'}</div><div class="r">ITBIS</div><div class="col-f">Total</div><div>Fecha</div><div class="c-r">Estado</div></div>${filas}</div>`
+      : `<div class="tabla">${tab === 'com' ? vacio('foto', 'Escanea las facturas de lo que compras para el negocio. El ITBIS que pagaste se rebaja de lo que debes.', ['Escanear factura', 'escanearFactura()', 'foto'], ['Escribirla a mano', "abrirFiscal('gasto')", '', 'line']) : vacio('billete', 'Aquí salen las ventas con comprobante fiscal y el ITBIS que debes guardar.', ['Venta con comprobante', "abrirFiscal('venta')"])}</div>`}</div>
+    ${tab === 'com' && filas ? `<p><button class="btn line sm" onclick="abrirFiscal('gasto')">${ic('plus', 16)}Escribir una factura a mano</button></p>` : ''}
+    ${tab === 'com' && noReb.length ? `<p class="small muted"><span>ITBIS que no se puede rebajar este mes:</span> <b class="num">${mc(noReb.reduce((a, m) => a + m.fiscal.itbis, 0))}</b>. <span>Pide siempre la factura con crédito fiscal y da tu RNC.</span></p>` : ''}
+    ${tab === 'ven' && sin.length ? `<p class="small muted"><span>Ventas de este mes sin comprobante, que no entran en esta cuenta:</span> <b class="num">${sin.length}</b> · <b class="num">${mc(sin.reduce((a, m) => a + m.total, 0))}</b>. <span>La DGII pide declarar todas las ventas: revísalo con tu contador.</span></p>` : ''}
+    <p class="small muted">Es un cálculo para ayudarte a organizarte: no declara ni paga por ti, y no incluye las retenciones de las tarjetas. Grow no emite comprobantes electrónicos. Guarda las facturas originales y confirma los montos con tu contador.</p>`,
+  };
+}
+
+/* ---------- Tus datos fiscales ---------- */
+function abrirDatosFiscales() {
+  const c = cfgFiscal();
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Mis datos fiscales')}<div class="dlg-b">
+    <label class="f" for="dfRnc">RNC o cédula del negocio</label><input class="in num" id="dfRnc" inputmode="numeric" maxlength="13" placeholder="9 u 11 números" value="${esc(c.rnc || '')}">
+    <label class="f" for="dfReg">¿Cómo declaras?</label><select class="in" id="dfReg"><option value="ord" ${c.reg !== 'rst' ? 'selected' : ''}>Declaro el ITBIS cada mes</option><option value="rst" ${c.reg === 'rst' ? 'selected' : ''}>Régimen Simplificado (RST)</option></select>
+    <label class="f" for="dfSal">Saldo a favor que ya traías <span class="muted" style="font-weight:400">(opcional)</span></label><input class="in num" id="dfSal" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00" value="${c.saldo || ''}">
+    <p class="small muted" style="margin:.375rem 0 0">Está en tu última declaración (IT-1). Si no sabes, déjalo vacío.</p>
+    <label class="f" for="dfYm">¿Desde qué mes se usa ese saldo?</label><input class="in" id="dfYm" type="month" value="${esc(c.saldoYm || UI.itMes || ymMes())}">
+  </div><div class="dlg-f"><button class="btn dark big" onclick="guardarDatosFiscales()">Guardar</button></div></div>`;
+  $('#dlg').showModal();
+}
+function guardarDatosFiscales() {
+  const rnc = rncLimpio($('#dfRnc').value), saldo = redondear(num($('#dfSal').value)), ym = $('#dfYm').value;
+  if (rnc && !rncOk(rnc)) return aviso('El RNC lleva 9 números y la cédula, 11.');
+  if (saldo < 0) return aviso('El saldo a favor no puede ser negativo.');
+  S.config.fiscal = { rnc, reg: $('#dfReg').value === 'rst' ? 'rst' : 'ord', ...(saldo > 0 && /^\d{4}-\d{2}$/.test(ym) ? { saldo, saldoYm: ym } : {}) };
+  guardar(); cerrar(); render(); toast('Datos guardados');
+}
+
+/* ---------- Escanear una factura: la foto se lee en el servidor y llena el formulario; no se guarda ---------- */
+function escanearFactura() {
+  const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.id = 'facFoto'; i.hidden = true;
+  i.onchange = () => { const f = i.files[0]; i.remove(); if (f) leerFacturaFoto(f); };
+  i.addEventListener('cancel', () => i.remove());
+  $('#facFoto')?.remove(); document.body.append(i); i.click();
+}
+/* Las facturas electrónicas traen un código QR con los datos exactos: si el aparato sabe leerlo, manda sobre la foto */
+async function leerQrFiscal(lienzo) {
+  if (!('BarcodeDetector' in window)) return null;
+  try {
+    for (const q of await new BarcodeDetector({ formats: ['qr_code'] }).detect(lienzo)) {
+      const u = new URL(q.rawValue); if (!/(^|\.)dgii\.gov\.do$/i.test(u.hostname)) continue;
+      const p = {}; u.searchParams.forEach((v, k) => { p[k.toLowerCase()] = v; });
+      const ncf = ncfLimpio(p.encf), f = String(p.fechaemision || '').match(/^(\d{2})-(\d{2})-(\d{4})/);
+      if (ncfOk(ncf)) return { ncf, rnc: rncLimpio(p.rncemisor), rncCliente: rncLimpio(p.rnccomprador), total: redondear(num(p.montototal)), fecha: f ? `${f[3]}-${f[2]}-${f[1]}` : '' };
+    }
+  } catch (e) {}
+  return null;
+}
+async function leerFacturaFoto(archivo) {
+  const turno = leerFacturaFoto.n = (leerFacturaFoto.n || 0) + 1, sigue = () => turno === leerFacturaFoto.n && !!$('#facLee');
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Escanear factura')}<div class="dlg-b"><div class="fac-lee" id="facLee"><span class="fac-g" aria-hidden="true"></span><b>Leyendo la factura…</b><span class="muted small">Tarda unos segundos</span></div></div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal();
+  const url = URL.createObjectURL(archivo), img = new Image();
+  const bien = await new Promise(r => { img.onload = () => r(true); img.onerror = () => r(false); img.src = url; });
+  if (!bien) { URL.revokeObjectURL(url); if (sigue()) cerrar(); return aviso('No se pudo abrir esa imagen.'); }
+  const k = Math.min(1, 1800 / Math.max(img.width, img.height)), c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k)); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+  const qr = await leerQrFiscal(c); let leido = null, falla = '';
+  if (!waListo()) falla = 'Entra a tu cuenta para leer la foto sola.';
+  else try { const j = await waApi('/factura', { foto: c.toDataURL('image/jpeg', .82), categorias: CATS }); leido = j.leido || null; if (!leido) falla = j.error || 'No pudimos leer la foto.'; }
+    catch (e) { falla = e.status ? e.message : 'No hay conexión para leer la foto.'; }
+  if (!sigue()) return;
+  if (qr) { leido = { ...(leido || {}), ...Object.fromEntries(Object.entries(qr).filter(([, v]) => v)) }; falla = ''; }
+  if (leido && !leido.total && !leido.ncf && !leido.rnc && !leido.negocio) { leido = null; falla = 'No pudimos leer la foto. Prueba con más luz y la factura completa.'; }
+  abrirFiscal('gasto', null, leido, falla);
+}
+
+/* ---------- Formulario de una compra o una venta con comprobante ---------- */
+let F = null;
+function siguienteNcf(tipo, salvo) {
+  const l = S.movimientos.filter(m => m.tipo === 'venta' && m.fiscal && m.id !== salvo && m.fiscal.ncf.startsWith('B' + tipo)).map(m => +m.fiscal.ncf.slice(3));
+  return l.length ? 'B' + tipo + String(Math.max(...l) + 1).padStart(8, '0') : '';
+}
+function abrirFiscal(tipo, id, leido, falla) {
+  const m = id ? S.movimientos.find(x => x.id === id) : null, f = m?.fiscal || {}, l = leido || {}, venta = tipo === 'venta';
+  F = { id: m ? m.id : null, tipo, fijo: !!(m && venta && ((m.items || []).length || f.suma)), nombre: m ? (venta ? m.cliente : m.proveedor) || '' : l.negocio || '', rnc: f.rnc || l.rnc || '', ncf: f.ncf || l.ncf || (venta ? siguienteNcf('01') : ''), fecha: m ? m.fecha.slice(0, 10) : l.fecha || hoy(),
+    total: m ? m.total : l.total || 0, itbis: f.itbis ?? l.itbis ?? 0, tocado: !!m || !venta, concepto: m ? (venta ? m.libreDesc : m.concepto) || '' : '', categoria: m ? m.categoria : l.categoria || CATS[0] || 'Otros', metodo: m ? m.metodo : 'Efectivo', estado: m ? m.estado : 'pagado', negocio: f.negocio !== false, rncCliente: l.rncCliente || '' };
+  const vacios = leido ? [!F.nombre && 'proveedor', !F.rnc && 'RNC', !F.ncf && 'NCF', !l.fecha && 'fecha', !F.total && 'total', !F.itbis && 'ITBIS'].filter(Boolean) : [];
+  $('#dlg').innerHTML = `<div class="dlg">
+    ${cabeceraDlg(venta ? (m ? 'Comprobante de la venta' : 'Venta con comprobante') : m ? 'Factura de compra' : 'Nueva factura de compra')}
+    <div class="dlg-b">
+      ${falla ? `<div class="enviada bad">${ic('alerta', 18)}<span><span>${esc(falla)}</span> <span>Escribe los datos a mano.</span></span></div>` : leido ? `<div class="enviada">${ic('check', 18)}<span><b>Factura leída.</b> <span>Compara los datos con el papel antes de guardar.</span>${vacios.length ? ` <span>No se leyó:</span> <b>${vacios.map(v => `<span>${v}</span>`).join(', ')}</b>.` : ''}</span></div>` : ''}
+      <label class="f" for="fNom">${venta ? 'Cliente' : 'Proveedor'}</label><input class="in" id="fNom" list="dlFis" autocomplete="off" placeholder="${venta ? 'Nombre o empresa' : 'Nombre que sale en la factura'}" value="${esc(F.nombre)}" oninput="F.nombre=this.value">
+      <datalist id="dlFis">${nombresContactos(venta ? 'venta' : 'gasto').map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+      <div class="grid2"><div><label class="f" for="fNcf">NCF</label><input class="in num" id="fNcf" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16" placeholder="B01…" value="${esc(F.ncf)}" oninput="F.ncf=ncfLimpio(this.value);fisInfo()"></div>
+        <div><label class="f" for="fRnc">${venta ? 'RNC del cliente' : 'RNC del proveedor'}</label><input class="in num" id="fRnc" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="9 u 11 números" value="${esc(F.rnc)}" oninput="F.rnc=rncLimpio(this.value)"></div></div>
+      ${venta && !m ? `<div class="chips" style="margin-top:.5rem">${[['01', 'Crédito fiscal'], ['02', 'Consumo'], ['15', 'Gubernamental'], ['14', 'Régimen especial']].map(([k, n]) => `<button type="button" class="${F.ncf.startsWith('B' + k) ? 'on' : ''}" onclick="marcar(this);fisTipo('${k}')">${n}</button>`).join('')}</div>` : ''}
+      <div class="grid2"><div><label class="f" for="fTot">Total con ITBIS</label><input class="in num" id="fTot" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00" value="${F.total || ''}" ${F.fijo ? 'disabled' : ''} oninput="F.total=num(this.value);if(!F.tocado)fisTasa(18,true);fisInfo()"></div>
+        <div><label class="f" for="fItb">ITBIS</label><input class="in num" id="fItb" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00" value="${F.itbis || ''}" ${f.suma ? 'disabled' : ''} oninput="F.itbis=num(this.value);F.tocado=true;fisInfo()"></div></div>
+      ${f.suma ? '' : `<div class="chips" style="margin-top:.5rem"><button type="button" onclick="fisTasa(18)">Calcular 18%</button><button type="button" onclick="fisTasa(16)">Calcular 16%</button><button type="button" onclick="fisTasa(0)">Sin ITBIS</button></div>`}
+      <div id="fInfo"></div>
+      ${venta ? '' : `<label class="encargo-c"><input type="checkbox" ${F.negocio ? 'checked' : ''} onchange="F.negocio=this.checked;fisInfo()"><span><b>Es una compra para el negocio</b><small>Las compras personales no rebajan el ITBIS</small></span></label>`}
+      <label class="f" for="fFec">Fecha de la factura</label><input class="in" id="fFec" type="date" max="${hoy()}" value="${esc(F.fecha)}" onchange="F.fecha=this.value||F.fecha">
+      ${F.fijo ? '' : venta ? `<label class="f" for="fCon">¿Qué vendiste?</label><input class="in" id="fCon" placeholder="Opcional" value="${esc(F.concepto)}" oninput="F.concepto=this.value">`
+        : `<label class="f" for="fCat">¿En qué se gastó?</label><select class="in" id="fCat" onchange="F.categoria=this.value">${[...new Set([...CATS, F.categoria])].map(k => `<option ${k === F.categoria ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select>`}
+      ${F.fijo ? '' : `<label class="f">¿Cómo se pagó?</label><div class="chips">${[...METODOS, venta ? 'Por cobrar' : 'Por pagar'].map(k => `<button type="button" class="${(F.estado === 'pendiente' ? /^Por /.test(k) : F.metodo === k) ? 'on' : ''}" onclick="marcar(this);${/^Por /.test(k) ? "F.estado='pendiente'" : `F.estado='pagado';F.metodo='${k}'`}">${k}</button>`).join('')}</div>`}
+    </div>
+    <div class="dlg-f">${m ? `<button class="btn del" onclick="borrarMov('${esc(m.id)}')">${ic('basura', 18)}Eliminar</button>` : ''}<button class="btn dark big" onclick="guardarFiscal()">${m ? 'Guardar cambios' : venta ? 'Guardar venta' : 'Guardar factura'}</button></div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal();
+  fisInfo();
+}
+function fisTipo(k) {
+  F.ncf = siguienteNcf(k, F.id) || 'B' + k; $('#fNcf').value = F.ncf;
+  if (k === '14') fisTasa(0); else if (!F.itbis && F.total) fisTasa(18); else fisInfo();
+}
+function fisTasa(t, sola) { F.itbis = t ? itbisDe(F.total, t) : 0; if (!sola) F.tocado = true; $('#fItb').value = F.itbis || ''; if (!sola) fisInfo(); }
+/* Qué pasa con este ITBIS: se entrega, se rebaja o no se puede rebajar */
+function fisInfo() {
+  const el = $('#fInfo'); if (!el) return;
+  const t = ncfTipo(F.ncf), caja = (cls, i, h) => `<div class="enviada ${cls}" style="margin-top:.75rem">${ic(i, 18)}<span>${h}</span></div>`, mio = cfgFiscal().rnc;
+  let h = '';
+  if (F.tipo === 'venta') { if (F.itbis > 0) h = caja('fac-sal', 'sale', `<span>Guarda este dinero para la DGII:</span> <b class="num">${mc(F.itbis)}</b>`); }
+  else if (enRST()) h = '';
+  else if (F.ncf.length >= 3 && t) { const no = sinCredito(F); if (!no) h = caja('', 'check', `<span>Rebaja lo que debes de ITBIS:</span> <b class="num">${mc(F.itbis)}</b>`); else if (F.itbis > 0 || !daCredito(F.ncf)) h = caja('fac-no', 'alerta', `<b>No rebaja tu deuda.</b> <span>${esc(no)}</span>`); }
+  if (F.tipo === 'gasto' && mio && F.rncCliente && F.rncCliente !== mio) h += caja('fac-no', 'alerta', `<span>Esta factura no está a nombre de tu RNC. Pide que la hagan con el tuyo.</span>`);
+  el.innerHTML = h;
+}
+/* '' si los datos fiscales están bien; si no, qué falta */
+function errorFiscal(f, tipo, total, id) {
+  if (!ncfOk(f.ncf)) return 'Revisa el NCF: es una B con 10 números o una E con 12.';
+  const t = f.ncf.slice(1, 3);
+  if (/^(04|34)$/.test(t)) return 'Las notas de crédito todavía no se pueden registrar aquí.';
+  if (tipo === 'venta' && !/^(01|02|12|14|15|16|31|32|44|45|46)$/.test(t)) return 'Ese tipo de comprobante no es de una venta.';
+  if (f.rnc && !rncOk(f.rnc)) return 'El RNC lleva 9 números y la cédula, 11.';
+  if (!f.rnc && (tipo === 'gasto' ? daCredito(f.ncf) : /^(01|14|15|31|44|45)$/.test(t))) return tipo === 'venta' ? 'Escribe el RNC del cliente: ese comprobante lo necesita.' : 'Escribe el RNC del proveedor.';
+  if (f.itbis < 0 || f.itbis > itbisDe(total, 18) + 1) return 'El ITBIS no puede pasar del 18%. Revisa el total y el ITBIS.';
+  const otro = S.movimientos.find(m => m.id !== id && m.tipo === tipo && m.fiscal && m.fiscal.ncf === f.ncf && (tipo === 'venta' || (m.fiscal.rnc || '') === (f.rnc || '')));
+  return otro ? 'Ese NCF ya está registrado el ' + fechaCorta(otro.fecha.slice(0, 10)) + '.' : '';
+}
+function guardarFiscal() {
+  const venta = F.tipo === 'venta', total = redondear(F.total), itbis = redondear(F.itbis);
+  if (!(total > 0)) return aviso('Escribe el total de la factura.');
+  F.nombre = F.nombre.trim();
+  if (!F.nombre && (!venta || F.estado === 'pendiente')) return aviso(venta ? 'Escribe el nombre del cliente para dejarla fiada.' : 'Escribe el nombre del proveedor.');
+  if (F.fecha > hoy()) return aviso('La fecha no puede ser del futuro.');
+  let viejo = F.id ? S.movimientos.find(m => m.id === F.id) : null;
+  const fiscal = { ...(viejo?.fiscal || {}), ncf: F.ncf, rnc: F.rnc, itbis }; if (viejo && viejo.fiscal && viejo.fiscal.itbis !== itbis) delete fiscal.tasa; if (!venta) { if (F.negocio) delete fiscal.negocio; else fiscal.negocio = false; }
+  const mal = errorFiscal(fiscal, F.tipo, total, F.id); if (mal) return aviso(mal);
+  const nueva = !viejo;
+  if (!viejo) { /* ¿ya estaba anotada a mano? Se le agrega la factura en vez de contarla dos veces */
+    const igual = S.movimientos.find(m => m.tipo === F.tipo && !m.fiscal && !m.itbisMes && !m.facturaSuper && m.fecha.slice(0, 10) === F.fecha && Math.abs(m.total - total) < .01);
+    if (igual && confirm((venta ? 'Ya anotaste una venta' : 'Ya anotaste un gasto') + ' de ' + money(total) + ' ese día (' + (venta ? igual.cliente || resumenItems(igual) : igual.concepto) + ').\n¿Es la misma? Acepta para no contarla dos veces.')) viejo = igual;
+  }
+  let mov;
+  if (viejo) {
+    mov = { ...viejo, fiscal, fecha: F.fecha === viejo.fecha.slice(0, 10) ? viejo.fecha : F.fecha + viejo.fecha.slice(10) };
+    if (F.nombre) mov[venta ? 'cliente' : 'proveedor'] = F.nombre;
+    if (!F.fijo && F.id) { Object.assign(mov, { total, metodo: F.metodo, estado: F.estado }); if (venta) Object.assign(mov, { libre: total, libreDesc: F.concepto.trim() || 'Venta con comprobante' }); else mov.categoria = F.categoria; if (F.estado === 'pendiente') delete mov.fechaPago; }
+    S.movimientos[S.movimientos.indexOf(viejo)] = mov;
+  } else {
+    const fecha = F.fecha === hoy() ? ahora() : F.fecha + 'T12:00', base = { id: uid(), tipo: F.tipo, fecha, total, metodo: F.metodo, estado: F.estado, nota: '', fiscal };
+    mov = venta ? { ...base, items: [], libre: total, libreDesc: F.concepto.trim() || 'Venta con comprobante', descuento: 0, costo: 0, cliente: F.nombre, recibido: 0, num: S.config.numFactura = (S.config.numFactura || 0) + 1 }
+      : { ...base, concepto: 'Compra en ' + F.nombre, categoria: F.categoria, proveedor: F.nombre };
+    S.movimientos.push(mov);
+  }
+  guardar(); cerrar(); UI.itMes = mov.fecha.slice(0, 7); UI.itTab = venta ? 'ven' : 'com';
+  if (UI.vista === 'impuestos') render(); else ir('impuestos');
+  toast(venta ? 'Venta con comprobante guardada' : !nueva ? 'Factura guardada' : sinCredito(fiscal) || enRST() ? 'Factura guardada en tus gastos' : 'Factura guardada: rebaja ' + mc(itbis));
+}
+/* El pago a la DGII es un gasto más: así el balance y la caja cuadran */
+function pagarItbis(ym) { abrirGasto(null, { concepto: 'ITBIS de ' + mesLargo(ym).toLowerCase(), total: itbisMes(ym).pagar, categoria: 'Otros', metodo: 'Transferencia', proveedor: 'DGII', itbisMes: ym }); }
+function reporteItbis(tipo) {
+  const ym = UI.itMes || ymMes(), x = itbisMes(ym), ms = movsFiscales(ym).filter(m => m.fiscal).reverse(), v = ms.filter(m => m.tipo === 'venta'), c = ms.filter(m => m.tipo === 'gasto'), nombre = 'itbis-' + ym;
+  const nom = m => (m.tipo === 'venta' ? m.cliente : m.proveedor) || '', base = m => redondear(m.total - (+m.fiscal.itbis || 0)), reb = m => m.tipo === 'venta' ? '' : sinCredito(m.fiscal) ? 'No' : 'Sí';
+  if (tipo === 'xls') {
+    descargar(nombre + '.xlsx', crearXlsx([['Fecha', 'Tipo', 'RNC', 'Nombre', 'NCF', 'Sin ITBIS', 'ITBIS', 'Total', 'Comprobante', 'Rebaja'], ...[...v, ...c].map(m => [m.fecha.slice(0, 10), m.tipo === 'venta' ? 'Venta' : 'Compra', m.fiscal.rnc || '', nom(m), m.fiscal.ncf, base(m), +m.fiscal.itbis || 0, m.total, ncfTipo(m.fiscal.ncf), reb(m)])]), '');
+    return toast('Excel descargado: ' + nombre + '.xlsx');
+  }
+  const p = n => mc(n).replace('−', '-');
+  descargar(nombre + '.pdf', pdfDoc({ titulo: 'Reporte de ITBIS', sub: mesLargo(ym) + (cfgFiscal().rnc ? ' · RNC ' + cfgFiscal().rnc : ''),
+    kpis: enRST() ? [['ITBIS de ventas', p(x.cob)], ['Régimen', 'Simplificado (RST)']] : [['ITBIS cobrado en ventas', p(x.cob), x.cob ? 's' : ''], ['ITBIS rebajable de compras', p(x.ade), x.ade ? 'e' : ''], ['Saldo a favor anterior', p(x.ant), x.ant ? 'e' : ''], x.favor ? ['Saldo a favor', p(x.favor), 'e'] : ['Por entregar a la DGII', p(x.pagar), x.pagar ? 's' : '']],
+    seccion: 'Comprobantes del mes', cols: [{ t: 'Fecha', w: 50 }, { t: 'Tipo', w: 44 }, { t: 'Nombre', w: 122 }, { t: 'RNC', w: 68 }, { t: 'NCF', w: 82 }, { t: 'Total', w: 76, der: true }, { t: 'ITBIS', w: 73, der: true }],
+    filas: [...v, ...c].map(m => { const f = [fechaCorta(m.fecha.slice(0, 10)), m.tipo === 'venta' ? 'Venta' : 'Compra', nom(m), m.fiscal.rnc || '', m.fiscal.ncf, p(m.total), p(+m.fiscal.itbis || 0)]; f.tono = m.tipo === 'venta' ? 's' : reb(m) === 'Sí' && !enRST() ? 'e' : ''; return f; }),
+    pie: 'Cálculo de apoyo hecho en Grow; no es una declaración. Las compras sin color no rebajan ITBIS.' }), '');
+  toast('PDF descargado: ' + nombre + '.pdf');
+}
+
+/* ---------- Comprobante al cobrar en Vender ---------- */
+const baseVenta = () => redondear(itemsVenta().reduce((a, i) => a + i.cant * i.precio, 0) + (V.libre || 0) - (V.descuento || 0));
+function itbisVenta() {
+  const f = V.fis; if (!f) return 0;
+  const b = baseVenta(); return f.tasa === 'otro' ? redondear(+f.itbis || 0) : f.suma ? redondear(b * f.tasa / 100) : itbisDe(b, +f.tasa || 0);
+}
+function alternarFis(on) { V.fis = on ? { ncf: siguienteNcf('02') || 'B02', rnc: '', tasa: 18, suma: false } : null; pintarFis(); if (!on) fisTotal(); }
+function pintarFis() {
+  const el = $('#kFis'), f = V.fis; if (!el) return;
+  el.innerHTML = !f ? '' : `<div class="grid2"><div><label class="f" for="kNcf">NCF</label><input class="in num" id="kNcf" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16" value="${esc(f.ncf)}" oninput="V.fis.ncf=ncfLimpio(this.value)"></div>
+      <div><label class="f" for="kRnc">RNC del cliente</label><input class="in num" id="kRnc" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="9 u 11 números" value="${esc(f.rnc || '')}" oninput="V.fis.rnc=rncLimpio(this.value)"></div></div>
+    <div class="chips" style="margin-top:.5rem">${[['02', 'Consumo'], ['01', 'Crédito fiscal'], ['15', 'Gubernamental']].map(([k, n]) => `<button type="button" class="${f.ncf.startsWith('B' + k) ? 'on' : ''}" onclick="V.fis.ncf=siguienteNcf('${k}',V.id)||'B${k}';pintarFis()">${n}</button>`).join('')}</div>
+    <div class="grid2"><div><label class="f" for="kTasa">ITBIS</label><select class="in" id="kTasa" onchange="V.fis.itbis=itbisVenta();V.fis.tasa=this.value==='otro'?'otro':+this.value;if(V.fis.tasa==='otro')V.fis.suma=false;pintarFis()">${[[18, '18%'], [16, '16%'], [0, 'Sin ITBIS'], ['otro', 'Otro monto']].map(([k, n]) => `<option value="${k}" ${f.tasa === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div>${f.tasa === 'otro' ? `<label class="f" for="kItb">Monto del ITBIS</label><input class="in num" id="kItb" type="number" min="0" step="any" inputmode="decimal" value="${f.itbis || ''}" oninput="V.fis.itbis=num(this.value);fisTotal()">` : `<label class="f" for="kSuma">Tus precios</label><select class="in" id="kSuma" onchange="V.fis.suma=this.value==='1';pintarFis()"><option value="0" ${f.suma ? '' : 'selected'}>Lo incluyen</option><option value="1" ${f.suma ? 'selected' : ''}>Se suma</option></select>`}</div></div>
+    <p class="small muted" style="margin:.5rem 0 0"><span>ITBIS que debes guardar para la DGII:</span> <b class="num" id="kItbis"></b></p>`;
+  fisTotal();
+}
+function fisTotal() { const t = totalVenta(); if ($('#kItbis')) $('#kItbis').textContent = mc(itbisVenta()); $('#kTot').textContent = V.fis?.suma ? mc(t) : money(t); $('#kSug').innerHTML = chipsPago(t); $('#kRec').placeholder = money(t); devuelta(); }
+const chipsPago = t => [...new Set([t, ...[100, 500, 1000].map(b => Math.ceil(t / b) * b), 200, 500, 1000, 2000].filter(v => v >= t))].sort((a, b) => a - b).slice(0, 5).map(v => `<button onclick="$('#kRec').value=${v};V.recibido=${v};devuelta()">${v === t ? 'Exacto' : money(v)}</button>`).join('');
+
+/* ============ Catálogo virtual: el cliente ve los productos con un enlace o un código QR ============
+   El servidor lo arma en vivo con los productos sincronizados: aquí solo se enciende y se elige qué mostrar. */
+const catalogo = () => S.config.catalogo || {};
+const urlCatalogo = () => new URL('catalogo/?c=' + encodeURIComponent(catalogo().codigo || ''), URL_APP).href;
+function abrirCatalogo() {
+  const c = catalogo(), listo = c.on && c.codigo, oc = new Set(c.ocultos || []), puede = waListo() && syncOn();
+  const opciones = `<label class="encargo-c"><input type="checkbox" ${c.cantidad ? 'checked' : ''} onchange="ponerCatalogo({cantidad:this.checked})"><span><b>Mostrar cuántas unidades quedan</b><small>Si lo apagas, solo dice si está disponible o agotado</small></span></label>
+      <label class="f" for="ctWa">WhatsApp para que te escriban <span class="muted" style="font-weight:400">(opcional)</span></label><input class="in" id="ctWa" type="tel" inputmode="tel" placeholder="809 555 1234" value="${esc(c.whatsapp || '')}" onchange="ponerCatalogo({whatsapp:this.value.replace(/\\D/g,'').slice(0,15)})">
+      <details class="gmas"><summary>Elegir qué productos se ven</summary><div class="ct-l">${S.productos.map(p => `<label><input type="checkbox" ${oc.has(p.id) ? '' : 'checked'} data-id="${esc(p.id)}" onchange="ocultarEnCatalogo(this.dataset.id,!this.checked)"><span>${esc(p.nombre)}</span><b class="num">${money(p.precio)}</b></label>`).join('')}</div></details>`;
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Catálogo virtual')}<div class="dlg-b">
+    ${!esDueno() && !listo ? '<p>Solo el dueño puede encender el catálogo.</p>' : !puede ? '<div class="enviada bad"><span>Para usar el catálogo, entra a tu cuenta y activa «Sincronizar este aparato» en Configuraciones.</span></div>'
+      : !S.productos.length ? vacio('caja', 'Primero crea tus productos.', ['Crear producto', 'cerrar();abrirProducto()'])
+      : listo ? `<div class="ct-qr"><canvas id="ctQr" role="img" aria-label="Código QR del catálogo"></canvas><p class="small muted">Tus clientes apuntan la cámara a este código, o abren el enlace.</p><p class="link">${esc(urlCatalogo())}</p></div>
+        <div class="ct-b"><button class="btn dark" onclick="compartirCatalogo()">${ic('mensaje', 18)}Compartir enlace</button><button class="btn line" onclick="copiarTexto(urlCatalogo(),'Enlace copiado')">${ic('copiar', 18)}Copiar enlace</button><button class="btn line" onclick="bajarQr()">${ic('descargar', 18)}Descargar QR</button><a class="btn line" href="${esc(urlCatalogo())}" target="_blank" rel="noopener">${ic('web', 18)}Ver como cliente</a></div>${esDueno() ? opciones : ''}`
+      : `<p style="margin-top:0">Tus clientes ven tus productos con su foto y su precio, y si hay disponibles. Se actualiza solo cuando cambias algo en tu inventario.</p><ul class="novs"><li>Lo abren con un enlace o escaneando un código QR.</li><li>No ven tus costos, tus ganancias ni tus ventas.</li><li>Cualquiera que tenga el enlace puede verlo. Lo apagas cuando quieras.</li></ul>`}
+  </div>${puede && esDueno() && S.productos.length ? `<div class="dlg-f">${listo ? `<button class="btn del big" onclick="encenderCatalogo(false,this)">Apagar catálogo</button>` : `<button class="btn dark big" onclick="encenderCatalogo(true,this)">${ic('web', 18)}Encender catálogo</button>`}</div>` : ''}</div>`;
+  if (!$('#dlg').open) $('#dlg').showModal();
+  if ($('#ctQr')) pintarQr($('#ctQr'), urlCatalogo());
+}
+function ponerCatalogo(x) { S.config.catalogo = { ...catalogo(), ...x }; guardar(); }
+function ocultarEnCatalogo(id, si) { const s = new Set((catalogo().ocultos || []).filter(x => S.productos.some(p => p.id === x))); if (si) s.add(id); else s.delete(id); ponerCatalogo({ ocultos: [...s] }); }
+async function encenderCatalogo(on, b) {
+  if (!on && !confirm('¿Apagar el catálogo?\nEl enlace y el código QR dejan de funcionar hasta que lo enciendas otra vez.')) return;
+  if (b) b.disabled = true;
+  try { const j = await waApi('/catalogo', { on }); ponerCatalogo({ on: !!j.activo, codigo: j.codigo || '' }); if (on) await syncAhora(); if ($('#dlg').open) abrirCatalogo(); toast(on ? 'Catálogo encendido' : 'Catálogo apagado'); }
+  catch (e) { if (b) b.disabled = false; aviso(e.status ? e.message : 'No hay conexión. Intenta otra vez.'); }
+}
+function compartirCatalogo() {
+  const t = 'Mira los productos de ' + S.config.negocio + ':', u = urlCatalogo();
+  if (navigator.share && TACTIL) navigator.share({ title: S.config.negocio, text: t, url: u }).catch(() => {}); else window.open('https://wa.me/?text=' + encodeURIComponent(t + ' ' + u), '_blank', 'noopener');
+}
+function bajarQr() {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), q = document.createElement('canvas'); c.width = 900; c.height = 1120; pintarQr(q, urlCatalogo(), 20);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 900, 1120); g.fillStyle = '#111'; g.textAlign = 'center';
+  let z = 58; const fuente = () => { g.font = '800 ' + z + 'px "Plus Jakarta Sans",system-ui,sans-serif'; }; fuente(); while (z > 26 && g.measureText(S.config.negocio).width > 800) { z -= 2; fuente(); }
+  g.fillText(S.config.negocio, 450, 120, 820); g.imageSmoothingEnabled = false; g.drawImage(q, 90, 180, 720, 720);
+  g.font = '600 40px "Inter",system-ui,sans-serif'; g.fillText('Escanea y mira nuestros productos', 450, 1000, 820);
+  c.toBlob(b => { descargar('qr-catalogo.png', b, ''); toast('QR descargado'); });
+}
+/* Código QR (bytes, corrección M, versiones 1 a 6: hasta 106 letras). Devuelve la cuadrícula de negros y blancos */
+function qrMatriz(texto) {
+  const datos = new TextEncoder().encode(texto), TAB = [[16, 10, 1], [28, 16, 1], [44, 26, 1], [64, 18, 2], [86, 24, 2], [108, 16, 4]], v = TAB.findIndex(t => t[0] - 2 >= datos.length) + 1;
+  if (!v) throw new Error('Enlace demasiado largo');
+  const [cap, ec, bl] = TAB[v - 1], n = 17 + 4 * v, bits = [], mete = (x, k) => { for (let i = k - 1; i >= 0; i--) bits.push(x >> i & 1); };
+  mete(4, 4); mete(datos.length, 8); datos.forEach(b => mete(b, 8)); mete(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const cod = []; for (let i = 0; i < bits.length; i += 8) cod.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 0xec; cod.length < cap; p ^= 0xec ^ 0x11) cod.push(p);
+  const por = (a, b) => { let r = 0; for (let i = 7; i >= 0; i--) { r = r << 1 ^ (r >> 7) * 0x11d; if (b >> i & 1) r ^= a; } return r; };
+  const div = Array(ec).fill(0); div[ec - 1] = 1; for (let i = 0, raiz = 1; i < ec; i++, raiz = por(raiz, 2)) for (let j = 0; j < ec; j++) { div[j] = por(div[j], raiz); if (j + 1 < ec) div[j] ^= div[j + 1]; }
+  const resto = d => { const r = Array(ec).fill(0); d.forEach(b => { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= por(c, f); }); }); return r; };
+  /* Bloques: si no son iguales, los últimos llevan un byte más */
+  const corto = Math.floor(cap / bl), largos = cap % bl, bloques = []; for (let i = 0, k = 0; i < bl; i++) { const t = corto + (i >= bl - largos ? 1 : 0); bloques.push(cod.slice(k, k += t)); }
+  const ecs = bloques.map(resto), sal = []; for (let i = 0; i <= corto; i++) bloques.forEach(b => { if (i < b.length) sal.push(b[i]); }); for (let i = 0; i < ec; i++) ecs.forEach(b => sal.push(b[i]));
+  const M = Array.from({ length: n }, () => Array(n).fill(0)), fijo = Array.from({ length: n }, () => Array(n).fill(false)), pon = (x, y, c) => { if (x >= 0 && y >= 0 && x < n && y < n) { M[y][x] = c ? 1 : 0; fijo[y][x] = true; } };
+  for (let i = 0; i < n; i++) { pon(6, i, i % 2 === 0); pon(i, 6, i % 2 === 0); }
+  for (const [cx, cy] of [[3, 3], [n - 4, 3], [3, n - 4]]) for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)); pon(cx + dx, cy + dy, d !== 2 && d !== 4); }
+  if (v > 1) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) pon(n - 7 + dx, n - 7 + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+  const formato = k => { let r = k; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 0x537; const b = (k << 10 | r) ^ 0x5412, g = i => b >> i & 1;
+    for (let i = 0; i <= 5; i++) pon(8, i, g(i)); pon(8, 7, g(6)); pon(8, 8, g(7)); pon(7, 8, g(8)); for (let i = 9; i < 15; i++) pon(14 - i, 8, g(i));
+    for (let i = 0; i < 8; i++) pon(n - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) pon(8, n - 15 + i, g(i)); pon(8, n - 8, 1); };
+  formato(0);
+  let k = 0; for (let d = n - 1; d >= 1; d -= 2) { if (d === 6) d = 5; for (let q = 0; q < n; q++) for (let j = 0; j < 2; j++) { const x = d - j, y = (d + 1) & 2 ? q : n - 1 - q; if (!fijo[y][x] && k < sal.length * 8) { M[y][x] = sal[k >> 3] >> (7 - (k & 7)) & 1; k++; } } }
+  const MASC = [(x, y) => (x + y) % 2, (x, y) => y % 2, x => x % 3, (x, y) => (x + y) % 3, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2, (x, y) => x * y % 2 + x * y % 3, (x, y) => (x * y % 2 + x * y % 3) % 2, (x, y) => ((x + y) % 2 + x * y % 3) % 2];
+  const aplica = m => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!fijo[y][x] && MASC[m](x, y) === 0) M[y][x] ^= 1; };
+  const feo = () => { let p = 0, negros = 0; const lin = [...M.map(f => f.join('')), ...M.map((_, x) => M.map(f => f[x]).join(''))];
+    for (const l of lin) { for (const r of l.match(/0{5,}|1{5,}/g) || []) p += r.length - 2; for (let i = 0; i + 11 <= n; i++) { const s = l.slice(i, i + 11); if (s === '10111010000' || s === '00001011101') p += 40; } }
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { negros += M[y][x]; if (x && y && M[y][x] === M[y - 1][x] && M[y][x] === M[y][x - 1] && M[y][x] === M[y - 1][x - 1]) p += 3; }
+    return p + Math.floor(Math.abs(negros * 20 / (n * n) - 10)) * 10; };
+  let mejor = 0, min = Infinity; for (let m = 0; m < 8; m++) { formato(m); aplica(m); const p = feo(); if (p < min) { min = p; mejor = m; } aplica(m); }
+  formato(mejor); aplica(mejor); return M;
+}
+function pintarQr(c, texto, punto = 10) {
+  const M = qrMatriz(texto), n = M.length, g = c.getContext('2d'); c.width = c.height = (n + 8) * punto; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#111';
+  M.forEach((f, y) => f.forEach((x, i) => { if (x) g.fillRect((i + 4) * punto, (y + 4) * punto, punto, punto); }));
 }
 
 /* ============ Pedidos en línea (página para clientes) ============ */
@@ -9868,7 +10251,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '2.4', nombre: 'Cada monto en su color' };
+const VERSION = { num: '2.5', nombre: 'Impuestos y catálogo' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -10199,7 +10582,156 @@ const LLAVE = 'grow_idioma';
 let idioma = ''; try { idioma = localStorage.getItem(LLAVE) || ''; } catch (e) {}
 if (!idioma) idioma = 'es'; /* español por defecto; el inglés, solo si la persona lo elige */
 const EN = idioma === 'en';
-const T = `Gestión de ventas|Sales management
+const T = `Impuestos|Taxes
+Escanear|Scan
+Escanear factura|Scan invoice
+Escanear factura con ITBIS|Scan invoice with ITBIS
+Venta con comprobante|Sale with tax receipt
+con comprobante|with tax receipt
+factura|invoice
+Mes anterior|Previous month
+Mes siguiente|Next month
+Pon el RNC de tu negocio para revisar que las facturas estén a tu nombre.|Add your business tax ID (RNC) to check that invoices are in your name.
+Poner mi RNC|Add my RNC
+ITBIS de tus ventas|ITBIS on your sales
+ITBIS de tus compras|ITBIS on your purchases
+Saldo a tu favor|Balance in your favor
+Llevas por entregar a la DGII|Owed to the DGII so far
+Por entregar a la DGII|Owed to the DGII
+Saldo a favor de antes|Previous balance in your favor
+En el Régimen Simplificado (RST) el ITBIS no se calcula así. Usa esta pantalla para guardar tus facturas.|Under the Simplified Regime (RST), ITBIS is not calculated this way. Use this screen to keep your invoices.
+Este saldo se rebaja de lo que toque en los meses siguientes|This balance is deducted from what you owe in the following months
+Todavía no hay ITBIS en este mes|No ITBIS this month yet
+Anotar el pago|Record payment
+PDF para el contador|PDF for your accountant
+Mis datos fiscales|My tax details
+Se entrega|To be paid
+Rebaja|Deducts
+No rebaja|Not deductible
+Crédito fiscal|Tax credit
+Consumo|Consumer
+Gubernamental|Government
+Régimen especial|Special regime
+Exportación|Export
+Gastos menores|Minor expenses
+Nota de débito|Debit note
+Comprobante de compras|Purchase receipt
+Registro único de ingresos|Single income record
+Pagos al exterior|Payments abroad
+Escanea las facturas de lo que compras para el negocio. El ITBIS que pagaste se rebaja de lo que debes.|Scan the invoices for what you buy for the business. The ITBIS you paid is deducted from what you owe.
+Escribirla a mano|Enter it by hand
+Escribir una factura a mano|Enter an invoice by hand
+Aquí salen las ventas con comprobante fiscal y el ITBIS que debes guardar.|Sales with a tax receipt appear here, with the ITBIS you need to set aside.
+ITBIS que no se puede rebajar este mes:|ITBIS that cannot be deducted this month:
+Pide siempre la factura con crédito fiscal y da tu RNC.|Always ask for a tax credit invoice and give your RNC.
+Ventas de este mes sin comprobante, que no entran en esta cuenta:|Sales this month without a tax receipt, not included here:
+La DGII pide declarar todas las ventas: revísalo con tu contador.|The DGII requires all sales to be declared: check with your accountant.
+Es un cálculo para ayudarte a organizarte: no declara ni paga por ti, y no incluye las retenciones de las tarjetas. Grow no emite comprobantes electrónicos. Guarda las facturas originales y confirma los montos con tu contador.|This is an estimate to help you stay organized: it does not file or pay for you, and it does not include card withholdings. Grow does not issue electronic tax receipts. Keep the original invoices and confirm the amounts with your accountant.
+RNC o cédula del negocio|Business RNC or ID number
+9 u 11 números|9 or 11 digits
+¿Cómo declaras?|How do you file?
+Declaro el ITBIS cada mes|I file ITBIS every month
+Régimen Simplificado (RST)|Simplified Regime (RST)
+Saldo a favor que ya traías|Balance in your favor you already had
+Está en tu última declaración (IT-1). Si no sabes, déjalo vacío.|It is on your last return (IT-1). If you are not sure, leave it empty.
+¿Desde qué mes se usa ese saldo?|From which month is that balance used?
+El RNC lleva 9 números y la cédula, 11.|The RNC has 9 digits and the ID number has 11.
+El saldo a favor no puede ser negativo.|The balance in your favor cannot be negative.
+Datos guardados|Details saved
+Leyendo la factura…|Reading the invoice…
+Tarda unos segundos|This takes a few seconds
+Entra a tu cuenta para leer la foto sola.|Sign in to read the photo automatically.
+No pudimos leer la foto.|We could not read the photo.
+No pudimos leer la factura.|We could not read the invoice.
+No hay conexión para leer la foto.|No connection to read the photo.
+No pudimos leer la foto. Prueba con más luz y la factura completa.|We could not read the photo. Try more light and the whole invoice.
+Ya escaneaste 40 facturas hoy. Puedes seguir escribiéndolas a mano.|You have scanned 40 invoices today. You can keep entering them by hand.
+Por hoy se acabó la inteligencia artificial gratis.|The free AI is used up for today.
+Escribe los datos a mano.|Enter the details by hand.
+Factura leída.|Invoice read.
+Compara los datos con el papel antes de guardar.|Compare the details with the paper before saving.
+No se leyó:|Not read:
+proveedor|supplier
+fecha|date
+total|total
+Comprobante de la venta|Tax receipt for the sale
+Factura de compra|Purchase invoice
+Nueva factura de compra|New purchase invoice
+Nombre o empresa|Name or company
+Nombre que sale en la factura|Name on the invoice
+RNC del cliente|Customer RNC
+RNC del proveedor|Supplier RNC
+Total con ITBIS|Total with ITBIS
+Calcular 18%|Calculate 18%
+Calcular 16%|Calculate 16%
+Sin ITBIS|No ITBIS
+Es una compra para el negocio|This is a business purchase
+Las compras personales no rebajan el ITBIS|Personal purchases do not deduct ITBIS
+Fecha de la factura|Invoice date
+¿Qué vendiste?|What did you sell?
+¿En qué se gastó?|What was it for?
+¿Cómo se pagó?|How was it paid?
+Guardar factura|Save invoice
+Guarda este dinero para la DGII:|Set this money aside for the DGII:
+Rebaja lo que debes de ITBIS:|Deducts from the ITBIS you owe:
+No rebaja tu deuda.|Does not reduce what you owe.
+Marcaste que no es una compra para el negocio.|You marked it as not a business purchase.
+La factura no tiene ITBIS.|The invoice has no ITBIS.
+Esta factura no está a nombre de tu RNC. Pide que la hagan con el tuyo.|This invoice is not under your RNC. Ask them to issue it with yours.
+Revisa el NCF: es una B con 10 números o una E con 12.|Check the NCF: it is a B with 10 digits or an E with 12.
+Las notas de crédito todavía no se pueden registrar aquí.|Credit notes cannot be recorded here yet.
+Ese tipo de comprobante no es de una venta.|That type of receipt is not for a sale.
+Escribe el RNC del cliente: ese comprobante lo necesita.|Enter the customer RNC: that receipt needs it.
+Escribe el RNC del proveedor.|Enter the supplier RNC.
+El ITBIS no puede pasar del 18%. Revisa el total y el ITBIS.|ITBIS cannot be more than 18%. Check the total and the ITBIS.
+Escribe el total de la factura.|Enter the invoice total.
+Escribe el nombre del proveedor.|Enter the supplier name.
+La fecha no puede ser del futuro.|The date cannot be in the future.
+¿Es la misma? Acepta para no contarla dos veces.|Is it the same one? Accept so it is not counted twice.
+Venta con comprobante guardada|Sale with tax receipt saved
+Factura guardada|Invoice saved
+Factura guardada en tus gastos|Invoice saved in your expenses
+Con comprobante fiscal|With tax receipt
+Guarda el NCF y el ITBIS en Impuestos|Saves the NCF and ITBIS in Taxes
+Monto del ITBIS|ITBIS amount
+Tus precios|Your prices
+Lo incluyen|Include it
+Se suma|Added on top
+ITBIS que debes guardar para la DGII:|ITBIS to set aside for the DGII:
+Catálogo|Catalog
+virtual|online
+Catálogo virtual|Online catalog
+Mostrar cuántas unidades quedan|Show how many units are left
+Si lo apagas, solo dice si está disponible o agotado|If off, it only shows available or sold out
+WhatsApp para que te escriban|WhatsApp number for messages
+Elegir qué productos se ven|Choose which products are shown
+Solo el dueño puede encender el catálogo.|Only the owner can turn on the catalog.
+Para usar el catálogo, entra a tu cuenta y activa «Sincronizar este aparato» en Configuraciones.|To use the catalog, sign in and turn on “Sync this device” in Settings.
+Primero crea tus productos.|Create your products first.
+Tus clientes apuntan la cámara a este código, o abren el enlace.|Your customers point their camera at this code, or open the link.
+Código QR del catálogo|Catalog QR code
+Compartir enlace|Share link
+Copiar enlace|Copy link
+Enlace copiado|Link copied
+Descargar QR|Download QR
+QR descargado|QR downloaded
+Ver como cliente|View as customer
+Tus clientes ven tus productos con su foto y su precio, y si hay disponibles. Se actualiza solo cuando cambias algo en tu inventario.|Your customers see your products with photo and price, and whether they are available. It updates by itself when you change your inventory.
+Lo abren con un enlace o escaneando un código QR.|They open it with a link or by scanning a QR code.
+No ven tus costos, tus ganancias ni tus ventas.|They do not see your costs, profits or sales.
+Cualquiera que tenga el enlace puede verlo. Lo apagas cuando quieras.|Anyone with the link can see it. You can turn it off anytime.
+Apagar catálogo|Turn off catalog
+Encender catálogo|Turn on catalog
+¿Apagar el catálogo?|Turn off the catalog?
+El enlace y el código QR dejan de funcionar hasta que lo enciendas otra vez.|The link and QR code stop working until you turn it on again.
+Catálogo encendido|Catalog on
+Catálogo apagado|Catalog off
+Impuestos y catálogo|Taxes and catalog
+Nuevo apartado «Impuestos»: cada mes ves el ITBIS que cobraste, el que pagaste en compras y lo que te toca entregar a la DGII.|New “Taxes” section: each month you see the ITBIS you charged, what you paid on purchases and what you owe the DGII.
+Escanea una factura de compra y el formulario se llena solo. Si tiene crédito fiscal, te dice cuánto te rebaja.|Scan a purchase invoice and the form fills itself in. If it has tax credit, it tells you how much it deducts.
+Al cobrar puedes marcar «Con comprobante fiscal» para guardar el NCF y el ITBIS de la venta.|At checkout you can mark “With tax receipt” to save the NCF and ITBIS of the sale.
+Catálogo virtual en Inventario: tus clientes ven tus productos con un enlace o un código QR.|Online catalog in Inventory: your customers see your products with a link or a QR code.
+Gestión de ventas|Sales management
 Inicio|Home
 Vender|Sell
 Por cobrar|Unpaid
@@ -11599,7 +12131,7 @@ Grow ahora es blanco y negro: fondo blanco, textos y botones negros. El color qu
 Intro nueva con el logo en 3D al abrir la app. Se salta con un toque y se apaga en Configuraciones.|New intro with the 3D logo when you open the app. Tap to skip it, or turn it off in Settings.
 Tus ventas, productos y cuentas siguen igual.|Your sales, products and accounts stay the same.`;
 const D = new Map(T.split('\n').map(l => l.split('|')));
-const R = [[/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
+const R = [[/^Se declara y se paga hasta el (.+)$/, 'File and pay by $1'], [/^La fecha para pagar era el (.+)$/, 'Payment was due on $1'], [/^Pago anotado el (.+)$/, 'Payment recorded on $1'], [/^Ese NCF ya está registrado el (.+)\.$/, 'That NCF is already recorded on $1.'], [/^Factura guardada: rebaja (.+)$/, 'Invoice saved: deducts $1'], [/^Es una factura de (.+)\. Solo rebajan.+$/, (m, a) => 'This is a ' + (D.get(a[0].toUpperCase() + a.slice(1)) || a).toLowerCase() + ' invoice. Only tax credit invoices (B01 or E31) are deductible.'], [/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
   [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (\D{0,5}[\d,.]+)$/, 'Charge $1'], [/^(\d+) productos?$/, '$1 products'],
   [/^(\d+) ventas? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid sale' : ' unpaid sales')], [/^(\d+) ventas?$/, (m, a) => a + (a === '1' ? ' sale' : ' sales')], [/^(\d+) unid\.$/, '$1 units'], [/^(\d+) quedan?$/, '$1 left'],
   [/^En (\d+) meses$/, 'In $1 months'], [/^de (\D{0,5}[\d,.]+)$/, 'of $1'], [/^Te quedaron (.+)$/, '$1 left over'], [/^Te faltaron (.+)$/, 'Short by $1'],

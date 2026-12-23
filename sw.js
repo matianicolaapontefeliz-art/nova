@@ -1,7 +1,7 @@
 // Guarda la app en el aparato para que abra sin internet.
 // Con internet siempre busca la versión nueva primero.
 // Al publicar una versión nueva, cambiar CACHE al mismo número que version.json.
-const CACHE = 'nova-2.4';
+const CACHE = 'nova-2.5';
 const ARCHIVOS = [
   './', 'index.html', 'intro.js', 'manifest.json', 'logo.svg', 'logo-grow.svg', 'iconos/favicon.svg', 'logo.png',
   'fuentes/inter-latin.woff2', 'fuentes/plus-jakarta-sans-latin.woff2',
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.endsWith('/version.json')) return; // siempre directo del servidor, sin guardar
   if (req.headers.has('range') || /\.(webm|mp4)$/.test(url.pathname)) return; // el video lo maneja el navegador (necesita rangos)
-  if (url.pathname.includes('/pedir/')) return; // la página de los clientes no es parte de la app
+  if (/\/(pedir|catalogo)\//.test(url.pathname)) return; // la página de los clientes no es parte de la app
   const esApp = req.mode === 'navigate' && /\/(index\.html)?$/.test(url.pathname);
   const clave = esApp ? 'index.html' : req;
   e.respondWith(
