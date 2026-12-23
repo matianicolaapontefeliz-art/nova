@@ -3675,21 +3675,35 @@ function cajaUsuario() {
 /* ---------- Configuraciones → Usuarios (solo el dueño) ---------- */
 let USU = null; /* lista del servidor */
 /* Cuántas cuentas tiene Grow en total. El servidor solo se lo responde a quien creó la app; a los demás no les sale nada. */
-let RESUMEN = null; /* null = sin pedir · false = no es para esta cuenta */
+let RESUMEN = null, RES_CARGA = false; /* null = sin pedir · false = no es para esta cuenta */
+const puedeCreador = () => !!(SES && !SES.yo.negocio && SES.yo.rol === 'dueno' && waListo());
 function pedirResumen() {
-  const de = SES?.token;
-  RESUMEN = 0;
-  waApi('/app/creador').then(r => { if (SES?.token !== de) return; RESUMEN = typeof r.cuentas === 'number' ? r : false; if (RESUMEN && UI.vista === 'config') render(); }).catch(() => { RESUMEN = false; });
+  if (RES_CARGA || !puedeCreador()) return;
+  const de = SES.token; RES_CARGA = true;
+  waApi('/app/creador').then(r => { if (SES?.token === de) RESUMEN = typeof r.cuentas === 'number' ? r : false; })
+    .catch(() => { if (SES?.token !== de) return; if (RESUMEN) toast('No se pudo actualizar. Revisa tu internet.'); else RESUMEN = false; })
+    .finally(() => { RES_CARGA = false; if (RESUMEN !== false && !document.activeElement?.matches('#main input, #main textarea, #main select')) render(); });
 }
 function tarjetaCreador() {
-  if (!SES || SES.yo.negocio || SES.yo.rol !== 'dueno') return '';
-  if (RESUMEN === null) pedirResumen();
-  if (!RESUMEN) return '';
-  const dato = (n, t) => `<div><b class="cifra num" style="display:block">${+n || 0}</b><span class="small muted">${t}</span></div>`;
+  if (!RESUMEN || !puedeCreador()) return '';
   return `<div class="card" style="max-width:45rem"><h3>Usuarios de Grow</h3>
     <p class="small muted" style="margin-top:0">Toda la app. Solo tú ves esta tarjeta.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(8.125rem,1fr));gap:.875rem;margin-bottom:.75rem">${dato(RESUMEN.cuentas, 'cuentas activas')}${dato(RESUMEN.negocios, 'negocios')}${dato(RESUMEN.nuevas, 'nuevas en 7 días')}${dato(RESUMEN.usaron, 'entraron o se crearon en 7 días')}</div>
-    <button class="btn line" onclick="pedirResumen()">Actualizar</button></div>`;
+    <button class="btn line" onclick="ir('creador')">${ic('stats', 18)}Abrir mi panel</button></div>`;
+}
+/* Panel de quien creó Grow: cuántas cuentas hay y cuántas se usan. Solo números, sin datos de ningún negocio. */
+function vCreador() {
+  const r = RESUMEN, u = r.uso || {}, n = v => v == null ? '—' : (+v).toLocaleString('en-US');
+  const kpis = l => `<div class="kpis">${l.map(([t, v]) => `<div class="kpi"><div><div class="lbl">${t}</div><div class="val num">${n(v)}</div></div></div>`).join('')}</div>`;
+  const dias = r.dias || [], total = dias.reduce((a, x) => a + x.n, 0), serie = [{ n: 'Cuentas nuevas', c: 'var(--g1)' }];
+  return {
+    titulo: 'Panel del creador',
+    acciones: `<button class="btn line" onclick="pedirResumen()">${ic('girar', 18)}Actualizar</button>`,
+    html: `<h3>Usaron Grow</h3>${kpis([['Hoy', u.hoy], ['Últimos 7 días', u.semana], ['Últimos 30 días', u.mes]])}
+    <h3>Cuentas</h3>${kpis([['Cuentas activas', r.cuentas], ['Negocios', r.negocios], ['Nuevas en 30 días', r.dias ? total : null]])}
+    <section class="card"><h3>Cuentas nuevas por día</h3>
+      ${total ? grafica('altas', { tit: 'Cuentas nuevas de los últimos 30 días', alto: 236, fmt: String, series: serie, puntos: dias.map((x, i) => { const d = parseYmd(x.d); return { x: String(d.getDate()), t: d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }), v: [x.n], hoy: i === dias.length - 1 }; }) }) : vacio('clientes', 'No hay cuentas nuevas en los últimos 30 días.')}</section>
+    <p class="small muted">Cuenta a quien tuvo Grow abierto con su cuenta, aunque no escribiera su contraseña. Tu cuenta también suma. Solo tú ves este panel y no muestra datos de ningún negocio.</p>`,
+  };
 }
 function tarjetaCuenta() {
   if (SES) return `<div class="card" style="max-width:45rem"><h3>Mi cuenta</h3>
@@ -5889,7 +5903,7 @@ let GRAF_VISTO = {};
 function grafica(id, g) {
   GRAF[id] = g;
   return `<div class="gf" data-gf="${id}" style="height:${g.alto / 16}rem" role="group" tabindex="0" aria-label="${esc(g.tit)}"></div>
-    <div class="oculta"><table><caption>${esc(g.tit)}</caption><tr><th>Fecha</th>${g.series.map(s => `<th>${esc(s.n)}</th>`).join('')}</tr>${g.puntos.filter(x => x.v.some(Boolean)).map(x => `<tr><th>${esc(x.t)}</th>${x.v.map(v => `<td>${esc(money(v))}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    <div class="oculta"><table><caption>${esc(g.tit)}</caption><tr><th>Fecha</th>${g.series.map(s => `<th>${esc(s.n)}</th>`).join('')}</tr>${g.puntos.filter(x => x.v.some(Boolean)).map(x => `<tr><th>${esc(x.t)}</th>${x.v.map(v => `<td>${esc((g.fmt || money)(v))}</td>`).join('')}</tr>`).join('')}</table></div>`;
 }
 const leyenda = series => `<div class="gf-l">${series.map(s => `<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div>`;
 /* El eje sube de 1, 2 o 5 en 5: 0, 10,000, 20,000… */
@@ -5909,7 +5923,7 @@ function pintarGraficas() {
     const firma = JSON.stringify(g.puntos.map(x => x.v)); el.classList.toggle('nace', GRAF_VISTO[id] !== firma); GRAF_VISTO[id] = firma;
     const n = g.puntos.length, H = g.alto, arriba = 10, pie = 30, red = v => Math.round(v * 100) / 100;
     const sube = Math.max(0, ...g.puntos.map(x => g.espejo ? x.v[0] : Math.max(...x.v))), baja = g.espejo ? Math.max(0, ...g.puntos.map(x => x.v[1])) : 0;
-    const paso = pasoEje(Math.max(sube, baja, 1), H > 240 ? 4 : 3), tope = Math.ceil(sube / paso - 1e-9) * paso || (baja ? 0 : paso);
+    const paso0 = pasoEje(Math.max(sube, baja, 1), H > 240 ? 4 : 3), paso = g.fmt ? Math.max(1, paso0) : paso0, tope = Math.ceil(sube / paso - 1e-9) * paso || (baja ? 0 : paso);
     const marcas = []; for (let v = 0; v <= tope + paso / 1e6; v += paso) marcas.push(v); for (let v = -paso; v >= -baja; v -= paso) marcas.push(v);
     const L = Math.ceil(Math.max(...marcas.map(v => anchoTxt(ejeTxt(Math.abs(v), tope || baja))))) + 14, cw = (W - L) / n;
     const y = v => red(arriba + (H - arriba - pie) * (tope - v) / (tope + baja)), y0 = y(0);
@@ -5939,7 +5953,7 @@ function verPunto(el, i) {
   const venia = el._i >= 0; el._i = i; el.classList.toggle('ver', i >= 0); tip.hidden = i < 0; if (i < 0) return;
   const punto = x.g.puntos[i], nodo = (t, c, s) => { const n = document.createElement(t); if (c) n.className = c; if (s != null) n.textContent = s; return n; };
   el.querySelector('.cur').setAttribute('x', x.L + x.cw * i);
-  tip.replaceChildren(nodo('small', '', punto.t), ...x.g.series.map((s, k) => { const f = nodo('div'), c = nodo('i'); c.style.background = x.g.resalta && !punto.hoy ? 'var(--g1-s)' : s.c; f.append(c, nodo('span', '', s.n), nodo('b', 'num', money(punto.v[k]))); return f; }), ...(punto.s ? [nodo('small', '', punto.s)] : []));
+  tip.replaceChildren(nodo('small', '', punto.t), ...x.g.series.map((s, k) => { const f = nodo('div'), c = nodo('i'); c.style.background = x.g.resalta && !punto.hoy ? 'var(--g1-s)' : s.c; f.append(c, nodo('span', '', s.n), nodo('b', 'num', (x.g.fmt || money)(punto.v[k]))); return f; }), ...(punto.s ? [nodo('small', '', punto.s)] : []));
   if (el.classList.contains('corta')) { tip.style.transform = ''; return; }
   const a = tip.offsetWidth, izq = (x.L + x.cw * i) * x.u, der = izq + x.cw * x.u + 6, W = el.clientWidth;
   tip.style.transition = venia ? '' : 'none';
@@ -6079,12 +6093,15 @@ document.addEventListener('pointerdown', e => {
 
 function render() {
   if (esPersonal() && SOLO_NEGOCIO.includes(UI.vista)) UI.vista = 'inicio';
+  if (RESUMEN === null) pedirResumen();
+  const creador = !!RESUMEN && puedeCreador();
+  if (UI.vista === 'creador' && !creador) UI.vista = 'inicio';
   const nCob = new Set(S.movimientos.filter(m => m.tipo === 'venta' && pendiente(m)).map(m => m.cliente)).size;
   const nPag = S.movimientos.filter(m => m.tipo === 'gasto' && pendiente(m)).length;
   const altoMenu = $('.side-nav')?.scrollTop || 0;
   $('#side').innerHTML = `<button class="brand" onclick="introGrow(true)" title="Ver la animación del logo">
     <span class="bl"><img class="logo" src="${logoSrc()}" alt="" ${LOGO_ERR}></span>
-    <span class="bt"><span class="bn">${esc(S.config.negocio)}</span><span class="b3">${esPersonal() ? 'Mis finanzas' : 'Gestión de ventas'}</span></span></button><div class="side-nav">` + (esPersonal() ? NAV_PERSONAL : NAV).map(n => {
+    <span class="bt"><span class="bn">${esc(S.config.negocio)}</span><span class="b3">${esPersonal() ? 'Mis finanzas' : 'Gestión de ventas'}</span></span></button><div class="side-nav">` + (esPersonal() ? NAV_PERSONAL : NAV).flatMap(n => creador && n[0] === 'config' ? [n, ['creador', 'escudo', 'Panel del creador']] : [n]).map(n => {
     if (n === '—') return '<hr>';
     if (typeof n === 'string') return `<div class="sec">${n.slice(1)}</div>`;
     let [k, i, l] = n;
@@ -6100,7 +6117,7 @@ function render() {
   $('.side-nav').scrollTop = altoMenu;
   document.title = SOLO_BOD ? 'XIOM.IA · ' + S.config.negocio : S.config.negocio + (esPersonal() ? ' · Mis finanzas' : ' · Gestión de ventas');
   $('#fav').href = S.config.logo || 'iconos/favicon.svg';
-  const vista = { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig }[UI.vista]();
+  const vista = { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador }[UI.vista]();
   $('#pageH').innerHTML = `<button class="hamb" onclick="menu(true)" aria-label="${NUEVA ? 'Abrir menú (hay una actualización)' : 'Abrir menú'}">${ic('menu', 24)}${NUEVA ? '<span class="burger-dot" aria-hidden="true"></span>' : ''}</button><img class="mlogo" src="${logoSrc()}" alt="" ${LOGO_ERR}><h1>${vista.titulo}</h1><div class="acts">${vista.acciones || ''}${SOLO_BOD ? (UI.vista !== 'bot' ? `<button class="btn gray sm" onclick="UI.vista='bot';render()" title="Volver al chat" aria-label="Volver a XIOM.IA">${ic('bot', 16)}<span class="nc-t">XIOM.IA</span></button>` : '') + `<button class="btn gray sm" onclick="abrirAppCompleta()" title="Abrir la app completa" aria-label="Abrir la app completa">${ic('menu', 16)}<span class="nc-t">App</span></button>` : ''}</div>`;
   $('#pageH').classList.toggle('una', !SOLO_BOD && ((vista.acciones || '').match(/<button|<a /g) || []).length === 1);
   if (!(UI.vista === 'bot' && botParcial(vista.html))) $('#main').innerHTML = vista.html;
@@ -10346,10 +10363,21 @@ Pon un PIN para que nadie más pueda abrir la app si agarra este aparato.|Set a 
 Poner PIN|Set PIN
 Usuarios de Grow|Grow users
 Toda la app. Solo tú ves esta tarjeta.|Whole app. Only you see this card.
-cuentas activas|active accounts
-negocios|businesses
-nuevas en 7 días|new in 7 days
-entraron o se crearon en 7 días|signed in or created in 7 days
+Abrir mi panel|Open my panel
+Panel del creador|Creator panel
+Usaron Grow|Used Grow
+Últimos 7 días|Last 7 days
+Últimos 30 días|Last 30 days
+Cuentas|Accounts
+Cuentas activas|Active accounts
+Negocios|Businesses
+Nuevas en 30 días|New in 30 days
+Cuentas nuevas|New accounts
+Cuentas nuevas por día|New accounts per day
+Cuentas nuevas de los últimos 30 días|New accounts in the last 30 days
+No hay cuentas nuevas en los últimos 30 días.|No new accounts in the last 30 days.
+No se pudo actualizar. Revisa tu internet.|Couldn't refresh. Check your internet.
+Cuenta a quien tuvo Grow abierto con su cuenta, aunque no escribiera su contraseña. Tu cuenta también suma. Solo tú ves este panel y no muestra datos de ningún negocio.|Counts anyone who had Grow open with their account, even without typing their password. Your account counts too. Only you see this panel, and it shows no data from any business.
 Actualizar|Refresh
 Mi cuenta|My account
 Entraste como|Signed in as
