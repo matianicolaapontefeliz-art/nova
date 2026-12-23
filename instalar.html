@@ -1,134 +1,80 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-titulo-es="Instalar Grow · Gestión de ventas" data-titulo-en="Install Grow · Sales management">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Instalar Grow · Gestión de ventas</title>
 <meta name="description" content="Instala Grow en tu celular Android, iPhone, laptop o computadora. Gratis, sin tienda de apps y funciona sin internet.">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="iconos/logo-ig-192.png">
 <link rel="apple-touch-icon" href="iconos/apple-logo-ig-180.png">
-<style>
-@font-face{font-family:"Nunito";src:url("fuentes/nunito-latin.woff2") format("woff2");font-weight:200 1000;font-display:swap}
-*{box-sizing:border-box}
-body{margin:0;background:#faf8f6;color:#141414;font:16px/1.55 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:#141414;color:#fff;text-align:center;padding:34px 20px 40px}
-header img{width:88px;height:88px;border-radius:22px;background:#fff;object-fit:contain;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-header h1{margin:16px 0 4px;font-size:clamp(26px,6vw,36px);letter-spacing:-.02em}
-header p{margin:0 auto;max-width:480px;color:#e5d6cd}
-main{max-width:720px;margin:0 auto;padding:26px 18px 60px}
-.grande{display:block;width:100%;border:0;border-radius:16px;background:#111827;color:#fff;font:800 18px "Nunito",system-ui,sans-serif;padding:18px;cursor:pointer;box-shadow:0 2px 6px rgba(20,20,20,.2)}
-.grande:hover{background:#374151}.grande[hidden]{display:none}
-.ok{display:none;background:#e7f7ec;border:1px solid #b7e4c4;color:#14532d;border-radius:14px;padding:14px 16px;font-weight:700}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 12px}
-.tabs button{border:1.5px solid #e3dcd6;background:#fff;border-radius:14px;padding:12px 6px;font:800 14px "Nunito",system-ui,sans-serif;color:#141414;cursor:pointer}
-.tabs button[aria-selected=true]{border-color:#111827;background:#f3f4f6;color:#111827}
-.tabs small{display:block;font-weight:600;color:#6b6b6b;font-size:11px}
-.panel{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.panel[hidden]{display:none}
-.panel h2{margin:0 0 4px;font-size:20px}
-.panel ol{padding-left:22px;margin:12px 0 0}.panel li{margin:9px 0}
-.nota{color:#6b6b6b;font-size:14px;margin-top:12px}
-.ventajas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:26px 0 8px}
-.ventajas div{background:#f3f4f6;border:1px solid #d1d5db;border-radius:14px;padding:12px 14px;font-weight:700;font-size:15px}
-.qr{display:flex;align-items:center;gap:16px;margin-top:22px;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.qr img{width:120px;height:120px;flex:none}
-.qr b{display:block;margin-bottom:2px}
-a{color:#111827;font-weight:700}
-footer{text-align:center;color:#6b6b6b;font-size:14px;margin-top:30px}
-kbd{background:#f1ece7;border:1px solid #ddd3cb;border-radius:6px;padding:1px 7px;font:700 .9em "Nunito",system-ui,sans-serif}
-@media (max-width:520px){.tabs{grid-template-columns:repeat(2,1fr)}.qr{flex-direction:column;text-align:center}}
-</style>
+<link rel="icon" href="iconos/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="paginas.css">
+<script>try{if(localStorage.getItem('grow_idioma')==='en')document.documentElement.dataset.idioma='en'}catch(e){}</script>
 </head>
 <body>
-<header>
-  <img src="logo.png" alt="Grow">
-  <h1>Instala Grow</h1>
-  <p>Gestión de ventas para tu negocio. Gratis, sin tienda de apps, y funciona aunque no tengas internet.</p>
-</header>
-<main>
-  <button class="grande" id="instalar" hidden>⬇ Instalar Grow ahora</button>
-  <div class="ok" id="yaEsta">✓ Grow ya está instalada en este aparato. <a href="./">Abrirla</a></div>
-
-  <div class="tabs" role="tablist" aria-label="Elige tu aparato">
-    <button role="tab" id="t-android" aria-selected="false" data-p="android">Android<small>Celular o tableta</small></button>
-    <button role="tab" id="t-ios" aria-selected="false" data-p="ios">iPhone / iPad<small>Safari</small></button>
-    <button role="tab" id="t-win" aria-selected="false" data-p="win">Windows<small>Laptop o PC</small></button>
-    <button role="tab" id="t-mac" aria-selected="false" data-p="mac">Mac<small>Laptop o iMac</small></button>
+<header class="cab"><div class="an">
+  <a class="marca" href="./" aria-label="Grow"><svg class="m-b" viewBox="247 118 272 243" aria-hidden="true"><g fill="#15803d"><rect x="247.1" y="274.4" width="62.5" height="85.6" rx="31.25"/><rect x="351.4" y="196.5" width="62.5" height="163.5" rx="31.25"/><rect x="455.6" y="118.5" width="62.5" height="241.5" rx="31.25"/></g></svg><span><svg class="m-l" viewBox="146 451 477 156" aria-hidden="true"><g fill="#10201a" fill-rule="evenodd"><path d="M225.6 455.8Q225.6 453.9 227.5 453.9H253.1Q255.1 453.9 255.1 455.9V563C255.1 591 236 606.3 206.4 606.3C177.5 606.3 156.8 594.2 152.4 574.2Q152 571.6 154.6 571.5H178.6C182.6 579.6 191.4 583.9 202.2 583.9C217.4 583.9 225.4 575.4 225.4 559.6V546.4C217.2 556.4 206.2 562.2 192.4 562.2C165.6 562.2 146.8 539.6 146.8 507.2C146.8 474.2 166.4 451.6 193.8 451.6C208 451.6 218.4 457.6 225 468ZM201.7 475.6C186.8 475.6 177.1 488.6 177.1 506.7C177.1 524.8 186.8 537.8 201.7 537.8C216.6 537.8 226.4 524.8 226.4 506.7C226.4 488.6 216.6 475.6 201.7 475.6Z"/><path d="M272.5 455.6Q272.5 453.8 274.4 453.8H299.4Q301.3 453.8 301.4 455.7L301.8 468.8C306.8 457.9 316 452.5 328.2 452.7C331 452.8 333.8 453.1 335.2 453.6Q336.9 454.3 336.9 456.1V477Q336.8 478.4 335.2 478.4H325.8C311.4 478.4 302.6 487.6 302.6 501.8V560Q302.5 562.1 300.4 562.1H274.6Q272.5 562.1 272.5 560Z"/><path d="M396.4 451.5C364.6 451.5 341.4 474.6 341.4 508C341.4 541.4 364.6 564.5 396.4 564.5C428 564.5 451.4 541.4 451.4 508C451.4 474.6 428 451.5 396.4 451.5ZM396.4 475.9C411.6 475.9 421.2 489 421.2 508C421.2 527 411.6 540.1 396.4 540.1C381.2 540.1 371.6 527 371.6 508C371.6 489 381.2 475.9 396.4 475.9Z"/><path d="M455.2 454.2H486L505.1 527.8L525.6 454.2H552.4L572.7 527.8L591.6 454.2H622.4V457L590 561.8H559.6L538.8 493L518.4 561.8H488Z"/></g></svg><small><span data-i="es">Gestión de ventas</span><span data-i="en" lang="en" hidden>Sales management</span></small></span></a>
+  <span class="der"><button type="button" class="idioma"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h10M8 3.5v2M11 5.5c-1 4-3.8 7-7.5 8.5M5 8.5c1.3 2.4 3.4 4.3 6 5.3"/><path d="M12 20.5l4.5-10.5 4.5 10.5M13.6 17h5.8"/></svg><span>English</span></button><a class="bt" href="./"><span data-i="es">Abrir Grow</span><span data-i="en" lang="en" hidden>Open Grow</span></a></span>
+</div></header>
+<main class="inst" data-ap="pc">
+<div class="an inst-g">
+  <div class="inst-t">
+    <h1><span data-i="es">Instala Grow</span><span data-i="en" lang="en" hidden>Install Grow</span></h1>
+    <p class="sub"><span data-i="es">Gestión de ventas para tu negocio. Gratis, sin tienda de apps, y funciona aunque no tengas internet.</span><span data-i="en" lang="en" hidden>Sales management for your business. Free, no app store, and it works even without internet.</span></p>
+    <button type="button" class="bt grande" id="instalar" hidden><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i="es">Instalar Grow ahora</span><span data-i="en" lang="en" hidden>Install Grow now</span></button>
+    <p class="ya" id="yaEsta" hidden><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-i="es">Grow ya está instalada en este aparato.</span><span data-i="en" lang="en" hidden>Grow is already installed on this device.</span> <a href="./"><span data-i="es">Abrirla</span><span data-i="en" lang="en" hidden>Open it</span></a></span></p>
+    <div class="tabs" role="tablist"><button type="button" role="tab" id="t-android" aria-controls="p-android" aria-selected="false" data-p="android" data-a="cel">Android<small><span data-i="es">Celular o tableta</span><span data-i="en" lang="en" hidden>Phone or tablet</span></small></button><button type="button" role="tab" id="t-ios" aria-controls="p-ios" aria-selected="false" data-p="ios" data-a="cel">iPhone / iPad<small><span data-i="es">Safari</span><span data-i="en" lang="en" hidden>Safari</span></small></button><button type="button" role="tab" id="t-win" aria-controls="p-win" aria-selected="false" data-p="win" data-a="pc">Windows<small><span data-i="es">Laptop o PC</span><span data-i="en" lang="en" hidden>Laptop or PC</span></small></button><button type="button" role="tab" id="t-mac" aria-controls="p-mac" aria-selected="false" data-p="mac" data-a="pc">Mac<small><span data-i="es">Laptop o iMac</span><span data-i="en" lang="en" hidden>Laptop or iMac</span></small></button></div>
+    <section id="p-android" role="tabpanel" aria-labelledby="t-android" hidden>
+      <h2><span data-i="es">En Android</span><span data-i="en" lang="en" hidden>On Android</span></h2>
+      <ol><li><div data-i="es">Abre esta página en <b>Chrome</b> (o Edge, Samsung Internet).</div><div data-i="en" lang="en" hidden>Open this page in <b>Chrome</b> (or Edge, Samsung Internet).</div></li><li><div data-i="es">Toca el botón <b>Instalar Grow ahora</b>. Si no aparece, toca los <b>tres puntos ⋮</b> de arriba a la derecha.</div><div data-i="en" lang="en" hidden>Tap the <b>Install Grow now</b> button. If it does not appear, tap the <b>three dots ⋮</b> at the top right.</div></li><li><div data-i="es">Elige <b>Instalar app</b> (o «Añadir a la pantalla de inicio») y confirma.</div><div data-i="en" lang="en" hidden>Choose <b>Install app</b> (or “Add to Home screen”) and confirm.</div></li><li><div data-i="es">Grow queda con su logo en tu pantalla, igual que cualquier app.</div><div data-i="en" lang="en" hidden>Grow stays on your screen with its logo, just like any app.</div></li></ol>
+      <p class="nota"><span data-i="es">Se abre a pantalla completa y recibe avisos de pedidos aunque esté cerrada.</span><span data-i="en" lang="en" hidden>It opens in full screen and receives order notifications even when it is closed.</span></p>
+    </section>
+    <section id="p-ios" role="tabpanel" aria-labelledby="t-ios" hidden>
+      <h2><span data-i="es">En iPhone o iPad</span><span data-i="en" lang="en" hidden>On iPhone or iPad</span></h2>
+      <ol><li><div data-i="es">Abre esta página en <b>Safari</b>, el navegador del iPhone.</div><div data-i="en" lang="en" hidden>Open this page in <b>Safari</b>, the iPhone browser.</div></li><li><div data-i="es">Toca el botón <b>Compartir</b> (el cuadro con la flecha hacia arriba).</div><div data-i="en" lang="en" hidden>Tap the <b>Share</b> button (the square with the arrow pointing up).</div></li><li><div data-i="es">Baja y toca <b>Añadir a pantalla de inicio</b>.</div><div data-i="en" lang="en" hidden>Scroll down and tap <b>Add to Home Screen</b>.</div></li><li><div data-i="es">Toca <b>Añadir</b>. Listo: Grow aparece con su logo.</div><div data-i="en" lang="en" hidden>Tap <b>Add</b>. Done: Grow appears with its logo.</div></li></ol>
+      <p class="nota"><span data-i="es">Abre Grow desde ese ícono (no desde Safari) para tener la app completa y los avisos.</span><span data-i="en" lang="en" hidden>Open Grow from that icon (not from Safari) to get the full app and its notifications.</span></p>
+    </section>
+    <section id="p-win" role="tabpanel" aria-labelledby="t-win" hidden>
+      <h2><span data-i="es">En Windows (laptop o PC)</span><span data-i="en" lang="en" hidden>On Windows (laptop or PC)</span></h2>
+      <ol><li><div data-i="es">Abre esta página en <b>Edge</b> o <b>Chrome</b>.</div><div data-i="en" lang="en" hidden>Open this page in <b>Edge</b> or <b>Chrome</b>.</div></li><li><div data-i="es">Toca el botón <b>Instalar Grow ahora</b>, o el ícono de instalar <b>⊕</b> a la derecha de la barra de direcciones.</div><div data-i="en" lang="en" hidden>Click the <b>Install Grow now</b> button, or the install icon <b>⊕</b> on the right of the address bar.</div></li><li><div data-i="es">Toca <b>Instalar</b>. Se abre en su propia ventana.</div><div data-i="en" lang="en" hidden>Click <b>Install</b>. It opens in its own window.</div></li><li><div data-i="es">En Edge marca <b>barra de tareas</b> y <b>escritorio</b> para tenerla a mano.</div><div data-i="en" lang="en" hidden>In Edge, tick <b>taskbar</b> and <b>desktop</b> to keep it at hand.</div></li></ol>
+      <p class="nota"><span data-i="es">Aparece en el menú Inicio y en el escritorio como cualquier programa.</span><span data-i="en" lang="en" hidden>It appears in the Start menu and on the desktop like any other program.</span></p>
+    </section>
+    <section id="p-mac" role="tabpanel" aria-labelledby="t-mac" hidden>
+      <h2><span data-i="es">En Mac</span><span data-i="en" lang="en" hidden>On Mac</span></h2>
+      <ol><li><div data-i="es">En <b>Chrome</b> o <b>Edge</b>: toca <b>Instalar Grow ahora</b> o el ícono ⊕ de la barra de direcciones y elige <b>Instalar</b>.</div><div data-i="en" lang="en" hidden>In <b>Chrome</b> or <b>Edge</b>: click <b>Install Grow now</b> or the ⊕ icon in the address bar and choose <b>Install</b>.</div></li><li><div data-i="es">En <b>Safari</b> (macOS Sonoma o más nuevo): menú <b>Archivo → Añadir al Dock</b>.</div><div data-i="en" lang="en" hidden>In <b>Safari</b> (macOS Sonoma or later): <b>File → Add to Dock</b> menu.</div></li><li><div data-i="es">La app queda en el Dock y en Launchpad.</div><div data-i="en" lang="en" hidden>The app stays in the Dock and in Launchpad.</div></li></ol>
+      <p class="nota"><span data-i="es">Firefox todavía no permite instalar apps web: usa Chrome, Edge o Safari.</span><span data-i="en" lang="en" hidden>Firefox does not let you install web apps yet: use Chrome, Edge or Safari.</span></p>
+    </section>
   </div>
-
-  <section class="panel" id="p-android" role="tabpanel" hidden>
-    <h2>En Android</h2>
-    <ol>
-      <li>Abre esta página en <b>Chrome</b> (o Edge, Samsung Internet).</li>
-      <li>Toca el botón <b>Instalar Grow ahora</b>. Si no aparece, toca los <b>tres puntos ⋮</b> de arriba a la derecha.</li>
-      <li>Elige <b>Instalar app</b> (o «Añadir a la pantalla de inicio») y confirma.</li>
-      <li>Grow queda con su logo en tu pantalla, igual que cualquier app.</li>
-    </ol>
-    <p class="nota">Se abre a pantalla completa y recibe avisos de pedidos aunque esté cerrada.</p>
-  </section>
-  <section class="panel" id="p-ios" role="tabpanel" hidden>
-    <h2>En iPhone o iPad</h2>
-    <ol>
-      <li>Abre esta página en <b>Safari</b> (en otros navegadores de iPhone no se puede instalar).</li>
-      <li>Toca el botón <b>Compartir</b> (el cuadro con la flecha hacia arriba).</li>
-      <li>Baja y toca <b>Añadir a pantalla de inicio</b>.</li>
-      <li>Toca <b>Añadir</b>. Listo: Grow aparece con su logo.</li>
-    </ol>
-    <p class="nota">Abre Grow desde ese ícono (no desde Safari) para tener la app completa y los avisos.</p>
-  </section>
-  <section class="panel" id="p-win" role="tabpanel" hidden>
-    <h2>En Windows (laptop o PC)</h2>
-    <ol>
-      <li>Abre esta página en <b>Edge</b> o <b>Chrome</b>.</li>
-      <li>Toca el botón <b>Instalar Grow ahora</b>, o el ícono de instalar <b>⊕</b> a la derecha de la barra de direcciones.</li>
-      <li>Toca <b>Instalar</b>. Se abre en su propia ventana.</li>
-      <li>En Edge marca <b>barra de tareas</b> y <b>escritorio</b> para tenerla a mano.</li>
-    </ol>
-    <p class="nota">Aparece en el menú Inicio y en el escritorio como cualquier programa.</p>
-  </section>
-  <section class="panel" id="p-mac" role="tabpanel" hidden>
-    <h2>En Mac</h2>
-    <ol>
-      <li>En <b>Chrome</b> o <b>Edge</b>: toca <b>Instalar Grow ahora</b> o el ícono ⊕ de la barra de direcciones y elige <b>Instalar</b>.</li>
-      <li>En <b>Safari</b> (macOS Sonoma o más nuevo): menú <b>Archivo → Añadir al Dock</b>.</li>
-      <li>La app queda en el Dock y en Launchpad.</li>
-    </ol>
-    <p class="nota">Firefox todavía no permite instalar apps web: usa Chrome, Edge o Safari.</p>
-  </section>
-
-  <div class="ventajas">
-    <div>📶 Funciona sin internet</div>
-    <div>⚡ Abre al instante</div>
-    <div>🔔 Avisos de pedidos</div>
-    <div>🔄 Se actualiza sola</div>
-  </div>
-
-  <div class="qr">
-    <img src="iconos/qr-instalar.svg" alt="Código QR para abrir Grow en tu celular">
-    <div><b>¿Estás en la computadora?</b>Escanea el código con tu celular para instalar Grow allí también. Con tu cuenta, tus datos te siguen a todos tus aparatos.</div>
-  </div>
-
-  <footer>
-    <a href="./">Abrir Grow</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos de uso</a>
-  </footer>
+  <div class="inst-f"><figure class="f-cel"><picture data-i="es"><source type="image/avif" srcset="capturas/es/inicio-cel-390.avif 390w, capturas/es/inicio-cel-780.avif 780w, capturas/es/inicio-cel-1170.avif 1170w" sizes="16rem"><img src="capturas/es/inicio-cel-780.webp" srcset="capturas/es/inicio-cel-390.webp 390w, capturas/es/inicio-cel-780.webp 780w, capturas/es/inicio-cel-1170.webp 1170w" sizes="16rem" width="390" height="800" alt="Inicio de Grow en un celular" loading="lazy" decoding="async"></picture><picture data-i="en" lang=en hidden><source type="image/avif" srcset="capturas/en/inicio-cel-390.avif 390w, capturas/en/inicio-cel-780.avif 780w, capturas/en/inicio-cel-1170.avif 1170w" sizes="16rem"><img src="capturas/en/inicio-cel-780.webp" srcset="capturas/en/inicio-cel-390.webp 390w, capturas/en/inicio-cel-780.webp 780w, capturas/en/inicio-cel-1170.webp 1170w" sizes="16rem" width="390" height="800" alt="Grow home screen on a phone" loading="lazy" decoding="async"></picture></figure><figure class="f-pc"><picture data-i="es"><source type="image/avif" srcset="capturas/es/inicio-pc-1200.avif 1200w, capturas/es/inicio-pc-2400.avif 2400w, capturas/es/inicio-pc-3600.avif 3600w" sizes="(min-width:900px) 34rem, 92vw"><img src="capturas/es/inicio-pc-2400.webp" srcset="capturas/es/inicio-pc-1200.webp 1200w, capturas/es/inicio-pc-2400.webp 2400w, capturas/es/inicio-pc-3600.webp 3600w" sizes="(min-width:900px) 34rem, 92vw" width="1200" height="750" alt="Inicio de Grow en una computadora" loading="lazy" decoding="async"></picture><picture data-i="en" lang=en hidden><source type="image/avif" srcset="capturas/en/inicio-pc-1200.avif 1200w, capturas/en/inicio-pc-2400.avif 2400w, capturas/en/inicio-pc-3600.avif 3600w" sizes="(min-width:900px) 34rem, 92vw"><img src="capturas/en/inicio-pc-2400.webp" srcset="capturas/en/inicio-pc-1200.webp 1200w, capturas/en/inicio-pc-2400.webp 2400w, capturas/en/inicio-pc-3600.webp 3600w" sizes="(min-width:900px) 34rem, 92vw" width="1200" height="750" alt="Grow home screen on a computer" loading="lazy" decoding="async"></picture></figure></div>
+</div>
+<ul class="an ventajas"><li><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01"/></svg><span data-i="es">Funciona sin internet</span><span data-i="en" lang="en" hidden>Works offline</span></li><li><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg><span data-i="es">Abre al instante</span><span data-i="en" lang="en" hidden>Opens instantly</span></li><li><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span data-i="es">Avisos de pedidos</span><span data-i="en" lang="en" hidden>Order notifications</span></li><li><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5"/><path d="M20 3.5v5h-5"/></svg><span data-i="es">Se actualiza sola</span><span data-i="en" lang="en" hidden>Updates itself</span></li></ul>
+<div class="an"><div class="qr"><img src="iconos/qr-instalar.svg" width="132" height="132" alt="QR"><div><h2><span data-i="es">¿Estás en la computadora?</span><span data-i="en" lang="en" hidden>On a computer?</span></h2><p><span data-i="es">Escanea el código con tu celular para instalar Grow allí también. Con tu cuenta, tus datos te siguen a todos tus aparatos.</span><span data-i="en" lang="en" hidden>Scan the code with your phone to install Grow there too. With your account, your data follows you to all your devices.</span></p></div></div></div>
 </main>
+<footer class="pie"><div class="an"><span>© Grow · <span data-i="es">Gestión de ventas</span><span data-i="en" lang="en" hidden>Sales management</span></span><nav><a href="./"><span data-i="es">Abrir Grow</span><span data-i="en" lang="en" hidden>Open Grow</span></a><a href="privacidad.html"><span data-i="es">Privacidad</span><span data-i="en" lang="en" hidden>Privacy</span></a><a href="terminos.html"><span data-i="es">Términos de uso</span><span data-i="en" lang="en" hidden>Terms of use</span></a></nav></div></footer>
+<script src="paginas.js"></script>
 <script>
 (function () {
   var ua = navigator.userAgent, plat = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : 'win';
-  function ver(p) {
-    ['android', 'ios', 'win', 'mac'].forEach(function (k) {
-      document.getElementById('p-' + k).hidden = k !== p;
-      document.getElementById('t-' + k).setAttribute('aria-selected', k === p ? 'true' : 'false');
+  var tabs = [].slice.call(document.querySelectorAll('.tabs button'));
+  function ver(p, foco) {
+    tabs.forEach(function (b) {
+      var es = b.dataset.p === p;
+      document.getElementById('p-' + b.dataset.p).hidden = !es; b.setAttribute('aria-selected', es ? 'true' : 'false'); b.tabIndex = es ? 0 : -1;
+      if (es) { document.querySelector('.inst').dataset.ap = b.dataset.a; if (foco) b.focus(); }
     });
   }
-  document.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { ver(b.dataset.p); }); });
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { ver(b.dataset.p); });
+    b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); ver(tabs[(i + d + tabs.length) % tabs.length].dataset.p, true); } });
+  });
   ver(plat);
   var boton = document.getElementById('instalar'), ya = document.getElementById('yaEsta'), pedido = null;
-  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) ya.style.display = 'block';
-  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; if (ya.style.display !== 'block') boton.hidden = false; });
-  addEventListener('appinstalled', function () { boton.hidden = true; ya.style.display = 'block'; });
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) ya.hidden = false;
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; if (ya.hidden) boton.hidden = false; });
+  addEventListener('appinstalled', function () { boton.hidden = true; ya.hidden = false; });
   boton.addEventListener('click', function () { if (!pedido) return; pedido.prompt(); pedido.userChoice.then(function () { pedido = null; boton.hidden = true; }); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
