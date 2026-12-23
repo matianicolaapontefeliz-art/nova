@@ -63,7 +63,9 @@ if(new URLSearchParams(location.search).get('solo')==='bod')document.documentEle
   /* Avisos: verde bien, rojo borrar, error o pérdida, amarillo atención */
   --ok:#126c34;--ok-bg:#e2f5e9;--bad:#b91c1c;--bad-h:#991b1b;--bad-bg:#fdecec;--warn:#735600;--warn-bg:#fcf3cf;
   /* Gráficas: verde para lo que entra y gris verdoso para lo que sale */
-  --g1:#15803d;--g2:#82978c;
+  --g1:#15803d;--g1-s:#55a377;--g2:#82978c;
+  /* Ancho del contenido: crece en pantallas grandes */
+  --ancho:77.5rem;
   /* Bordes, esquinas y sombras */
   --b:1px;--r1:.5rem;--r2:.625rem;--r3:1rem;--r4:1.25rem;--rp:62.4375rem;
   --s1:0 1px 2px rgba(16,32,26,.05);
@@ -100,13 +102,15 @@ svg.i{flex:none;display:block;width:var(--tam);height:var(--tam)}
 .con-ico{display:inline-flex;align-items:center;gap:.375rem}
 .may{display:inline-block}.may::first-letter{text-transform:uppercase}
 .idioma{display:inline-flex;align-items:center;gap:.4375rem}
+/* Solo para lectores de pantalla */
+.oculta{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- Estructura ---------- */
 .app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh;min-height:100dvh}
 .app>div{min-width:0}
 .scrim{position:fixed;inset:0;z-index:25;background:rgba(16,32,26,.45);opacity:0;pointer-events:none;transition:opacity .28s var(--ease)}
 body.menu .scrim{opacity:1;pointer-events:auto}
-main{width:100%;max-width:77.5rem;margin:0 auto;padding:1rem}
+main{width:100%;max-width:var(--ancho);margin:0 auto;padding:1rem}
 main.entra{animation:vistaIn .28s var(--ease)}
 @keyframes vistaIn{from{opacity:0;transform:translateY(.5rem)}}
 .page-h{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.625rem;flex-wrap:wrap;min-height:4rem;padding:.625rem 1rem;background:var(--card);border-bottom:var(--b) solid var(--line)}
@@ -185,7 +189,7 @@ body.menu .side{transform:none}
   .side .instalar img{width:2.25rem;height:2.25rem}
   .scrim,.hamb,.mlogo{display:none}
   /* La cabecera arranca donde arranca el contenido, también en pantallas muy anchas */
-  .page-h{padding:.625rem max(2rem,calc((100% - 77.5rem)/2 + 2rem))}
+  .page-h{padding:.625rem max(2rem,calc((100% - var(--ancho))/2 + 2rem))}
   main{padding:1.5rem 2rem 3rem}
 }
 /* Laptops: filas algo más bajas, para que quepa el menú entero */
@@ -305,21 +309,58 @@ select.in{appearance:none;padding-right:2.5rem;background:#fff url("data:image/s
 .badge.r,.pill-st.r,.west.rechazado{background:var(--bad-bg);color:var(--bad)}
 .badge.n,.west{background:var(--suave);color:var(--ink2)}
 .west.listo,.west.entregado{background:var(--ok-bg);color:var(--ok)}
-.empty{padding:2.75rem 1.25rem;text-align:center;color:var(--ink2);font-size:var(--t3)}
-.empty .art{display:grid;place-items:center;width:4rem;height:4rem;margin:0 auto .875rem;border-radius:1.125rem;background:var(--verde-s);color:var(--verde-h)}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.875rem;padding:2.25rem 1.25rem;text-align:center;color:var(--ink2)}
+.empty .art{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:1rem;background:var(--verde-s);color:var(--verde-h)}
+.empty p{max-width:42ch;margin:0;text-wrap:balance}
+.card>.empty{padding-block:1.5rem}
+.empty-b{display:flex;flex-wrap:wrap;justify-content:center;gap:.625rem;margin-top:.25rem}
 
 /* ---------- Cifras de resumen ---------- */
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1.25rem}
-.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.kpi{display:flex;align-items:center;gap:.875rem;min-width:0;padding:1.125rem 1.25rem;border:var(--b) solid var(--line);border-radius:var(--r3);background:var(--card);box-shadow:var(--s1)}
-.kpi>div{flex:1;min-width:0}
-.kpi .ico{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:.75rem;background:var(--suave);color:var(--ink2)}
-.kpi .ico.g{background:var(--verde-s);color:var(--verde-h)}
-.kpi .ico.r{background:var(--bad-bg);color:var(--bad)}
+/* Tira de cifras: un solo panel; la primera manda y las demás van en columnas separadas por una línea */
+.kpis{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-bottom:1.25rem;border:var(--b) solid var(--line);border-radius:var(--r3);background:var(--card);box-shadow:var(--s1)}
+.kpi{min-width:0;padding:1.125rem 1.5rem}
+.kpi+.kpi{border-left:var(--b) solid var(--line)}
 .kpi .lbl{font-size:var(--t1);line-height:1.35;color:var(--muted)}
 .kpi .val{overflow:hidden;font-size:var(--t5);font-weight:700;line-height:1.35;letter-spacing:-.02em;white-space:nowrap}
-@media (max-width:1100px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:641px){.kpis.kpis.apila{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.kpis.apila .kpi>.ico{display:none}}
+.kpi:first-child .val{font-size:var(--t6);line-height:1.2;letter-spacing:-.03em}
+.kpi:not(:first-child)>div{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.kpis.apila{display:block}
+.kpis.apila .kpi{padding:.8125rem 1.25rem;border-left:0}
+.kpis.apila .kpi+.kpi{border-top:var(--b) solid var(--line)}
+.kpis.apila .kpi>div{display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:.875rem;height:auto}
+.kpis.apila .kpi:not(:first-child) .val{font-size:var(--t4)}
+/* Resumen: la cifra principal, las demás en filas con los montos alineados a la derecha y su gráfica al lado */
+.res{display:grid;gap:1.125rem;padding:1.5rem}
+.res h3{margin:0}
+.res-p h3{font-family:var(--texto);font-size:var(--t3);font-weight:500;line-height:1.4;letter-spacing:0;word-spacing:0;color:var(--ink2)}
+.res-n{overflow:hidden;margin:2px 0 0 -.03em;font-size:var(--t7);font-weight:700;line-height:1.2;letter-spacing:-.035em;white-space:nowrap}
+.res-n small{margin-right:.07em;font-size:.52em;font-weight:600;letter-spacing:-.02em}
+.res-n:not(.neg) small{color:var(--ink2)}
+.res-d{display:flex;align-items:center;gap:.5rem;min-height:1.5rem;margin:.375rem 0 0;color:var(--ink2)}
+.res-d b{color:var(--ink)}
+.res-sube{color:var(--ok)}
+.res-f{align-self:start;margin:0}
+.res-f>div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.625rem 0;border-top:var(--b) solid var(--line)}
+.res-f>div:last-child{padding-bottom:0}
+.res-f dt{color:var(--ink2)}
+.res-f dd{margin:0;font-size:var(--t3);font-weight:600;white-space:nowrap}
+.res-g{min-width:0;padding-top:1.25rem;border-top:var(--b) solid var(--line)}
+.res-g>.empty{height:100%}
+@media (min-width:1080px){
+  .res{gap:1.25rem 2.5rem;padding:1.75rem 2rem}
+  .res .res-n{font-size:var(--t8);line-height:1.12}
+  .res.con-g{grid-template-columns:minmax(0,38fr) minmax(0,62fr);grid-template-rows:auto 1fr}
+  .res.con-g .res-f{align-self:end}
+  .res.con-g .res-g{grid-area:1/2/3/3;padding:0 0 0 2.5rem;border-top:0;border-left:var(--b) solid var(--line)}
+  .res.g2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);align-items:center}
+  .res.g2 .res-f>div:first-child{border-top:0;padding-top:0}
+}
+@media (min-width:700px) and (max-width:1079px){
+  .res{grid-template-columns:1fr 1fr;gap:1.25rem 2.5rem}
+  .res.g2 .res-p,.res-g{grid-column:1/-1}
+  .res.con-g .res-f{align-self:center}
+  .res.con-g .res-f>div:first-child{border-top:0}
+}
 
 /* ---------- Pestañas subrayadas ---------- */
 .utabs{display:flex;gap:.25rem;margin-bottom:.25rem;border-bottom:var(--b) solid var(--line);overflow-x:auto;scrollbar-width:none}
@@ -500,16 +541,48 @@ dialog:has(.dlg.ancho){width:min(57.5rem,100%)}
 @keyframes subir{from{transform:translateY(1rem);opacity:0}}
 
 /* ---------- Gráficas ---------- */
-.hbar{display:flex;align-items:center;gap:.875rem;margin:.875rem 0}
-.hbar .nm{flex:none;width:8.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hbar .bar{flex:1;height:.625rem;border-radius:.3125rem;background:var(--suave);overflow:hidden}
-.hbar .bar i{display:block;height:100%;border-radius:inherit}
-.hbar .v{flex:none;min-width:6.5rem;font-weight:700;text-align:right}
-.legend,.leyenda{display:flex;gap:1.125rem;margin-bottom:.625rem;font-size:var(--t1);color:var(--ink2)}
-.leyenda{margin:.75rem 0 0}
-.graf{display:block;width:100%;height:auto;font-family:var(--texto);font-size:14px;font-variant-numeric:tabular-nums}
-.graf line{stroke:var(--line)}.graf text{fill:var(--muted)}.graf .v{fill:var(--g1)}.graf .g{fill:var(--g2)}
-.legend i,.leyenda i{display:inline-block;width:.75rem;height:.75rem;margin-right:.4375rem;border-radius:.25rem;vertical-align:-1px}
+.gf-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1.25rem;margin-bottom:.875rem}
+.gf-h h3{margin:0}
+.gf-h p{margin:0;color:var(--muted);font-size:var(--t1)}
+.gf-h p b{color:var(--ink);font-size:var(--t3)}
+.gf-l{display:flex;gap:1.125rem;color:var(--ink2);font-size:var(--t1)}
+.gf-l i{display:inline-block;width:.75rem;height:.75rem;margin-right:.4375rem;border-radius:.25rem;vertical-align:-1px}
+.gf{position:relative;border-radius:var(--r1);cursor:default;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gf:focus-visible{outline-offset:.25rem}
+.gf svg{display:block;width:100%;height:100%;overflow:visible;font-family:var(--texto);font-weight:500;font-variant-numeric:tabular-nums}
+.gf line{stroke:var(--line);stroke-width:1}
+.gf line.cero{stroke:var(--line2)}
+.gf text{fill:var(--muted)}
+.gf text.hoy{fill:var(--ink);font-weight:700}
+.gf .cur{fill:var(--suave);opacity:0;transition:opacity .14s}
+.gf.ver .cur{opacity:1}
+.gf path{transform-box:fill-box;transform-origin:50% 100%}
+.gf path.cae{transform-origin:50% 0}
+.gf.nace path{animation:nace .52s var(--ease) both;animation-delay:calc(60ms + var(--i)*12ms)}
+@keyframes nace{from{transform:scaleY(0)}}
+.gf-tip{position:absolute;top:0;left:0;z-index:2;min-width:9.25rem;padding:.625rem .875rem;border:var(--b) solid var(--line);border-radius:.75rem;background:#fff;box-shadow:var(--s2);font-size:var(--t1);line-height:1.5;white-space:nowrap;pointer-events:none;transition:transform .16s var(--ease)}
+.gf-tip small{display:block;color:var(--muted);font-size:var(--t1)}
+.gf-tip div{display:flex;align-items:center;gap:.5rem}
+.gf-tip i{flex:none;width:.75rem;height:.25rem;border-radius:2px}
+.gf-tip span{color:var(--ink2)}
+.gf-tip b{margin-left:auto;padding-left:.875rem;font-size:var(--t2);font-weight:700}
+/* En el celular el valor sale encima de la gráfica, para que ni él ni el dedo tapen las barras */
+.gf.corta .gf-tip:not([hidden]){top:auto;right:0;bottom:calc(100% - 2px);display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:.5rem .875rem .625rem;white-space:normal}
+.gf.corta .gf-tip small:first-child{flex:1 1 100%}
+.gf.corta .gf-tip small:last-child:not(:first-child){flex:1 1 3.75rem;align-self:flex-end;min-width:0;text-align:right}
+.gf.corta .gf-tip div{flex-direction:column;align-items:flex-start;gap:.1875rem}
+.gf.corta .gf-tip span,.gf.corta .gf-tip b,.gf.corta .gf-tip small{line-height:1.35}
+.gf.corta .gf-tip b{margin:0;padding:0}
+/* Lista con barras: nombre, parte del total y monto en columnas */
+.barras{display:grid;grid-template-columns:minmax(0,1fr) auto auto;margin:0;padding:0;list-style:none}
+.barras li{display:contents}
+.barras .nm,.meta-l .nm,.ini-fila .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barras .pc{padding-left:1rem;color:var(--muted);text-align:right}
+.barras b{padding-left:1rem;text-align:right;white-space:nowrap}
+.barras i{grid-column:1/-1;height:.5rem;margin:.375rem 0 1rem;border-radius:2px .25rem .25rem 2px;background:var(--g1)}
+.barras li:last-child i{margin-bottom:0}
+.barras.sale i{background:var(--g2)}
+.barras i.pend{background:var(--g1-s)}
 
 /* ============ VENDER, CAJA Y COBRO ============ */
 .pv{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start;padding-bottom:4.375rem}
@@ -816,39 +889,67 @@ dialog.v3d[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;animation:v3
 
 /* ============ PANTALLAS ============ */
 /* ---------- Inicio ---------- */
-.ini-saludo{margin:.25rem 0 1.25rem}
+.ini{display:grid;gap:1.25rem}
+.ini>*{min-width:0;margin:0}
 .ini-saludo h2{margin:0;font-size:var(--t6);letter-spacing:-.025em}
 .ini-saludo p{margin:.25rem 0 0;color:var(--muted)}
-.ini-empezar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;border-color:var(--verde-l);background:var(--verde-s2)}
-.ini-empezar .ai,.ini-acc .ai,.ia-c .ai,.tipo .ti,.pd-ico,.esc-i,.cfg-ico{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:.75rem;background:var(--verde-s);color:var(--verde-h)}
-.ini-empezar .ai{background:#fff}
-.ini-acc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1.25rem}
-.ini-acc button{display:flex;align-items:center;gap:.875rem;min-height:4.5rem;padding:.75rem 1rem;border:var(--b) solid var(--line);border-radius:var(--r3);background:var(--card);font-weight:600;line-height:1.3;text-align:left;box-shadow:var(--s1);transition:border-color .16s,background-color .16s,box-shadow .2s,transform .18s var(--ease)}
+.ini-acc .ai,.ia-c .ai,.tipo .ti,.pd-ico,.esc-i,.cfg-ico{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:.75rem;background:var(--verde-s);color:var(--verde-h)}
+.ini-acc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.ini-acc button{display:flex;align-items:center;gap:.75rem;min-height:3.75rem;padding:.5rem .875rem .5rem .5rem;border:var(--b) solid var(--line);border-radius:var(--r3);background:var(--card);font-weight:600;line-height:1.3;text-align:left;box-shadow:var(--s1);transition:border-color .16s,background-color .16s,box-shadow .2s,transform .18s var(--ease)}
 .ini-acc button:active{transform:scale(.985)}
 .ini-acc .pri{border-color:var(--verde);background:var(--verde);color:#fff}
 .ini-acc .pri .ai{background:rgba(255,255,255,.18);color:#fff}
 @media (hover:hover){.ini-acc button:hover{border-color:#a9bcb1;box-shadow:var(--s2);transform:translateY(-1px)}.ini-acc .pri:hover{border-color:var(--verde-h);background:var(--verde-h)}}
+.ini-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18.75rem,100%),1fr));gap:1.25rem}
+.ini-g>.card{display:flex;flex-direction:column;margin:0}
+.ini-g>.card>.empty{flex:1;padding-block:1.25rem 1.5rem}
+.ini-l{margin-bottom:-.625rem}
 .ini-fila{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.625rem 0;border-top:var(--b) solid var(--line)}
-.ini-fila:first-of-type{border-top:0}
-.ini-fila b.num{font-weight:600}
+.ini-l>.ini-fila:first-child{border-top:0}
+.ini-s+.ini-l>.ini-fila:first-child{border-top:var(--b) solid var(--line)}
+.ini-fila .pn{min-width:0}
+.ini-fila>:last-child{flex:none}
+.ini-s{margin:2px 0 .75rem;color:var(--muted)}
+.ini-ver{align-self:flex-start;margin-top:auto}
+.ini-l:has(+.ini-ver){margin-bottom:.75rem}
+.ini-g .res-f{align-self:stretch;margin-bottom:1.125rem}
 .cifra{font-size:var(--t6);font-weight:700;letter-spacing:-.025em;line-height:1.25}
-.semana{display:flex;align-items:flex-end;gap:.625rem;height:11.25rem}
-.semana .col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.375rem}
-.semana .b{display:block;width:100%;max-width:3rem;border-radius:.5rem .5rem .1875rem .1875rem;background:var(--verde-l);transition:height .5s var(--ease)}
-.semana .col.hoy .b{background:var(--verde)}
-.semana small{color:var(--muted);font-size:var(--t1)}
-.semana .col.hoy small{color:var(--ink);font-weight:600}
-.semana .v{color:var(--ink2);font-size:var(--t1);font-weight:500;letter-spacing:-.02em;white-space:nowrap}
-.semana .col.hoy .v{color:var(--ink);font-weight:700}
-@media (max-width:900px){.ini-acc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Primeros pasos de un negocio o una cuenta nueva */
+.arranca{display:grid;gap:1.125rem;padding:1.5rem}
+.arranca-h h3{margin:0;font-size:var(--t5);letter-spacing:-.02em}
+.arranca-h p{margin:.375rem 0 0;color:var(--ink2)}
+.arranca ol{margin:0;padding:0;list-style:none}
+.arranca li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.375rem 1rem;padding:.875rem 0;border-top:var(--b) solid var(--line)}
+.arranca li:last-child{padding-bottom:0}
+.paso-n{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--verde-s);color:var(--verde-o);font-weight:700}
+.arranca .ok .paso-n{background:var(--verde);color:#fff}
+.paso-t{display:flex;flex-direction:column;gap:1px}
+.paso-t span{color:var(--muted);line-height:1.4;text-wrap:pretty}
+.arranca .ok .paso-t b{color:var(--muted);font-weight:500}
+.paso-l{color:var(--ok);font-weight:600}
+@media (min-width:1080px){
+  .arranca{grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:2.5rem;padding:1.75rem 2rem}
+  .arranca li:first-child{padding-top:0;border-top:0}
+}
+@media (max-width:1079px){
+  /* Cuatro accesos en una fila, con el icono arriba */
+  .ini-acc button{flex-direction:column;justify-content:flex-start;gap:.5rem;padding:.875rem .5rem .75rem;font-size:var(--t2);text-align:center}
+}
+@media (min-width:680px) and (max-width:1079px){
+  .ini-g{grid-template-columns:1fr 1fr}
+  .ini-g>.card:nth-child(3){grid-column:1/-1}
+}
 @media (max-width:640px){
   /* Los cuatro accesos en una fila */
-  .ini-saludo{margin:0 0 .875rem}
+  .ini,.ini-g{gap:1rem}
   .ini-saludo h2{font-size:var(--t5)}
-  .ini-acc{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-bottom:1rem}
-  .ini-acc button{flex-direction:column;justify-content:flex-start;gap:.5rem;min-height:0;padding:.75rem .25rem .625rem;font-size:var(--t1);font-weight:500;line-height:1.25;text-align:center}
+  .ini-acc{gap:.5rem}
+  .ini-acc button{padding:.75rem .25rem .625rem;font-size:var(--t1);font-weight:500;line-height:1.25}
   .ini-acc .ai{width:2.5rem;height:2.5rem}
-  .semana{gap:.375rem}
+  .res,.arranca{padding:1.25rem 1rem}
+  .arranca li{grid-template-columns:auto minmax(0,1fr)}
+  .arranca li .btn{grid-column:2;justify-self:start}
+  .arranca .paso-l{grid-column:2}
 }
 
 /* ---------- Mis finanzas ---------- */
@@ -857,18 +958,11 @@ dialog.v3d[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;animation:v3
 .pron-g>div{display:flex;flex-direction:column;gap:2px;padding:.625rem 0;border-top:var(--b) solid var(--line)}
 .pron-g b{font-size:var(--t4);font-weight:700;letter-spacing:-.015em}
 .pron-g .mejor b{color:var(--ok)}
-.meses{display:grid;grid-template-columns:repeat(6,1fr);gap:.625rem;align-items:end;height:10.75rem;margin-top:.625rem}
-.meses .mc{display:flex;flex-direction:column;align-items:center;gap:.5rem;height:100%}
-.meses .mb{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:.25rem;width:100%}
-.meses .mb i{display:block;width:42%;max-width:1.375rem;border-radius:.3125rem .3125rem 0 0}
-.meses i.i,.leyenda i.i{background:var(--g1)}.meses i.g,.leyenda i.g{background:var(--g2)}
-.meses .mc span{color:var(--muted);font-size:var(--t1);text-transform:capitalize}
-.meses .mc.hoy span{color:var(--ink);font-weight:600}
-.cat-f{position:relative;flex-wrap:wrap}
-.cat-b{position:absolute;left:0;bottom:2px;height:.1875rem;border-radius:.1875rem;background:var(--g2)}
 .barra{height:.625rem;margin-top:.5rem;border-radius:.625rem;background:var(--suave);overflow:hidden}
 .barra i{display:block;height:100%;border-radius:inherit;background:var(--verde)}
-.meta-m{margin-bottom:.875rem}
+.meta-l{display:flex;justify-content:space-between;gap:.75rem}
+.meta-m{margin-bottom:1rem}
+.meta-d{margin:.375rem 0 0;color:var(--muted);font-size:var(--t1)}
 .metas-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:1rem;margin-bottom:1rem}
 .meta-h{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
 .meta-n{display:grid;grid-template-columns:repeat(3,1fr);gap:.625rem;margin-top:.75rem}
@@ -1307,31 +1401,19 @@ body:has(.botw) main{max-width:none;padding:0}
 @media (max-width:640px){
   .card{padding:1.125rem 1rem}
   .tabla{border-radius:.875rem}
-  /* Dos o tres números por fila, con la misma letra; si alguno no cabe, pasan a una lista (.apila) */
-  .kpis,.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr));gap:.625rem;margin-bottom:1rem}
-  .kpi{gap:.625rem;padding:.875rem}
-  .kpi .ico{display:none}
-  .kpis:not(.apila):has(>.kpi:first-child:nth-last-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
-  .kpis:not(.apila):has(>.kpi:first-child:nth-last-child(3)) .kpi{align-items:flex-start;padding:.75rem .625rem}
-  .kpis:not(.apila):has(>.kpi:first-child:nth-last-child(3)) .kpi>div{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}
-  .kpis:not(.apila):has(>.kpi:first-child:nth-last-child(3)) .val{font-size:var(--t3);letter-spacing:-.03em}
-  .kpis.kpis.apila{display:block;border:var(--b) solid var(--line);border-radius:.875rem;background:var(--card);box-shadow:var(--s1)}
-  .kpis.kpis.apila .kpi{padding:.8125rem 1rem;border:0;border-radius:0;background:none;box-shadow:none}
-  .kpis.kpis.apila .kpi+.kpi{border-top:var(--b) solid var(--line)}
-  .kpis.kpis.apila .kpi>div{display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:.875rem}
-  .kpis.kpis.apila .val{font-size:var(--t4);font-weight:700}
+  /* Las cifras van juntas en una tira; si alguna no cabe, pasan a una lista (.apila) */
+  .kpis{margin-bottom:1rem;border-radius:.875rem}
+  .kpis:not(.apila) .kpi{padding:.75rem .625rem .75rem .75rem}
+  .kpis:not(.apila) .kpi>div{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+  .kpis:not(.apila) .kpi.kpi .val{font-size:var(--t3);line-height:1.35;letter-spacing:-.03em}
+  .kpis.apila .kpi{padding:.75rem 1rem}
+  .kpis.apila .kpi:first-child .val{font-size:var(--t5)}
   .utabs{gap:0}
   .utabs button{flex:1 0 auto;padding:0 .5rem;gap:.375rem}
   body[data-v=balance] .utabs button:nth-child(-n+2) .c{display:none}
   .nudge{flex-wrap:nowrap}
   .nudge .btn{flex:none}
   .nudge .hide-m{display:none}
-  .hbar{flex-wrap:wrap;gap:.25rem .75rem}
-  .hbar .nm{flex:1;width:auto}
-  .hbar .bar{order:3;flex:1 0 100%}
-}
-@media (max-width:359px){
-  .kpis:not(.apila):has(>.kpi:first-child:nth-last-child(3)){grid-template-columns:1fr 1fr}
 }
 
 /* ============ ENTRADA ============ */
@@ -1768,6 +1850,7 @@ html:has(#entrada.cine[open]),body:has(#entrada.cine[open]){overflow:hidden}
   .toque,.mas1,.vuelo{display:none}
 }
 /* Pantallas grandes: letras, botones y espacios crecen juntos, para que nada se vea pequeño ni perdido */
+@media (min-width:1800px){:root{--ancho:87.5rem}}
 @media (min-width:1800px) and (min-height:800px){html{font-size:112.5%}}
 @media (min-width:2400px) and (min-height:1150px){html{font-size:131.25%}}
 @media (min-width:3400px) and (min-height:1700px){html{font-size:200%}:root{--b:2px}}
@@ -2612,7 +2695,10 @@ function avatar(nombre, id) {
 const KEY = 'empanadas_app_v1';
 const CATS = ['Ingredientes','Empaques','Gas, luz y agua','Alquiler','Sueldos','Transporte','Equipos','Publicidad','Otros'];
 const METODOS = ['Efectivo','Transferencia','Tarjeta','Otro'];
-const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+/* Idioma elegido con el botón «English»: las fechas y los meses salen en ese idioma (español si nadie lo cambió) */
+const enIngles = () => { try { return localStorage.getItem('grow_idioma') === 'en'; } catch (e) { return false; } };
+const LOC = enIngles() ? 'en-US' : 'es-DO';
+const MESES = enIngles() ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] : ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 /* ============ Tipos de negocio: Grow se adapta a cada negocio (categorías, ejemplos, menú y textos) ============ */
@@ -3241,7 +3327,6 @@ const PREGUNTAS = [
 ];
 /* Capturas de la portada: en español y en inglés, de computadora y de teléfono, a 1x, 2x y 3x. El navegador baja solo la que necesita. */
 const MEDIDA = { pc: [1200, 750], cel: [390, 800] };
-const enIngles = () => { try { return localStorage.getItem('grow_idioma') === 'en'; } catch (e) { return false; } };
 /* `pc` y `cel` dicen cuánto ocupa en pantalla. Con las dos, la de computadora sale desde 900 px de ancho */
 function captura(nombre, alt, { pc = '', cel = '', ya = false } = {}) {
   const dir = 'capturas/' + (enIngles() ? 'en/' : 'es/') + nombre;
@@ -3763,7 +3848,7 @@ function vPlanes() {
 
 function vHistorial() {
   if (!esDueno()) return { titulo: 'Historial', html: vacio('candado', 'Solo el dueño puede ver el historial.') };
-  if (!waListo()) return { titulo: 'Historial', html: vacio('escudo', 'Conecta el servidor en <b>Configuraciones</b> para ver el historial.') };
+  if (!waListo()) return { titulo: 'Historial', html: vacio('escudo', 'Conecta el servidor en <b>Configuraciones</b> para ver el historial.', ['Ir a Configuraciones', "ir('config')", 'config', 'line']) };
   if (HIST.lista === null) { cargarHistorial(false); return { titulo: 'Historial', html: '<p class="muted">Cargando…</p>' }; }
   if (USU === null) cargarUsuarios();
   const opciones = [['*', 'Todos'], ...((Array.isArray(USU) ? USU : []).map(u => [u.usuario, u.nombre])), ['', 'Con la clave del servidor']];
@@ -5764,7 +5849,110 @@ function resumenItems(m) {
   if (m.libre) partes.push(m.libreDesc || 'Otro');
   return partes.join(', ') || 'Venta';
 }
-function vacio(icono, html) { return `<div class="empty"><div class="art">${ic(icono, 28)}</div>${html}</div>`; }
+/* Sin datos todavía: qué va aquí y, si hay algo que hacer, un botón para empezar. Cada botón: [texto, acción, icono, clase] */
+function vacio(icono, html, ...botones) {
+  return `<div class="empty"><div class="art">${ic(icono, 28)}</div><p>${html}</p>${botones.length ? `<div class="empty-b">${botones.map(([txt, fn, ico = 'plus', cls = 'dark']) => `<button type="button" class="btn ${cls}" onclick="${fn}">${ico ? ic(ico, 18) : ''}${txt}</button>`).join('')}</div>` : ''}</div>`;
+}
+
+/* ============ Piezas del panel ============ */
+const mayus = s => s.charAt(0).toUpperCase() + s.slice(1);
+const diaTxt = d => mayus(d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }));
+/* La cifra principal: la moneda va más pequeña que el número */
+function dinero(n) {
+  const t = money(n), m = S.config.moneda, i = m ? t.indexOf(m) : -1;
+  return i < 0 ? esc(t) : `<small>${i ? '−' : ''}${esc(m)}</small>${t.slice(i + m.length)}`;
+}
+/* Resumen de una pantalla: una cifra principal, las demás en filas alineadas y, si la hay, su gráfica al lado.
+   filas = grupos de [texto, valor, clase]. Todo llega ya escapado. */
+function resumen({ t, v, mal, nota, filas, al }) {
+  return `<section class="card res${al ? ' con-g' : ' g' + filas.length}">
+    <div class="res-p"><h3>${t}</h3><div class="res-n${mal ? ' neg' : ''}">${v}</div>${nota ? `<p class="res-d">${nota}</p>` : ''}</div>
+    ${filas.map(g => `<dl class="res-f">${g.map(([l, x, c]) => `<div><dt>${l}</dt><dd class="num ${c || ''}">${x}</dd></div>`).join('')}</dl>`).join('')}
+    ${al ? `<div class="res-g">${al}</div>` : ''}</section>`;
+}
+/* Negocio o cuenta nueva: los pasos para arrancar, marcados según lo que ya existe */
+function primerosPasos(tit, sub, pasos) {
+  const va = pasos.findIndex(x => !x.ok);
+  return `<section class="card arranca"><div class="arranca-h"><h3>${tit}</h3><p>${sub}</p></div><ol>${pasos.map((x, i) => `<li class="${x.ok ? 'ok' : ''}">
+      <span class="paso-n">${x.ok ? ic('check', 18) : i + 1}</span><div class="paso-t"><b>${x.t}</b><span>${x.x}</span></div>
+      ${x.ok ? '<span class="paso-l">Listo</span>' : `<button type="button" class="btn ${i === va ? 'dark' : 'line'}" onclick="${x.fn}">${x.b}</button>`}</li>`).join('')}</ol></section>`;
+}
+/* Lista con barras: nombre, parte del total y monto, siempre alineados */
+function barras(obj, cls = '', max = 99) {
+  const e = Object.entries(obj).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  if (!e.length) return '';
+  const mayor = e[0][1], tot = e.reduce((a, x) => a + x[1], 0);
+  return `<ul class="barras ${cls}">${e.slice(0, max).map(([k, v]) => `<li><span class="nm">${esc(k)}</span><span class="pc num">${Math.round(v / tot * 100)}%</span><b class="num">${money(v)}</b><i class="${k === 'Por cobrar' ? 'pend' : ''}" style="width:${Math.max(1, v / mayor * 100)}%"></i></li>`).join('')}</ul>`;
+}
+
+/* ---------- Gráficas ----------
+   Una sola pieza para todas. Se dibuja al ancho real de su tarjeta, con cifras redondas en el eje, y dice el valor al tocar,
+   al pasar el cursor o con las flechas del teclado. Lleva además una tabla para lectores de pantalla.
+   g = { tit, alto, espejo, resalta, series: [{ n, c }], puntos: [{ x: texto del eje, t: nombre completo, v: [valores], s: detalle, hoy }] }
+   espejo: la segunda serie baja desde la línea del cero (lo que entra, arriba; lo que sale, abajo). resalta: solo la barra de hoy va en verde fuerte. */
+const GRAF = {};
+let GRAF_VISTO = {};
+function grafica(id, g) {
+  GRAF[id] = g;
+  return `<div class="gf" data-gf="${id}" style="height:${g.alto / 16}rem" role="group" tabindex="0" aria-label="${esc(g.tit)}"></div>
+    <div class="oculta"><table><caption>${esc(g.tit)}</caption><tr><th>Fecha</th>${g.series.map(s => `<th>${esc(s.n)}</th>`).join('')}</tr>${g.puntos.filter(x => x.v.some(Boolean)).map(x => `<tr><th>${esc(x.t)}</th>${x.v.map(v => `<td>${esc(money(v))}</td>`).join('')}</tr>`).join('')}</table></div>`;
+}
+const leyenda = series => `<div class="gf-l">${series.map(s => `<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div>`;
+/* El eje sube de 1, 2 o 5 en 5: 0, 10,000, 20,000… */
+function pasoEje(max, rayas) {
+  const b = max / rayas, base = 10 ** Math.floor(Math.log10(b)), r = b / base;
+  return Math.max(S.config.decimales > 0 ? .01 : 1, (r <= 1 ? 1 : r <= 2 ? 2 : r <= 5 ? 5 : 10) * base);
+}
+const ejeTxt = (v, tope) => tope >= 1e6 ? (v ? +(v / 1e6).toFixed(2) + ' M' : '0') : v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+function anchoTxt(t) { const c = anchoTxt.c ||= document.createElement('canvas').getContext('2d'); c.font = '500 14px Inter, system-ui, sans-serif'; return c.measureText(t).width; }
+const VE_GRAF = window.ResizeObserver && new ResizeObserver(() => requestAnimationFrame(pintarGraficas));
+function pintarGraficas() {
+  const u = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+  for (const el of document.querySelectorAll('#main .gf')) {
+    const id = el.dataset.gf, g = GRAF[id], W = Math.round(el.clientWidth / u);
+    if (!g || !W || el._w === W) continue;
+    el._w = W; el._i = -1; VE_GRAF?.observe(el);
+    const firma = JSON.stringify(g.puntos.map(x => x.v)); el.classList.toggle('nace', GRAF_VISTO[id] !== firma); GRAF_VISTO[id] = firma;
+    const n = g.puntos.length, H = g.alto, arriba = 10, pie = 30, red = v => Math.round(v * 100) / 100;
+    const sube = Math.max(0, ...g.puntos.map(x => g.espejo ? x.v[0] : Math.max(...x.v))), baja = g.espejo ? Math.max(0, ...g.puntos.map(x => x.v[1])) : 0;
+    const paso = pasoEje(Math.max(sube, baja, 1), H > 240 ? 4 : 3), tope = Math.ceil(sube / paso - 1e-9) * paso || (baja ? 0 : paso);
+    const marcas = []; for (let v = 0; v <= tope + paso / 1e6; v += paso) marcas.push(v); for (let v = -paso; v >= -baja; v -= paso) marcas.push(v);
+    const L = Math.ceil(Math.max(...marcas.map(v => anchoTxt(ejeTxt(Math.abs(v), tope || baja))))) + 14, cw = (W - L) / n;
+    const y = v => red(arriba + (H - arriba - pie) * (tope - v) / (tope + baja)), y0 = y(0);
+    const dos = g.series.length > 1 && !g.espejo, bw = red(Math.max(2, Math.min(24, dos ? (cw * .74 - 2) / 2 : cw * (cw < 14 ? .74 : .6))));
+    /* Barra recta en la línea del cero y redondeada en la punta */
+    const color = (x, k) => g.resalta && !x.hoy ? 'var(--g1-s)' : g.series[k].c;
+    const barra = (x, v, k, i) => { const h = Math.max(2, Math.abs(y(v) - y0)), s = v < 0 ? -1 : 1, r = red(Math.min(4, bw / 2, h)), f = red(y0 - s * h); x = red(x);
+      return `<path class="${v < 0 ? 'cae' : ''}" style="--i:${i};fill:${color(g.puntos[i], k)}" d="M${x} ${y0}V${red(f + s * r)}Q${x} ${f} ${red(x + r)} ${f}H${red(x + bw - r)}Q${red(x + bw)} ${f} ${red(x + bw)} ${red(f + s * r)}V${y0}Z"/>`; };
+    const an = g.puntos.map(x => anchoTxt(x.x)); let salto = 1; while (an.some((a, i) => i % salto === 0 && i + salto < n && (a + an[i + salto]) / 2 + 8 > cw * salto)) salto++;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" font-size="14" aria-hidden="true"><rect class="cur" y="${arriba - 6}" width="${red(cw)}" height="${H - arriba - pie + 12}" rx="8"/>
+      ${marcas.map(v => `<line class="${v ? '' : 'cero'}" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 12}" y="${y(v) + 5}" text-anchor="end">${ejeTxt(Math.abs(v), tope || baja)}</text>`).join('')}
+      ${g.puntos.map((x, i) => { const cx = L + cw * (i + .5); return x.v.map((v, k) => !v ? '' : barra(dos ? (k ? cx + 1 : cx - bw - 1) : cx - bw / 2, g.espejo && k ? -v : v, k, i)).join('')
+        + (i % salto === 0 ? `<text class="${x.hoy ? 'hoy' : ''}" x="${red(cx)}" y="${H - 6}" text-anchor="middle">${esc(x.x)}</text>` : ''); }).join('')}</svg><div class="gf-tip" role="status" hidden></div>`;
+    el._x = { g, L, cw, u, n }; el.classList.toggle('corta', W < 480);
+    const cual = e => Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - el.getBoundingClientRect().left) / u - L) / cw)));
+    el.onpointermove = e => { if (e.pointerType === 'mouse' || e.buttons) verPunto(el, cual(e)); };
+    el.onpointerdown = e => verPunto(el, cual(e));
+    el.onpointerleave = e => { if (e.pointerType === 'mouse' && !el.matches(':focus-visible')) verPunto(el, -1); };
+    el.onfocus = () => { if (el.matches(':focus-visible')) verPunto(el, el._i >= 0 ? el._i : Math.max(0, g.puntos.findLastIndex(x => x.v.some(Boolean)))); };
+    el.onblur = () => verPunto(el, -1);
+    el.onkeydown = e => { const a = { ArrowLeft: el._i - 1, ArrowRight: el._i + 1, Home: 0, End: n - 1 }[e.key]; if (a === undefined) return; e.preventDefault(); verPunto(el, Math.max(0, Math.min(n - 1, a))); };
+  }
+}
+/* Muestra el valor de una barra al lado, sin taparla ni salirse de la tarjeta (-1 lo esconde) */
+function verPunto(el, i) {
+  const x = el._x, tip = el.querySelector('.gf-tip'); if (!x || !tip || el._i === i) return;
+  const venia = el._i >= 0; el._i = i; el.classList.toggle('ver', i >= 0); tip.hidden = i < 0; if (i < 0) return;
+  const punto = x.g.puntos[i], nodo = (t, c, s) => { const n = document.createElement(t); if (c) n.className = c; if (s != null) n.textContent = s; return n; };
+  el.querySelector('.cur').setAttribute('x', x.L + x.cw * i);
+  tip.replaceChildren(nodo('small', '', punto.t), ...x.g.series.map((s, k) => { const f = nodo('div'), c = nodo('i'); c.style.background = x.g.resalta && !punto.hoy ? 'var(--g1-s)' : s.c; f.append(c, nodo('span', '', s.n), nodo('b', 'num', money(punto.v[k]))); return f; }), ...(punto.s ? [nodo('small', '', punto.s)] : []));
+  if (el.classList.contains('corta')) { tip.style.transform = ''; return; }
+  const a = tip.offsetWidth, izq = (x.L + x.cw * i) * x.u, der = izq + x.cw * x.u + 6, W = el.clientWidth;
+  tip.style.transition = venia ? '' : 'none';
+  tip.style.transform = `translateX(${der + a <= W ? der : izq - a - 6 >= 0 ? izq - a - 6 : Math.max(0, Math.min(W - a, izq + (x.cw * x.u - a) / 2))}px)`;
+}
+document.addEventListener('pointerdown', e => document.querySelectorAll('#main .gf.ver').forEach(el => { if (!el.contains(e.target)) verPunto(el, -1); }));
+document.fonts?.ready.then(() => { document.querySelectorAll('#main .gf').forEach(el => { el._w = 0; }); pintarGraficas(); });
 
 /* ============ Estado de la interfaz ============ */
 const VISTAS = ['inicio', 'vender', 'bot', 'porcobrar', 'enlinea', 'supermercados', 'balance', 'estadisticas', 'inventario', 'clientes', 'proveedores', 'trabajadores', 'historial', 'config', 'ahorros', 'consejos', 'planes'];
@@ -5853,6 +6041,7 @@ function ir(v) {
   const antes = document.querySelector('.side .nav.on')?.getBoundingClientRect();
   const cambia = UI.vista !== v;
   UI.vista = v; UI.ordenar = false; try { localStorage.setItem(KEY + '_vista', v); } catch (e) {}
+  if (cambia) GRAF_VISTO = {};
   menu(false); render(); window.scrollTo(0, 0);
   if (!cambia) return;
   const nuevo = document.querySelector('.side .nav.on'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5923,24 +6112,28 @@ function render() {
   if (!(UI.vista === 'bot' && botParcial(vista.html))) $('#main').innerHTML = vista.html;
   if (UI.vista === 'vender') { gridProds(); cartRender(); }
   if (UI.vista === 'bot') botMontar();
+  pintarGraficas(); ajustarCifras();
   pintarTabs();
 }
 /* En el teléfono: abajo, a un toque, lo que más se usa. Todo lo demás está en «Más» */
-/* Un monto nunca se corta: si alguno no cabe, toda la fila baja de tamaño junta (hasta 16 px) y, si aun así no cabe, pasa a lista */
+/* Un monto nunca se corta: baja de tamaño hasta que quepa y, si ni a 16 px cabe, la tira pasa a lista */
 function ajustarCifras() {
-  const min = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const min = parseFloat(getComputedStyle(document.documentElement).fontSize), tam = v => parseFloat(getComputedStyle(v).fontSize);
+  document.querySelectorAll('#main .res-n').forEach(v => {
+    v.style.fontSize = '';
+    if (v.clientWidth && v.scrollWidth > v.clientWidth) v.style.fontSize = Math.max(min * 1.25, Math.floor(tam(v) * v.clientWidth / v.scrollWidth * .98)) + 'px';
+  });
   document.querySelectorAll('#main .kpis').forEach(g => {
     g.classList.remove('apila');
     const vs = [...g.querySelectorAll('.kpi .val')];
     vs.forEach(v => { v.style.fontSize = ''; });
     if (!vs.length || !vs[0].clientWidth) return;
-    const corta = () => vs.some(v => v.scrollWidth > v.clientWidth);
-    let f = parseFloat(getComputedStyle(vs[0]).fontSize);
-    while (f - .5 >= min && corta()) { f -= .5; vs.forEach(v => { v.style.fontSize = f + 'px'; }); }
-    if (corta()) { vs.forEach(v => { v.style.fontSize = ''; }); g.classList.add('apila'); }
+    /* La principal se ajusta sola; las demás, todas al mismo tamaño */
+    const cabe = l => { for (let f = tam(l[0]); l.some(v => v.scrollWidth > v.clientWidth);) { f -= .5; if (f < min) return false; l.forEach(v => { v.style.fontSize = f + 'px'; }); } return true; };
+    if (!cabe(vs.slice(0, 1)) || (vs[1] && !cabe(vs.slice(1)))) { vs.forEach(v => { v.style.fontSize = ''; }); g.classList.add('apila'); }
   });
 }
-new MutationObserver(() => requestAnimationFrame(ajustarCifras)).observe(document.getElementById('main'), { childList: true, subtree: true });
+new MutationObserver(l => { if (l.some(m => !m.target.closest?.('.gf'))) requestAnimationFrame(ajustarCifras); }).observe(document.getElementById('main'), { childList: true, subtree: true });
 addEventListener('resize', () => requestAnimationFrame(ajustarCifras));
 document.fonts?.ready.then(ajustarCifras);
 
@@ -5964,52 +6157,51 @@ document.addEventListener('focusin', e => { if (e.target.matches?.('main input:n
 document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement?.matches?.('main input, main textarea')) document.body.classList.remove('teclado'); }, 120));
 
 
-/* ---------- Inicio: el resumen del día y los accesos rápidos ---------- */
+/* ---------- Inicio: la venta del día, los accesos rápidos y lo que pide atención ---------- */
+const saludoIni = sub => {
+  const h = new Date().getHours(), nom = ((SES ? SES.yo.nombre : '') || '').trim().split(/\s+/)[0];
+  return `<div class="ini-saludo"><h2>${h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'}${nom ? ', ' + esc(nom) : ''}</h2><p><span>${esc(diaTxt(new Date()))}</span> · <span>${esc(sub)}</span></p></div>`;
+};
+const accesoIni = (ico, txt, fn, pri) => `<button type="button" class="${pri ? 'pri' : ''}" onclick="${fn}"><span class="ai">${ic(ico, 22)}</span><span>${txt}</span></button>`;
 function vInicio() {
   if (esPersonal()) return vInicioPersonal();
-  const h = new Date().getHours(), saludo = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
-  const nom = ((SES ? SES.yo.nombre : '') || '').trim().split(/\s+/)[0];
-  const fecha = new Date().toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
-  const delDia = S.movimientos.filter(m => (m.fecha || '').slice(0, 10) === hoy()), t = totales(delDia);
+  const delDia = S.movimientos.filter(m => (m.fecha || '').slice(0, 10) === hoy()), t = totales(delDia), vendido = t.ventas + t.porCobrar;
   const cobrar = S.movimientos.filter(m => m.tipo === 'venta' && pendiente(m)), totCobrar = cobrar.reduce((a, m) => a + m.total, 0);
-  const nombresDia = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-  const dias = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); const f = ymd(d); return { f, n: nombresDia[d.getDay()], hoy: i === 6, v: S.movimientos.filter(m => m.tipo === 'venta' && (m.fecha || '').slice(0, 10) === f).reduce((a, m) => a + m.total, 0) }; });
-  const maxD = Math.max(1, ...dias.map(d => d.v)), totSem = dias.reduce((a, d) => a + d.v, 0);
+  const deben = Object.values(cobrar.reduce((o, m) => { const n = m.cliente || 'Sin nombre'; (o[n] ||= { n, v: 0 }).v += m.total; return o; }, {})).sort((a, b) => b.v - a.v).slice(0, 3);
+  const dias = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); const f = ymd(d), vs = S.movimientos.filter(m => m.tipo === 'venta' && (m.fecha || '').slice(0, 10) === f); return { d, f, hoy: i === 6, n: vs.length, v: vs.reduce((a, m) => a + m.total, 0) }; });
+  const totSem = dias.reduce((a, d) => a + d.v, 0), ayer = dias[5].v;
   const prod = {};
   delDia.filter(m => m.tipo === 'venta').forEach(m => (m.items || []).forEach(i => { const p = prod[i.nombre] ||= { n: i.nombre, id: i.productoId, u: 0, ing: 0 }; p.u += i.cant; p.ing += i.cant * i.precio; }));
-  const top = Object.values(prod).sort((a, b) => b.u - a.u).slice(0, 5);
-  const bajos = S.productos.filter(p => p.stock != null && p.stock <= 5).sort((a, b) => a.stock - b.stock).slice(0, 5);
-  const k = (ico, cls, lbl, val, mal) => `<div class="kpi"><span class="ico ${cls}">${ic(ico, 24)}</span><div><div class="lbl">${lbl}</div><div class="val num${mal ? ' neg' : ''}">${val}</div></div></div>`;
-  const acc = (ico, txt, fn, pri) => `<button class="${pri ? 'pri' : ''}" onclick="${fn}"><span class="ai">${ic(ico, 22)}</span>${txt}</button>`;
-  const caja = S.caja ? resumenCaja(S.caja) : null;
-  const vacioNegocio = !S.productos.length && !S.movimientos.length;
+  const top = Object.values(prod).sort((a, b) => b.u - a.u || b.ing - a.ing).slice(0, 5);
+  const conStock = S.productos.filter(p => p.stock != null), bajos = conStock.filter(p => p.stock <= 5).sort((a, b) => a.stock - b.stock).slice(0, 5);
+  const caja = S.caja ? resumenCaja(S.caja) : null, hayVentas = S.movimientos.some(m => m.tipo === 'venta');
+  const nota = vendido > ayer && ayer > 0 ? `<span class="res-sube">${ic('tendencia', 18)}</span><span><b class="num">${money(vendido - ayer)}</b> <span>más que ayer</span></span>`
+    : ayer > 0 ? `<span><span>Ayer vendiste</span> <b class="num">${money(ayer)}</b></span>` : vendido > 0 ? 'Ayer no hubo ventas.' : 'Todavía no hay ventas hoy.';
+  const semana = totSem ? `<div class="gf-h"><h3>Ventas de los últimos 7 días</h3><p><b class="num">${money(totSem)}</b> <span>en la semana${cobrar.some(m => (m.fecha || '') >= dias[0].f) ? ', contando lo fiado' : ''}</span></p></div>
+      ${grafica('semana', { tit: 'Ventas de los últimos 7 días', alto: 236, resalta: true, series: [{ n: 'Vendido', c: 'var(--g1)' }], puntos: dias.map(d => ({ x: d.hoy ? (enIngles() ? 'today' : 'hoy') : d.d.toLocaleDateString(LOC, { weekday: 'short' }), t: diaTxt(d.d), v: [d.v], s: d.n + (d.n === 1 ? ' venta' : ' ventas'), hoy: d.hoy })) })}`
+    : vacio('stats', 'Aquí verás tus ventas de los últimos 7 días.', ...(hayVentas ? [['Nueva venta', 'nuevaVenta()', 'plus', 'suave']] : []));
   return {
     titulo: 'Inicio',
     acciones: '',
-    html: `<div class="ini-saludo"><h2>${saludo}${nom ? ', ' + esc(nom) : ''}</h2><p>${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))} · ${esc(S.config.negocio)}</p></div>
-    ${vacioNegocio ? `<div class="card ini-empezar"><span class="ai">${ic(tipoAct().ico, 26)}</span><div style="flex:1;min-width:12.5rem"><h3 style="margin:0 0 .25rem">Empieza por tus productos</h3><p class="small muted" style="margin:0">Agrega lo que vendes con su precio y ya puedes hacer tu primera venta.</p></div><button class="btn dark" onclick="ir('inventario')">${ic('plus', 18)}Agregar productos</button></div>` : ''}
+    html: `<div class="ini">${saludoIni(S.config.negocio)}
     <div class="ini-acc">
-      ${acc('vender', 'Nueva venta', 'nuevaVenta()', true)}
-      ${acc('minus', 'Nuevo gasto', 'abrirGasto()')}
-      ${S.caja ? acc('cerrar', 'Cerrar caja', 'cerrarCaja()') : acc('abrir', 'Abrir caja', 'abrirCaja()')}
-      ${acc('bot', 'Preguntar a XIOM.IA', "ir('bot')")}
+      ${accesoIni('vender', 'Nueva venta', 'nuevaVenta()', true)}
+      ${accesoIni('minus', 'Nuevo gasto', 'abrirGasto()')}
+      ${S.caja ? accesoIni('cerrar', 'Cerrar caja', 'cerrarCaja()') : accesoIni('abrir', 'Abrir caja', 'abrirCaja()')}
+      ${accesoIni('bot', 'Preguntar a XIOM.IA', "ir('bot')")}
     </div>
-    <div class="kpis k4">
-      ${k('billete', 'g', 'Vendido hoy', money(t.ventas + t.porCobrar))}
-      ${k('balance', 'n', 'Ventas de hoy', t.nVentas)}
-      ${k('gasto', 'n', 'Gastos de hoy', money(t.gastos))}
-      ${caja ? k('abrir', 'y', 'En caja (esperado)', money(caja.esperado)) : k('cerrar', 'n', 'Caja', 'Cerrada')}
-    </div>
-    <div class="cols">
-      <div class="card"><h3>Ventas de los últimos 7 días</h3>
-        <div class="small muted" style="margin:-.375rem 0 .375rem">${money(totSem)} en la semana${cobrar.some(m => (m.fecha || '') >= dias[0].f) ? ', contando lo fiado' : ''}</div>
-        <div class="semana" role="img" aria-label="Ventas por día de la última semana">${dias.map(d => `<div class="col ${d.hoy ? 'hoy' : ''}"><span class="v num">${!d.v ? '' : d.v >= 1e6 ? +(d.v / 1e6).toFixed(1) + 'M' : d.v >= 1e5 ? Math.round(d.v / 1e3) + 'k' : money(d.v).replace(S.config.moneda, '')}</span><span class="b" style="height:${d.v ? Math.max(4, d.v / maxD * 100) : 3}%"></span><small>${d.hoy ? 'hoy' : d.n}</small></div>`).join('')}</div></div>
-      <div class="card"><h3>Lo más vendido hoy</h3>${top.length ? top.map(p => `<div class="ini-fila"><span class="pn">${avatar(p.n, p.id)}${esc(p.n)}</span><b class="num">${p.u}</b></div>`).join('') : vacio(tipoAct().ico, 'Todavía no hay ventas hoy.')}</div>
-    </div>
-    <div class="cols">
-      <div class="card"><h3>Por cobrar</h3>${cobrar.length ? `<div class="cifra num">${money(totCobrar)}</div><p class="small muted" style="margin:.25rem 0 .75rem">${cobrar.length} venta${cobrar.length === 1 ? '' : 's'} sin pagar</p><button class="btn line sm" onclick="ir('porcobrar')">Ver y cobrar</button>` : vacio('reloj', 'Nadie te debe nada.')}</div>
-      <div class="card"><h3>Se está acabando</h3>${bajos.length ? bajos.map(p => `<div class="ini-fila"><span class="pn">${avatar(p.nombre, p.id)}${esc(p.nombre)}</span><span class="pill-st ${p.stock <= 0 ? 'r' : ''}">${p.stock <= 0 ? 'Agotado' : p.stock + (p.stock === 1 ? ' queda' : ' quedan')}</span></div>`).join('') + `<button class="btn line sm" style="margin-top:.625rem" onclick="ir('inventario')">Ir al inventario</button>` : vacio('check', 'Todo tiene existencias.')}</div>
-    </div>`,
+    ${hayVentas ? '' : primerosPasos('Deja tu negocio listo', 'Tres pasos y empiezas a vender con todo anotado.', [
+      { ok: S.productos.length > 0, t: 'Agrega lo que vendes', x: 'Con su precio y lo que te cuesta.', b: 'Agregar productos', fn: "ir('inventario')" },
+      { ok: !!S.caja || S.cierres.length > 0, t: 'Abre la caja', x: 'Con el efectivo con que empiezas el día.', b: 'Abrir caja', fn: 'abrirCaja()' },
+      { ok: false, t: 'Registra tu primera venta', x: 'Toca lo que se lleva el cliente y cobra.', b: 'Nueva venta', fn: 'nuevaVenta()' },
+    ])}
+    ${resumen({ t: 'Vendido hoy', v: dinero(vendido), nota, al: semana, filas: [[['Ventas de hoy', t.nVentas], ['Gastos de hoy', money(t.gastos)], caja ? ['En caja (esperado)', money(caja.esperado)] : ['Caja', 'Cerrada']]] })}
+    ${hayVentas || S.productos.length ? `<div class="ini-g">
+      <section class="card"><h3>Lo más vendido hoy</h3>${top.length ? `<div class="ini-l">${top.map(p => `<div class="ini-fila"><span class="pn">${avatar(p.n, p.id)}<span class="nm">${esc(p.n)}</span></span><span class="num"><b>${p.u}</b> <span class="small muted">unid.</span></span></div>`).join('')}</div>` : vacio(tipoAct().ico, 'Lo que vendas hoy saldrá aquí, de más a menos.', ...(hayVentas ? [['Nueva venta', 'nuevaVenta()', 'plus', 'suave']] : []))}</section>
+      <section class="card"><h3>Por cobrar</h3>${cobrar.length ? `<div class="cifra num">${money(totCobrar)}</div><p class="ini-s">${cobrar.length} venta${cobrar.length === 1 ? '' : 's'} sin pagar</p><div class="ini-l">${deben.map(c => `<div class="ini-fila"><span class="pn">${avatar(c.n, 'c-' + c.n)}<span class="nm">${esc(c.n)}</span></span><b class="num">${money(c.v)}</b></div>`).join('')}</div><button class="btn line sm ini-ver" onclick="ir('porcobrar')">Ver y cobrar</button>` : vacio('reloj', 'Nadie te debe. Las ventas fiadas saldrán aquí.')}</section>
+      ${invT().usaStock || conStock.length ? `<section class="card"><h3>Se está acabando</h3>${bajos.length ? `<div class="ini-l">${bajos.map(p => `<div class="ini-fila"><span class="pn">${avatar(p.nombre, p.id)}<span class="nm">${esc(p.nombre)}</span></span><span class="pill-st ${p.stock <= 0 ? 'r' : ''}">${p.stock <= 0 ? 'Agotado' : p.stock + (p.stock === 1 ? ' queda' : ' quedan')}</span></div>`).join('')}</div><button class="btn line sm ini-ver" onclick="ir('inventario')">Ir al inventario</button>`
+        : conStock.length ? vacio('check', 'Nada por reponer. Te aviso cuando queden 5 o menos.') : vacio('caja', 'Pon cuántas unidades tienes y te aviso cuando queden pocas.', ['Ir al inventario', "ir('inventario')", '', 'suave'])}</section>` : ''}
+    </div>` : ''}</div>`,
   };
 }
 
@@ -6073,48 +6265,39 @@ function consejosLocales(p) {
   return r.slice(0, 7);
 }
 /* ---------- Inicio ---------- */
+const mesTxt = ym => mayus(parseYmd(ym + '-01').toLocaleDateString(LOC, { month: 'long', year: 'numeric' }));
 function vInicioPersonal() {
-  const h = new Date().getHours(), saludo = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
-  const nom = ((SES ? SES.yo.nombre : '') || '').trim().split(/\s+/)[0];
-  const fecha = new Date().toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
-  const act = ymMes(), cur = resumenMes(act), p = proyeccion(), meses = mesesLista(6).map(resumenMes);
-  const mx = Math.max(1, ...meses.map(m => Math.max(m.ing, m.gas)));
-  const k = (ico, cls, lbl, val, mal) => `<div class="kpi"><span class="ico ${cls}">${ic(ico, 24)}</span><div><div class="lbl">${lbl}</div><div class="val num${mal ? ' neg' : ''}">${val}</div></div></div>`;
-  const acc = (ico, txt, fn, pri) => `<button class="${pri ? 'pri' : ''}" onclick="${fn}"><span class="ai">${ic(ico, 22)}</span>${txt}</button>`;
+  const act = ymMes(), cur = resumenMes(act), p = proyeccion(), meses = mesesLista(6).map(resumenMes), hayMov = S.movimientos.length > 0;
   const porCat = {}; S.movimientos.filter(m => m.tipo === 'gasto' && (m.fecha || '').slice(0, 7) === act && !pendiente(m)).forEach(m => { const c = m.categoria || 'Otros'; porCat[c] = (porCat[c] || 0) + m.total; });
-  const cats = Object.entries(porCat).sort((a, b) => b[1] - a[1]).slice(0, 5), maxC = cats.length ? cats[0][1] : 1;
-  const metas = (S.metas || []).slice(0, 3), vacio0 = !S.movimientos.length;
-  const tasa = cur.ing > 0 ? Math.round(cur.ahorro / cur.ing * 100) : 0;
-  const pron = p ? `<div class="card pron"><h3>Si sigues así…</h3><p class="small muted" style="margin:-.375rem 0 .625rem">Con tu ahorro promedio de <b class="num ${p.ahorro < 0 ? 'neg' : 'pos'}">${money(p.ahorro)}</b> al mes</p>
-      <div class="pron-g">${[3, 6, 10, 12].map(n => { const v = totalAhorrado() + p.ahorro * n; return `<div><span class="small muted">En ${n} meses</span><b class="num ${v < 0 ? 'neg' : ''}">${money(v)}</b></div>`; }).join('')}</div>
-      <button class="btn line sm" style="margin-top:.75rem" onclick="ir('consejos')">Ver más y consejos con IA</button></div>` : '';
+  const metas = (S.metas || []).slice(0, 4), tasa = cur.ing > 0 ? Math.round(cur.ahorro / cur.ing * 100) : 0;
+  const nota = cur.ahorro < 0 ? (cur.ing > 0 ? 'Has gastado más de lo que ganaste.' : 'Todavía no anotas ingresos este mes.')
+    : cur.ing > 0 ? `<span><span>Es el</span> <b class="num">${tasa}%</b> <span>de lo que ganaste.</span></span>` : 'Anota lo que ganas y lo que gastas.';
+  const series = [{ n: 'Ingresos', c: 'var(--g1)' }, { n: 'Gastos', c: 'var(--g2)' }];
+  const seis = meses.some(m => m.n) ? `<div class="gf-h"><h3>Tus últimos 6 meses</h3>${leyenda(series)}</div>
+      ${grafica('meses', { tit: 'Ingresos y gastos de los últimos 6 meses', alto: 236, series, puntos: meses.map(m => ({ x: nombreMes(m.ym), t: mesTxt(m.ym), v: [m.ing, m.gas], s: m.n ? (m.ahorro < 0 ? 'Te faltaron ' : 'Te quedaron ') + money(Math.abs(m.ahorro)) : '', hoy: m.ym === act })) })}`
+    : vacio('stats', 'Aquí verás mes a mes lo que entra y lo que sale.');
   return {
     titulo: 'Inicio', acciones: '',
-    html: `<div class="ini-saludo"><h2>${saludo}${nom ? ', ' + esc(nom) : ''}</h2><p>${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))} · Tus finanzas</p></div>
-    ${vacio0 ? `<div class="card ini-empezar"><span class="ai">${ic('billete', 26)}</span><div style="flex:1;min-width:12.5rem"><h3 style="margin:0 0 .25rem">Empieza anotando tu dinero</h3><p class="small muted" style="margin:0">Registra lo que ganas y lo que gastas. Así verás cuánto puedes ahorrar y qué pasará con tu dinero.</p></div><button class="btn dark" onclick="abrirIngreso()">${ic('plus', 18)}Agregar un ingreso</button></div>` : ''}
+    html: `<div class="ini">${saludoIni('Tus finanzas')}
     <div class="ini-acc">
-      ${acc('plus', 'Agregar ingreso', 'abrirIngreso()', true)}
-      ${acc('minus', 'Agregar gasto', 'abrirGasto()')}
-      ${acc('billete', 'Nueva meta de ahorro', 'abrirMeta()')}
-      ${acc('bot', 'Consejos con IA', "ir('consejos')")}
+      ${accesoIni('plus', 'Agregar ingreso', 'abrirIngreso()', true)}
+      ${accesoIni('minus', 'Agregar gasto', 'abrirGasto()')}
+      ${accesoIni('billete', 'Nueva meta', 'abrirMeta()')}
+      ${accesoIni('bot', 'Consejos con IA', "ir('consejos')")}
     </div>
-    <div class="kpis k4">
-      ${k('billete', 'g', 'Ingresos del mes', money(cur.ing))}
-      ${k('gasto', 'n', 'Gastos del mes', money(cur.gas))}
-      ${k('tendencia', cur.ahorro < 0 ? 'r' : 'g', 'Me queda este mes', money(cur.ahorro), cur.ahorro < 0)}
-      ${k('caja', 'y', 'Ahorrado en metas', money(totalAhorrado()))}
-    </div>
-    ${cur.ing > 0 ? `<p class="small muted" style="margin:-.375rem 0 .875rem">Este mes ahorras el <b>${tasa}%</b> de lo que ganas.</p>` : ''}
-    <div class="cols">
-      <div class="card"><h3>Ingresos y gastos · 6 meses</h3>
-        <div class="meses" role="img" aria-label="Ingresos y gastos de los últimos seis meses">${meses.map(m => `<div class="mc ${m.ym === act ? 'hoy' : ''}"><div class="mb"><i class="i" style="height:${Math.max(m.ing ? 4 : 0, Math.round(m.ing / mx * 100))}%" title="Ingresos ${money(m.ing)}"></i><i class="g" style="height:${Math.max(m.gas ? 4 : 0, Math.round(m.gas / mx * 100))}%" title="Gastos ${money(m.gas)}"></i></div><span>${nombreMes(m.ym)}</span></div>`).join('')}</div>
-        <div class="small muted leyenda"><span><i class="i"></i>Ingresos</span><span><i class="g"></i>Gastos</span></div></div>
-      ${pron || `<div class="card"><h3>Si sigues así…</h3>${vacio('tendencia', 'Cuando tengas unos días anotados te diré cuánto tendrás en 3, 6 y 12 meses.')}</div>`}
-    </div>
-    <div class="cols">
-      <div class="card"><h3>En qué gastas este mes</h3>${cats.length ? cats.map(([c, v]) => `<div class="ini-fila cat-f"><span class="pn">${esc(c)}</span><b class="num">${money(v)}</b><i class="cat-b" style="width:${Math.round(v / maxC * 100)}%"></i></div>`).join('') : vacio('billete', 'Aún no hay gastos este mes.')}</div>
-      <div class="card"><h3>Mis metas</h3>${metas.length ? metas.map(m => { const e = metaEstado(m, p); return `<div class="meta-m"><div class="ini-fila" style="border:0;padding:0"><span class="pn">${esc(m.nombre)}</span><b class="num">${e.pct}%</b></div><div class="barra"><i style="width:${e.pct}%"></i></div></div>`; }).join('') + `<button class="btn line sm" style="margin-top:.5rem" onclick="ir('ahorros')">Ver mis ahorros</button>` : vacio('billete', 'Crea una meta (un viaje, una moto, un fondo de emergencia) y ve cuánto te falta.') + `<button class="btn dark sm" onclick="abrirMeta()">${ic('plus', 16)}Crear una meta</button>`}</div>
-    </div>`,
+    ${hayMov ? '' : primerosPasos('Empieza anotando tu dinero', 'En pocos días verás en qué se va y cuánto puedes ahorrar.', [
+      { ok: false, t: 'Anota lo que ganas', x: 'Tu salario, un trabajo extra o lo que recibas.', b: 'Agregar un ingreso', fn: 'abrirIngreso()' },
+      { ok: false, t: 'Anota lo que gastas', x: 'Comida, casa, transporte, lo que sea.', b: 'Agregar un gasto', fn: 'abrirGasto()' },
+      { ok: (S.metas || []).length > 0, t: 'Ponte una meta', x: 'Un viaje, una moto, un fondo de emergencia.', b: 'Crear una meta', fn: 'abrirMeta()' },
+    ])}
+    ${resumen({ t: 'Te queda este mes', v: dinero(cur.ahorro), mal: cur.ahorro < 0, nota, al: seis, filas: [[['Ingresos del mes', money(cur.ing)], ['Gastos del mes', money(cur.gas)], ['Ahorrado en metas', money(totalAhorrado())]]] })}
+    <div class="ini-g">
+      <section class="card"><h3>En qué gastas este mes</h3>${barras(porCat, 'sale', 6) || vacio('billete', 'Aún no hay gastos este mes.', ['Agregar gasto', 'abrirGasto()', 'minus', 'suave'])}</section>
+      <section class="card pron"><h3>Si sigues así…</h3>${p ? `<p class="ini-s"><span>Con tu ahorro promedio de</span> <b class="num ${p.ahorro < 0 ? 'neg' : 'pos'}">${money(p.ahorro)}</b> <span>al mes</span></p>
+        <dl class="res-f">${[3, 6, 10, 12].map(n => { const v = totalAhorrado() + p.ahorro * n; return `<div><dt>En ${n} meses</dt><dd class="num ${v < 0 ? 'neg' : ''}">${money(v)}</dd></div>`; }).join('')}</dl>
+        <button class="btn line sm ini-ver" onclick="ir('consejos')">Ver más y consejos con IA</button>` : vacio('tendencia', 'Con unos días anotados te diré cuánto tendrás en 3, 6 y 12 meses.')}</section>
+      <section class="card"><h3>Mis metas</h3>${metas.length ? metas.map(m => { const e = metaEstado(m, p); return `<div class="meta-m"><div class="meta-l"><span class="nm">${esc(m.nombre)}</span><b class="num">${e.pct}%</b></div><div class="barra"><i style="width:${e.pct}%"></i></div><p class="meta-d num"><span>${money(m.ahorrado || 0)}</span> <span>de ${money(m.objetivo)}</span></p></div>`; }).join('') + `<button class="btn line sm ini-ver" onclick="ir('ahorros')">Ver mis ahorros</button>` : vacio('billete', 'Ponle nombre y monto a lo que quieres lograr y ve cuánto te falta.', ['Crear una meta', 'abrirMeta()', 'plus', 'suave'])}</section>
+    </div></div>`,
   };
 }
 /* ---------- Ingresos y gastos ---------- */
@@ -6127,14 +6310,14 @@ function vFinanzas() {
     <div class="c-val num${v ? ' pos' : ''}">${v ? '' : '−'}${money(m.total)}</div>
     <div class="d-only muted">${fechaCorta(m.fecha)}</div>
     <div class="c-r c-est"><button class="btn del sm fila-del" onclick="event.stopPropagation();borrarFila('${m.id}')" title="Eliminar" aria-label="Eliminar">${ic('basura', 18)}</button></div></div>`; };
-  const kpis = `<div class="kpis"><div class="kpi"><span class="ico g">${ic('billete', 24)}</span><div><div class="lbl">Ingresos</div><div class="val num">${money(t.ventas)}</div></div></div>
-    <div class="kpi"><span class="ico n">${ic('gasto', 24)}</span><div><div class="lbl">Gastos</div><div class="val num">${money(t.gastos)}</div></div></div>
-    <div class="kpi"><span class="ico ${t.balance < 0 ? 'r' : 'g'}">${ic('tendencia', 24)}</span><div><div class="lbl">Me queda</div><div class="val num ${t.balance < 0 ? 'neg' : ''}">${money(t.balance)}</div></div></div></div>`;
+  const kpis = `<div class="kpis"><div class="kpi"><div><div class="lbl">Ingresos</div><div class="val num">${money(t.ventas)}</div></div></div>
+    <div class="kpi"><div><div class="lbl">Gastos</div><div class="val num">${money(t.gastos)}</div></div></div>
+    <div class="kpi"><div><div class="lbl">Me queda</div><div class="val num ${t.balance < 0 ? 'neg' : ''}">${money(t.balance)}</div></div></div></div>`;
   return {
     titulo: 'Ingresos y gastos',
     acciones: `<button class="btn ok" onclick="abrirIngreso()">${ic('plus', 18)}Ingreso</button><button class="btn line" onclick="abrirGasto()">${ic('minus', 18)}Gasto</button>`,
     html: barraFiltros(true) + kpis + `<div class="utabs"><button class="${tab === 'ing' ? 'on' : ''}" onclick="UI.tab='ing';render()">Ingresos</button><button class="${tab === 'egr' ? 'on' : ''}" onclick="UI.tab='egr';render()">Gastos</button></div>
-      <div style="margin-top:.75rem"><div class="tabla mov4">${lista.length ? `<div class="thead"><div>Concepto</div><div class="r">Valor</div><div>Fecha</div><div class="c-r"></div></div>${lista.map(fila).join('')}` : vacio('billete', tab === 'ing' ? 'No hay ingresos en este período.<br>Agrega tu salario u otro ingreso con <b>Ingreso</b>.' : 'No hay gastos en este período.<br>Anótalos con <b>Gasto</b>.')}</div></div>`,
+      <div style="margin-top:.75rem"><div class="tabla mov4">${lista.length ? `<div class="thead"><div>Concepto</div><div class="r">Valor</div><div>Fecha</div><div class="c-r"></div></div>${lista.map(fila).join('')}` : tab === 'ing' ? vacio('billete', 'No hay ingresos en este período. Anota tu salario u otro ingreso.', ['Agregar ingreso', 'abrirIngreso()']) : vacio('gasto', 'No hay gastos en este período.', ['Agregar gasto', 'abrirGasto()', 'minus'])}</div></div>`,
   };
 }
 let IG = null;
@@ -6172,10 +6355,10 @@ function vAhorros() {
   };
   return {
     titulo: 'Mis ahorros', acciones: `<button class="btn dark" onclick="abrirMeta()">${ic('plus', 18)}Nueva meta</button>`,
-    html: `<div class="kpis"><div class="kpi"><span class="ico y">${ic('caja', 24)}</span><div><div class="lbl">Total ahorrado</div><div class="val num">${money(tot)}</div></div></div>
-      <div class="kpi"><span class="ico g">${ic('billete', 24)}</span><div><div class="lbl">Metas</div><div class="val num">${metas.length}</div></div></div>
-      <div class="kpi"><span class="ico ${p && p.ahorro < 0 ? 'r' : 'g'}">${ic('tendencia', 24)}</span><div><div class="lbl">Ahorro por mes (promedio)</div><div class="val num ${p && p.ahorro < 0 ? 'neg' : ''}">${p ? money(p.ahorro) : '—'}</div></div></div></div>
-      ${metas.length ? `<div class="metas-g">${metas.map(tarjeta).join('')}</div>` : `<div class="card">${vacio('billete', 'Aún no tienes metas. Crea una (un viaje, una moto, un fondo de emergencia) y te armo el plan para lograrla.')}<button class="btn dark" onclick="abrirMeta()">${ic('plus', 18)}Crear mi primera meta</button></div>`}
+    html: `<div class="kpis"><div class="kpi"><div><div class="lbl">Total ahorrado</div><div class="val num">${money(tot)}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Metas</div><div class="val num">${metas.length}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Ahorro por mes (promedio)</div><div class="val num ${p && p.ahorro < 0 ? 'neg' : ''}">${p ? money(p.ahorro) : '—'}</div></div></div></div>
+      ${metas.length ? `<div class="metas-g">${metas.map(tarjeta).join('')}</div>` : `<div class="card">${vacio('billete', 'Aún no tienes metas. Crea una (un viaje, una moto, un fondo de emergencia) y te armo el plan para lograrla.', ['Crear mi primera meta', 'abrirMeta()'])}</div>`}
       <p class="small muted">El dinero de las metas es solo un registro: tú lo guardas donde prefieras (banco, cooperativa, en casa).</p>`,
   };
 }
@@ -6242,7 +6425,7 @@ function vConsejos() {
       <label class="f" for="cEx">¿Y si ahorro más cada mes?</label>
       <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap"><span class="small muted">Apartar ${esc(S.config.moneda)}</span><input class="in num" id="cEx" type="number" min="0" step="any" inputmode="decimal" style="max-width:9.375rem" value="${extra || ''}" placeholder="0" oninput="CONS.extra=num(this.value)" onchange="render()" onkeydown="if(event.key==='Enter'){render()}"><button class="btn line sm" onclick="render()">Calcular</button></div>
       ${extra > 0 ? `<div class="pron-g" style="margin-top:.75rem">${sim.slice(0, 4).map(s => `<div class="mejor"><span class="small muted">En ${s.n} meses</span><b class="num pos">${money(s.b)}</b><span class="small pos">+${money(s.b - s.a)}</span></div>`).join('')}</div>` : ''}</div>`
-      : `<div class="card">${vacio('tendencia', 'Anota tus ingresos y gastos y aquí verás qué pasará con tu dinero en los próximos meses.')}</div>`}
+      : `<div class="card">${vacio('tendencia', 'Anota tus ingresos y gastos y aquí verás qué pasará con tu dinero en los próximos meses.', ['Agregar ingreso', 'abrirIngreso()'])}</div>`}
     <div class="card"><h3>Consejos para ti</h3>${loc.map(c => `<div class="cons ${c.mal ? 'mal' : c.bien ? 'bien' : ''}"><b>${esc(c.t)}</b><p>${esc(c.x)}</p></div>`).join('')}</div>
     <div class="card ia-c"><div style="display:flex;gap:.75rem;align-items:center;margin-bottom:.375rem"><span class="ai">${ic('bot', 24)}</span><div><h3 style="margin:0">Pregúntale a la IA</h3><div class="small muted">Analiza tus números y te da consejos y predicciones a tu medida.</div></div></div>
       <input class="in" id="cPreg" placeholder="Ej: ¿cómo junto 60,000 para una moto en un año?" maxlength="300" value="${esc(CONS.pregunta)}" oninput="CONS.pregunta=this.value" onkeydown="if(event.key==='Enter')pedirConsejoIA()">
@@ -6277,9 +6460,9 @@ function vBalance() {
     <button class="btn line" onclick="abrirGasto()">${ic('minus', 18)}Nuevo gasto</button>
     <button class="btn gray hide-m" onclick="exportarCSV(movsPeriodo())">${ic('pdf', 18)}Ver reporte</button>`;
   const kpis = `<div class="kpis">
-    <div class="kpi"><span class="ico ${t.balance < 0 ? 'r' : 'g'}">${ic('tendencia', 24)}</span><div><div class="lbl">Balance</div><div class="val num ${t.balance < 0 ? 'neg' : ''}">${money(t.balance)}</div></div></div>
-    <div class="kpi"><span class="ico g">${ic('billete', 24)}</span><div><div class="lbl">Ventas totales</div><div class="val num">${money(t.ventas)}</div></div></div>
-    <div class="kpi"><span class="ico n">${ic('gasto', 24)}</span><div><div class="lbl">Gastos totales</div><div class="val num">${money(t.gastos)}</div></div></div>
+    <div class="kpi"><div><div class="lbl">Balance</div><div class="val num ${t.balance < 0 ? 'neg' : ''}">${money(t.balance)}</div></div></div>
+    <div class="kpi"><div><div class="lbl">Ventas totales</div><div class="val num">${money(t.ventas)}</div></div></div>
+    <div class="kpi"><div><div class="lbl">Gastos totales</div><div class="val num">${money(t.gastos)}</div></div></div>
   </div>`;
   const seg = `<div class="vista-seg"><button class="${UI.sub === 'trans' ? 'on' : ''}" onclick="UI.sub='trans';render()">Transacciones</button><button class="${UI.sub === 'cierres' ? 'on' : ''}" onclick="UI.sub='cierres';render()">Cierres de caja</button></div>`;
   if (UI.sub === 'cierres') return { titulo: 'Balance', acciones, html: recordatorioRespaldo() + seg + barraFiltros(false) + kpis + cierres(movs) };
@@ -6291,16 +6474,16 @@ function vBalance() {
   const lista = listas[UI.tab].filter(busca).sort((a, b) => b.fecha.localeCompare(a.fecha));
   const tabs = [['ing', 'Ingresos'], ['egr', 'Egresos'], ['cob', 'Por cobrar'], ['pag', 'Por pagar']];
   const vacios = {
-    ing: vacio('billete', 'No hay ventas en este período.<br>Registra la primera con <b>Nueva venta</b>.'),
-    egr: vacio('billete', 'No hay gastos en este período.<br>Regístralos con <b>Nuevo gasto</b>.'),
-    cob: vacio('clientes', 'Nadie te debe. Las ventas marcadas como <b>Por cobrar</b> aparecen aquí.'),
-    pag: vacio('proveedores', 'No tienes cuentas por pagar. Los gastos marcados como <b>Por pagar</b> aparecen aquí.'),
+    ing: vacio('billete', 'No hay ventas en este período.', ['Nueva venta', 'nuevaVenta()']),
+    egr: vacio('gasto', 'No hay gastos en este período.', ['Nuevo gasto', 'abrirGasto()', 'minus']),
+    cob: vacio('clientes', 'Nadie te debe. Las ventas que dejes <b>Por cobrar</b> saldrán aquí.'),
+    pag: vacio('proveedores', 'No tienes cuentas por pagar. Los gastos que dejes <b>Por pagar</b> saldrán aquí.'),
   };
   const sumaPend = UI.tab === 'cob' || UI.tab === 'pag' ? listas[UI.tab].reduce((a, m) => a + m.total, 0) : 0;
   const cuerpo = lista.length ? `<div class="tabla">
       <div class="thead"><div>Concepto</div><div class="r">Valor</div><div class="col-f">Medio de pago</div><div>Fecha</div><div class="c-r">Estado</div></div>
       ${lista.map(filaMov).join('')}</div>`
-    : `<div class="tabla">${q ? vacio('buscar', 'Sin resultados para la búsqueda.') : vacios[UI.tab]}</div>`;
+    : `<div class="tabla">${q ? vacio('buscar', 'Nada coincide con lo que buscas.', ['Quitar la búsqueda', "UI.buscar='';render()", 'x', 'line']) : vacios[UI.tab]}</div>`;
   return {
     titulo: 'Balance', acciones,
     html: recordatorioRespaldo() + seg + barraFiltros(true) + kpis +
@@ -6351,7 +6534,7 @@ function cierres(movs) {
       <div class="num r" data-l="Contado" style="font-weight:600">${money(c.contado)}</div>
       <div class="r" data-l="Resultado"><span class="badge ${Math.abs(c.diferencia) < 0.005 ? '' : c.diferencia > 0 ? 'y' : 'r'} num">${Math.abs(c.diferencia) < 0.005 ? 'Cuadra' : (c.diferencia > 0 ? 'Sobran ' : 'Faltan ') + money(Math.abs(c.diferencia))}</span></div>
     </div>`).join('')}</div>`
-    : `<div class="tabla" style="margin-bottom:1.375rem">${vacio('caja', 'No hay cierres de caja en este período.<br>Abre la caja en <b>Vender</b> y ciérrala al final del día.')}</div>`);
+    : `<div class="tabla" style="margin-bottom:1.375rem">${vacio('caja', 'No hay cierres de caja en este período. Abre la caja al empezar y ciérrala al final del día.')}</div>`);
   if (!filas.length) return abierta + registrados;
   return abierta + registrados + `<h3>Resumen por día</h3><p class="small muted" style="margin-top:0">Lo que vendiste y gastaste cada día (solo lo ya pagado) y el efectivo que entró menos el que salió.</p>
   <div class="tabla">
@@ -6411,12 +6594,12 @@ function vVender() {
       <section>
         ${V.id ? '' : tiraCaja()}
         <div class="ordbar" role="status"><span>${ic('ordenar', 18)} Arrastra los productos para cambiar su orden</span><button class="btn sm" onclick="modoOrdenar(false)">${ic('check', 16)}Listo</button></div>
-        <div style="display:flex;gap:.5rem;margin-bottom:.875rem">
+        <div style="display:${S.productos.length ? 'flex' : 'none'};gap:.5rem;margin-bottom:.875rem">
           <div class="searchbox" style="flex:1;margin:0">${ic('buscar', 18)}<input class="search" id="bProd" placeholder="Buscar producto..." value="${esc(UI.bprod)}" oninput="UI.bprod=this.value;gridProds()"></div>
           ${S.productos.length > 1 ? `<button class="btn line ordbtn" onclick="modoOrdenar(!UI.ordenar)" title="Mantén presionado un producto para moverlo">${ic('ordenar', 18)}<span class="hide-m">Ordenar</span></button>` : ''}
         </div>
         ${chips}
-        ${S.productos.length ? '' : '<p class="hint">Aún no tienes productos. Créalos en Inventario, o usa "Otro monto" en la venta.</p>'}
+        ${S.productos.length ? '' : `<div class="card">${vacio(tipoAct().ico, 'Aún no tienes productos. Créalos una vez y véndelos con un toque. Si es algo suelto, usa <b>Otro monto</b> en la venta.', ['Crear producto', 'abrirProducto()'])}</div>`}
         <div class="prods" id="vProds"></div>
       </section>
       <aside class="cart" id="carrito"></aside>
@@ -7249,11 +7432,11 @@ function vPorCobrar() {
     titulo: 'Por cobrar',
     acciones: `<button class="btn ok" onclick="ir('vender')">${ic('plus', 18)}Nueva venta</button>`,
     html: `<div class="kpis">
-      <div class="kpi"><span class="ico y">${ic('billete', 24)}</span><div><div class="lbl">Total por cobrar</div><div class="val num">${money(total)}</div></div></div>
-      <div class="kpi"><span class="ico n">${ic('reloj', 24)}</span><div><div class="lbl">Pedidos sin pagar</div><div class="val num">${lista.length}</div></div></div>
-      <div class="kpi"><span class="ico g">${ic('clientes', 24)}</span><div><div class="lbl">Clientes que deben</div><div class="val num">${nCli}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Total por cobrar</div><div class="val num">${money(total)}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Pedidos sin pagar</div><div class="val num">${lista.length}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Clientes que deben</div><div class="val num">${nCli}</div></div></div>
     </div>
-    <div class="tabla cob">${filas ? `<div class="thead"><div>Cliente y pedido</div><div class="r">Debe</div><div class="col-f">Tipo</div><div>Fecha</div><div class="c-r">Cobrar</div></div>${filas}` : vacio('clientes', 'No hay pedidos por cobrar.<br>Las ventas que se dejan <b>Por cobrar</b> y los pedidos de WhatsApp aparecen aquí.')}</div>
+    <div class="tabla cob">${filas ? `<div class="thead"><div>Cliente y pedido</div><div class="r">Debe</div><div class="col-f">Tipo</div><div>Fecha</div><div class="c-r">Cobrar</div></div>${filas}` : vacio('clientes', 'Nadie te debe. Las ventas que dejes <b>Por cobrar</b> y los pedidos de WhatsApp saldrán aquí.', ['Nueva venta', "ir('vender')"])}</div>
     <p class="small muted">Cuando el cliente te pague, toca <b>Confirmar pago</b> y elige cómo pagó. El pedido pasa a ser una <b>venta</b>: se suma a tus ventas del día y, si pagó en efectivo, a la caja.</p>`,
   };
 }
@@ -7336,7 +7519,7 @@ function vSupermercados() {
           <b class="num" style="font-size:var(--t4);font-weight:700">${money(sumaFS(l))}</b>
           ${l.length > 1 ? `<button class="btn ok sm" onclick="abrirPagoSuper(${esc(ids)})">${ic('check', 16)}Confirmar pago de todo</button>` : ''}
         </div>${cabFS}${l.map(f => filaFS(f, false)).join('')}</div>`;
-    }).join('') || `<div class="tabla">${vacio('tienda', 'No hay pedidos de supermercados por cobrar.<br>Registra uno con <b>Agregar venta</b>.')}</div>`;
+    }).join('') || `<div class="tabla">${vacio('tienda', 'No hay pedidos de supermercados por cobrar. Registra uno con <b>Agregar venta</b>.')}</div>`;
   } else if (UI.stab === 'hist') {
     cuerpo = `<div class="tabla sup">${pagos.length ? cabFS + pagos.map(f => filaFS(f)).join('') : vacio('tienda', 'Todavía no hay pedidos pagados.<br>Cuando confirmes un pago en <b>Por cobrar</b>, el pedido aparece aquí.')}</div>`;
   } else {
@@ -7355,9 +7538,9 @@ function vSupermercados() {
     titulo: 'Supermercados',
     acciones: `<button class="btn line" onclick="abrirSuper()">${ic('plus', 18)}Supermercado</button><button class="btn ok" onclick="nuevaFacturaSuper()">${ic('plus', 18)}Agregar venta</button>`,
     html: `<div class="kpis">
-      <div class="kpi"><span class="ico y">${ic('reloj', 24)}</span><div><div class="lbl">Por cobrar</div><div class="val num">${money(sumaFS(pend))}</div></div></div>
-      <div class="kpi"><span class="ico n">${ic('tienda', 24)}</span><div><div class="lbl">Pedidos sin pagar</div><div class="val num">${pend.length}</div></div></div>
-      <div class="kpi"><span class="ico g">${ic('billete', 24)}</span><div><div class="lbl">Cobrado este mes</div><div class="val num">${money(cobradoMes)}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Por cobrar</div><div class="val num">${money(sumaFS(pend))}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Pedidos sin pagar</div><div class="val num">${pend.length}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Cobrado este mes</div><div class="val num">${money(cobradoMes)}</div></div></div>
     </div>
     <div class="utabs">${tabs.map(([k, l, n]) => `<button class="${UI.stab === k ? 'on' : ''}" onclick="UI.stab='${k}';render()">${l}${n ? ` <span class="c">${n}</span>` : ''}</button>`).join('')}</div>
     <div style="margin-top:.75rem">${cuerpo}</div>
@@ -7595,14 +7778,14 @@ function vInventario() {
     titulo: invT().nav,
     acciones: `${S.productos.length && invT().usaStock ? `<button class="btn line" onclick="contarInventario()">${ic('caja', 18)}<span>Contar<span class="hide-m">&nbsp;inventario</span></span></button>` : ''}${faltanOriginales().length && !S.config.nuevoGrow ? `<button class="btn line" onclick="abrirRestaurar()">${ic('girar', 18)}<span>Restaurar<span class="hide-m">&nbsp;productos</span></span></button>` : ''}<button class="btn dark" onclick="abrirProducto()">${ic('plus', 18)}Crear producto</button>`,
     html: `${tabsInv()}<div class="kpis">
-      <div class="kpi"><span class="ico y">${ic(tipoAct().ico, 24)}</span><div><div class="lbl">${invT().plural}</div><div class="val num">${S.productos.length}</div></div></div>
-      ${invT().usaStock || conStock.length ? `<div class="kpi"><span class="ico n">${ic('caja', 24)}</span><div><div class="lbl">Unidades que hay</div><div class="val num">${conStock.length ? unid : '—'}</div></div></div>
-      <div class="kpi"><span class="ico g">${ic('billete', 24)}</span><div><div class="lbl">Costo del inventario</div><div class="val num">${conStock.length ? money(valor) : '—'}</div></div></div>`
-      : `<div class="kpi"><span class="ico n">${ic('caja', 24)}</span><div><div class="lbl">Categorías</div><div class="val num">${cats}</div></div></div>
-      <div class="kpi"><span class="ico g">${ic('tendencia', 24)}</span><div><div class="lbl">Ganancia promedio</div><div class="val num">${pctProm}%</div></div></div>`}
-      ${nVence ? `<div class="kpi"><span class="ico r">${ic('reloj', 24)}</span><div><div class="lbl">Vencidos o por vencer</div><div class="val num neg">${nVence}</div></div></div>` : ''}
+      <div class="kpi"><div><div class="lbl">${invT().plural}</div><div class="val num">${S.productos.length}</div></div></div>
+      ${invT().usaStock || conStock.length ? `<div class="kpi"><div><div class="lbl">Unidades que hay</div><div class="val num">${conStock.length ? unid : '—'}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Costo del inventario</div><div class="val num">${conStock.length ? money(valor) : '—'}</div></div></div>`
+      : `<div class="kpi"><div><div class="lbl">Categorías</div><div class="val num">${cats}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Ganancia promedio</div><div class="val num">${pctProm}%</div></div></div>`}
+      ${nVence ? `<div class="kpi"><div><div class="lbl">Vencidos o por vencer</div><div class="val num neg">${nVence}</div></div></div>` : ''}
     </div>
-    <div class="tabla inv">${filas ? `<div class="thead"><div>${cap(invT().uno)}</div><div class="r">Precio</div><div class="r col-f">Costo</div><div class="r">Ganancia</div><div class="c-r">${invT().usaStock ? 'Cantidad que hay' : ''}</div></div>${filas}` : vacio(tipoAct().ico, invT().vacio)}</div>
+    <div class="tabla inv">${filas ? `<div class="thead"><div>${cap(invT().uno)}</div><div class="r">Precio</div><div class="r col-f">Costo</div><div class="r">Ganancia</div><div class="c-r">${invT().usaStock ? 'Cantidad que hay' : ''}</div></div>${filas}` : vacio(tipoAct().ico, invT().vacio, ['Crear producto', 'abrirProducto()'])}</div>
     <p class="small muted">${invT().ayuda}${invT().usaStock ? ' Escribe en <b>Cantidad que hay</b> cuántas tienes (o usa <b>−</b> y <b>+</b>); al vender se descuentan solas. Con <b>Contar inventario</b> las pones todas de una vez.' : ''}</p>`,
   };
 }
@@ -7805,12 +7988,12 @@ function vistaContactos(tipo) {
     titulo: venta ? 'Clientes' : 'Proveedores',
     acciones: `<button class="btn dark" onclick="abrirContacto('${tipo}')">${ic('plus', 18)}Crear ${venta ? 'cliente' : 'proveedor'}</button>`,
     html: `<div class="kpis">
-      <div class="kpi"><span class="ico n">${ic(venta ? 'clientes' : 'proveedores', 24)}</span><div><div class="lbl">${venta ? 'Clientes' : 'Proveedores'}</div><div class="val num">${lista.length}</div></div></div>
-      <div class="kpi"><span class="ico n">${ic('reloj', 24)}</span><div><div class="lbl">${venta ? 'Te deben' : 'Debes'}</div><div class="val num">${money(deuda)}</div></div></div>
-      <div class="kpi"><span class="ico g">${ic('billete', 24)}</span><div><div class="lbl">${venta ? 'Total vendido' : 'Total comprado'}</div><div class="val num">${money(lista.reduce((a, c) => a + c.total, 0))}</div></div></div>
+      <div class="kpi"><div><div class="lbl">${venta ? 'Clientes' : 'Proveedores'}</div><div class="val num">${lista.length}</div></div></div>
+      <div class="kpi"><div><div class="lbl">${venta ? 'Te deben' : 'Debes'}</div><div class="val num">${money(deuda)}</div></div></div>
+      <div class="kpi"><div><div class="lbl">${venta ? 'Total vendido' : 'Total comprado'}</div><div class="val num">${money(lista.reduce((a, c) => a + c.total, 0))}</div></div></div>
     </div>
     <div class="tabla con">${filas ? `<div class="thead"><div>${venta ? 'Cliente' : 'Proveedor'}</div><div class="r col-f">${venta ? 'Compras' : 'Gastos'}</div><div class="r">Total</div><div class="r">${venta ? 'Te debe' : 'Le debes'}</div><div class="c-r"></div></div>${filas}`
-      : vacio(venta ? 'clientes' : 'proveedores', `Todavía no tienes ${venta ? 'clientes' : 'proveedores'}.<br>Crea el primero con <b>Crear ${venta ? 'cliente' : 'proveedor'}</b>; también aparecen solos cuando escribes un nombre en ${venta ? 'una venta' : 'un gasto'}.`)}</div>`,
+      : vacio(venta ? 'clientes' : 'proveedores', venta ? 'Todavía no tienes clientes. También se agregan solos cuando escribes un nombre en una venta.' : 'Todavía no tienes proveedores. También se agregan solos cuando escribes un nombre en un gasto.', [venta ? 'Crear cliente' : 'Crear proveedor', `abrirContacto('${tipo}')`])}</div>`,
   };
 }
 const vClientes = () => vistaContactos('venta');
@@ -7903,12 +8086,12 @@ function vTrabajadores() {
     titulo: 'Trabajadores',
     acciones: `<button class="btn dark" onclick="abrirTrabajador()">${ic('plus', 18)}Agregar trabajador</button>`,
     html: `<div class="kpis">
-      <div class="kpi"><span class="ico n">${ic('trabajadores', 24)}</span><div><div class="lbl">Trabajadores activos</div><div class="val num">${activos.length}</div></div></div>
-      <div class="kpi"><span class="ico y">${ic('reloj', 24)}</span><div><div class="lbl">Nómina al mes (aprox.)</div><div class="val num">${money(Math.round(nomina))}</div></div></div>
-      <div class="kpi"><span class="ico n">${ic('gasto', 24)}</span><div><div class="lbl">Pagado este mes</div><div class="val num">${money(pagadoMes)}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Trabajadores activos</div><div class="val num">${activos.length}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Nómina al mes (aprox.)</div><div class="val num">${money(Math.round(nomina))}</div></div></div>
+      <div class="kpi"><div><div class="lbl">Pagado este mes</div><div class="val num">${money(pagadoMes)}</div></div></div>
     </div>
     <div class="tabla">${filas ? `<div class="thead"><div>Trabajador</div><div class="r">Sueldo</div><div class="r">Pagado este mes</div><div class="col-f">Último pago</div><div class="c-r"></div></div>${filas}`
-      : vacio('trabajadores', 'Todavía no tienes trabajadores.<br>Agrégalos con <b>Agregar trabajador</b>: su nombre, a qué se dedica y cuánto gana.')}</div>
+      : vacio('trabajadores', 'Todavía no tienes trabajadores. Anota su nombre, a qué se dedica y cuánto gana.', ['Agregar trabajador', 'abrirTrabajador()'])}</div>
     <p class="small muted">Al tocar <b>Pagar</b>, el sueldo se registra como un gasto de la categoría <b>Sueldos</b>, así aparece en tu Balance y en las Estadísticas. La nómina mensual es un cálculo aproximado (un sueldo por día cuenta 26 días al mes).</p>`,
   };
 }
@@ -7992,100 +8175,70 @@ function abrirPagoSueldo(id) {
 
 /* ---------- Estadísticas ---------- */
 function vEstadisticas() {
-  const r = rango(), movs = movsPeriodo(), t = totales(movs);
+  const yo = esPersonal(), r = rango(), movs = movsPeriodo(), t = totales(movs);
   const ventas = movs.filter(m => m.tipo === 'venta'), gastosM = movs.filter(m => m.tipo === 'gasto' && !pendiente(m));
   const ingTot = t.ventas + t.porCobrar, ticket = t.nVentas ? ingTot / t.nVentas : 0;
   const prod = {};
-  ventas.forEach(m => m.items.forEach(i => {
+  ventas.forEach(m => (m.items || []).forEach(i => {
     const p = prod[i.nombre] ||= { n: i.nombre, id: i.productoId, u: 0, ing: 0, cos: 0 };
     p.u += i.cant; p.ing += i.cant * i.precio; p.cos += i.cant * (i.costo || 0);
   }));
   const top = Object.values(prod).sort((a, b) => b.u - a.u);
-  const porCat = {}; gastosM.forEach(m => porCat[m.categoria] = (porCat[m.categoria] || 0) + m.total);
-  const porMet = {}; ventas.forEach(m => { const k = pendiente(m) ? 'Por cobrar' : m.metodo; porMet[k] = (porMet[k] || 0) + m.total; });
-  const k = (ico, cls, lbl, val, mal) => `<div class="kpi"><span class="ico ${cls}">${ic(ico, 24)}</span><div><div class="lbl">${lbl}</div><div class="val num${mal ? ' neg' : ''}">${val}</div></div></div>`;
+  const porCat = {}; gastosM.forEach(m => porCat[m.categoria || 'Otros'] = (porCat[m.categoria || 'Otros'] || 0) + m.total);
+  const porEntrada = {}; ventas.forEach(m => { const k = yo ? (m.categoria || 'Otros') : pendiente(m) ? 'Por cobrar' : m.metodo; porEntrada[k] = (porEntrada[k] || 0) + m.total; });
+  const series = [{ n: yo ? 'Ingresos' : 'Ventas', c: 'var(--g1)' }, { n: 'Gastos', c: 'var(--g2)' }];
+  const nueva = yo ? ['Agregar ingreso', 'abrirIngreso()'] : ['Nueva venta', 'nuevaVenta()'], gasto = [yo ? 'Agregar gasto' : 'Nuevo gasto', 'abrirGasto()', 'minus', 'suave'];
+  const cifras = yo
+    ? resumen({ t: 'Te quedó', v: dinero(t.balance), mal: t.balance < 0, nota: 'Ingresos menos gastos', filas: [[['Ingresos', money(t.ventas)], ['Gastos', money(t.gastos)]], [['Ingresos anotados', t.nVentas], ['Gastos anotados', gastosM.length]]] })
+    : resumen({ t: 'Ganancia', v: dinero(t.balance), mal: t.balance < 0, nota: 'Ventas cobradas menos gastos', filas: [[['Ventas totales', money(t.ventas)], ['Gastos totales', money(t.gastos)], ['Por cobrar', money(t.porCobrar)], ['Venta promedio', money(redondear(ticket))]],
+      [['N.º de ventas', t.nVentas], ['Unidades vendidas', t.unid], ['Margen bruto (est.)', (ingTot ? Math.round((ingTot - t.costo) / ingTot * 100) : 0) + '%']]] });
   return {
     titulo: 'Estadísticas',
     acciones: `<button class="btn gray" onclick="exportarCSV(movsPeriodo())">${ic('pdf', 18)}Ver reporte</button>`,
-    html: barraFiltros(false) + `
-    <div class="kpis k4">
-      ${k('tendencia', t.balance < 0 ? 'r' : 'g', 'Ganancia', money(t.balance), t.balance < 0)}
-      ${k('billete', 'g', 'Ventas totales', money(t.ventas))}
-      ${k('gasto', 'n', 'Gastos totales', money(t.gastos))}
-      ${k('reloj', 'n', 'Por cobrar', money(t.porCobrar))}
-      ${k(tipoAct().ico, 'y', 'Unidades vendidas', t.unid)}
-      ${k('balance', 'n', 'N.º de ventas', t.nVentas)}
-      ${k('carrito', 'n', 'Venta promedio', money(redondear(ticket)))}
-      ${k('stats', 'n', 'Margen bruto (est.)', (ingTot ? Math.round((ingTot - t.costo) / ingTot * 100) : 0) + '%')}
-    </div>
-    <div class="card"><h3>Ventas y gastos</h3>
-      <div class="legend"><span><i style="background:var(--g1)"></i>Ventas</span><span><i style="background:var(--g2)"></i>Gastos</span></div>
-      ${grafico(r, movs)}</div>
-    <div class="card"><h3>Productos más vendidos</h3>${top.length ? `<table class="tbl"><tr><th>Producto</th><th class="r d-only">Unid.</th><th class="r d-only">Vendido</th><th class="r">Ganancia est.</th></tr>
+    html: barraFiltros(false) + cifras + `
+    <section class="card"><div class="gf-h"><h3>${yo ? 'Ingresos y gastos' : 'Ventas y gastos'}</h3>${ventas.length || gastosM.length ? leyenda(series) : ''}</div>
+      ${ventas.length || gastosM.length ? grafica('periodo', { tit: yo ? 'Ingresos y gastos del período' : 'Ventas y gastos del período', alto: innerWidth < 640 ? 240 : 300, espejo: true, series, puntos: puntosPeriodo(r, movs) }) : vacio('stats', yo ? 'No hay nada anotado en este período.' : 'No hay ventas ni gastos en este período.', nueva, gasto)}</section>
+    ${yo || !ventas.length ? '' : `<section class="card"><h3>Productos más vendidos</h3>${top.length ? `<table class="tbl"><tr><th>Producto</th><th class="r d-only">Unid.</th><th class="r d-only">Vendido</th><th class="r">Ganancia est.</th></tr>
       ${top.map(p => `<tr><td><span class="pn">${avatar(p.n, p.id)}<span><span>${esc(p.n)}</span><span class="m-only num">${p.u} unid. · ${money(p.ing)}</span></span></span></td><td class="r num d-only">${p.u}</td><td class="r num d-only">${money(p.ing)}</td><td class="r num pos" style="font-weight:700">${money(p.ing - p.cos)}</td></tr>`).join('')}</table>`
-      : vacio(tipoAct().ico, 'Sin ventas de productos en este período.')}</div>
-    <div class="cols">
-      <div class="card"><h3>Gastos por categoría</h3>${barras(porCat, 'var(--g2)') || vacio('billete', 'Sin gastos.')}</div>
-      <div class="card"><h3>Ventas por medio de pago</h3>${barras(porMet, 'var(--g1)') || vacio('billete', 'Sin ventas.')}</div>
-    </div>`,
+      : vacio(tipoAct().ico, 'Sin ventas de productos en este período.')}</section>`}
+    ${ventas.length || gastosM.length ? `<div class="cols">
+      <section class="card"><h3>${yo ? 'En qué gastas' : 'Gastos por categoría'}</h3>${barras(porCat, 'sale') || vacio('gasto', 'Sin gastos en este período.', gasto)}</section>
+      <section class="card"><h3>${yo ? 'De dónde viene tu dinero' : 'Ventas por medio de pago'}</h3>${barras(porEntrada) || vacio('billete', yo ? 'Sin ingresos en este período.' : 'Sin ventas en este período.', [...nueva, 'plus', 'suave'])}</section>
+    </div>` : ''}`,
   };
 }
-function barras(obj, color) {
-  const e = Object.entries(obj).sort((a, b) => b[1] - a[1]);
-  if (!e.length) return '';
-  const max = e[0][1] || 1;
-  return e.map(([k, v]) => `<div class="hbar"><span class="nm" title="${esc(k)}">${esc(k)}</span><span class="bar"><i style="width:${Math.max(2, v / max * 100)}%;background:${k === 'Por cobrar' ? 'var(--verde-l)' : color}"></i></span><span class="v num">${money(v)}</span></div>`).join('');
-}
-function grafico([a, b], movs) {
+/* Las barras del período elegido: por hora si es un día, por día hasta dos meses y por mes si es más largo */
+function puntosPeriodo([a, b], movs) {
   if (a === '0000-01-01') {
     const fs = S.movimientos.map(m => m.fecha.slice(0, 10)).sort();
     a = fs[0] || hoy(); b = hoy();
     if (fs.length && fs[fs.length - 1] > b) b = fs[fs.length - 1];
   }
   const dias = Math.round((parseYmd(b) - parseYmd(a)) / 864e5) + 1;
-  let keys = [], keyOf, label;
+  const keys = []; let keyOf, eje, nombre;
   if (dias <= 1) {
     keyOf = m => m.fecha.slice(11, 13);
-    const hs = movs.map(m => +m.fecha.slice(11, 13));
-    for (let h = Math.min(8, ...hs); h <= Math.max(21, ...hs); h++) keys.push(pad(h));
-    label = k => k + 'h';
+    const hs = movs.map(m => +m.fecha.slice(11, 13)), h12 = h => ((h % 12) || 12) + (h % 24 < 12 ? ' am' : ' pm');
+    for (let h = Math.min(8, ...hs); h <= Math.max(20, ...hs); h++) keys.push(pad(h));
+    eje = k => h12(+k); nombre = k => h12(+k) + (enIngles() ? ' to ' : ' a ') + h12(+k + 1);
   } else if (dias <= 62) {
     keyOf = m => m.fecha.slice(0, 10);
-    for (let d = parseYmd(a); ymd(d) <= b; d.setDate(d.getDate() + 1)) keys.push(ymd(d));
-    label = k => +k.slice(8) + '/' + +k.slice(5, 7);
+    for (const d = parseYmd(a); ymd(d) <= b; d.setDate(d.getDate() + 1)) keys.push(ymd(d));
+    const unMes = a.slice(0, 7) === b.slice(0, 7);
+    eje = k => dias <= 7 ? parseYmd(k).toLocaleDateString(LOC, { weekday: 'short' }) + ' ' + +k.slice(8) : unMes ? String(+k.slice(8)) : +k.slice(8) + ' ' + MESES[+k.slice(5, 7) - 1];
+    nombre = k => diaTxt(parseYmd(k));
   } else {
     keyOf = m => m.fecha.slice(0, 7);
-    for (let d = parseYmd(a.slice(0, 7) + '-01'); ymd(d).slice(0, 7) <= b.slice(0, 7); d.setMonth(d.getMonth() + 1)) keys.push(ymd(d).slice(0, 7));
-    label = k => MESES[+k.slice(5) - 1] + (keys.length > 12 ? ' ' + k.slice(2, 4) : '');
+    for (const d = parseYmd(a.slice(0, 7) + '-01'); ymd(d).slice(0, 7) <= b.slice(0, 7); d.setMonth(d.getMonth() + 1)) keys.push(ymd(d).slice(0, 7));
+    eje = k => MESES[+k.slice(5) - 1] + (keys.length > 12 ? ' ' + k.slice(2, 4) : ''); nombre = mesTxt;
   }
-  const ven = {}, gas = {};
+  const ven = {}, gas = {}, cuantas = {};
   movs.forEach(m => {
     if (m.tipo === 'gasto' && pendiente(m)) return;
     const k = keyOf(m);
-    if (m.tipo === 'venta') ven[k] = (ven[k] || 0) + m.total; else gas[k] = (gas[k] || 0) + m.total;
+    if (m.tipo === 'venta') { ven[k] = (ven[k] || 0) + m.total; cuantas[k] = (cuantas[k] || 0) + 1; } else gas[k] = (gas[k] || 0) + m.total;
   });
-  const max = Math.max(1, ...keys.map(k => Math.max(ven[k] || 0, gas[k] || 0)));
-  /* Se dibuja al ancho real de la tarjeta: los números de los ejes miden 14 px, como el resto de los textos pequeños */
-  const main = $('#main'), rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16, est = getComputedStyle(main);
-  const util = (main.clientWidth - parseFloat(est.paddingLeft) - parseFloat(est.paddingRight)) / rem - 42;
-  const W = Math.max(280, Math.round(util)), chico = W < 560, H = chico ? 220 : 280, R = 8, T = 12, B = 30;
-  const eje = v => chico ? money(v).replace(S.config.moneda, '') : money(v);
-  const L = Math.max(...[0, 1, 2, 3, 4].map(i => eje(Math.round(max * i / 4)).length)) * 8 + 14;
-  const cw = (W - L - R) / keys.length, bw = Math.max(2, Math.min(22, cw * 0.36));
-  const y = v => T + (H - T - B) * (1 - v / max);
-  let s = `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de ventas y gastos">`;
-  for (let i = 0; i <= 4; i++) {
-    const v = max * i / 4, yy = y(v);
-    s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}"/><text x="${L - 10}" y="${yy + 5}" text-anchor="end">${esc(eje(Math.round(v)))}</text>`;
-  }
-  const paso = Math.ceil(keys.length / Math.max(3, Math.floor((W - L - R) / 58)));
-  keys.forEach((k, i) => {
-    const cx = L + cw * i + cw / 2, v1 = ven[k] || 0, v2 = gas[k] || 0;
-    if (v1) s += `<rect class="v" x="${cx - bw - 1}" y="${y(v1)}" width="${bw}" height="${H - B - y(v1)}" rx="3"><title>${esc(label(k))} · Ventas ${esc(money(v1))}</title></rect>`;
-    if (v2) s += `<rect class="g" x="${cx + 1}" y="${y(v2)}" width="${bw}" height="${H - B - y(v2)}" rx="3"><title>${esc(label(k))} · Gastos ${esc(money(v2))}</title></rect>`;
-    if (i % paso === 0) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${esc(label(k))}</text>`;
-  });
-  return s + '</svg>';
+  return keys.map(k => ({ x: eje(k), t: nombre(k), v: [ven[k] || 0, gas[k] || 0], s: esPersonal() || !cuantas[k] ? '' : cuantas[k] + (cuantas[k] === 1 ? ' venta' : ' ventas') }));
 }
 
 /* ---------- Configuraciones ---------- */
@@ -9914,32 +10067,119 @@ Tenla en tu pantalla de inicio|Keep it on your home screen
 Buenos días|Good morning
 Buenas tardes|Good afternoon
 Buenas noches|Good evening
-Empieza por tus productos|Start with your products
-Agrega lo que vendes con su precio y ya puedes hacer tu primera venta.|Add what you sell with its price and you can make your first sale.
 Agregar productos|Add products
 Nueva venta|New sale
 Nuevo gasto|New expense
 Abrir caja|Open register
+Cerrar caja|Close register
 Preguntar a XIOM.IA|Ask XIOM.IA
 Vendido hoy|Sold today
+Vendido|Sold
 Ventas de hoy|Today's sales
 Gastos de hoy|Today's expenses
+En caja (esperado)|In register (expected)
 Caja|Register
 Cerrada|Closed
-Ventas de los últimos 7 días|Sales, last 7 days
-mié|Wed
-jue|Thu
-vie|Fri
-sáb|Sat
-dom|Sun
-lun|Mon
-mar|Tue
-hoy|today
-Lo más vendido hoy|Today's best sellers
+más que ayer|more than yesterday
+Ayer vendiste|Yesterday you sold
+Ayer no hubo ventas.|No sales yesterday.
 Todavía no hay ventas hoy.|No sales yet today.
-Nadie te debe nada.|Nobody owes you anything.
+Ventas de los últimos 7 días|Sales, last 7 days
+en la semana|this week
+en la semana, contando lo fiado|this week, credit sales included
+Aquí verás tus ventas de los últimos 7 días.|Your sales for the last 7 days will show here.
+Deja tu negocio listo|Get your business ready
+Tres pasos y empiezas a vender con todo anotado.|Three steps and you are selling with everything on record.
+Agrega lo que vendes|Add what you sell
+Con su precio y lo que te cuesta.|With its price and what it costs you.
+Abre la caja|Open the register
+Con el efectivo con que empiezas el día.|With the cash you start the day with.
+Registra tu primera venta|Record your first sale
+Toca lo que se lleva el cliente y cobra.|Tap what the customer takes and charge.
+Lo más vendido hoy|Today's best sellers
+unid.|units
+Lo que vendas hoy saldrá aquí, de más a menos.|What you sell today will show here, best first.
+Ver y cobrar|View and collect
+Sin nombre|No name
+Nadie te debe. Las ventas fiadas saldrán aquí.|Nobody owes you. Credit sales will show here.
 Se está acabando|Running low
-Todo tiene existencias.|Everything is in stock.
+Agotado|Sold out
+Ir al inventario|Go to inventory
+Nada por reponer. Te aviso cuando queden 5 o menos.|Nothing to restock. You will get a notice when 5 or fewer are left.
+Pon cuántas unidades tienes y te aviso cuando queden pocas.|Enter how many units you have to get a notice when few are left.
+Tus finanzas|Your finances
+Agregar ingreso|Add income
+Agregar gasto|Add expense
+Nueva meta|New goal
+Empieza anotando tu dinero|Start by recording your money
+En pocos días verás en qué se va y cuánto puedes ahorrar.|In a few days you will see where it goes and how much you can save.
+Anota lo que ganas|Record what you earn
+Tu salario, un trabajo extra o lo que recibas.|Your salary, a side job or anything you receive.
+Agregar un ingreso|Add income
+Anota lo que gastas|Record what you spend
+Comida, casa, transporte, lo que sea.|Food, housing, transport, anything.
+Agregar un gasto|Add an expense
+Ponte una meta|Set a goal
+Un viaje, una moto, un fondo de emergencia.|A trip, a motorbike, an emergency fund.
+Crear una meta|Create a goal
+Te queda este mes|Left this month
+Has gastado más de lo que ganaste.|You have spent more than you earned.
+Todavía no anotas ingresos este mes.|No income recorded yet this month.
+Es el|That is
+de lo que ganaste.|of what you earned.
+Anota lo que ganas y lo que gastas.|Record what you earn and what you spend.
+Ingresos del mes|Income this month
+Gastos del mes|Expenses this month
+Ahorrado en metas|Saved toward goals
+Tus últimos 6 meses|Your last 6 months
+Ingresos y gastos de los últimos 6 meses|Income and expenses, last 6 months
+Aquí verás mes a mes lo que entra y lo que sale.|Month by month, what comes in and what goes out will show here.
+En qué gastas este mes|Where your money goes this month
+Aún no hay gastos este mes.|No expenses yet this month.
+Si sigues así…|If you keep this up…
+Con tu ahorro promedio de|With your average savings of
+al mes|a month
+Ver más y consejos con IA|See more and AI tips
+Con unos días anotados te diré cuánto tendrás en 3, 6 y 12 meses.|After a few days of records you will see how much you will have in 3, 6 and 12 months.
+Mis metas|My goals
+Ver mis ahorros|View my savings
+Ponle nombre y monto a lo que quieres lograr y ve cuánto te falta.|Name what you want, set the amount and see how much is left.
+Te quedó|You kept
+Ingresos menos gastos|Income minus expenses
+Ingresos anotados|Income entries
+Gastos anotados|Expense entries
+Ventas cobradas menos gastos|Paid sales minus expenses
+Ingresos y gastos|Income and expenses
+Ingresos y gastos del período|Income and expenses for the period
+Ventas y gastos del período|Sales and expenses for the period
+No hay nada anotado en este período.|Nothing recorded in this period.
+No hay ventas ni gastos en este período.|No sales or expenses in this period.
+En qué gastas|Where your money goes
+De dónde viene tu dinero|Where your money comes from
+Sin gastos en este período.|No expenses in this period.
+Sin ingresos en este período.|No income in this period.
+Sin ventas en este período.|No sales in this period.
+Producto|Product
+Unid.|Units
+Ganancia est.|Est. profit
+No hay gastos en este período.|No expenses in this period.
+Nadie te debe. Las ventas que dejes|Nobody owes you. Sales you leave as
+saldrán aquí.|will show here.
+No tienes cuentas por pagar. Los gastos que dejes|You have no bills to pay. Expenses you leave as
+Nada coincide con lo que buscas.|Nothing matches your search.
+Quitar la búsqueda|Clear search
+No hay cierres de caja en este período. Abre la caja al empezar y ciérrala al final del día.|No register closings in this period. Open the register when you start and close it at the end of the day.
+y los pedidos de WhatsApp saldrán aquí.|and WhatsApp orders will show here.
+Todavía no tienes clientes. También se agregan solos cuando escribes un nombre en una venta.|You have no customers yet. They are also added when you type a name in a sale.
+Todavía no tienes proveedores. También se agregan solos cuando escribes un nombre en un gasto.|You have no suppliers yet. They are also added when you type a name in an expense.
+Todavía no tienes trabajadores. Anota su nombre, a qué se dedica y cuánto gana.|You have no staff yet. Record their name, their role and how much they earn.
+Ir a Configuraciones|Go to Settings
+No hay ingresos en este período. Anota tu salario u otro ingreso.|No income in this period. Record your salary or other income.
+Aún no tienes metas. Crea una (un viaje, una moto, un fondo de emergencia) y te armo el plan para lograrla.|You have no goals yet. Create one (a trip, a motorbike, an emergency fund) and get a plan to reach it.
+Crear mi primera meta|Create my first goal
+Anota tus ingresos y gastos y aquí verás qué pasará con tu dinero en los próximos meses.|Record your income and expenses to see what will happen with your money in the coming months.
+Aún no tienes productos. Créalos una vez y véndelos con un toque. Si es algo suelto, usa|No products yet. Create them once and sell them with one tap. For a one-off item, use
+en la venta.|in the sale.
 Inicia sesión|Sign in
 Iniciar sesión|Sign in
 Correo o usuario|Email or username
@@ -10079,7 +10319,6 @@ La caja está cerrada|The register is closed
 Ábrela con el efectivo con que empiezas y al final del día sabrás si todo cuadra.|Open it with your starting cash and at day's end you'll know if it all adds up.
 Arrastra los productos para cambiar su orden|Drag products to reorder them
 Listo|Done
-Aún no tienes productos. Créalos en Inventario, o usa "Otro monto" en la venta.|No products yet. Create them in Inventory, or use "Other amount" in the sale.
 Venta actual|Current sale
 Toca un producto para agregarlo a la venta.|Tap a product to add it to the sale.
 Otro monto, descuento o fecha|Other amount, discount or date
@@ -10094,7 +10333,6 @@ Buscar producto...|Search product...
 Total por cobrar|Total unpaid
 Pedidos sin pagar|Unpaid orders
 Clientes que deben|Customers who owe
-No hay pedidos por cobrar.|No unpaid orders.
 Confirmar pago|Confirm payment
 Ver reporte|View report
 Transacciones|Transactions
@@ -10112,7 +10350,6 @@ Ingresos|Income
 Egresos|Outgoing
 Por pagar|To pay
 No hay ventas en este período.|No sales in this period.
-Registra la primera con|Record the first one with
 Período|Period
 Período anterior|Previous period
 Período siguiente|Next period
@@ -10170,7 +10407,6 @@ Actualizaciones y privacidad|Updates and privacy
 Crear cliente|Create customer
 Te deben|Owed to you
 Total vendido|Total sold
-Todavía no tienes clientes.|You have no customers yet.
 Ganancia|Profit
 Unidades vendidas|Units sold
 N.º de ventas|Number of sales
@@ -10182,18 +10418,14 @@ Gastos|Expenses
 Productos más vendidos|Best-selling products
 Sin ventas de productos en este período.|No product sales in this period.
 Gastos por categoría|Expenses by category
-Sin gastos.|No expenses.
 Ventas por medio de pago|Sales by payment method
-Sin ventas.|No sales.
 Crear proveedor|Create supplier
 Debes|You owe
 Total comprado|Total bought
-Todavía no tienes proveedores.|You have no suppliers yet.
 Agregar trabajador|Add staff member
 Trabajadores activos|Active staff
 Nómina al mes (aprox.)|Monthly payroll (approx.)
 Pagado este mes|Paid this month
-Todavía no tienes trabajadores.|You have no staff yet.
 Persona|Person
 Todos|All
 Llamar|Call
@@ -10212,9 +10444,12 @@ Efectivo|Cash
 Transferencia|Transfer
 Tarjeta|Card`;
 const D = new Map(T.split('\n').map(l => l.split('|')));
-const R = [[/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], [/^(RD\$[\d,.]+) en la semana$/, '$1 this week'],
-  [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (\D{0,5}[\d,.]+)$/, 'Charge $1'], [/^(\d+) productos?$/, '$1 products']];
-const tr = s => { const k = s.replace(/\s+/g, ' ').trim(); if (!k) return s; let v = D.get(k); if (v === undefined) { const r = R.find(x => x[0].test(k)); if (r) v = k.replace(r[0], r[1]); } return v === undefined || v === k ? s : s.replace(s.trim(), () => v); };
+const R = [[/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
+  [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (\D{0,5}[\d,.]+)$/, 'Charge $1'], [/^(\d+) productos?$/, '$1 products'],
+  [/^(\d+) ventas? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid sale' : ' unpaid sales')], [/^(\d+) ventas?$/, (m, a) => a + (a === '1' ? ' sale' : ' sales')], [/^(\d+) unid\.$/, '$1 units'], [/^(\d+) quedan?$/, '$1 left'],
+  [/^En (\d+) meses$/, 'In $1 months'], [/^de (\D{0,5}[\d,.]+)$/, 'of $1'], [/^Te quedaron (.+)$/, '$1 left over'], [/^Te faltaron (.+)$/, 'Short by $1']];
+const una = k => { const v = D.get(k); if (v !== undefined) return v; const r = R.find(x => x[0].test(k)); return r && k.replace(r[0], r[1]); };
+const tr = s => { const k = s.replace(/\s+/g, ' ').trim(); if (!k) return s; let v = una(k); if (v === undefined && k.includes(' · ')) v = k.split(' · ').map(x => una(x) ?? x).join(' · '); return v === undefined || v === k ? s : s.replace(s.trim(), () => v); };
 const NO = 'script,style,textarea,[translate=no]';
 function traduce(n) {
   if (n.nodeType === 3) { if (!n.parentElement?.closest(NO)) { const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } return; }
