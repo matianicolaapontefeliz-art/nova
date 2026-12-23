@@ -1,15 +1,24 @@
 {
-  "version": "2.5",
-  "nombre": "Impuestos y catálogo",
+  "version": "2.6",
+  "nombre": "Impuestos a color",
   "fecha": "2026-12-23",
   "novedades": [
-    "Nuevo apartado «Impuestos»: cada mes ves el ITBIS que cobraste, el que pagaste en compras y lo que te toca entregar a la DGII.",
-    "Escanea una factura de compra y el formulario se llena solo. Si tiene crédito fiscal, te dice cuánto te rebaja.",
-    "Al cobrar puedes marcar «Con comprobante fiscal» para guardar el NCF y el ITBIS de la venta.",
-    "Catálogo virtual en Inventario: tus clientes ven tus productos con un enlace o un código QR.",
-    "Tus ventas, productos y cuentas siguen igual."
+    "Impuestos ahora tiene color: en verde lo que te toca entregar a la DGII, en rojo el ITBIS de tus ventas y en azul tu saldo a favor de antes.",
+    "Las cuentas y tus datos siguen igual."
   ],
   "historial": [
+    {
+      "version": "2.5",
+      "nombre": "Impuestos y catálogo",
+      "fecha": "2026-12-23",
+      "novedades": [
+        "Nuevo apartado «Impuestos»: cada mes ves el ITBIS que cobraste, el que pagaste en compras y lo que te toca entregar a la DGII.",
+        "Escanea una factura de compra y el formulario se llena solo. Si tiene crédito fiscal, te dice cuánto te rebaja.",
+        "Al cobrar puedes marcar «Con comprobante fiscal» para guardar el NCF y el ITBIS de la venta.",
+        "Catálogo virtual en Inventario: tus clientes ven tus productos con un enlace o un código QR.",
+        "Tus ventas, productos y cuentas siguen igual."
+      ]
+    },
     {
       "version": "2.4",
       "nombre": "Cada monto en su color",
