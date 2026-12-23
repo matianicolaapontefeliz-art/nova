@@ -9848,7 +9848,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '2.2', nombre: 'Mejoras internas' };
+const VERSION = { num: '2.3', nombre: 'Tu dinero a color' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -11565,6 +11565,10 @@ ver detalle|see details
 Ahorros|Savings
 Diseño nuevo|New design
 Blanco y negro|Black and white
+Tu dinero a color|Your money in color
+Tu dinero se entiende de un vistazo: verde lo que entra y rojo lo que sale, con flechas y signos.|Your money at a glance: green for what comes in and red for what goes out, with arrows and signs.
+Lo que te deben y lo que se está acabando van en ámbar, y XIOM.IA en violeta.|What people owe you and what is running low are in amber, and XIOM.IA is in violet.
+En los gráficos, ventas y gastos van lado a lado.|In the charts, sales and expenses sit side by side.
 Mejoras internas|Internal improvements
 Mejoras internas de Grow.|Internal improvements to Grow.
 Grow ahora es blanco y negro: fondo blanco, textos y botones negros. El color queda para los avisos.|Grow is now black and white: white background, black text and buttons. Color is kept for alerts.
