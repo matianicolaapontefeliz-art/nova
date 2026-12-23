@@ -164,7 +164,7 @@ body.menu .side{transform:none}
 .side .yo{display:flex;align-items:center;gap:.75rem;padding:.25rem}
 .yo-i{flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--verde-s);color:var(--verde-o);font-weight:600}
 .yo-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
-.yo-t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yo-t b{display:-webkit-box;overflow:hidden;line-height:1.25;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .yo-t small{font-size:var(--t1);color:var(--muted)}
 .yo-s{flex:none;display:flex;align-items:center;gap:.375rem;min-height:2.5rem;padding:0 .625rem;border:0;border-radius:var(--r2);background:none;color:var(--ink2);font-size:var(--t1);font-weight:600;transition:background-color .15s,color .15s}
 .yo-s:hover{background:var(--suave);color:var(--ink)}
@@ -277,7 +277,7 @@ select.in{appearance:none;padding-right:2.5rem;background:#fff url("data:image/s
 .chips button.on,.sugs button.on,.cats button.on{border-color:var(--verde);background:var(--verde-s);color:var(--verde-o);font-weight:600}
 .sugs button svg{color:var(--verde)}
 .cats{display:flex;gap:.5rem;margin:-2px 0 1rem;padding:2px 0;overflow-x:auto;scrollbar-width:none}
-.cats button{flex:none}
+.cats button{flex:none;padding:0 .75rem}
 @media (min-width:900px){.cats{flex-wrap:wrap;overflow:visible}}
 .cats button span{color:var(--muted);font-variant-numeric:tabular-nums}
 .cats button.on span{color:inherit}
@@ -427,6 +427,8 @@ select.in{appearance:none;padding-right:2.5rem;background:#fff url("data:image/s
 .m-only,.m-in,.inv-p,.solo-cel,.tabbar{display:none}
 .bajo{display:block}
 .pon{white-space:nowrap}
+.tabla.sup .trow{padding-block:.75rem}
+.tr-mov .c-con .t{display:-webkit-box;white-space:normal;line-height:1.3;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 /* Supermercados: el título lleva «· Factura S-0001» y puede bajar de línea */
 .tabla.sup .c-con .t,.tabla.sup .badge{white-space:normal}
 @media (min-width:761px) and (max-width:1180px){
@@ -453,6 +455,7 @@ select.in{appearance:none;padding-right:2.5rem;background:#fff url("data:image/s
   .tbor{display:none!important}
   /* Nombres y conceptos completos: hasta dos líneas en vez de cortarse */
   :is(.tabla.inv,.tabla.cob,.tabla.con,.tr-mov) .c-con .t{display:-webkit-box;white-space:normal;line-height:1.3;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .tr-mov .c-con .t{-webkit-line-clamp:3}
   /* Cierres: cada cifra en su línea, con el dinero alineado a la derecha */
   .trow.t5{grid-template-columns:minmax(0,1fr);gap:.25rem}
   .trow.t5>div:first-child{margin-bottom:.25rem;font-weight:600}
@@ -511,6 +514,7 @@ dialog:has(.dlg.ancho){width:min(57.5rem,100%)}
 .dlg{display:flex;flex-direction:column;height:100%}
 .dlg-h{flex:none;display:flex;align-items:center;gap:.75rem;min-height:4.25rem;padding:.75rem 1.25rem;border-bottom:var(--b) solid var(--line)}
 .dlg-h h3{flex:1;margin:0}
+.dlg.inst .dlg-b{padding-top:.875rem}
 .dlg-h .x{display:grid;place-items:center;width:2.5rem;height:2.5rem;margin-right:-.5rem;border:0;border-radius:var(--r2);background:none;color:var(--ink2);transition:background-color .15s,transform .16s var(--ease)}
 .dlg-h .x:hover{background:var(--suave);color:var(--ink)}
 .dlg-h .x:active{transform:scale(.94)}
@@ -960,12 +964,12 @@ dialog.v3d[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;animation:v3
 }
 
 /* ---------- Mis finanzas ---------- */
-.simula{display:flex;align-items:center;gap:.625rem}
+.simula{display:flex;align-items:center;gap:.625rem;margin-top:.625rem}
 .simula>span{white-space:nowrap}
 .simula .in{flex:1;min-width:0;max-width:11.25rem}
 .simula-n{margin:.875rem 0 0;text-wrap:pretty}
 .simula-r{margin-top:.625rem}
-.simula-r .pos{margin-left:.5rem;font-weight:500}
+.simula-r .pos{display:inline-block;min-width:6.4em;margin-left:.5rem;font-weight:500;text-align:right}
 .barra{height:.625rem;margin-top:.5rem;border-radius:.625rem;background:var(--suave);overflow:hidden}
 .barra i{display:block;height:100%;border-radius:inherit;background:var(--verde)}
 .meta-l{display:flex;justify-content:space-between;gap:.75rem}
@@ -1128,6 +1132,7 @@ dialog.v3d[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;animation:v3
 .cfg-b>.card{max-width:none!important;margin:0;padding:1.25rem;border:0;border-radius:0;box-shadow:none}
 .cfg-b>.card~.card{border-top:var(--b) solid var(--line)}
 .cfg[data-cfg=negocio] .cfg-b>.card>h3{display:none}
+.cfg[data-cfg=negocio] .cfg-b>.card>h3+label.f{margin-top:0}
 .cfg-b>p{margin:0;padding:0 1.25rem 1rem}
 .esc-h{display:flex;align-items:center;gap:.875rem;margin-bottom:.75rem}
 .esc-l{margin:0 0 1rem;padding-left:1.25rem;line-height:1.7}
@@ -2182,20 +2187,20 @@ const DIB_NUEVOS = {
 };
 /* Palabras del nombre -> diseño (el primero que coincide gana) */
 const DIB_AUTO = [
-  [/camiseta|t-?shirt|franela|playera|blusa|polo\b|sudadera|hoodie|abrigo|chaqueta|jacket|su[eé]ter/, 'camiseta'],
-  [/camisa|guayabera/, 'camisa'],
-  [/jean|pantal[oó]n|short|licra|leggin|bermuda|joggers?/, 'pantalon'],
-  [/vestido|enterizo|traje de ba|bikini/, 'vestido'],
-  [/falda/, 'falda'],
-  [/tenis|zapato|bota\b|botas|mocas[ií]n|calzado|zapatilla|tacones?|tac[oó]n/, 'zapatos'],
-  [/sandalia|chancleta|chancla|flip/, 'sandalia'],
-  [/gorra|sombrero|cachucha|gorro/, 'gorra'],
-  [/cartera|bolso|mochila|maleta|billetera|cintur[oó]n/, 'bolso'],
-  [/reloj/, 'reloj'],
-  [/lente|gafa|espejuelo/, 'lentes'],
-  [/joya|cadena|pulsera|collar|arete|anillo/, 'joya'],
+  [/camiseta|t-?shirt|franela|playera|blusa|polo\b|\btees?\b|sweater|sudadera|hoodie|abrigo|chaqueta|jacket|su[eé]ter/, 'camiseta'],
+  [/camisa|guayabera|shirt/, 'camisa'],
+  [/jean|pantal[oó]n|\bpants\b|trousers|short|licra|leggin|bermuda|joggers?/, 'pantalon'],
+  [/vestido|\bdress(?:es)?\b(?! shirt)|enterizo|traje de ba|bikini/, 'vestido'],
+  [/falda|skirt/, 'falda'],
+  [/tenis|sneaker|\bshoes?\b|\bboots?\b|zapato|bota\b|botas|mocas[ií]n|calzado|zapatilla|tacones?|tac[oó]n/, 'zapatos'],
+  [/sandal|chancleta|chancla|flip/, 'sandalia'],
+  [/gorra|\bcaps?\b|\bhats?\b|sombrero|cachucha|gorro/, 'gorra'],
+  [/cartera|handbag|purse|wallet|backpack|bolso|mochila|maleta|billetera|cintur[oó]n/, 'bolso'],
+  [/reloj|watch/, 'reloj'],
+  [/lente|gafa|glasses|espejuelo/, 'lentes'],
+  [/joya|necklace|bracelet|earring|cadena|pulsera|collar|arete|anillo/, 'joya'],
   [/barba|afeitad|navaja|rasur/, 'navaja'],
-  [/corte|cabello|pelo|peluquer|barber|degradado|ceja/, 'tijera'],
+  [/corte|haircut|cabello|pelo|peluquer|barber|degradado|ceja/, 'tijera'],
   [/peine|cepillo|alisado|trenza/, 'peine'],
   [/secador|blower|brushing|peinado/, 'secador'],
   [/manicure|u[ñn]a|esmalte|acr[ií]lic/, 'esmalte'],
@@ -2225,11 +2230,11 @@ const DIB_AUTO = [
   [/cemento|arena|grava|block|bloque|varilla|zinc|yeso|mortero|ladrillo|porcelanato|cer[aá]mica/, 'cemento'],
   [/candado|cerradura|cerrojo|bisagra|llav[ií]n/, 'candado'],
   [/habichuela|frijol|gandul|guandul|garbanzo|jud[ií]a/, 'habichuela'],
-  [/arroz|avena|harina|az[uú]car|\bsal\b|granos|lentej|pasta\b|espagueti|macarr|cereal|trigo/, 'arroz'],
+  [/arroz|\brice\b|avena|harina|az[uú]car|\bsal\b|granos|lentej|pasta\b|espagueti|macarr|cereal|trigo/, 'arroz'],
   [/aceite|vinagre|salsa|aderezo|mayonesa|ketchup|saz[oó]n|adobo|especia|condimento|sopita|caldo/, 'aceite'],
-  [/leche|queso|yogur|mantequilla|l[aá]cteo|\bnata\b/, 'leche'],
-  [/huevo/, 'huevo'],
-  [/\bpan\b|panader|bizcocho|croissant|baguette|tostada|rosca/, 'pan'],
+  [/leche|\bmilk\b|cheese|queso|yogur|mantequilla|l[aá]cteo|\bnata\b/, 'leche'],
+  [/huevo|\beggs?\b/, 'huevo'],
+  [/\bpan\b|bread|panader|bizcocho|croissant|baguette|tostada|rosca/, 'pan'],
   [/fruta|manzana|pl[aá]tano|guineo|mango|pi[ñn]a|lechosa|papaya|aguacate|lim[oó]n|naranja|\buva|fresa|banana|cereza|mel[oó]n|sand[ií]a/, 'fruta'],
   [/verdura|vegetal|tomate|cebolla|\bajo\b|zanahoria|\bpapa\b|yuca|auyama|lechuga|repollo|aj[ií]\b|pepino|cilantro|batata|[ñn]ame\b/, 'verdura'],
   [/carne|pollo|\bres\b|cerdo|chuleta|salchicha|jam[oó]n|longaniza|salami|pescado|camar[oó]n|chicharr[oó]n|tocino|bistec|costilla|pavo/, 'carne'],
@@ -2911,7 +2916,7 @@ function fechaLarga(s) {
   if (s === hoy()) return 'Hoy';
   const ay = new Date(); ay.setDate(ay.getDate() - 1);
   if (s === ymd(ay)) return 'Ayer';
-  return parseYmd(s).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
+  return parseYmd(s).toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' });
 }
 function toast(msg, op = {}) {
   let t = $('#toast');
@@ -2936,7 +2941,7 @@ const telCliente = nombre => (S.contactos.find(c => c.tipo === 'venta' && clave(
 const numFactura = m => '#' + (m.num ? String(m.num).padStart(4, '0') : m.id.slice(-5).toUpperCase());
 function hora12(f) {
   const [h, mi] = (f.slice(11, 16) || '00:00').split(':').map(Number);
-  return ((h % 12) || 12) + ':' + String(mi).padStart(2, '0') + (h < 12 ? ' a. m.' : ' p. m.');
+  return ((h % 12) || 12) + ':' + String(mi).padStart(2, '0') + (enIngles() ? (h < 12 ? ' AM' : ' PM') : h < 12 ? ' a. m.' : ' p. m.');
 }
 function textoRecibo(m, esPedido) {
   const W = 30, D = 15, A = 11, nom = m.cliente ? m.cliente.trim().split(' ')[0] : '';
@@ -3210,7 +3215,7 @@ function textoSync() {
   if (S.config.syncOff) return `<span class="small muted">Apagado en este aparato: lo que hagas aquí no se ve en los otros.</span>`;
   if (SYNC_EST.ok === false) return `<span class="small" style="color:var(--bad)">Sin conexión: ${esc(SYNC_EST.error)}. Lo que hagas se guarda aquí y se sube cuando vuelva el internet.</span>`;
   if (!SYNC_EST.t) return `<span class="small muted">Conectando…</span>`;
-  return `<span class="con-ico small pos">${ic('check', 16)}<span>Sincronizado ${new Date(SYNC_EST.t).toLocaleTimeString('es-DO', { hour: 'numeric', minute: '2-digit', second: '2-digit' })}</span></span>`;
+  return `<span class="con-ico small pos">${ic('check', 16)}<span>Sincronizado ${new Date(SYNC_EST.t).toLocaleTimeString(LOC, { hour: 'numeric', minute: '2-digit', second: '2-digit' })}</span></span>`;
 }
 
 /* ============ Usuarios: cada persona entra con su usuario y contraseña ============
@@ -3760,7 +3765,7 @@ function tarjetaUsuarios() {
     <button class="btn dark" onclick="abrirUsuario(true)">${ic('plus', 18)}Crear mi usuario de dueño</button></div>`;
   const fila = u => `<div class="usu ${u.activo ? '' : 'off'}"><span class="yo-i">${esc((u.nombre || '?').charAt(0).toUpperCase())}</span>
     <div style="flex:1;min-width:0"><b>${esc(u.nombre)}</b> <span class="small muted">${u.correo ? esc(u.correo) : '@' + esc(u.usuario) + ' · sin correo'} · ${u.rol === 'dueno' ? 'Dueño' : 'Empleado'}${u.activo ? '' : ' · desactivado'}</span>
-      <div class="small muted">${u.ultimo ? 'Entró por última vez el ' + new Date(u.ultimo * 1000).toLocaleString('es-DO', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : 'Todavía no ha entrado'}</div></div>
+      <div class="small muted">${u.ultimo ? 'Entró por última vez el ' + new Date(u.ultimo * 1000).toLocaleString(LOC, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : 'Todavía no ha entrado'}</div></div>
     <div class="row" style="gap:.375rem;flex-wrap:wrap;justify-content:flex-end">
       <button class="btn line sm" onclick="cambiarCorreoUsuario('${esc(u.usuario)}', ${ja(u.correo || '')})">${u.correo ? 'Correo' : 'Poner correo'}</button>
       <button class="btn line sm" onclick="cambiarClaveUsuario('${esc(u.usuario)}')">Contraseña</button>
@@ -3893,10 +3898,10 @@ function vHistorial() {
   if (!HIST.lista.length) return { titulo: 'Historial', html: filtro + (HIST.error ? `<p style="color:var(--bad)">${esc(HIST.error)}</p>` : vacio('escudo', 'Todavía no hay nada en el historial.<br>Aquí verás quién vendió, cobró, borró o cambió algo.')) };
   let dia = '', html = '';
   for (const h of HIST.lista) {
-    const f = new Date(h.ts), d = f.toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long' });
+    const f = new Date(h.ts), d = f.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' });
     if (d !== dia) { if (dia) html += '</div>'; dia = d; html += `<h4 class="hist-dia">${esc(d.charAt(0).toUpperCase() + d.slice(1))}</h4><div class="card hist">`; }
     html += `<div class="hist-f ${h.tipo === 'borrar' ? 'neg' : ''}"><span class="hist-i">${ic(ICO_HIST[h.tipo] || 'herramienta', 17)}</span>
-      <div style="flex:1;min-width:0"><div>${esc(h.texto)}</div><div class="small muted">${esc(h.nombre || 'Alguien')} · ${f.toLocaleTimeString('es-DO', { hour: 'numeric', minute: '2-digit' })}</div></div></div>`;
+      <div style="flex:1;min-width:0"><div>${esc(h.texto)}</div><div class="small muted">${esc(h.nombre || 'Alguien')} · ${f.toLocaleTimeString(LOC, { hour: 'numeric', minute: '2-digit' })}</div></div></div>`;
   }
   html += '</div>';
   return { titulo: 'Historial', html: filtro + html + (HIST.mas ? `<div class="row" style="justify-content:center;margin:.875rem 0"><button class="btn line" onclick="cargarHistorial(true)">Ver más</button></div>` : '') };
@@ -3937,6 +3942,14 @@ function botSaludo() {
   const h = new Date().getHours(), nombre = SES ? SES.yo.nombre.split(' ')[0] : '';
   return (h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches') + (nombre ? ', ' + nombre : '');
 }
+/* Los ejemplos de la pantalla vacía, con los productos y gastos de cada negocio */
+function botEjemplos() {
+  if (tipoAct().comida || S.productos.some(x => /empanada/i.test(x.nombre))) return BOT_EJEMPLOS;
+  const n = S.productos.map(x => x.nombre.replace(/\s*\([^)]*\)/g, '').trim().toLowerCase()).filter(Boolean);
+  const g = tipoAct().gastos, gasto = (g.includes('Transporte') ? 'Transporte' : g[0]).toLowerCase();
+  return [n[0] ? `1 ${n[0]} a Juana, ya pagó` : '¿Qué puedes hacer?', '¿Cuánto gané hoy?', 'Hazme un resumen', `Gasté 450 en ${gasto}`, '¿Quién me debe?',
+    n[1] ? `Fiado a Pedro 1 ${n[1]}` : '¿Hay gastos raros?', invT().usaStock ? '¿Qué queda en inventario?' : '¿Qué clientes dejaron de venir?', '¿Qué día vendo más?'];
+}
 const BOT_EJ_IC = ['vender', 'tendencia', 'stats', 'gasto', 'clientes', 'reloj', 'caja', 'stats'];
 function vBot() {
   const ultimo = BOT.msgs[BOT.msgs.length - 1];
@@ -3945,7 +3958,7 @@ function vBot() {
     const vivo = botTextoVivo(m), tras = vivo.fin ? ` bot-tras" style="animation-delay:${vivo.fin}ms` : '';
     const hecho = m.hecho ? `<div class="bot-hecho${m.deshecho ? ' deshecho' : ''}${tras}"><span class="hi">${ic(m.deshecho ? 'girar' : 'check', 15)}</span><div class="ht"><b>${m.deshecho ? 'Deshecho' : 'Anotado'}</b><span>${esc(m.hecho)}</span></div>
       ${m.deshacer && !m.deshecho ? `<button class="hd" onclick="botDeshacer(${k})">${ic('girar', 14)}Deshacer</button>` : ''}</div>` : '';
-    const opciones = m === ultimo && m.opciones && (BOT.flujo || BOT.duda || BOT.propuesta) ? `<div class="bot-op${tras}">${m.opciones.map(o => `<button class="chip" onclick="botEnviar(this.textContent)">${esc(o)}</button>`).join('')}</div>` : '';
+    const opciones = m === ultimo && m.opciones && (BOT.flujo || BOT.duda || BOT.propuesta) ? `<div class="bot-op${tras}">${m.opciones.map(o => `<button class="chip" data-t="${esc(o)}" onclick="botEnviar(this.dataset.t)">${esc(o)}</button>`).join('')}</div>` : '';
     const acc = `<div class="bot-acc${tras}">
         <button class="bot-ab" onclick="botCopiar(${k})" aria-label="Copiar" title="Copiar">${ic('copiar', 16)}</button>
         <button class="bot-ab bot-oir" onclick="botOir(${k})" aria-label="Escuchar o parar" title="Escuchar">${ic('voz', 16)}${ic('parar', 13)}</button>
@@ -3961,7 +3974,7 @@ function vBot() {
   const pensando = BOT.ocupado ? `<div class="bot-m ia pensando"><div class="bot-b"><span class="bot-piensa">${esc(BOT.estado || 'Pensando…')}</span></div></div>` : '';
   const hola = `<div class="bot-hola"><h2 class="bot-saludo">${esc(botSaludo())}</h2>
     <p>Dime qué anoto, como se lo dirías a alguien en el negocio.${OIDO.on ? ' También puedes decir <b>«bot…»</b> en voz alta.' : ''}</p></div>`;
-  const ejemplos = vacio ? `<div class="bot-ej">${BOT_EJEMPLOS.slice(0, TACTIL ? 8 : 6).map((e, i) => `<button class="chip" style="animation-delay:${120 + i * 60}ms" onclick="botEnviar(this.textContent)">${ic(BOT_EJ_IC[i] || 'bot', 15)}<span>${esc(e)}</span></button>`).join('')}</div>` : '';
+  const ejemplos = vacio ? `<div class="bot-ej">${botEjemplos().slice(0, TACTIL ? 8 : 6).map((e, i) => `<button class="chip" style="animation-delay:${120 + i * 60}ms" data-t="${esc(e)}" onclick="botEnviar(this.dataset.t)">${ic(BOT_EJ_IC[i] || 'bot', 15)}<span>${esc(e)}</span></button>`).join('')}</div>` : '';
   const voz = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   const ap = aprendido();
   const acciones = (voz ? `<button class="btn ok sm" onclick="llamadaIniciar()" title="Hablar con XIOM.IA como en una llamada" aria-label="Llamar a XIOM.IA">${ic('mic', 16)}<span class="nc-t">Llamar</span></button>` : '')
@@ -4677,7 +4690,7 @@ const botPrevio = () => BOT.msgs.slice(-9, -1).filter(m => !m.error).map(m => ({
    Por seguridad no aprende pasos que borren, eliminen, vacíen o cierren la caja: eso se hace a mano.
    Se guarda en la configuración (se queda en todos tus aparatos). */
 const ordenes = () => (S.config.botOrdenes ||= []);
-const ORD_PELIGRO = /\b(borrar|borra|borralo|elimina|eliminar|eliminalo|vaciar|vacia|reiniciar|reinicia|resetear|restaurar|cerrar caja|cierra caja|cobrar|cobra|cierre de caja|desactivar|desinstalar)\b/;
+const ORD_PELIGRO = /\b(borrar|borra|borralo|elimina|eliminar|eliminalo|vaciar|vacia|reiniciar|reinicia|resetear|restaurar|cerrar caja|cierra caja|cobrar|cobra|cierre de caja|desactivar|desinstalar|delete|remove|erase|clear|reset|restore|charge|deactivate|uninstall|(?:close|closing) (?:the )?(?:register|till)|register closing)\b/;
 const ORD_ESPERA = ms => new Promise(ok => setTimeout(ok, ms));
 const ORD_AYUDA = 'Usa estos pasos, separados por comas:\n• ir a Clientes\n• tocar Crear cliente\n• escribir Nombre: {resto}   (el valor puede ser {resto}, {1}, {2}… o un texto fijo)\nEjemplo: «aprende agrega cliente: ir a Clientes, tocar Crear cliente, escribir Nombre: {resto}, tocar Crear cliente».';
 function ordenPaso(s) {
@@ -5892,6 +5905,8 @@ function vacio(icono, html, ...botones) {
 /* ============ Piezas del panel ============ */
 const mayus = s => s.charAt(0).toUpperCase() + s.slice(1);
 const diaTxt = d => mayus(d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }));
+/* Una cifra que puede salir negativa: con el signo «−» (money() usa el guion, que necesita el PDF) */
+const cifra = n => money(n).replace('-', '−');
 /* La cifra principal: la moneda va más pequeña que el número */
 function dinero(n) {
   const t = money(n), m = S.config.moneda, i = m ? t.indexOf(m) : -1;
@@ -6051,7 +6066,7 @@ function moverPer(d) {
 function etiquetaPer() {
   const [a, b] = rango(), A = parseYmd(a), B = parseYmd(b);
   if (UI.per === 'semana') return 'Del ' + A.getDate() + ' ' + MESES[A.getMonth()] + ' al ' + B.getDate() + ' ' + MESES[B.getMonth()];
-  if (UI.per === 'mes') { const t = A.toLocaleDateString('es', { month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); }
+  if (UI.per === 'mes') { const t = A.toLocaleDateString(LOC, { month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); }
   return String(A.getFullYear());
 }
 function abrirFiltro() {
@@ -6250,7 +6265,7 @@ const NAV_PERSONAL = [
   '—', ['planes', 'billete', 'Planes'], ['config', 'config', 'Configuraciones'],
 ];
 const INGRESOS_P = ['Salario', 'Negocio propio', 'Trabajo extra', 'Regalo', 'Otros'];
-const MES3 = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const MES3 = MESES;
 const ymMes = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
 function mesesLista(n) { const r = [], h = new Date(); for (let i = n - 1; i >= 0; i--) r.push(ymMes(new Date(h.getFullYear(), h.getMonth() - i, 1))); return r; }
 const nombreMes = ym => MES3[+ym.slice(5, 7) - 1];
@@ -6328,8 +6343,8 @@ function vInicioPersonal() {
     ${resumen({ t: 'Te queda este mes', v: dinero(cur.ahorro), mal: cur.ahorro < 0, nota, al: seis, filas: [[['Ingresos del mes', money(cur.ing)], ['Gastos del mes', money(cur.gas)], ['Ahorrado en metas', money(totalAhorrado())]]] })}
     <div class="ini-g">
       <section class="card"><h3>En qué gastas este mes</h3>${barras(porCat, 'sale', 6) || vacio('billete', 'Aún no hay gastos este mes.', ['Agregar gasto', 'abrirGasto()', 'minus', 'suave'])}</section>
-      <section class="card pron"><h3>Si sigues así…</h3>${p ? `<p class="ini-s"><span>Con tu ahorro promedio de</span> <b class="num ${p.ahorro < 0 ? 'neg' : 'pos'}">${money(p.ahorro)}</b> <span>al mes</span></p>
-        <dl class="res-f">${[3, 6, 10, 12].map(n => { const v = totalAhorrado() + p.ahorro * n; return `<div><dt>En ${n} meses</dt><dd class="num ${v < 0 ? 'neg' : ''}">${money(v)}</dd></div>`; }).join('')}</dl>
+      <section class="card pron"><h3>Si sigues así…</h3>${p ? `<p class="ini-s"><span>Con tu ahorro promedio de</span> <b class="num ${p.ahorro < 0 ? 'neg' : 'pos'}">${cifra(p.ahorro)}</b> <span>al mes</span></p>
+        <dl class="res-f">${[3, 6, 10, 12].map(n => { const v = totalAhorrado() + p.ahorro * n; return `<div><dt>En ${n} meses</dt><dd class="num ${v < 0 ? 'neg' : ''}">${cifra(v)}</dd></div>`; }).join('')}</dl>
         <button class="btn line sm ini-ver" onclick="ir('consejos')">Ver más y consejos con IA</button>` : vacio('tendencia', 'Con unos días anotados te diré cuánto tendrás en 3, 6 y 12 meses.')}</section>
       <section class="card"><h3>Mis metas</h3>${metas.length ? metas.map(m => { const e = metaEstado(m, p); return `<div class="meta-m"><div class="meta-l"><span class="nm">${esc(m.nombre)}</span><b class="num">${e.pct}%</b></div><div class="barra"><i style="width:${e.pct}%"></i></div><p class="meta-d num"><span>${money(m.ahorrado || 0)}</span> <span>de ${money(m.objetivo)}</span></p></div>`; }).join('') + `<button class="btn line sm ini-ver" onclick="ir('ahorros')">Ver mis ahorros</button>` : vacio('billete', 'Ponle nombre y monto a lo que quieres lograr y ve cuánto te falta.', ['Crear una meta', 'abrirMeta()', 'plus', 'suave'])}</section>
     </div></div>`,
@@ -6347,7 +6362,7 @@ function vFinanzas() {
     <div class="c-r c-est"><button class="btn del sm fila-del" onclick="event.stopPropagation();borrarFila('${m.id}')" title="Eliminar" aria-label="Eliminar">${ic('basura', 18)}</button></div></div>`; };
   const kpis = `<div class="kpis"><div class="kpi"><div><div class="lbl">Ingresos</div><div class="val num">${money(t.ventas)}</div></div></div>
     <div class="kpi"><div><div class="lbl">Gastos</div><div class="val num">${money(t.gastos)}</div></div></div>
-    <div class="kpi"><div><div class="lbl">Me queda</div><div class="val num ${t.balance < 0 ? 'neg' : ''}">${money(t.balance)}</div></div></div></div>`;
+    <div class="kpi"><div><div class="lbl">Me queda</div><div class="val num ${t.balance < 0 ? 'neg' : ''}">${cifra(t.balance)}</div></div></div></div>`;
   return {
     titulo: 'Ingresos y gastos',
     acciones: `<button class="btn ok" onclick="abrirIngreso()">${ic('plus', 18)}Ingreso</button><button class="btn line" onclick="abrirGasto()">${ic('minus', 18)}Gasto</button>`,
@@ -6362,7 +6377,7 @@ function abrirIngreso(id) {
   $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(m ? 'Editar ingreso' : 'Nuevo ingreso')}<div class="dlg-b">
     <div class="gasto-tot ing"><label for="iMonto">¿Cuánto recibiste?</label><div class="gmonto"><span>${esc(S.config.moneda)}</span><input class="num" id="iMonto" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="${IG.total || ''}" oninput="IG.total=num(this.value)"></div></div>
     <label class="f">¿De dónde?</label>
-    <div class="metodos">${INGRESOS_P.map(c => `<button class="${IG.categoria === c ? 'on' : ''}" onclick="IG.categoria=this.dataset.c;marcar(this)" data-c="${esc(c)}">${ic(CAT_IC[c] || 'otro', 22)}${esc(c)}</button>`).join('')}</div>
+    <div class="metodos m5">${INGRESOS_P.map(c => `<button class="${IG.categoria === c ? 'on' : ''}" onclick="IG.categoria=this.dataset.c;marcar(this)" data-c="${esc(c)}">${ic(CAT_IC[c] || 'otro', 22)}${esc(c)}</button>`).join('')}</div>
     <label class="f" for="iCon">Concepto (opcional)</label><input class="in" id="iCon" placeholder="Ej: Quincena, venta de ropa…" value="${esc(IG.concepto)}" oninput="IG.concepto=this.value">
     <label class="f" for="iFecha">Fecha</label><input class="in" id="iFecha" type="date" value="${IG.fecha}" max="${hoy()}" oninput="IG.fecha=this.value">
     <label class="f" for="iNota">Nota (opcional)</label><input class="in" id="iNota" value="${esc(IG.nota)}" oninput="IG.nota=this.value"></div>
@@ -6392,7 +6407,7 @@ function vAhorros() {
     titulo: 'Mis ahorros', acciones: `<button class="btn dark" onclick="abrirMeta()">${ic('plus', 18)}Nueva meta</button>`,
     html: `<div class="kpis"><div class="kpi"><div><div class="lbl">Total ahorrado</div><div class="val num">${money(tot)}</div></div></div>
       <div class="kpi"><div><div class="lbl">Metas</div><div class="val num">${metas.length}</div></div></div>
-      <div class="kpi"><div><div class="lbl">Promedio al mes</div><div class="val num ${p && p.ahorro < 0 ? 'neg' : ''}">${p ? money(p.ahorro) : '—'}</div></div></div></div>
+      <div class="kpi"><div><div class="lbl">Promedio al mes</div><div class="val num ${p && p.ahorro < 0 ? 'neg' : ''}">${p ? cifra(p.ahorro) : '—'}</div></div></div></div>
       ${metas.length ? `<div class="metas-g">${metas.map(tarjeta).join('')}</div>` : `<div class="card">${vacio('billete', 'Aún no tienes metas. Crea una (un viaje, una moto, un fondo de emergencia) y te armo el plan para lograrla.', ['Crear mi primera meta', 'abrirMeta()'])}</div>`}
       <p class="small muted">El dinero de las metas es solo un registro: tú lo guardas donde prefieras (banco, cooperativa, en casa).</p>`,
   };
@@ -6498,7 +6513,7 @@ function vBalance() {
     <button class="btn line" onclick="abrirGasto()">${ic('minus', 18)}Nuevo gasto</button>
     <button class="btn gray hide-m" onclick="exportarCSV(movsPeriodo())">${ic('pdf', 18)}Ver reporte</button>`;
   const kpis = `<div class="kpis">
-    <div class="kpi"><div><div class="lbl">Balance</div><div class="val num ${t.balance < 0 ? 'neg' : ''}">${money(t.balance)}</div></div></div>
+    <div class="kpi"><div><div class="lbl">Balance</div><div class="val num ${t.balance < 0 ? 'neg' : ''}">${cifra(t.balance)}</div></div></div>
     <div class="kpi"><div><div class="lbl">Ventas totales</div><div class="val num">${money(t.ventas)}</div></div></div>
     <div class="kpi"><div><div class="lbl">Gastos totales</div><div class="val num">${money(t.gastos)}</div></div></div>
   </div>`;
@@ -6581,7 +6596,7 @@ function cierres(movs) {
       <div><span class="may">${esc(fechaLarga(d))}</span> <span class="muted small">${fechaCorta(d)}</span></div>
       <div class="num r pos" data-l="Ventas" style="font-weight:600">${money(x.v)}</div>
       <div class="num r" data-l="Gastos" style="font-weight:600">${x.g ? '−' : ''}${money(x.g)}</div>
-      <div class="num r${x.v - x.g < 0 ? ' neg' : ''}" data-l="Balance" style="font-weight:700">${money(x.v - x.g)}</div>
+      <div class="num r${x.v - x.g < 0 ? ' neg' : ''}" data-l="Balance" style="font-weight:700">${cifra(x.v - x.g)}</div>
       <div class="num r" data-l="Efectivo neto" style="font-weight:600">${money(x.ef)}</div>
     </div>`).join('')}
   </div>`;
@@ -6919,7 +6934,7 @@ function alternarEncargo(on) {
   $('#kEncF').style.display = on ? '' : 'none';
   $('#kEncFecha').value = V.encargo;
 }
-const encargoTxt = e => { const d = new Date(e); return isNaN(d) ? '' : d.toLocaleString('es-DO', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); };
+const encargoTxt = e => { const d = new Date(e); return isNaN(d) ? '' : d.toLocaleString(LOC, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); };
 function elegirPago(b) {
   marcar(b);
   const m = b.dataset.m;
@@ -8746,7 +8761,7 @@ setInterval(() => {
 }, 30000);
 function vEnLinea() {
   const enDesarrollo = true; /* poner false para volver a mostrar los pedidos */
-  if (enDesarrollo) return { titulo: 'Pedidos en línea', acciones: '', html: `<div class="empty"><div class="art">${ic('web', 28)}</div><b>Estamos desarrollando este apartado</b></div>` };
+  if (enDesarrollo) return { titulo: 'Pedidos en línea', acciones: '', html: `<div class="card"><div class="empty"><div class="art">${ic('web', 28)}</div><b>Estamos desarrollando este apartado</b></div></div>` };
   const t = tienda(), lista = S.pedidosWeb || [], tab = UI.wtab || 'nuevos';
   setTimeout(revisarAvisosDueno, 0);
   const nuevos = lista.filter(w => w.estado === 'nuevo'), curso = lista.filter(w => ['aceptado', 'preparando', 'listo'].includes(w.estado) || faltaPagoWeb(w)), fin = lista.filter(w => ['entregado', 'rechazado'].includes(w.estado) && !faltaPagoWeb(w));
@@ -9309,7 +9324,7 @@ function abrirHistorial(tipo, nombre, tel) {
   const total = movs.reduce((a, m) => a + m.total, 0), pend = movs.filter(pendiente), deuda = pend.reduce((a, m) => a + m.total, 0);
   let mes = '';
   const filas = movs.slice(0, 300).map(m => {
-    const mm = m.fecha.slice(0, 7), cab = mm !== mes ? `<div class="hmes">${parseYmd(mm + '-01').toLocaleDateString('es', { month: 'long', year: 'numeric' })}</div>` : '';
+    const mm = m.fecha.slice(0, 7), cab = mm !== mes ? `<div class="hmes">${parseYmd(mm + '-01').toLocaleDateString(LOC, { month: 'long', year: 'numeric' })}</div>` : '';
     mes = mm;
     return cab + `<button class="hrow" onclick="cerrar();${venta ? `abrirVenta('${m.id}')` : `abrirGasto('${m.id}')`}">
       <div class="hf"><b>${fechaCorta(m.fecha.slice(0, 10))}</b>${hora12(m.fecha)}</div>
@@ -10491,14 +10506,1021 @@ Eliminar|Delete
 Editar|Edit
 Efectivo|Cash
 Transferencia|Transfer
-Tarjeta|Card`;
+Tarjeta|Card
+Descargar app de escritorio|Download desktop app
+Tenla en tu laptop, a un clic|One click away on your laptop
+Actualización lista|Update ready
+Ver lo nuevo de esta versión|See what's new in this version
+App|App
+Ordenar|Reorder
+Caja abierta|Register open
+Caja cerrada|Register closed
+En caja|In register
+Gasto|Expense
+Ingreso|Income
+Base inicial|Opening cash
+Total|Total
+Ej: delivery|E.g. delivery
+Quitar uno|Remove one
+Agregar uno|Add one
+Ver en 3D|View in 3D
+Producto en 3D|3D product
+Producto en 3D. Arrastra para girarlo.|3D product. Drag to rotate.
+Producto anterior|Previous product
+Producto siguiente|Next product
+Mantén presionado un producto para moverlo|Press and hold a product to move it
+Vaciar|Clear
+No hay productos aquí.|No products here.
+Este navegador no puede mostrar 3D.|This browser can't show 3D.
+No se pudo descargar el 3D|Couldn't download the 3D viewer
+No se pudo abrir el 3D. Revisa tu internet y prueba otra vez.|Couldn't open the 3D viewer. Check your internet and try again.
+Pedidos nuevos|New orders
+Pedidos de supermercados por cobrar|Unpaid supermarket orders
+Pedidos por cobrar|Unpaid orders
+Clientes que te deben|Customers who owe you
+Gastos por pagar|Unpaid expenses
+Ver la animación del logo|See the logo animation
+Cliente y pedido|Customer and order
+Debe|Owes
+Tipo|Type
+Fiado|On credit
+Recordar|Remind
+Recordar por WhatsApp|Remind on WhatsApp
+Cuando el cliente te pague, toca|When the customer pays you, tap
+y elige cómo pagó. El pedido pasa a ser una|and choose how they paid. The order becomes a
+venta|sale
+: se suma a tus ventas del día y, si pagó en efectivo, a la caja.|: it is added to today's sales and, if they paid cash, to the register.
+Concepto|Item
+Valor|Amount
+Medio de pago|Payment method
+Estado|Status
+Pagada|Paid
+Pagado|Paid
+Venta|Sale
+Turno|Shift
+Debía haber|Expected
+Contado|Counted
+Resultado|Result
+Cierres de caja registrados|Register closings
+Ábrela al empezar el día para llevar el cuadre.|Open it at the start of the day to keep it balanced.
+Resumen por día|Daily summary
+Lo que vendiste y gastaste cada día (solo lo ya pagado) y el efectivo que entró menos el que salió.|What you sold and spent each day (only what is already paid) and the cash that came in minus what went out.
+Día|Day
+Efectivo neto|Net cash
+Cancelar edición|Cancel editing
+Buscar...|Search...
+Desde|From
+Hasta|To
+Hoy|Today
+Ayer|Yesterday
+Limpiar|Clear
+Aplicar|Apply
+unidades|units
+Me queda|Left over
+Me queda este mes|Left this month
+Este mes ahorras el|This month you save
+de lo que ganas.|of what you earn.
+Este mes ahorras|This month you save
+No hay ingresos en este período.|No income in this period.
+¿Cuánto recibiste?|How much did you receive?
+¿De dónde?|Where from?
+Salario|Salary
+Negocio propio|Own business
+Trabajo extra|Side job
+Regalo|Gift
+Otros|Other
+Otro|Other
+Concepto (opcional)|Description (optional)
+Nota (opcional)|Note (optional)
+Nota|Note
+Nuevo ingreso|New income
+Editar ingreso|Edit income
+Guardar ingreso|Save income
+Ej: Quincena, venta de ropa…|E.g. paycheck, clothes sale…
+Escribe cuánto recibiste.|Enter how much you received.
+Total ahorrado|Total saved
+Metas|Goals
+Meta|Goal
+Llevas|Saved
+Falta|To go
+Promedio al mes|Monthly average
+Plan de ahorro:|Savings plan:
+aparta|set aside
+¡Meta cumplida!|Goal reached!
+Ponle una fecha para calcular cuánto apartar al mes.|Add a date to work out how much to set aside each month.
+Hoy no te queda dinero al mes: revisa tus gastos.|You have no money left each month: check your expenses.
+Sin fecha límite|No deadline
+Aportar|Add money
+Retirar|Withdraw
+Eliminar meta|Delete goal
+Editar meta|Edit goal
+Nueva meta de ahorro|New savings goal
+Crear meta|Create goal
+¿Para qué quieres ahorrar?|What do you want to save for?
+¿Cuánto necesitas? *|How much do you need? *
+¿Cuánto llevas?|How much have you saved?
+¿Para cuándo? (opcional)|By when? (optional)
+Con la fecha te digo cuánto apartar cada mes.|With a date I can tell you how much to set aside each month.
+Ej: Viaje a Punta Cana|E.g. trip to Punta Cana
+Viaje|Trip
+Moto o carro|Motorbike or car
+Casa|Home
+Estudios|Studies
+Navidad|Christmas
+Escribe para qué es la meta.|Enter what the goal is for.
+Escribe cuánto necesitas.|Enter how much you need.
+¿Cuánto vas a guardar?|How much are you putting in?
+¿Cuánto vas a sacar?|How much are you taking out?
+Guardar aporte|Save deposit
+Escribe un monto.|Enter an amount.
+No puedes sacar más de lo que llevas.|You can't take out more than you have saved.
+Aporte guardado|Deposit saved
+Retiro guardado|Withdrawal saved
+Meta guardada|Goal saved
+El dinero de las metas es solo un registro: tú lo guardas donde prefieras (banco, cooperativa, en casa).|Goal money is only a record: you keep it wherever you prefer (bank, credit union, at home).
+En un año habrás juntado|In a year you'll have saved
+En un año te faltarán|In a year you'll be short by
+Ahorras al mes|You save each month
+Te falta al mes|You're short each month
+¿Y si ahorro más cada mes?|What if I save more each month?
+Calcular|Calculate
+Escribe una cantidad y verás cuánto más tendrías en 3, 6, 10 y 12 meses.|Enter an amount to see how much more you'd have in 3, 6, 10 and 12 months.
+Consejos para ti|Tips for you
+¡Vas muy bien!|You're doing great!
+Ahorras muy poco|You're saving very little
+Estás gastando más de lo que ganas|You're spending more than you earn
+Empieza a anotar|Start recording
+Registra tus ingresos y gastos de unos días y aquí te diré cómo vas, cuánto puedes ahorrar y qué pasaría si sigues igual.|Record your income and expenses for a few days and I'll tell you how you're doing, how much you can save and what happens if you carry on the same way.
+Regla 50 / 30 / 20|50 / 30 / 20 rule
+Fondo de emergencia|Emergency fund
+Pregúntale a la IA|Ask the AI
+Analiza tus números y te da consejos y predicciones a tu medida.|It analyzes your numbers and gives you tailored tips and predictions.
+Analizar mis finanzas con IA|Analyze my finances with AI
+Ej: ¿cómo junto 60,000 para una moto en un año?|E.g. how do I save 60,000 for a motorbike in a year?
+Son sugerencias generales a partir de tus números, no asesoría financiera profesional.|These are general suggestions based on your numbers, not professional financial advice.
+Ojo|Watch out
+Predicción|Prediction
+Para usar la IA entra con tu cuenta y ten internet.|To use the AI, sign in and make sure you're online.
+La IA no respondió.|The AI didn't answer.
+Sin internet. Los consejos de arriba funcionan sin conexión.|You're offline. The tips above work without a connection.
+Prendas y artículos|Clothes and items
+Artículos|Items
+Artículo|Item
+Servicios|Services
+Servicio|Service
+Servicios y productos|Services and products
+Servicios y repuestos|Services and parts
+Medicamentos y productos|Medicines and products
+Categorías|Categories
+Categoría|Category
+Ganancia promedio|Average profit
+Vencidos o por vencer|Expired or expiring
+Costo|Cost
+costo|cost
+Cantidad que hay|In stock
+cantidad que hay|quantity in stock
+tallas|sizes
+fecha de vencimiento|expiry date
+Sin cantidad|No quantity
+Contar|Count
+Restaurar|Restore
+El|The
+La|The
+es lo que te cuesta hacer cada unidad (masa, relleno, empaque); con él se calcula tu ganancia.|is what each unit costs you to make (dough, filling, packaging); your profit is worked out from it.
+es lo que pagas por cada producto al comprarlo; con él se calcula tu ganancia. Anota la|is what you pay for each product; your profit is worked out from it. Record the
+es lo que pagaste por cada prenda; con él se calcula tu ganancia. Anota las|is what you paid for each item; your profit is worked out from it. Record the
+es lo que pagas por cada artículo; con él se calcula tu ganancia.|is what you pay for each item; your profit is worked out from it.
+es lo que te cuesta cada unidad; con él se calcula tu ganancia. Anota la|is what each unit costs you; your profit is worked out from it. Record the
+para saber cuándo reponer.|to know when to restock.
+para saber qué reponer.|to know what to restock.
+cuántas piezas, metros o fundas tienes.|how many pieces, meters or bags you have.
+y baja sola al vender.|and it goes down by itself as you sell.
+baja sola al vender.|goes down by itself as you sell.
+Para un servicio, el|For a service, the
+son los materiales que gastas (tinte, esmalte…); con él se calcula tu ganancia. Los productos que vendes (shampoo, cremas) sí pueden llevar|is the materials you use (dye, polish…); your profit is worked out from it. Products you sell (shampoo, creams) can also have a
+son los materiales o repuestos que gastas; con él se calcula tu ganancia. Los repuestos que vendes sí pueden llevar|is the materials or parts you use; your profit is worked out from it. Parts you sell can also have a
+Anota la|Record the
+y te marcamos en rojo lo que está vencido o vence en menos de 90 días. La|and we mark in red what has expired or expires in less than 90 days. The
+cuántas tienes (o usa|enter how many you have (or use
+); al vender se descuentan solas. Con|); they go down by themselves as you sell. With
+las pones todas de una vez.|you enter them all at once.
+Costo por unidad|Cost per unit
+Costo de compra|Purchase cost
+Costo de materiales (opcional)|Cost of materials (optional)
+Costo (materiales o repuestos)|Cost (materials or parts)
+Se vende por|Sold by
+Libra, unidad, funda, litro…|Pound, unit, bag, liter…
+Pieza, metro, galón, funda…|Piece, meter, gallon, bag…
+Código de barras (opcional)|Barcode (optional)
+Escanéalo o escríbelo|Scan it or type it
+Código o referencia|Code or reference
+Código (opcional)|Code (optional)
+Tallas|Sizes
+Color|Color
+Marca (opcional)|Brand (optional)
+S, M, L, XL o 38, 40, 42|S, M, L, XL or 38, 40, 42
+Negro, azul…|Black, blue…
+Duración (minutos)|Duration (minutes)
+Duración estimada (minutos)|Estimated duration (minutes)
+Fecha de vencimiento|Expiry date
+Lote|Batch
+Número de lote|Batch number
+Crea tus productos con su precio de venta y costo.|Create your products with their sale price and cost.
+Agrega los productos de tu colmado con su precio y lo que te costaron.|Add your store's products with their price and what they cost you.
+Agrega tus prendas con su precio, tallas y colores.|Add your clothes with their price, sizes and colors.
+Agrega tus servicios (corte, manicure, tinte…) con su precio y su duración.|Add your services (haircut, manicure, color…) with their price and duration.
+Agrega tus medicamentos y productos con su precio, lote y vencimiento.|Add your medicines and products with their price, batch and expiry date.
+Agrega tus artículos con su precio, unidad de venta y lo que te costaron.|Add your items with their price, sale unit and what they cost you.
+Agrega los servicios que ofreces con su precio.|Add the services you offer with their price.
+Agrega lo que vendes con su precio y costo.|Add what you sell with its price and cost.
+Empanadas, Bebidas...|Empanadas, Drinks...
+Víveres, Bebidas, Limpieza...|Groceries, Drinks, Cleaning...
+Camisas, Calzado...|Shirts, Shoes...
+Cortes, Uñas, Color...|Haircuts, Nails, Color...
+Medicamentos, Vitaminas...|Medicines, Vitamins...
+Herramientas, Pintura...|Tools, Paint...
+Servicios, Repuestos...|Services, Parts...
+General...|General...
+Empanadas|Empanadas
+Frituras|Fried snacks
+Bebidas|Drinks
+Postres|Desserts
+Combos|Combos
+Víveres|Groceries
+Lácteos y huevos|Dairy and eggs
+Limpieza|Cleaning
+Snacks|Snacks
+Camisas|Shirts
+Pantalones|Pants
+Calzado|Shoes
+Accesorios|Accessories
+Vestidos|Dresses
+Cortes|Haircuts
+Uñas|Nails
+Tratamientos|Treatments
+Medicamentos|Medicines
+Cuidado personal|Personal care
+Vitaminas|Vitamins
+Bebé|Baby
+Herramientas|Tools
+Plomería|Plumbing
+Electricidad|Electrical
+Pintura|Paint
+Materiales|Materials
+Repuestos|Parts
+Mano de obra|Labor
+General|General
+Ingredientes|Ingredients
+Empaques|Packaging
+Gas, luz y agua|Gas, power and water
+Luz y agua|Power and water
+Alquiler|Rent
+Sueldos|Wages
+Sueldos y comisiones|Wages and commissions
+Transporte|Transport
+Equipos|Equipment
+Publicidad|Advertising
+Mercancía|Merchandise
+Permisos|Permits
+Repuestos y materiales|Parts and materials
+Compras|Purchases
+Comida|Food
+Vivienda|Housing
+Salud|Health
+Educación|Education
+Ocio|Leisure
+Deudas|Debts
+Ropa|Clothes
+Cliente|Customer
+Te debe|Owes you
+Al día|Up to date
+Sin compras todavía|No purchases yet
+Sin gastos todavía|No expenses yet
+Proveedor|Supplier
+Le debes|You owe
+Pagar|Pay
+Trabajador|Staff member
+Sueldo|Wage
+Último pago|Last payment
+Nunca|Never
+Inactivo|Inactive
+por día|per day
+por semana|per week
+por quincena|every two weeks
+por mes|per month
+Por día|Per day
+Por semana|Per week
+Por quincena|Every two weeks
+Por mes|Per month
+Al tocar|When you tap
+, el sueldo se registra como un gasto de la categoría|, the wage is recorded as an expense in the category
+, así aparece en tu Balance y en las Estadísticas. La nómina mensual es un cálculo aproximado (un sueldo por día cuenta 26 días al mes).|, so it shows up in your Balance and Statistics. The monthly payroll is an estimate (a daily wage counts 26 days a month).
+Editar trabajador|Edit staff member
+¿A qué se dedica?|What do they do?
+Sueldo *|Wage *
+Se le paga|Paid
+Trabaja desde|Working since
+Trabaja actualmente|Currently working
+Últimos pagos|Latest payments
+Ej: María Rodríguez|E.g. María Rodríguez
+Ej: Cocinera, repartidor...|E.g. cook, driver...
+Opcional (horario, días libres, etc.)|Optional (schedule, days off, etc.)
+Cocinero/a|Cook
+Ayudante de cocina|Kitchen helper
+Vendedor/a|Salesperson
+Cajero/a|Cashier
+Repartidor/a (delivery)|Delivery driver
+Encargado/a|Manager
+Escribe el nombre del trabajador.|Enter the staff member's name.
+Escribe cuánto gana.|Enter how much they earn.
+Cambios guardados|Changes saved
+Pagar sueldo|Pay wage
+Monto a pagar *|Amount to pay *
+Ej: semana del 8 al 14 de diciembre|E.g. week of December 8 to 14
+Escribe el monto a pagar.|Enter the amount to pay.
+Solo el dueño puede ver el historial.|Only the owner can see the history.
+Conecta el servidor en|Connect the server in
+para ver el historial.|to see the history.
+Todavía no hay nada en el historial.|There's nothing in the history yet.
+Aquí verás quién vendió, cobró, borró o cambió algo.|Here you'll see who sold, charged, deleted or changed something.
+Con la clave del servidor|With the server key
+Alguien|Someone
+El primer mes es gratis. Toca un plan para ver qué incluye.|The first month is free. Tap a plan to see what's included.
+Anota hablando y pregunta por tu negocio|Record by voice and ask about your business
+Para llevar tu negocio al día|To keep your business up to date
+Prueba todo Grow sin pagar|Try all of Grow without paying
+Continuar con IA|Continue with AI
+Incluye todo. Después eliges tu plan.|Everything included. You choose your plan later.
+(no incluido)|(not included)
+Entendido|Got it
+Tu pago|Your payment
+Todavía no se cobra nada. El pago con Visa dentro de la app se activará muy pronto.|Nothing is charged yet. Visa payment inside the app is coming soon.
+Ya puedes usar Grow completo sin pagar.|You can already use all of Grow without paying.
+Logo|Logo
+Mi perfil|My profile
+Este es el logo de Grow. Si quieres otro, súbelo aquí (PNG o JPG).|This is the Grow logo. If you want another one, upload it here (PNG or JPG).
+Cambiar logo|Change logo
+Logo actualizado|Logo updated
+Configuración guardada|Settings saved
+Logo y frase motivadora al abrir la app|Logo and motivational quote when the app opens
+Enviar la factura por WhatsApp al terminar cada venta|Send the receipt by WhatsApp after each sale
+Solo a clientes con número guardado. Sale sola desde la línea del negocio.|Only to customers with a saved number. It is sent automatically from the business line.
+Descargar el reporte (PDF) cada vez que cierras la caja|Download the report (PDF) every time you close the register
+(dueño). Tus datos están guardados aparte de los de otros negocios.|(owner). Your data is stored separately from other businesses.
+Tus datos están guardados aparte de los de otros negocios.|Your data is stored separately from other businesses.
+Eliminar mi cuenta|Delete my account
+Empleado|Employee
+en la app|in the app
+Todavía no ha entrado|Hasn't signed in yet
+Nunca ha entrado|Has never signed in
+Cada persona entra con su correo y su contraseña. Si alguien ya no trabaja contigo,|Each person signs in with their email and password. If someone no longer works with you,
+desactívalo|deactivate them
+y se le cierra la sesión en todos sus aparatos.|and they are signed out on all their devices.
+Desactivar|Deactivate
+Activar|Activate
+Agregar empleado|Add employee
+Usuario activado|User activated
+Usuario desactivado|User deactivated
+Tu cuenta|Your account
+Con una cuenta tus datos se guardan en tu correo: entras desde cualquier teléfono o computadora y nadie más ve tu negocio.|With an account your data is saved under your email: you can sign in from any phone or computer and nobody else sees your business.
+Ya tengo cuenta|I already have an account
+Haz que cada persona entre con|Have each person sign in with
+su correo y su contraseña|their email and password
+. Así ves en el|. That way you can see in the
+quién hizo cada venta, gasto o cambio. Empieza creando|who made each sale, expense or change. Start by creating
+tu usuario de dueño|your owner user
+: desde ese momento todos los aparatos pedirán entrar.|: from then on every device will ask to sign in.
+Tu cuenta de dueño|Your owner account
+Agregar a una persona|Add a person
+Nombre|Name
+Correo (con él entra a la app)|Email (used to sign in)
+Mostrar la contraseña|Show the password
+También es dueño (ve el Historial y maneja las cuentas)|Is also an owner (sees the History and manages accounts)
+6 caracteres o más|6 characters or more
+8 caracteres o más|8 characters or more
+Ej: Matías Aponte|E.g. Juan Pérez
+Ej: Nicaury|E.g. Ana
+Ej: Matías|E.g. Juan
+Ej: Juan Pérez|E.g. Juan Pérez
+tucorreo@ejemplo.com|you@example.com
+Desde que la crees, todos los aparatos pedirán correo y contraseña.|Once you create it, every device will ask for an email and password.
+Dale su correo y su contraseña. Podrá entrar desde su teléfono o computadora.|Give them their email and password. They can sign in from their phone or computer.
+Crear y entrar|Create and sign in
+Escribe el nombre.|Enter the name.
+Escribe un correo válido, por ejemplo nombre@correo.com|Enter a valid email, for example name@mail.com
+Las dos contraseñas no son iguales.|The two passwords don't match.
+Las contraseñas no son iguales.|The passwords don't match.
+La contraseña debe tener 6 caracteres o más.|The password must have 6 characters or more.
+La contraseña debe tener 8 caracteres o más.|The password must have 8 characters or more.
+Marca la casilla para aceptar los términos y la política de privacidad.|Tick the box to accept the terms and the privacy policy.
+Creando tu cuenta…|Creating your account…
+Sin internet. Para crear tu cuenta necesitas conexión.|You're offline. You need a connection to create your account.
+Sin internet.|You're offline.
+Demasiados intentos. Espera 15 minutos.|Too many attempts. Wait 15 minutes.
+Listo: ahora entras con tu correo. Los demás aparatos te lo pedirán.|Done: you now sign in with your email. Your other devices will ask for it.
+Contraseña cambiada. Se cerró su sesión en sus otros aparatos.|Password changed. They were signed out on their other devices.
+Correo guardado|Email saved
+Correo quitado|Email removed
+Aceptar y continuar|Accept and continue
+Cargando…|Loading…
+No se pudo cargar el texto. Revisa tu conexión y vuelve a intentarlo.|Couldn't load the text. Check your connection and try again.
+Abrirlo en otra ventana|Open it in another window
+Se borrará todo tu negocio|Your whole business will be deleted
+Se borrará tu acceso. Los datos del negocio no se tocan.|Your access will be deleted. The business data is not touched.
+No se puede deshacer.|This can't be undone.
+Los datos guardados en este aparato también se quitan. Antes puedes descargar una copia de seguridad en Configuraciones.|The data saved on this device is removed too. You can download a backup in Settings first.
+Escribe tu contraseña para confirmar|Enter your password to confirm
+Eliminando…|Deleting…
+Tu cuenta fue eliminada|Your account was deleted
+Entrar con la clave del servidor|Sign in with the server key
+Es la|It's the
+Clave del servidor|Server key
+Solo por hoy|Only for today
+Revisando…|Checking…
+Esa no es la clave del servidor.|That isn't the server key.
+Tu sesión terminó. Entra de nuevo.|Your session ended. Sign in again.
+¿Salir de tu cuenta en este aparato?|Sign out on this device?
+Tus datos quedan guardados y los recuperas al volver a entrar.|Your data stays saved and you get it back when you sign in again.
+WhatsApp y tus aparatos|WhatsApp and your devices
+Pedidos en línea y sincronización|Online orders and sync
+WhatsApp automático|Automatic WhatsApp
+Conecta la línea de WhatsApp del negocio: los pedidos de los clientes llegan solos a|Connect the business's WhatsApp line: customer orders arrive by themselves in
+Vender → Pedidos|Sell → Orders
+y las facturas se envían sin abrir WhatsApp. Necesita el servidor de la carpeta|and receipts are sent without opening WhatsApp. It needs the server in the folder
+(ver GUIA-WHATSAPP.txt).|(see GUIA-WHATSAPP.txt).
+Dirección del servidor|Server address
+dirección del servidor|server address
+clave|key
+Clave de la app (CLAVE_APP)|App key (CLAVE_APP)
+Probar conexión|Test connection
+Probando…|Testing…
+Desconectar|Disconnect
+Escribe la dirección del servidor y la clave.|Enter the server address and the key.
+WhatsApp automático desconectado|Automatic WhatsApp disconnected
+Sincronizar tus aparatos|Sync your devices
+Lo que hagas en un aparato (ventas, gastos, pedidos, productos, caja, contactos…) aparece en los demás en unos segundos. En cada teléfono o computadora pon la misma|What you do on one device (sales, expenses, orders, products, register, contacts…) appears on the others in a few seconds. On each phone or computer enter the same
+de arriba. La primera vez se juntan los datos de los aparatos; no se borra nada.|shown above. The first time, the data from your devices is merged; nothing is deleted.
+Sincronizar este aparato|Sync this device
+Sincronización encendida en este aparato|Sync turned on for this device
+Sincronización apagada en este aparato|Sync turned off for this device
+Apagado en este aparato: lo que hagas aquí no se ve en los otros.|Off on this device: what you do here isn't seen on the others.
+Primero conecta el servidor en|First connect the server in
+(dirección y clave).|(address and key).
+Conectando…|Connecting…
+Tu cuenta de administrador|Your administrator account
+Con esta cuenta entras a tu página de pedidos desde cualquier celular y te sale el|With this account you open your orders page from any phone and you get the
+panel de administrador|administrator panel
+: ves los pedidos, los aceptas o rechazas, avisas cuando están listos y abres o cierras la tienda. Los que aceptes allí pasan solos a|: you see the orders, accept or reject them, let people know when they're ready and open or close the store. The ones you accept there go by themselves to
+aquí.|here.
+Tu teléfono|Your phone number
+Usa una contraseña que no uses en otro lado. Puedes guardarla bajo llave en|Use a password you don't use anywhere else. You can keep it locked in
+Cuentas y contraseñas|Accounts and passwords
+Crear mi cuenta de administrador|Create my administrator account
+Cambiar contraseña|Change password
+Tus delivery|Your delivery drivers
+Cada delivery entra a tu página de pedidos con su número y su contraseña. Ve solo los pedidos|Each driver opens your orders page with their number and password. They only see
+a domicilio que ya aceptaste|delivery orders you already accepted
+, con la ruta en Google Maps hasta la casa del cliente, y marca cuando sale y cuando entrega. Aquí ves quién lleva cada pedido.|, with the Google Maps route to the customer's home, and mark when they leave and when they deliver. Here you see who has each order.
+Nombre del delivery|Driver's name
+Agregar otro delivery: nombre|Add another driver: name
+Su teléfono|Their phone number
+Su contraseña|Their password
+Inventar una|Generate one
+Crear cuenta del delivery|Create driver account
+Aquí están todas las cuentas de|Here are all the accounts of
+administradores|administrators
+delivery|drivers
+con sus contraseñas, por si a alguien se le olvida. Están guardadas bajo llave: para verlas hay que poner la contraseña de acceso.|with their passwords, in case someone forgets theirs. They are kept locked: you need the access password to see them.
+Ver cuentas y contraseñas|See accounts and passwords
+Escribe la contraseña de acceso para ver las cuentas.|Enter the access password to see the accounts.
+Contraseña de acceso|Access password
+Abrir|Open
+Tus datos se guardan solo en este navegador y en este computador. Descarga una copia de seguridad cada cierto tiempo; con ella también puedes pasar tus datos a otro equipo.|Your data is saved only in this browser and on this computer. Download a backup from time to time; you can also use it to move your data to another device.
+Aún no has descargado una copia de seguridad.|You haven't downloaded a backup yet.
+Reporte completo (PDF o Excel)|Full report (PDF or Excel)
+Reporte completo|Full report
+copia de seguridad|backup
+(.json) no se abre para leerla: es para usarla con|(.json) isn't meant to be opened and read: use it with
+. Para ver tus números usa|. To see your numbers use the
+(PDF o Excel).|(PDF or Excel).
+Borra todas las|Deletes all your
+ventas|sales
+y los|and
+gastos|expenses
+. Tus|. Your
+contactos|contacts
+productos|products
+(clientes y proveedores) y|(customers and suppliers) and
+trabajadores|staff
+se quedan. Antes de borrar, descarga una copia de seguridad.|are kept. Before deleting, download a backup.
+Copia de seguridad descargada|Backup downloaded
+Copia restaurada|Backup restored
+El archivo no es una copia válida.|The file isn't a valid backup.
+Ese archivo tiene datos raros y no se restauró, por seguridad. Usa una copia descargada desde la app.|That file has unexpected data and wasn't restored, for safety. Use a backup downloaded from the app.
+No hay ventas ni gastos para borrar|There are no sales or expenses to delete
+Ventas y gastos borrados|Sales and expenses deleted
+No se pudo guardar: el navegador no tiene espacio. Descarga una copia de seguridad.|Couldn't save: the browser is out of space. Download a backup.
+En el teléfono o la computadora|On your phone or computer
+App de escritorio|Desktop app
+Para tu laptop o computadora|For your laptop or computer
+Queda con el logo en el|It stays with its logo on the
+escritorio|desktop
+y en el|and in the
+menú Inicio|Start menu
+Se abre en|It opens in
+su propia ventana|its own window
+, sin la barra del navegador, como cualquier programa.|, without the browser bar, like any program.
+Funciona aunque se vaya el internet, y se actualiza sola.|It works even if the internet goes down, and it updates itself.
+Ya la estás usando como app de escritorio.|You're already using it as a desktop app.
+La encuentras en el escritorio y en el menú Inicio.|You'll find it on the desktop and in the Start menu.
+Ya la tienes instalada en esta computadora.|It's already installed on this computer.
+Ábrela desde el|Open it from the
+, el escritorio o la barra de tareas.|, the desktop or the taskbar.
+, el escritorio o la barra de tareas. Aquí en Edge también puedes tocar|, the desktop or the taskbar. Here in Edge you can also click
+Abrir en la aplicación|Open in app
+, a la derecha de la barra de direcciones.|, on the right of the address bar.
+En Edge, después de tocar|In Edge, after clicking
+se abre la app y te pregunta dónde ponerla: marca|the app opens and asks where to put it: tick
+barra de tareas|taskbar
+y toca|and tap
+y|and
+o|or
+Permitir|Allow
+Firefox no instala apps: abre la app en|Firefox doesn't install apps: open the app in
+Para poder descargarla, abre la app desde su enlace:|To download it, open the app from its link:
+Instalar la app en el celular|Install the app on your phone
+Ver cómo instalarla en Android, iPhone, Windows o Mac →|See how to install it on Android, iPhone, Windows or Mac →
+Abre la|Open your
+cámara del celular|phone camera
+, apunta a este código y toca el enlace. La app te muestra el botón|, point it at this code and tap the link. The app shows you the button
+Instalar|Install
+Enviar el enlace por WhatsApp|Send the link by WhatsApp
+Instalar aquí|Install here
+Instalar ahora|Install now
+Funciona sin internet y se abre como cualquier app.|It works offline and opens like any app.
+Ten la app en tu pantalla de inicio, a un toque.|Have the app on your home screen, one tap away.
+Ten la app en tu laptop, a un clic, como cualquier programa.|Have the app on your laptop, one click away, like any program.
+Toca|Tap
+Compartir|Share
+, abajo en Safari (o arriba en el iPad)|, at the bottom of Safari (or at the top on iPad)
+Baja y toca|Scroll down and tap
+Agregar a pantalla de inicio|Add to Home Screen
+Agregar|Add
+, arriba a la derecha|, at the top right
+Si lo abriste desde WhatsApp, primero toca|If you opened it from WhatsApp, first tap
+Abrir en Safari|Open in Safari
+Toca el menú|Tap the menu
+arriba a la derecha de Chrome|at the top right of Chrome
+Instalar app|Install app
+Agregar a pantalla principal|Add to Home screen
+⋮ → Abrir en Chrome|⋮ → Open in Chrome
+Firefox no instala apps. Abre esta misma página en|Firefox doesn't install apps. Open this same page in
+Toca el ícono|Click the icon
+en la barra de direcciones, a la derecha|in the address bar, on the right
+En la barra de arriba de la Mac, abre el menú|In the Mac's top bar, open the menu
+Archivo|File
+Agregar al Dock|Add to Dock
+En la barra de direcciones, a la derecha, toca el ícono|In the address bar, on the right, click the icon
+Aplicación disponible|App available
+(un cuadrito con un +)|(a small square with a +)
+Si no lo ves: menú|If you don't see it: menu
+Aplicaciones|Apps
+Instalar este sitio como aplicación|Install this site as an app
+Se abre la app: marca|The app opens: tick
+O abre el menú|Or open the menu
+Transmitir, guardar y compartir|Cast, save and share
+Instalar página como app|Install page as app
+Queda en el escritorio y en el menú Inicio, y se abre en su propia ventana como cualquier programa.|It stays on the desktop and in the Start menu, and opens in its own window like any program.
+Instalando… aparecerá en tu pantalla de inicio|Installing… it will appear on your home screen
+¡Listo! La app quedó instalada|Done! The app is installed
+¡Listo! La encuentras en el escritorio y en el menú Inicio|Done! You'll find it on the desktop and in the Start menu
+Lo nuevo|What's new
+Más tarde|Later
+Versiones anteriores|Earlier versions
+Hay una actualización|An update is available
+Actualizando…|Updating…
+¡App actualizada!|App updated!
+Sin internet: no se pudo revisar|You're offline: couldn't check
+Puedes actualizar luego desde Configuraciones|You can update later from Settings
+Tienes una venta sin terminar. Si actualizas ahora se pierde. ¿Actualizar de todos modos?|You have an unfinished sale. If you update now it will be lost. Update anyway?
+App bloqueada|App locked
+Escribe tu PIN para entrar|Enter your PIN
+Olvidé mi PIN|I forgot my PIN
+¿Olvidaste el PIN?|Forgot your PIN?
+Por seguridad, la única forma de entrar sin el PIN es|For security, the only way in without the PIN is to
+borrar todos los datos de este aparato|delete all the data on this device
+y después restaurar tu última copia de seguridad (Configuraciones → Respaldo y datos).|and then restore your latest backup (Settings → Backup and data).
+Borrar datos de este aparato|Delete this device's data
+Escribe BORRAR|Type BORRAR
+Escribe BORRAR para confirmar|Type BORRAR to confirm
+PIN incorrecto|Wrong PIN
+PIN actual|Current PIN
+PIN nuevo (de 4 a 6 números)|New PIN (4 to 6 digits)
+Repite el PIN nuevo|Repeat the new PIN
+Guardar PIN|Save PIN
+Cambiar PIN|Change PIN
+Quitar PIN|Remove PIN
+PIN quitado|PIN removed
+PIN cambiado|PIN changed
+PIN activado. La app se bloqueará sola.|PIN turned on. The app will lock itself.
+El PIN actual no es correcto|The current PIN isn't correct
+El PIN debe tener de 4 a 6 números|The PIN must have 4 to 6 digits
+Ese PIN es muy fácil de adivinar. Usa otro.|That PIN is too easy to guess. Use another one.
+Los dos PIN no son iguales|The two PINs don't match
+Muchos intentos. Espera un momento.|Too many attempts. Wait a moment.
+Bloquear la app después de|Lock the app after
+5 minutos sin usarla|5 minutes without use
+15 minutos sin usarla|15 minutes without use
+30 minutos sin usarla|30 minutes without use
+1 hora sin usarla|1 hour without use
+Solo al cerrar la app|Only when the app is closed
+El PIN es solo de este aparato. Si lo olvidas, tendrás que borrar los datos y restaurar una copia de seguridad, así que guarda copias seguido.|The PIN is only for this device. If you forget it, you'll have to delete the data and restore a backup, so save backups often.
+Borrar|Delete
+¿Qué tipo de negocio tienes?|What kind of business do you have?
+Grow adapta las categorías, los gastos, los ejemplos y el menú a tu negocio. Lo puedes cambiar cuando quieras.|Grow adapts the categories, expenses, examples and menu to your business. You can change it whenever you want.
+Cargar productos de ejemplo (los puedes borrar o cambiar)|Load sample products (you can delete or change them)
+Empezar|Start
+Comida y restaurante|Food and restaurant
+Empanadas, restaurante, cafetería, comida rápida|Empanadas, restaurant, café, fast food
+Colmado y minimarket|Grocery and minimarket
+Colmado, supermercado, tienda de barrio, minimarket|Grocery, supermarket, corner store, minimarket
+Ropa y calzado|Clothes and shoes
+Boutique, tienda de ropa, zapatos, accesorios|Boutique, clothing store, shoes, accessories
+Salón, barbería y spa|Salon, barbershop and spa
+Peluquería, barbería, uñas, estética, spa|Hair salon, barbershop, nails, beauty, spa
+Farmacia y salud|Pharmacy and health
+Farmacia, perfumería, productos de salud|Pharmacy, perfumery, health products
+Ferretería y materiales|Hardware and materials
+Ferretería, construcción, pinturas, plomería|Hardware, construction, paint, plumbing
+Servicios y talleres|Services and workshops
+Taller, técnico, limpieza, mantenimiento, oficios|Workshop, technician, cleaning, maintenance, trades
+Otro negocio|Other business
+Cualquier otro tipo de negocio|Any other kind of business
+Para mí (finanzas personales)|For me (personal finances)
+Mis ingresos, gastos, ahorros y consejos con IA|My income, expenses, savings and AI tips
+Dime qué anoto, como se lo dirías a alguien en el negocio.|Tell me what to record, the way you'd tell someone at the business.
+Di «bod»|Say “bod”
+Di «bod» y te escucha|Say “bod” and it listens
+¿Qué vendiste, gastaste o quieres saber?|What did you sell, spend or want to know?
+10 de res a Juana, ya pagó|10 beef to Juana, already paid
+¿Cuánto gané hoy?|How much did I make today?
+Hazme un resumen|Give me a summary
+¿Quién me debe?|Who owes me?
+Fiado a Pedro 4 de pollo|4 chicken on credit to Pedro
+¿Qué queda en inventario?|What's left in stock?
+¿Cuántas preparo mañana?|How many should I make tomorrow?
+¿Qué puedes hacer?|What can you do?
+¿Hay gastos raros?|Any unusual expenses?
+¿Qué clientes dejaron de venir?|Which customers stopped coming?
+¿Qué día vendo más?|Which day do I sell the most?
+Pensando…|Thinking…
+Te escucho…|Listening…
+Responde a XIOM.IA…|Reply to XIOM.IA…
+Mensaje para XIOM.IA|Message to XIOM.IA
+XIOM.IA puede equivocarse. Todo lo que anota se puede deshacer.|XIOM.IA can make mistakes. Everything it records can be undone.
+Nuevo chat|New chat
+Empezar una conversación nueva|Start a new conversation
+Ir al último mensaje|Go to the latest message
+Hablar con XIOM.IA como en una llamada|Talk to XIOM.IA like on a call
+Llamar a XIOM.IA|Call XIOM.IA
+XIOM.IA contesta en voz alta|XIOM.IA answers out loud
+Elegir la voz de XIOM.IA|Choose XIOM.IA's voice
+Voz de XIOM.IA|XIOM.IA's voice
+Ajustes de voz|Voice settings
+Audio sí|Audio on
+Audio no|Audio off
+Audio encendido|Audio on
+Audio apagado|Audio off
+Copiar|Copy
+Copiado|Copied
+Escuchar|Listen
+Escuchar o parar|Listen or stop
+Parar|Stop
+Reintentar|Try again
+Deshacer|Undo
+Deshecho|Undone
+Anotado|Recorded
+Olvidar|Forget
+Sí, hazlo|Yes, do it
+Sí, confirmar pago|Yes, confirm payment
+No, queda por cobrar|No, leave it unpaid
+Crear cliente nuevo|Create a new customer
+Llamada con XIOM.IA|Call with XIOM.IA
+Llamada terminada|Call ended
+Silenciar|Mute
+Colgar|Hang up
+Interrumpir a XIOM.IA|Interrupt XIOM.IA
+Hablando… (toca para interrumpir)|Speaking… (tap to interrupt)
+Micrófono apagado|Microphone off
+Total a cobrar|Total to charge
+¿Cómo te paga?|How are they paying?
+Fiado (por cobrar)|On credit (unpaid)
+¿Con cuánto paga?|How much are they paying with?
+Exacto|Exact
+Devuelta|Change
+Faltan|Missing
+(opcional)|(optional)
+Nombre del cliente|Customer's name
+Pedido por encargo|Advance order
+Marca si el cliente lo pidió con tiempo para otro día|Tick if the customer ordered ahead for another day
+¿Para cuándo lo quiere?|When do they want it?
+Opcional|Optional
+Confirmar venta|Confirm sale
+Guardar venta|Save sale
+Editar venta|Edit sale
+Continuar|Continue
+¡Venta registrada!|Sale recorded!
+Venta actualizada|Sale updated
+Agrega al menos un producto o un monto.|Add at least one product or an amount.
+El total debe ser mayor que cero.|The total must be greater than zero.
+Escribe el nombre del cliente para dejarla fiada.|Enter the customer's name to leave it on credit.
+Escribe el nombre del cliente.|Enter the customer's name.
+El cliente paga menos del total. Corrige el monto o déjala fiada.|The customer is paying less than the total. Fix the amount or leave it on credit.
+Cliente nuevo: se guardará con esta venta.|New customer: they will be saved with this sale.
+Aún no tienes clientes registrados.|You don't have any customers yet.
+Sin número guardado: podrás agregarlo al terminar.|No saved number: you can add it at the end.
+Enviar factura por WhatsApp|Send receipt by WhatsApp
+Reenviar factura|Resend receipt
+Abrir WhatsApp|Open WhatsApp
+Registrar pago|Record payment
+Marcar como pagado|Mark as paid
+Pago registrado|Payment recorded
+. Cámbialo si pagó de otra forma.|. Change it if they paid another way.
+¿Cuánto gastaste?|How much did you spend?
+¿En qué?|On what?
+¿Cómo pagaste?|How did you pay?
+Ya lo pagué|Already paid
+Lo debo (por pagar)|I owe it (unpaid)
+Sale del efectivo de la caja. Quedarán|It comes out of the register cash. That leaves
+En la caja solo hay|The register only has
+en efectivo. Si lo pagaste con otro dinero, elige otro medio de pago.|in cash. If you paid with other money, choose another payment method.
+Proveedor, fecha y nota|Supplier, date and note
+(obligatorio si lo debes)|(required if you owe it)
+Registrar gasto|Record expense
+Editar gasto|Edit expense
+Gasto actualizado|Expense updated
+Escribe el valor del gasto.|Enter the expense amount.
+Escribe a quién le debes (proveedor).|Enter who you owe (supplier).
+Ej: Colmado Don José|E.g. Don José's Grocery
+Ej: compra de la semana|E.g. this week's shopping
+Cuenta el efectivo con que empiezas el día (el cambio o la base). Así al cerrar sabrás cuánto debe haber.|Count the cash you start the day with. Then, when you close, you'll know how much there should be.
+¿Con cuánto efectivo abres?|How much cash are you opening with?
+La base no puede ser negativa.|The opening cash can't be negative.
+Opcional (ej: abre María)|Optional (e.g. María opens)
++ Ventas y cobros en efectivo|+ Cash sales and payments
+− Gastos pagados en efectivo|− Expenses paid in cash
+Debe haber en caja|Expected in register
+Efectivo que debe haber en la caja|Cash that should be in the register
+(no entra a la caja)|(doesn't go into the register)
+¿Cuánto efectivo contaste en la caja?|How much cash did you count in the register?
+Opcional (ej: faltante por cambio mal dado)|Optional (e.g. short because of wrong change)
+Cierre de caja|Register closing
+Sobran|Over by
+cuadra perfecto|it balances
+Cuadra perfecto|It balances
+Editar artículo|Edit item
+Crear artículo|Create item
+Editar producto|Edit product
+Editar servicio|Edit service
+Crear servicio|Create service
+Nombre *|Name *
+Foto|Photo
+Subir foto|Upload photo
+Cambiar foto|Change photo
+Quitar foto|Remove photo
+Foto del producto|Product photo
+Sube una foto de tu producto (galería). Si no tiene, se usa un diseño.|Upload a photo of your product (gallery). If it has none, a drawing is used.
+No se pudo abrir esa imagen.|Couldn't open that image.
+Diseño|Drawing
+(se ve cuando no tiene foto)|(shown when there is no photo)
+Buscar diseño (ej: tijera, pantalón, pastillas…)|Search drawings (e.g. scissors, pants, pills…)
+No hay un diseño con ese nombre. Prueba con otra palabra o sube tu foto.|There's no drawing with that name. Try another word or upload your photo.
+Precio de venta *|Sale price *
+Controlar stock|Track stock
+Es algo que se agota (llevar cantidad)|It can run out (track quantity)
+Unidades disponibles|Units available
+¿Cuántas unidades hay ahora?|How many units are there now?
+Cantidad|Quantity
+O suma lo que hiciste o compraste|Or add what you made or bought
+Sumar|Add
+Al vender, la cantidad baja sola. Si se dañan algunas, baja el número con|The quantity goes down by itself as you sell. If some are damaged, lower the number with
+No llevar cantidad|Don't track quantity
+Todavía no llevas la cantidad de este producto|You don't track this product's quantity yet
+Ej: 50|E.g. 50
+Escribe cuántas unidades hay de cada producto. Deja en blanco los que no quieres contar.|Enter how many units there are of each product. Leave blank the ones you don't want to count.
+Guardar cantidades|Save quantities
+Automático|Automatic
+Camiseta|T-shirt
+Camisa|Shirt
+Pantalón / jeans|Pants / jeans
+Vestido|Dress
+Falda|Skirt
+Tenis / zapatos|Sneakers / shoes
+Sandalia / chancleta|Sandals / flip-flops
+Gorra|Cap
+Cartera / bolso|Purse / bag
+Reloj|Watch
+Gafas / lentes|Glasses / sunglasses
+Joyas / accesorios|Jewelry / accessories
+Corte de pelo|Haircut
+Peine / cepillo|Comb / brush
+Secador|Hair dryer
+Barba / afeitado|Beard / shave
+Manicure / uñas|Manicure / nails
+Pedicure|Pedicure
+Maquillaje|Makeup
+Crema / tratamiento|Cream / treatment
+Perfume|Perfume
+Shampoo / jabón líquido|Shampoo / liquid soap
+Pastillas / tabletas|Pills / tablets
+Cápsulas|Capsules
+Jarabe / frasco|Syrup / bottle
+Inyectadora / ampolla|Syringe / vial
+Curitas / primeros auxilios|Bandages / first aid
+Botiquín / salud|First-aid kit / health
+Pañales / bebé|Diapers / baby
+Termómetro / equipo médico|Thermometer / medical equipment
+Mascarilla / guantes|Mask / gloves
+Martillo|Hammer
+Destornillador|Screwdriver
+Llave / herramientas|Wrench / tools
+Taladro / eléctricas|Drill / power tools
+Clavos / tornillos|Nails / screws
+Tubos / plomería|Pipes / plumbing
+Cable / electricidad|Cable / electrical
+Bombillo / luz|Light bulb / lighting
+Pintura / brocha|Paint / brush
+Cemento / construcción|Cement / construction
+Candado / seguridad|Padlock / security
+Arroz / granos|Rice / grains
+Habichuelas / granos|Beans / grains
+Aceite / salsas|Oil / sauces
+Leche / lácteos|Milk / dairy
+Huevos|Eggs
+Pan / panadería|Bread / bakery
+Frutas|Fruit
+Verduras / vegetales|Vegetables / greens
+Carnes / pollo|Meat / chicken
+Refresco / soda|Soft drink / soda
+Cerveza / licor|Beer / liquor
+Galletas / snacks|Cookies / snacks
+Dulces / chocolate|Candy / chocolate
+Limpieza / cloro|Cleaning / bleach
+Jabón|Soap
+Papel higiénico / servilletas|Toilet paper / napkins
+Cigarrillos / varios|Cigarettes / misc.
+Reparaciones / mano de obra|Repairs / labor
+Visita / servicio a domicilio|Visit / home service
+Clases / cursos|Classes / courses
+Cita / consulta|Appointment / consultation
+Impresiones / papelería|Printing / stationery
+Celular / electrónica|Phone / electronics
+Computadora / laptop|Computer / laptop
+Audífonos / accesorios|Headphones / accessories
+Juguetes / niños|Toys / kids
+Mascotas / veterinaria|Pets / veterinary
+Plantas / jardín|Plants / garden
+Regalos / detalles|Gifts / keepsakes
+Libros / útiles escolares|Books / school supplies
+Bicicleta / motor / repuestos|Bike / motorbike / parts
+Gas / combustible|Gas / fuel
+Paquete / mercancía|Parcel / merchandise
+Empanada|Empanada
+Empanada de harina|Flour empanada
+Empanadas pequeñas|Mini empanadas
+Pastelitos|Pastries
+Kipes|Kibbeh
+Bollitos|Fried dough balls
+Hojuelas de yuca|Cassava chips
+Croquetas|Croquettes
+Albóndigas|Meatballs
+Malta|Malt drink
+Jugo|Juice
+Agua|Water
+Café|Coffee
+Postre|Dessert
+Combo|Combo
+Editar cliente|Edit customer
+Editar proveedor|Edit supplier
+Teléfono (WhatsApp)|Phone (WhatsApp)
+Ej: 809 555 1234|E.g. 809 555 1234
+Opcional (dirección, qué compra, etc.)|Optional (address, what they buy, etc.)
+Historial de compras|Purchase history
+Historial de gastos|Expense history
+Todavía no tiene compras registradas.|No purchases recorded yet.
+Todavía no hay gastos registrados.|No expenses recorded yet.
+Esa deuda sigue en Balance como por cobrar, pero sin nombre.|That debt stays in Balance as unpaid, but without a name.
+Ese gasto sigue en Balance como por pagar, pero sin nombre.|That expense stays in Balance as unpaid, but without a name.
+Movimientos|Transactions
+Cliente / Proveedor|Customer / Supplier
+Cliente/Proveedor|Customer/Supplier
+Pago|Payment
+Hora|Time
+Costo estimado|Estimated cost
+Egreso|Expense
+Descargar|Download
+No hay movimientos para descargar.|There are no transactions to download.
+Reporte|Report
+Reporte de ventas y gastos|Sales and expenses report
+Sin movimientos.|No transactions.
+TOTAL|TOTAL
+Importe|Amount
+Detalle|Details
+Supermercados|Supermarkets
+Supermercado|Supermarket
+Agregar venta|Add sale
+Pedido por cobrar|Unpaid order
+Confirmar pago de todo|Confirm payment for all
+Todavía no hay pedidos pagados.|No paid orders yet.
+Cuando confirmes un pago en|When you confirm a payment in
+, el pedido aparece aquí.|, the order appears here.
+Agrega los supermercados a los que les vendes.|Add the supermarkets you sell to.
+No hay pedidos de supermercados por cobrar. Registra uno con|There are no unpaid supermarket orders. Record one with
+Cobrado este mes|Collected this month
+Sin teléfono|No phone number
+Editar supermercado|Edit supermarket
+Agregar supermercado|Add supermarket
+Supermercado guardado|Supermarket saved
+Dirección|Address
+Agregar venta a supermercado|Add sale to supermarket
+Supermercado *|Supermarket *
+Escribe o elige el supermercado|Type or choose the supermarket
+Fecha del pedido|Order date
+Precio por plato|Price per plate
+Platos|Plates
+Registrar venta|Record sale
+Pedidos de WhatsApp|WhatsApp orders
+Pedido de WhatsApp|WhatsApp order
+No hay mensajes nuevos.|No new messages.
+Cuando un cliente le escriba a la línea del negocio, aparecerá aquí solo.|When a customer writes to the business line, it will appear here by itself.
+Responder|Reply
+Descartar|Dismiss
+Escribe tu respuesta…|Write your reply…
+En WhatsApp mantén el dedo sobre el mensaje del cliente, toca|In WhatsApp press and hold the customer's message, tap
+y pégalo aquí.|and paste it here.
+Lo que pidió|What they ordered
++ Agregar otro producto|+ Add another product
+Cliente *|Customer *
+¡Pedido guardado!|Order saved!
+Cuando te pague, búscalo en|When they pay you, find it in
+: pasa a pagado.|: it becomes paid.
+Avisar por WhatsApp|Notify on WhatsApp
+Orden de productos guardado|Product order saved
+Arrastra cada producto a su lugar. Toca Listo al terminar.|Drag each product into place. Tap Done when you finish.
+Siempre a tu servicio|Always at your service
+Toca para entrar|Tap to enter
+Ocultar|Hide
+Ver|View
+Quitar|Remove
+Restaurado|Restored
+Pedido WhatsApp|WhatsApp order
+Mis ahorros|My savings
+Producto eliminado|Product deleted
+Gasto eliminado|Expense deleted
+Venta eliminada|Sale deleted
+Ver más|See more
+Mostrar menos|Show less
+inventario|inventory
+ver detalle|see details`;
 const D = new Map(T.split('\n').map(l => l.split('|')));
 const R = [[/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
   [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (\D{0,5}[\d,.]+)$/, 'Charge $1'], [/^(\d+) productos?$/, '$1 products'],
   [/^(\d+) ventas? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid sale' : ' unpaid sales')], [/^(\d+) ventas?$/, (m, a) => a + (a === '1' ? ' sale' : ' sales')], [/^(\d+) unid\.$/, '$1 units'], [/^(\d+) quedan?$/, '$1 left'],
-  [/^En (\d+) meses$/, 'In $1 months'], [/^de (\D{0,5}[\d,.]+)$/, 'of $1'], [/^Te quedaron (.+)$/, '$1 left over'], [/^Te faltaron (.+)$/, 'Short by $1']];
+  [/^En (\d+) meses$/, 'In $1 months'], [/^de (\D{0,5}[\d,.]+)$/, 'of $1'], [/^Te quedaron (.+)$/, '$1 left over'], [/^Te faltaron (.+)$/, 'Short by $1'],
+  [/^(\d+) disponibles?$/, '$1 available'], [/^desde (\d.*)$/, 'since $1'], [/^Vendido desde (.+)$/, 'Sold since $1'], [/^· (\d+) vendidas? este mes$/, '· $1 sold this month'],
+  [/^ganas (.+)$/, 'you make $1'], [/^Tallas (.+)$/, 'Sizes $1'], [/^Vence en (\d+) días$/, 'Expires in $1 days'], [/^Vence (.+)$/, 'Expires $1'], [/^Antes: (.+)$/, 'Before: $1'],
+  [/^(\d+) compras?$/, (m, a) => a + (a === '1' ? ' purchase' : ' purchases')], [/^(\d+) gastos?$/, (m, a) => a + (a === '1' ? ' expense' : ' expenses')], [/^(\d+) unidades$/, '$1 units'],
+  [/^(\d+) movimientos$/, '$1 transactions'], [/^(\d+) productos registrados\.$/, '$1 products recorded.'], [/^(\d+) mes(?:es)?$/, (m, a) => a + (a === '1' ? ' month' : ' months')], [/^1 año$/, '1 year'], [/^Del (\d+ \S+) al (\d+ \S+)$/, '$1 to $2'],
+  [/^(\d+) pedidos? sin pagar$/, '$1 unpaid'], [/^(\d+) platos$/, '$1 plates'], [/^(\d+) empanadas$/, '$1 empanadas'],
+  [/^Último pago (.+)$/, 'Last payment $1'], [/^Último pago$/, 'Last payment'],
+  [/^No \(([\d,.]+)\)$/, 'No ($1)'], [/^Sí \(([\d,.]+)\)$/, 'Yes ($1)'], [/^en línea ahora de (\d+)\. Se actualiza solo\.$/, 'online now out of $1. Updates by itself.'],
+  [/^En línea$/, 'Online'], [/^Última vez hace (\d+) h$/, 'Last seen $1 h ago'], [/^Última vez hace (\d+) min$/, 'Last seen $1 min ago'], [/^Última vez (.+)$/, 'Last seen $1'],
+  [/^Entró por última vez el (.+)$/, 'Last signed in $1'], [/^Última copia: Ayer\.$/, 'Last backup: yesterday.'], [/^Última copia: Hoy\.$/, 'Last backup: today.'], [/^Última copia: (.+)$/, 'Last backup: $1'],
+  [/^Para el (.+)$/, 'By $1'], [/^al mes durante (\d+) mes(?:es)?\.( A tu ritmo actual \((.+)\/mes\) la logras en)?$/, (m, n, b, c) => `a month for ${n} month${n === '1' ? '' : 's'}.` + (b ? ` At your current pace (${c}/month) you'll get there in` : '')],
+  [/^Si sigues así: ingresas (.+) y gastas (.+) al mes \(promedio de (\d+) mes(?:es)?\)\.$/, 'At this rate: you earn $1 and spend $2 a month ($3-month average).'],
+  [/^Si sigues así: ingresas (.+) y gastas (.+) al mes \(según este mes\)\.$/, 'At this rate: you earn $1 and spend $2 a month (based on this month).'],
+  [/^Apartar (\D{0,5})$/, 'Set aside $1'], [/^Ahorras (\d+)% de tus ingresos\. Mantén.+$/, 'You save $1% of your income. Keep it up and put that money into a goal so it doesn\'t slip away.'],
+  [/^Con tus ingresos de (.+): unos (.+) para lo necesario, (.+) para gustos y (.+) para ahorrar o pagar deudas\.$/, 'With your income of $1: about $2 for needs, $3 for wants and $4 for saving or paying off debts.'],
+  [/^Lo ideal es guardar 3 meses de gastos: (.+?)\. Llevas (.+?)(?:; a tu ritmo lo alcanzas en (\d+) mes(?:es)?)?\.$/, (m, a, b, c) => `Ideally, keep 3 months of expenses: ${a}. You have ${b}${c ? `; at your pace you'll get there in ${c} month${c === '1' ? '' : 's'}` : ''}.`],
+  [/^Ya tienes (.+) guardados: cubre 3 meses de tus gastos \((.+)\)\.$/, 'You already have $1 saved: it covers 3 months of expenses ($2).'],
+  [/^«(.+)» es lo que más gastas$/, (m, a) => (D.get(a) || a) + ' is your biggest expense'],
+  [/^Es el (\d+)% de tus gastos este mes \((.+)\)\. Recortar un 10% te devuelve (.+)\.$/, 'It is $1% of your expenses this month ($2). Cutting 10% gives you back $3.'],
+  [/^Para llegar a tiempo necesitas apartar (.+?) al mes( y hoy ahorras menos que eso)?\.$/, (m, a, b) => `To get there on time you need to set aside ${a} a month${b ? ', and today you save less than that' : ''}.`],
+  [/^Cada mes te faltan (.+)\. Empieza.+$/, 'Every month you are short by $1. Start by cutting expenses you don\'t need and look for ways to raise your income before saving.'],
+  [/^Hoy ahorras (-?\d+)% de lo que ganas\. Intenta llegar al 10%: serían (.+) al mes\.$/, 'Today you save $1% of what you earn. Try to reach 10%: that would be $2 a month.'], [/^Meta «(.+)»$/, 'Goal: $1'],
+  [/^El primer mes es gratis\. Después, (US\$\d+) al mes\.$/, 'The first month is free. After that, $1 a month.'], [/^1 (.+) a Juana, ya pagó$/, '1 $1 to Juana, already paid'], [/^Fiado a Pedro 1 (.+)$/, '1 $1 on credit to Pedro'],
+  [/^Gasté 450 en (.+)$/, (m, a) => 'I spent 450 on ' + (D.get(a[0].toUpperCase() + a.slice(1)) || a).toLowerCase()],
+  [/^Tiene (\d+) compras? registradas?\. Si cambias el nombre.+$/, 'Has $1 recorded purchases. If you change the name, it is updated in those transactions too.'],
+  [/^Tiene (\d+) gastos? registrados?\. Si cambias el nombre.+$/, 'Has $1 recorded expenses. If you change the name, it is updated in those transactions too.'],
+  [/^Vendió (.+) por (.+)$/, 'Sold $1 for $2'], [/^Cobró (.+) a (.+)$/, 'Collected $1 from $2'], [/^Cambió el precio de (.+) a (.+)$/, 'Changed the price of $1 to $2'], [/^Eliminó el gasto «(.+)»$/, (m, a) => `Deleted the expense “${D.get(a) || a}”`],
+  [/^Pago confirmado: .+$/, 'Payment confirmed'], [/^Gasto registrado: (.+)$/, 'Expense recorded: $1'], [/^Ingreso guardado: (.+)$/, 'Income saved: $1'], [/^Pago registrado: (.+)$/, 'Payment recorded: $1'], [/^Fiado a (.+)$/, 'On credit to $1'],
+  [/^Caja abierta con (.+)$/, 'Register open with $1'], [/^PDF descargado: (.+)$/, 'PDF downloaded: $1'], [/^Excel descargado: (.+)$/, 'Excel downloaded: $1'], [/^Cambios guardados: (.+)$/, 'Changes saved: $1'],
+  [/^No hay suficiente stock de (.+)$/, 'Not enough stock of $1'], [/^No hay más stock de (.+)$/, 'No more stock of $1'], [/^Aportar a (.+)$/, 'Add to $1'], [/^Retirar de (.+)$/, 'Withdraw from $1'],
+  [/^Listo: Grow quedó para «(.+)»$/, (m, a) => 'Done: Grow is set up for ' + (D.get(a) || a)], [/^Ya tienes la versión más reciente \((.+)$/, 'You already have the latest version ($1'],
+  [/^¿Eliminar (.+)\?$/, 'Delete $1?'], [/^¿Seguro que quieres (?:eliminar a|borrar) (.+)$/, 'Are you sure you want to delete $1'],
+  [/^(.+) Escribe en$/, (m, a) => (una(a) ?? a) + ' In']];
 const una = k => { const v = D.get(k); if (v !== undefined) return v; const r = R.find(x => x[0].test(k)); return r && k.replace(r[0], r[1]); };
-const tr = s => { const k = s.replace(/\s+/g, ' ').trim(); if (!k) return s; let v = una(k); if (v === undefined && k.includes(' · ')) v = k.split(' · ').map(x => una(x) ?? x).join(' · '); return v === undefined || v === k ? s : s.replace(s.trim(), () => v); };
+const tr = s => { const k = s.replace(/\s+/g, ' ').trim(); if (!k) return s; let v = una(k); if (v === undefined && k.includes('·')) v = k.split(/( ?· ?)/).map(x => una(x) ?? x).join(''); return v === undefined || v === k ? s : s.replace(s.trim(), () => v); };
 const NO = 'script,style,textarea,[translate=no]';
 function traduce(n) {
   if (n.nodeType === 3) { if (!n.parentElement?.closest(NO)) { const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } return; }
@@ -10513,7 +11535,11 @@ function boton(donde, clase, primero) {
   b.innerHTML = ic('idioma', 18) + '<span>' + (EN ? 'Español' : 'English') + '</span>'; b.setAttribute('aria-label', EN ? 'Español' : 'English'); b.dataset.corto = EN ? 'ES' : 'EN'; b.onclick = cambiar; if (primero) donde.prepend(b); else donde.appendChild(b);
 }
 function botones() { boton(document.querySelector('.cine-pie'), ''); boton(document.querySelector('.side-ver'), ''); boton(document.querySelector('#entrada .bv-der'), '', true); }
-if (EN) document.documentElement.lang = 'en';
+if (EN) {
+  document.documentElement.lang = 'en';
+  const confirmar = window.confirm.bind(window);
+  window.confirm = m => confirmar(String(m ?? '').split('\n').map(tr).join('\n'));
+}
 new MutationObserver(l => {
   if (EN) for (const m of l) m.type === 'childList' ? m.addedNodes.forEach(traduce) : traduce(m.target);
   botones();

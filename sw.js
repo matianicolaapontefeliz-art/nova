@@ -3,10 +3,10 @@
 // Al publicar una versión nueva, cambiar CACHE al mismo número que version.json.
 const CACHE = 'nova-1.93';
 const ARCHIVOS = [
-  './', 'index.html', 'manifest.json', 'logo.svg', 'logo-grow.svg', 'iconos/favicon.svg', 'logo.png', 'libs/three.min.js',
-  'fuentes/inter-latin.woff2', 'fuentes/plus-jakarta-sans-latin.woff2', 'fuentes/nunito-latin.woff2',
+  './', 'index.html', 'manifest.json', 'logo.svg', 'logo-grow.svg', 'iconos/favicon.svg', 'logo.png',
+  'fuentes/inter-latin.woff2', 'fuentes/plus-jakarta-sans-latin.woff2',
   'iconos/logo-ig-192.png', 'iconos/logo-ig-512.png', 'iconos/logo-ig-mask-192.png', 'iconos/logo-ig-mask-512.png', 'iconos/qr-instalar.svg',
-  'privacidad.html', 'terminos.html', 'instalar.html'
+  'privacidad.html', 'terminos.html', 'instalar.html', 'paginas.css', 'paginas.js'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting()));
