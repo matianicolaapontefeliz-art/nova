@@ -9677,7 +9677,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '2.0', nombre: 'Diseño nuevo' };
+const VERSION = { num: '2.1', nombre: 'Blanco y negro' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -11381,7 +11381,11 @@ Mostrar menos|Show less
 inventario|inventory
 ver detalle|see details
 Ahorros|Savings
-Diseño nuevo|New design`;
+Diseño nuevo|New design
+Blanco y negro|Black and white
+Grow ahora es blanco y negro: fondo blanco, textos y botones negros. El color queda para los avisos.|Grow is now black and white: white background, black text and buttons. Color is kept for alerts.
+Intro nueva con el logo en 3D al abrir la app. Se salta con un toque y se apaga en Configuraciones.|New intro with the 3D logo when you open the app. Tap to skip it, or turn it off in Settings.
+Tus ventas, productos y cuentas siguen igual.|Your sales, products and accounts stay the same.`;
 const D = new Map(T.split('\n').map(l => l.split('|')));
 const R = [[/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
   [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (\D{0,5}[\d,.]+)$/, 'Charge $1'], [/^(\d+) productos?$/, '$1 products'],
