@@ -1,13 +1,22 @@
 {
-  "version": "2.1",
-  "nombre": "Blanco y negro",
+  "version": "2.2",
+  "nombre": "Mejoras internas",
   "fecha": "2026-12-23",
   "novedades": [
-    "Grow ahora es blanco y negro: fondo blanco, textos y botones negros. El color queda para los avisos.",
-    "Intro nueva con el logo en 3D al abrir la app. Se salta con un toque y se apaga en Configuraciones.",
+    "Mejoras internas de Grow.",
     "Tus ventas, productos y cuentas siguen igual."
   ],
   "historial": [
+    {
+      "version": "2.1",
+      "nombre": "Blanco y negro",
+      "fecha": "2026-12-23",
+      "novedades": [
+        "Grow ahora es blanco y negro: fondo blanco, textos y botones negros. El color queda para los avisos.",
+        "Intro nueva con el logo en 3D al abrir la app. Se salta con un toque y se apaga en Configuraciones.",
+        "Tus ventas, productos y cuentas siguen igual."
+      ]
+    },
     {
       "version": "2.0",
       "nombre": "Diseño nuevo",
