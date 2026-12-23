@@ -1,7 +1,7 @@
 // Guarda la app en el aparato para que abra sin internet.
 // Con internet siempre busca la versión nueva primero.
 // Al publicar una versión nueva, cambiar CACHE al mismo número que version.json.
-const CACHE = 'nova-2.7';
+const CACHE = 'nova-2.7.1';
 const ARCHIVOS = [
   './', 'index.html', 'intro.js', 'manifest.json', 'logo.svg', 'logo-grow.svg', 'iconos/favicon.svg', 'logo.png',
   'fuentes/inter-latin.woff2', 'fuentes/plus-jakarta-sans-latin.woff2',

@@ -1,13 +1,20 @@
 {
-  "version": "2.7",
-  "nombre": "Planes a color",
+  "version": "2.7.1",
+  "nombre": "Animación sin avisos",
   "fecha": "2026-12-23",
   "novedades": [
-    "Planes con más color: cada plan tiene el suyo, y al tocar una función ves qué hace. También puedes probar ejemplos de XIOM.IA.",
-    "En el teléfono, la animación del logo ya puede oírse: tócala al abrir la app y empieza otra vez con sonido.",
-    "Los precios no cambian."
+    "Quitamos el aviso «Toca para oír» de la animación del logo."
   ],
   "historial": [
+    {
+      "version": "2.7",
+      "nombre": "Planes a color",
+      "fecha": "2026-12-23",
+      "novedades": [
+        "Planes con más color: cada plan tiene el suyo, y al tocar una función ves qué hace. También puedes probar ejemplos de XIOM.IA.",
+        "Los precios no cambian."
+      ]
+    },
     {
       "version": "2.6",
       "nombre": "Impuestos a color",

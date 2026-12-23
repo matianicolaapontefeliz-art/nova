@@ -266,11 +266,11 @@ function sonar() {
   const AC = window.AudioContext || window.webkitAudioContext; let ac; try { ac = AC && new AC(); } catch (e) {} if (!ac) return null;
   let sal = null, cerrado = false, pedido = false, antes = null; const o = {
     /* Los teléfonos no dejan sonar nada hasta que la persona toca la pantalla */
-    mudo: () => !cerrado && !sal && !pedido && ac.state !== 'running', falta: () => !cerrado && !sal && !pedido,
+    t: 0, mudo: () => !cerrado && !sal && !pedido && ac.state !== 'running' && o.t < T.golpe - .4,
     /* Tocó para oír: en el iPhone suena aunque esté en silencio, porque lo pidió; al cerrar queda como estaba */
-    abre() { pedido = true; try { if (navigator.audioSession) { antes = navigator.audioSession.type; navigator.audioSession.type = 'playback'; } } catch (e) {} return Promise.resolve(ac.resume?.()).catch(() => {}); },
+    abre() { pedido = true; try { if (navigator.audioSession) { antes = navigator.audioSession.type; navigator.audioSession.type = 'playback'; } } catch (e) {} ac.resume?.().catch?.(() => {}); },
     /* Solo suena si el navegador ya lo permite; si no, la intro corre en silencio */
-    empieza(t) { if (!cerrado && !sal && ac.state === 'running' && t < T.golpe - .25) try { sal = componer(ac, ac.currentTime - t + .02); } catch (e) { pedido = true; sal = ac.createGain(); } /* si el sonido falla, la animación sigue */ },
+    empieza(t) { o.t = t; if (!cerrado && !sal && ac.state === 'running' && t < T.golpe - .25) try { sal = componer(ac, ac.currentTime - t + .02); } catch (e) { pedido = true; sal = ac.createGain(); } /* si el sonido falla, la animación sigue */ },
     apaga(s) { if (cerrado) return; cerrado = true; const cierra = () => { ac.close(); try { if (antes) navigator.audioSession.type = antes; } catch (e) {} }; if (sal) { sal.gain.setTargetAtTime(0, ac.currentTime, s / 3); setTimeout(cierra, s * 1000 + 100); } else cierra(); },
   };
   ac.resume?.().catch?.(() => {}); return o;
@@ -299,7 +299,6 @@ function dibujo(quieto) {
 const CSS = `#growIntro{display:block;visibility:visible;animation:none;border-radius:0;box-shadow:none;transform:none;position:fixed;inset:0;z-index:2147483000;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#fff;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:0;user-select:none;-webkit-user-select:none}
 #growIntro::backdrop{background:none;animation:none}
 #growIntro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#growIntro .gi-o{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9vh);display:flex;align-items:center;gap:8px;transform:translateX(-50%);padding:11px 18px;border-radius:99px;background:#111;color:#fff;font:600 16px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;animation:giA .3s ease both}
 #growIntro.gi-f{opacity:0;transition:opacity var(--gi,.65s) cubic-bezier(.4,0,.6,1);pointer-events:none}
 #growIntro.gi-a canvas,#growIntro.gi-a svg{animation:giA .8s ease both}@keyframes giA{from{opacity:0}}
 .gi-svg{position:absolute;inset:0;margin:auto;width:min(86vw,72vh);height:auto;max-height:92vh;overflow:visible}
@@ -320,19 +319,15 @@ function abrir({ alTerminar, sonido = true, calidad = 'auto', quieto = matchMedi
   d.addEventListener('cancel', e => e.preventDefault()); arriba(); vigia.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['open'] });
   let esc = null, raf = 0, viva = true, saliendo = false, listo; const relojes = [], info = { modo: '', ms: 0, ancho: 0, alto: 0, cuadros: [] }, fin = new Promise(r => { listo = r; });
   const luego = (f, s) => relojes.push(setTimeout(f, s * 1000)), son = sonido && !quieto && ritmo === 1 ? sonar() : null;
-  /* Si el teléfono la dejó muda, se ofrece oírla: el toque la empieza otra vez con sonido, y el siguiente la salta */
-  let otra = null, pista = null; const ofrece = () => { if (pista || saliendo || !son?.mudo()) return; pista = document.createElement('span'); pista.className = 'gi-o'; pista.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>' + (document.documentElement.lang === 'en' ? 'Tap for sound' : 'Toca para oír'); d.append(pista); };
-  /* Mientras el audio despierta no se cierra; si en 2 s no despierta, termina normal */
-  let espero = false; const oir = () => { pista?.remove(); const va = () => { relojes.splice(0).forEach(clearTimeout); luego(acaba, 9); }; if (otra) { va(); espero = true; luego(() => { espero = false; sal(.6); }, 2); } son.abre().then(() => { espero = false; if (!viva || saliendo || !otra) return; va(); otra(); son.empieza(0); }); };
   const acaba = () => { if (!viva) return; viva = false; cancelAnimationFrame(raf); relojes.forEach(clearTimeout); removeEventListener('keydown', tecla, true); removeEventListener('resize', cambia); esc?.suelta(); vigia.disconnect(); if (d.open && d.close) d.close(); d.remove(); activa = null; alTerminar?.(info); listo(info); };
   const sal = s => { if (saliendo) return; saliendo = true; d.style.setProperty('--gi', s + 's'); d.classList.add('gi-f'); luego(acaba, s + .05); };
   const saltar = () => { if (!saliendo) { info.saltada = true; son?.apaga(.18); sal(.22); } };
   const tecla = e => { if (saliendo || ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key) || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); e.stopPropagation(); saltar(); };
   /* Se salta con «click» y no al apoyar el dedo: así el toque no le llega a la app que está detrás */
-  d.addEventListener('click', e => { e.stopPropagation(); if (!saliendo && (son?.mudo() || pista && son?.falta())) oir(); else saltar(); }); addEventListener('keydown', tecla, true);
+  d.addEventListener('click', e => { e.stopPropagation(); if (!saliendo && son?.mudo()) son.abre(); else saltar(); /* muda por el teléfono: el primer toque, si llega antes del golpe, le pone el sonido sin interrumpirla */ }); addEventListener('keydown', tecla, true);
   const escala = () => { const w = innerWidth, h = innerHeight, r = devicePixelRatio || 1, lleno = w * h * r * r; const f = Math.sqrt(Math.min(1, 8.3e6 / lleno, info.puede / lleno)); return [w * r * f, h * r * f]; };
   const cambia = () => { if (esc?.b && viva) { try { esc.tamano(...escala()); if (quieto) esc.pinta(2.95); } catch (e) { acaba(); } } }; addEventListener('resize', cambia);
-  const conDibujo = () => { esc?.suelta(); esc = null; info.modo = quieto ? 'dibujo quieto' : 'dibujo'; d.innerHTML = dibujo(quieto); if (quieto) { d.classList.add('gi-a'); luego(() => sal(.6), 1.7); return; } let t0; const v = () => { if (!viva) return; son?.empieza((performance.now() - t0) / 1000); if (!saliendo) raf = requestAnimationFrame(v); }, pasa = () => { t0 = performance.now(); luego(() => { sal(T.fin - T.fundido); son?.apaga(2); }, T.fundido); }; pasa(); v(); luego(ofrece, .35); otra = () => { d.innerHTML = dibujo(false); pasa(); }; };
+  const conDibujo = () => { esc?.suelta(); esc = null; info.modo = quieto ? 'dibujo quieto' : 'dibujo'; d.innerHTML = dibujo(quieto); if (quieto) { d.classList.add('gi-a'); luego(() => sal(.6), 1.7); return; } let t0; const v = () => { if (!viva) return; son?.empieza((performance.now() - t0) / 1000); if (!saliendo) raf = requestAnimationFrame(v); }, pasa = () => { t0 = performance.now(); luego(() => { sal(T.fin - T.fundido); son?.apaga(2); }, T.fundido); }; pasa(); v(); };
   const corre = () => {
     const [w, h] = escala(); esc.tamano(w, h); info.ancho = esc.w; info.alto = esc.h; info.modo = (esc.fino ? 'completa' : 'ligera') + (quieto ? ' quieta' : '');
     if (quieto) { d.classList.add('gi-a'); esc.pinta(2.95); luego(() => sal(.6), 1.7); return; }
@@ -342,8 +337,8 @@ function abrir({ alTerminar, sonido = true, calidad = 'auto', quieto = matchMedi
       /* Si el equipo se queda atrás, baja un poco la nitidez en vez de dar tirones */
       if (dt && calidad !== 'alta') { n++; if (dt > .0225) lentos++; if (n >= 14) { if (lentos > 5 && info.puede > 4.5e5) { info.puede = esc.w * esc.h * .62; info.bajo = (info.bajo || 0) + 1; esc.tamano(...escala()); info.ancho = esc.w; info.alto = esc.h; } n = lentos = 0; } }
       if (ritmo === 1) son?.empieza(t); if (esc.gl.isContextLost()) return acaba();
-      esc.pinta(t); if (t >= T.fundido && !saliendo && !espero) { sal((T.fin - T.fundido) / ritmo); son?.apaga(2); } raf = requestAnimationFrame(cuadro);
-    }; raf = requestAnimationFrame(cuadro); luego(ofrece, .35); otra = () => { t = ant = 0; };
+      esc.pinta(t); if (t >= T.fundido && !saliendo) { sal((T.fin - T.fundido) / ritmo); son?.apaga(2); } raf = requestAnimationFrame(cuadro);
+    }; raf = requestAnimationFrame(cuadro);
   };
   const poco = calidad === 'ligera' || calidad === 'auto' && ((navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2);
   if (calidad === 'svg') conDibujo();
