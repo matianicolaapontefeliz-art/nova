@@ -1,14 +1,26 @@
 {
-  "version": "3.0",
-  "nombre": "Servicios y casillas",
+  "version": "3.1",
+  "nombre": "Citas y tipos de negocio",
   "fecha": "2026-12-24",
   "novedades": [
-    "Personaliza tu Grow: en Inicio toca «Personalizar» para mover, quitar, renombrar y poner color a las casillas del menú y a las tarjetas de Inicio.",
-    "Nuevo apartado «Servicios» para barberías, salones, uñas, spa, tatuajes, talleres y técnicos: citas, catálogo, historial de cada cliente y comisiones de tus empleados.",
-    "Crea tus propias casillas, como propinas o préstamos, con los datos que quieras. Tú decides si el dinero suma como venta, como gasto o no afecta.",
-    "Si no cambias nada, todo sigue igual que antes. Quitar una casilla solo la oculta: tus datos se quedan."
+    "Elige tu tipo de negocio (barbería, peluquería, uñas, spa, tienda u otro) y Grow te pone sus casillas y servicios de ejemplo. Si ya usabas Grow, cámbialo cuando quieras en Configuraciones › Tu negocio.",
+    "Calendario de citas por día y por semana, con una columna y un color por empleado. La misma persona no puede tener dos citas a la vez.",
+    "Al completar una cita Grow pregunta cómo pagó, anota la venta una sola vez y calcula la comisión.",
+    "Pon tu horario y tus días libres, mueve o cancela citas con un toque, y manda el recordatorio por WhatsApp ya escrito.",
+    "En cada cliente puedes anotar lo que prefiere, como su corte o su tinte. Tus datos de antes siguen igual."
   ],
   "historial": [
+    {
+      "version": "3.0",
+      "nombre": "Servicios y casillas",
+      "fecha": "2026-12-24",
+      "novedades": [
+        "Personaliza tu Grow: en Inicio toca «Personalizar» para mover, quitar, renombrar y poner color a las casillas del menú y a las tarjetas de Inicio.",
+        "Nuevo apartado «Servicios» para barberías, salones, uñas, spa, tatuajes, talleres y técnicos: citas, catálogo, historial de cada cliente y comisiones de tus empleados.",
+        "Crea tus propias casillas, como propinas o préstamos, con los datos que quieras. Tú decides si el dinero suma como venta, como gasto o no afecta.",
+        "Si no cambias nada, todo sigue igual que antes. Quitar una casilla solo la oculta: tus datos se quedan."
+      ]
+    },
     {
       "version": "2.8",
       "nombre": "XIOM.IA sin internet",

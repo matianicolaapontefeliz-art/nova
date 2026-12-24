@@ -6153,7 +6153,7 @@ function botEntender(t) {
   const ir = n.match(/^(?:bo[td] )?(?:abre|abrir|abreme|ve a|vete a|ir a|llevame a|entra a|entrar a|pasame a|quiero ver|ensename|muestrame)\s+(?:la |el |los |las |a )?(?:seccion (?:de )?|pantalla (?:de )?|parte (?:de )?)?(.+)$/);
   if (ir) {
     const w = ir[1], v = /^ventas\b/.test(w) && veCas('ventas') && !esPersonal() ? 'ventas' : /vend/.test(w) ? 'vender' : /por cobrar|cobrar|deben/.test(w) ? 'porcobrar' : /linea|pedidos/.test(w) ? 'enlinea' : /super/.test(w) ? 'supermercados' : /balance/.test(w) ? 'balance'
-      : /impuesto|itbis/.test(w) ? 'impuestos' : /estadistic|grafic/.test(w) ? 'estadisticas' : /^gastos?\b/.test(w) && veCas('gastos') && !esPersonal() ? 'gastos' : /\bcitas?\b|agenda|turnos?\b/.test(w) && veCas('citas') && !esPersonal() ? 'citas' : /comision/.test(w) && veCas('comisiones') && !esPersonal() ? 'comisiones' : /paquete/.test(w) && veCas('paquetes') ? 'paquetes' : /cabina/.test(w) && veCas('cabinas') ? 'cabinas' : /barbero|estilista|tecnica|terapeuta/.test(w) ? 'trabajadores' : /servicio|\bcitas?\b|agenda|turnos?\b|comision/.test(w) && !esPersonal() && (servOn() || /servicio/.test(w)) ? (!servOn() && invT().nav === 'Servicios' ? 'inventario' : 'servicios') : /inventario|stock|productos/.test(w) ? 'inventario' : /cliente/.test(w) ? 'clientes' : /proveedor/.test(w) ? 'proveedores' : /trabajador|empleado/.test(w) ? 'trabajadores'
+      : /impuesto|itbis/.test(w) ? 'impuestos' : /estadistic|grafic/.test(w) ? 'estadisticas' : /^gastos?\b/.test(w) && veCas('gastos') && !esPersonal() ? 'gastos' : /\bcitas?\b|agenda|turnos?\b/.test(w) && (veCas('citas') || !servOn()) && !esPersonal() ? 'citas' : /comision/.test(w) && (veCas('comisiones') || !servOn()) && !esPersonal() ? 'comisiones' : /paquete/.test(w) && !esPersonal() ? 'paquetes' : /cabina/.test(w) && !esPersonal() ? 'cabinas' : /barbero|estilista|tecnica|terapeuta/.test(w) ? 'trabajadores' : /servicio|\bcitas?\b|agenda|turnos?\b|comision/.test(w) && !esPersonal() && (servOn() || /servicio/.test(w)) ? (!servOn() && invT().nav === 'Servicios' ? 'inventario' : 'servicios') : /inventario|stock|productos/.test(w) ? 'inventario' : /cliente/.test(w) ? 'clientes' : /proveedor/.test(w) ? 'proveedores' : /trabajador|empleado/.test(w) ? 'trabajadores'
       : /historial/.test(w) ? 'historial' : /config|ajuste/.test(w) ? 'config' : /^planes?\b/.test(w) ? 'planes' : /^inicio\b/.test(w) ? 'inicio' : '';
     const mia = casillas().find(c => botNorm(c.nombre) === w.trim()); if (mia) return [{ tipo: 'ir', vista: 'x-' + mia.id }];
     if (v) return [{ tipo: 'ir', vista: v }];
@@ -12086,7 +12086,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.0', nombre: 'Servicios y casillas' };
+const VERSION = { num: '3.1', nombre: 'Citas y tipos de negocio' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -12444,6 +12444,12 @@ let idioma = ''; try { idioma = localStorage.getItem(LLAVE) || ''; } catch (e) {
 if (!idioma) idioma = 'es'; /* español por defecto; el inglés, solo si la persona lo elige */
 const EN = idioma === 'en';
 const T = `Servicios y casillas|Services and sections
+Citas y tipos de negocio|Appointments and business types
+Elige tu tipo de negocio (barbería, peluquería, uñas, spa, tienda u otro) y Grow te pone sus casillas y servicios de ejemplo. Si ya usabas Grow, cámbialo cuando quieras en Configuraciones › Tu negocio.|Choose your type of business (barbershop, hair salon, nails, spa, store or other) and Grow sets up its sections and sample services. If you already used Grow, change it anytime in Settings › Your business.
+Calendario de citas por día y por semana, con una columna y un color por empleado. La misma persona no puede tener dos citas a la vez.|Appointment calendar by day and week, with a column and a color for each employee. The same person can't have two appointments at once.
+Al completar una cita Grow pregunta cómo pagó, anota la venta una sola vez y calcula la comisión.|When you complete an appointment, Grow asks how they paid, records the sale only once and works out the commission.
+Pon tu horario y tus días libres, mueve o cancela citas con un toque, y manda el recordatorio por WhatsApp ya escrito.|Set your hours and days off, move or cancel appointments with one tap, and send the WhatsApp reminder already written.
+En cada cliente puedes anotar lo que prefiere, como su corte o su tinte. Tus datos de antes siguen igual.|For each client you can note what they prefer, like their cut or hair color. Your earlier data stays the same.
 Personaliza tu Grow: en Inicio toca «Personalizar» para mover, quitar, renombrar y poner color a las casillas del menú y a las tarjetas de Inicio.|Customize your Grow: on Home, tap “Customize” to move, remove, rename and color the menu sections and the Home cards.
 Nuevo apartado «Servicios» para barberías, salones, uñas, spa, tatuajes, talleres y técnicos: citas, catálogo, historial de cada cliente y comisiones de tus empleados.|New “Services” section for barbershops, salons, nails, spas, tattoos, repair shops and technicians: appointments, catalog, each customer's history and your staff's commissions.
 Crea tus propias casillas, como propinas o préstamos, con los datos que quieras. Tú decides si el dinero suma como venta, como gasto o no afecta.|Create your own sections, such as tips or loans, with the fields you want. You decide whether the money counts as a sale, as an expense or not at all.
@@ -13436,6 +13442,8 @@ Cierres de caja registrados|Register closings
 Resumen por día|Daily summary
 Lo que vendiste y gastaste cada día (solo lo ya pagado) y el efectivo que entró menos el que salió.|What you sold and spent each day (only what is already paid) and the cash that came in minus what went out.
 Día|Day
+Semana|Week
+Sincronizar ahora|Sync now
 Efectivo neto|Net cash
 Cancelar edición|Cancel editing
 Buscar...|Search...
@@ -14366,9 +14374,189 @@ Mejoras internas|Internal improvements
 Mejoras internas de Grow.|Internal improvements to Grow.
 Grow ahora es blanco y negro: fondo blanco, textos y botones negros. El color queda para los avisos.|Grow is now black and white: white background, black text and buttons. Color is kept for alerts.
 Intro nueva con el logo en 3D al abrir la app. Se salta con un toque y se apaga en Configuraciones.|New intro with the 3D logo when you open the app. Tap to skip it, or turn it off in Settings.
-Tus ventas, productos y cuentas siguen igual.|Your sales, products and accounts stay the same.`;
+Tus ventas, productos y cuentas siguen igual.|Your sales, products and accounts stay the same.
+Confirmada|Confirmed
+Completada|Completed
+Cancelada|Canceled
+No asistió|No-show
+Sin cobrar|Not charged
+Terapeutas|Therapists
+Terapeuta|Therapist
+Barberos|Barbers
+Barbero|Barber
+Estilistas|Stylists
+Estilista|Stylist
+Técnicas|Nail techs
+Técnica|Nail tech
+Agregar barbero|Add barber
+Agregar estilista|Add stylist
+Agregar técnica|Add nail tech
+Agregar terapeuta|Add therapist
+Editar barbero|Edit barber
+Editar estilista|Edit stylist
+Editar técnica|Edit nail tech
+Editar terapeuta|Edit therapist
+Cabinas|Rooms
+Paquetes|Packages
+Estas citas solo están en este aparato|These appointments are only on this device
+Enciende la sincronización para verlas en los otros.|Turn on sync to see them on your other devices.
+Encender|Turn on
+Horario|Hours
+Completar|Complete
+Confirmar|Confirm
+Dos citas a la misma hora|Two appointments at the same time
+Mover|Move
+Toca una hora libre para anotar una cita, o una cita para completarla, moverla o cancelarla.|Tap a free time to book, or tap an appointment to complete, move or cancel it.
+Por orden de llegada|Walk-ins
+Canceladas y no asistieron|Canceled and no-shows
+Cómo ver las citas|How to view appointments
+Semana anterior|Previous week
+Semana siguiente|Next week
+Ver el día|See the day
+Citas de días anteriores sin cerrar|Open appointments from previous days
+Cerrado|Closed
+Libre|Off
+Ese día está marcado como cerrado.|That day is marked as closed.
+Ese día está libre.|That day is off.
+Editar cita|Edit appointment
+¿Con quién?|With whom?
+¿En qué cabina?|Which room?
+¿Qué día?|Which day?
+¿A qué hora?|What time?
+Turno sin hora, por orden de llegada|Walk-in, no set time
+Escribir otra fecha u hora|Type another date or time
+No quedan horas libres ese día. Prueba con otro día o con otra persona.|No free times that day. Try another day or another person.
+Elige otra hora.|Choose another time.
+Ya tienes otra cita a las|You already have another appointment at
+Elige quién la va a atender.|Choose who will do it.
+Lo mismo de la última vez:|Same as last time:
+Está fuera del horario:|Outside working hours:
+tiene libre ese día.|is off that day.
+Ver su historial|See history
+Cancelar cita|Cancel appointment
+Volver a agendar|Rebook
+Completada sin cobrar|Completed without charge
+Mover cita|Move appointment
+Cita movida|Appointment moved
+Estaba para el|It was set for
+La del empleado|Employee's rate
+Cada quien gana el porcentaje que tiene en su ficha.|Each person earns the percentage on their profile.
+Nadie tiene comisión en su ficha todavía, así que no gana comisión.|No one has a commission on their profile yet, so no commission is earned.
+Comisión por servicio (%)|Commission per service (%)
+Gana ese porcentaje de cada servicio que haga. Si un servicio tiene su propia comisión, vale la del servicio.|Earns that percentage of each service they do. If a service has its own commission, that one applies.
+Ej: 40|e.g. 40
+Su color en el calendario|Calendar color
+Celeste|Light blue
+Índigo|Indigo
+Guardar y poner su horario|Save and set their hours
+Horario guardado|Hours saved
+Cortes, barba y cejas|Haircuts, beard and brows
+Peluquería / Salón|Hair salon
+Cortes, color y peinados|Cuts, color and styling
+Salón de uñas|Nail salon
+Manicure, pedicure, acrílicas|Manicure, pedicure, acrylics
+Spa|Spa
+Masajes, faciales, paquetes|Massages, facials, packages
+Colmado, minimarket, bazar|Corner store, minimarket, bazaar
+Cualquier otro negocio|Any other business
+Ver más tipos|See more types
+Otro de belleza|Other beauty business
+Tatuajes, estética y más|Tattoos, aesthetics and more
+Grow te pone las casillas que usa tu negocio. Lo puedes cambiar cuando quieras.|Grow sets up the sections your business uses. You can change it anytime.
+Tu menú tendrá|Your menu will have
+Poner estas casillas en mi menú|Put these sections in my menu
+Lo demás se guarda en Personalizar. No se borra ningún dato.|The rest is kept in Customize. No data is deleted.
+Usar las casillas de mi negocio|Use my business sections
+Barbería, salón, uñas, spa, tienda…|Barbershop, salon, nails, spa, store…
+Casillas de mi negocio|My business sections
+Volvieron las casillas de tu negocio. Toca Guardar para que se queden.|Your business sections are back. Tap Save to keep them.
+Completar cita|Complete appointment
+Comisión de|Commission for
+¿Cómo pagó?|How did they pay?
+Al tocar cómo pagó, la venta queda anotada.|Tap how they paid and the sale is recorded.
+Devuelta, nota o comprobante|Change, note or tax receipt
+No se cobró|Not charged
+Esta cita no tiene precio.|This appointment has no price.
+Ponerle precio|Set a price
+Completar sin cobrar|Complete without charge
+Cita completada sin cobrar|Appointment completed without charge
+¿Qué día entró el dinero?|When was it paid?
+El día de la cita|On the appointment day
+Horario del negocio|Business hours
+Las horas libres que ofrece Grow al crear una cita salen de aquí.|The free times Grow offers when booking come from here.
+Lunes|Monday
+Martes|Tuesday
+Miércoles|Wednesday
+Jueves|Thursday
+Viernes|Friday
+Sábado|Saturday
+Domingo|Sunday
+Abre|Opens
+Cierra|Closes
+Poner las horas del lunes en todos|Use Monday's hours every day
+Copiado a todos los días|Copied to every day
+Días libres|Days off
+Feriados o días que no abres.|Holidays or days you don't open.
+Vacaciones, permisos o descanso.|Vacation, leave or rest days.
+Elige la fecha.|Choose the date.
+Horario de cada quien|Each person's hours
+Si alguien no trabaja los mismos días, ponle el suyo. Se guarda lo de arriba.|If someone works different days, set their own hours. What's above gets saved.
+Horario de|Hours for
+Trabaja en el horario del negocio|Works the business hours
+Quita la marca para ponerle el suyo|Uncheck to set their own
+Trabajando ahora|Working now
+Agrega a quienes trabajan contigo: cada quien tendrá su columna en el calendario.|Add the people who work with you: each one gets a column in the calendar.
+Crear paquete|Create package
+Editar paquete|Edit package
+Paquete creado|Package created
+¿Qué incluye? *|What's included? *
+Por separado:|Separately:
+Ej: Paquete relajante|e.g. Relaxing package
+Escribe el nombre del paquete.|Enter the package name.
+Elige qué servicios trae el paquete.|Choose which services the package includes.
+Primero crea tus servicios; después los juntas en un paquete.|Create your services first; then combine them into a package.
+Junta varios servicios con un solo precio, por ejemplo masaje y limpieza facial.|Combine several services at one price, for example massage and facial.
+Agregar cabina|Add room
+Editar cabina|Edit room
+Cabina guardada|Room saved
+Cabina eliminada (sus citas se quedan)|Room deleted (its appointments stay)
+Escribe el nombre de la cabina.|Enter the room name.
+Libre ahora|Free now
+Ocupada|Busy
+No se usa|Not in use
+Se usa ahora|In use now
+Si la apagas deja de salir al crear citas|If you turn it off, it won't show when booking
+Ej: Cabina 1|e.g. Room 1
+Anota tus cabinas o camillas. Al crear una cita eliges cuál se usa y Grow no deja ocuparla dos veces.|Add your rooms or beds. When booking you choose which one is used, and Grow won't let it be double-booked.
+Cobrado en servicios|Service income
+Comisiones del mes|This month's commissions
+Gastado|Spent
+N.º de gastos|No. of expenses
+es lo que pagas por cada producto; con él se calcula tu ganancia. Las cantidades están en|is what you pay for each product; it's used to calculate your profit. Quantities are in
+Lo que prefiere:|Prefers:
+Lo que prefiere|Preferences
+Ej: corte bajo a los lados, tinte castaño 5.0|e.g. short on the sides, brown dye 5.0
+Horario de citas|Appointment hours
+Días y horas de trabajo, feriados y vacaciones|Working days and hours, holidays and vacation
+Los días y las horas en que trabajas, tú y cada quien. Al crear una cita solo salen las horas libres.|The days and hours you and each person work. Only free times show when booking.
+Poner el horario|Set hours
+Más pantallas|More screens
+Lo que no está en tu menú|What's not in your menu
+Siguen funcionando. Ábrelas aquí o agrégalas a tu menú en Personalizar.|They still work. Open them here or add them to your menu in Customize.
+Tus datos se guardan en la nube, con tu cuenta, y los ves en cualquier aparato donde entres. Aun así, descarga una copia de seguridad cada cierto tiempo.|Your data is saved in the cloud with your account, and you can see it on any device where you sign in. Even so, download a backup from time to time.
+Tres pasos y ya puedes recibir citas.|Three steps and you can take appointments.
+Revisa tus servicios|Check your services
+Ponles tu precio y lo que duran.|Set your price and how long they take.
+Ver servicios|See services
+Agrega a tu gente|Add your people
+Cada quien con su columna en el calendario. Si trabajas solo, sáltalo.|Each one gets a calendar column. If you work alone, skip it.
+Anota tu primera cita|Book your first appointment
+Cliente, servicio y hora. Lo demás se llena solo.|Client, service and time. The rest fills in by itself.`;
 const D = new Map(T.split('\n').map(l => l.split('|')));
-const R = [[/^con (\d+) registros\.$/, 'with $1 entries.'], [/^(\d+) movimientos · $/, '$1 transactions · '], [/^(\d+) movimientos ·$/, '$1 transactions ·'], [/^(\d+) hechos este mes$/, '$1 done this month'], [/^(\d+) vendidas este mes$/, '$1 sold this month'], [/^\((\d+) en total\)$/, '($1 in total)'], [/^(\d+) por atender$/, '$1 to go'], [/^(\d+) servicios?$/, (m, a) => a + (a === '1' ? ' service' : ' services')], [/^(\d+) servicios? · ver detalle$/, (m, a) => a + (a === '1' ? ' service' : ' services') + ' · see details'], [/^(Agregaste|Pasaste) (\d+) servicios$/, (m, a, b) => (a === 'Pasaste' ? 'You moved ' : 'You added ') + b + ' services'], [/^Comisión de (.+)$/, 'Commission for $1'], [/^(Pendiente|En proceso|Terminado|Cancelado): (.+)$/, (m, a, b) => D.get(a) + ': ' + b], [/^Quitar (.+)$/, 'Remove $1'], [/^(\d+) gastos? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid expense' : ' unpaid expenses')], [/^(\d+) metas?$/, (m, a) => a + (a === '1' ? ' goal' : ' goals')], [/^Se declara y se paga hasta el (.+)$/, 'File and pay by $1'], [/^La fecha para pagar era el (.+)$/, 'Payment was due on $1'], [/^Pago anotado el (.+)$/, 'Payment recorded on $1'], [/^Ese NCF ya está registrado el (.+)\.$/, 'That NCF is already recorded on $1.'], [/^Factura guardada: rebaja (.+)$/, 'Invoice saved: deducts $1'], [/^Es una factura de (.+)\. Solo rebajan.+$/, (m, a) => 'This is a ' + (D.get(a[0].toUpperCase() + a.slice(1)) || a).toLowerCase() + ' invoice. Only tax credit invoices (B01 or E31) are deductible.'], [/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
+const mayusEn = s => s[0].toUpperCase() + s.slice(1);
+const R = [[/^(\d+) citas?$/, (m, a) => a + (a === '1' ? ' appointment' : ' appointments')], [/^(\d+) citas? hoy$/, (m, a) => a + (a === '1' ? ' appointment today' : ' appointments today')], [/^(\d+) sin cerrar$/, '$1 still open'], [/^(\d+) en inventario$/, '$1 in stock'], [/^Le recordaste esta cita el (.+)$/, 'You sent a reminder on $1'],
+  [/^Se le enviará la factura por WhatsApp \((.+)\)$/, 'The receipt will be sent on WhatsApp ($1)'], [/^Nueva cita (.+)$/, 'New appointment $1'], [/^(.+) ya tiene una cita a las (.+?)(?: con (.+))?\. Elige otra hora\.$/, (m, a, b, c) => `${a} already has an appointment at ${b}${c ? ' with ' + c : ''}. Choose another time.`], [/^Revisa las horas del (.+): cierra antes de abrir\.$/, (m, a) => `Check ${D.get(mayusEn(a)) || a}'s hours: it closes before it opens.`],
+  [/^con (\d+) registros\.$/, 'with $1 entries.'], [/^(\d+) movimientos · $/, '$1 transactions · '], [/^(\d+) movimientos ·$/, '$1 transactions ·'], [/^(\d+) hechos este mes$/, '$1 done this month'], [/^(\d+) vendidas este mes$/, '$1 sold this month'], [/^\((\d+) en total\)$/, '($1 in total)'], [/^(\d+) por atender$/, '$1 to go'], [/^(\d+) servicios?$/, (m, a) => a + (a === '1' ? ' service' : ' services')], [/^(\d+) servicios? · ver detalle$/, (m, a) => a + (a === '1' ? ' service' : ' services') + ' · see details'], [/^(Agregaste|Pasaste) (\d+) servicios$/, (m, a, b) => (a === 'Pasaste' ? 'You moved ' : 'You added ') + b + ' services'], [/^Comisión de (.+)$/, 'Commission for $1'], [/^(Pendiente|Confirmada|Completada|Cancelada|No asistió): (.+)$/, (m, a, b) => D.get(a) + ': ' + b], [/^Quitar (.+)$/, 'Remove $1'], [/^(\d+) gastos? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid expense' : ' unpaid expenses')], [/^(\d+) metas?$/, (m, a) => a + (a === '1' ? ' goal' : ' goals')], [/^Se declara y se paga hasta el (.+)$/, 'File and pay by $1'], [/^La fecha para pagar era el (.+)$/, 'Payment was due on $1'], [/^Pago anotado el (.+)$/, 'Payment recorded on $1'], [/^Ese NCF ya está registrado el (.+)\.$/, 'That NCF is already recorded on $1.'], [/^Factura guardada: rebaja (.+)$/, 'Invoice saved: deducts $1'], [/^Es una factura de (.+)\. Solo rebajan.+$/, (m, a) => 'This is a ' + (D.get(a[0].toUpperCase() + a.slice(1)) || a).toLowerCase() + ' invoice. Only tax credit invoices (B01 or E31) are deductible.'], [/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
   [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (\D{0,5}[\d,.]+)$/, 'Charge $1'], [/^(\d+) productos?$/, '$1 products'],
   [/^(\d+) ventas? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid sale' : ' unpaid sales')], [/^(\d+) ventas?$/, (m, a) => a + (a === '1' ? ' sale' : ' sales')], [/^(\d+) unid\.$/, '$1 units'], [/^(\d+) quedan?$/, '$1 left'],
   [/^En (\d+) meses$/, 'In $1 months'], [/^de (\D{0,5}[\d,.]+)$/, 'of $1'], [/^Te quedaron (.+)$/, '$1 left over'], [/^Te faltaron (.+)$/, 'Short by $1'],
