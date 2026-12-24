@@ -11474,7 +11474,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '2.8', nombre: 'XIOM.IA sin internet' };
+const VERSION = { num: '3.0', nombre: 'Servicios y casillas' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -11811,7 +11811,12 @@ const LLAVE = 'grow_idioma';
 let idioma = ''; try { idioma = localStorage.getItem(LLAVE) || ''; } catch (e) {}
 if (!idioma) idioma = 'es'; /* español por defecto; el inglés, solo si la persona lo elige */
 const EN = idioma === 'en';
-const T = `Sí|Yes
+const T = `Servicios y casillas|Services and sections
+Personaliza tu Grow: en Inicio toca «Personalizar» para mover, quitar, renombrar y poner color a las casillas del menú y a las tarjetas de Inicio.|Customize your Grow: on Home, tap “Customize” to move, remove, rename and color the menu sections and the Home cards.
+Nuevo apartado «Servicios» para barberías, salones, uñas, spa, tatuajes, talleres y técnicos: citas, catálogo, historial de cada cliente y comisiones de tus empleados.|New “Services” section for barbershops, salons, nails, spas, tattoos, repair shops and technicians: appointments, catalog, each customer's history and your staff's commissions.
+Crea tus propias casillas, como propinas o préstamos, con los datos que quieras. Tú decides si el dinero suma como venta, como gasto o no afecta.|Create your own sections, such as tips or loans, with the fields you want. You decide whether the money counts as a sale, as an expense or not at all.
+Si no cambias nada, todo sigue igual que antes. Quitar una casilla solo la oculta: tus datos se quedan.|If you change nothing, everything stays as before. Removing a section only hides it: your data stays.
+Sí|Yes
 casilla|section
 Crear mi propia casilla|Create my own section
 Anota lo que quieras: propinas, préstamos, garantías…|Track anything: tips, loans, warranties…
