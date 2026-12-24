@@ -2461,6 +2461,13 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
   .ho-h .in{flex:1;width:auto;min-width:0}
 }
 @media (max-width:359px){.ci-hs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Completar: cómo pagó, a un toque */
+.cobro-tot .co-s{font-weight:400;overflow-wrap:anywhere}
+.co-com{display:flex;gap:.625rem;margin:.75rem 0 0;padding:.75rem .875rem;border-radius:.75rem;background:var(--verde-s2)}
+.co-m button{min-height:6rem;color:var(--ink);font-size:var(--t2);font-weight:600}
+.sv-ct{grid-template-columns:repeat(4,1fr)}
+.sv-ct button{line-height:1.2}
+@media (max-width:640px){.sv-ct{grid-template-columns:1fr 1fr}}
 
 /* ============ TOQUE, MOVIMIENTO Y PANTALLAS GRANDES ============ */
 /* Botones fáciles de tocar en teléfonos y tabletas */
@@ -9249,7 +9256,8 @@ function abrirTrabajador(id) {
         <div><label class="f">Teléfono (WhatsApp)</label><input class="in" type="tel" inputmode="tel" placeholder="Ej: 809 555 1234" value="${esc(T.telefono)}" oninput="T.telefono=this.value"></div>
         <div><label class="f">Trabaja desde</label><input class="in" type="date" value="${T.entrada || ''}" onchange="T.entrada=this.value"></div>
       </div>
-      ${servOn() ? `<label class="f">Su color en el calendario</label><div class="cols-e" role="group" aria-label="Su color en el calendario">${Object.entries(COL_EMP).map(([k, n]) => `<button type="button" class="cx-${k}${T.col === k ? ' on' : ''}" aria-pressed="${T.col === k}" aria-label="${n}" title="${n}" onclick="T.col='${k}';marcar(this)">${ic('check', 18)}</button>`).join('')}</div>
+      ${servOn() ? `<label class="f" for="tPct">Comisión por servicio (%) <span class="muted" style="font-weight:400">(opcional)</span></label><input class="in num" id="tPct" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="Ej: 40" value="${T.pct || ''}" oninput="T.pct=num(this.value)"><p class="small muted" style="margin:.375rem 0 0">Gana ese porcentaje de cada servicio que haga. Si un servicio tiene su propia comisión, vale la del servicio.</p>
+        <label class="f">Su color en el calendario</label><div class="cols-e" role="group" aria-label="Su color en el calendario">${Object.entries(COL_EMP).map(([k, n]) => `<button type="button" class="cx-${k}${T.col === k ? ' on' : ''}" aria-pressed="${T.col === k}" aria-label="${n}" title="${n}" onclick="T.col='${k}';marcar(this)">${ic('check', 18)}</button>`).join('')}</div>
         ${esDueno() ? `<button type="button" class="btn line" style="width:100%;margin-top:.875rem" onclick="guardarTrabajador(true)">${ic('reloj', 18)}Guardar y poner su horario</button>` : ''}` : ''}
       <label class="f">Nota</label>
       <input class="in" placeholder="${servOn() ? 'Opcional' : 'Opcional (horario, días libres, etc.)'}" value="${esc(T.nota)}" oninput="T.nota=this.value">
@@ -9267,7 +9275,9 @@ function guardarTrabajador(horario) {
   const nombre = T.nombre.trim();
   if (!nombre) return aviso('Escribe el nombre.');
   if (!(T.sueldo > 0) && !servOn()) return aviso('Escribe cuánto gana.');
+  if (T.pct > 100) return aviso('El porcentaje no puede pasar de 100.');
   const reg = { ...(S.trabajadores.find(x => x.id === T.id) || {}), id: T.id || uid(), nombre, rol: T.rol.trim(), sueldo: redondear(T.sueldo), frecuencia: T.frecuencia, telefono: T.telefono.trim(), entrada: T.entrada || '', nota: T.nota.trim(), activo: T.activo, ...(T.col ? { col: T.col } : {}) };
+  if (T.pct > 0) reg.pct = redondear(T.pct); else delete reg.pct;
   const i = S.trabajadores.findIndex(x => x.id === reg.id);
   if (i >= 0) S.trabajadores[i] = reg; else S.trabajadores.push(reg);
   guardar(); cerrar(); render(); if (horario) return abrirHorario(reg.id);
@@ -9361,8 +9371,13 @@ const horaTxt = h => hora12('0000-00-00T' + h);
 const sumaDias = (f, n) => { const d = parseYmd(f); d.setDate(d.getDate() + n); return ymd(d); };
 const durTxt = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '');
 const sinTrad = t => `<span translate="no">${esc(t)}</span>`;
-/* Comisión de un servicio cobrado: un porcentaje del precio o un monto fijo por cada vez */
-const comServ = (p, precio, cant = 1) => !p || !p.com || !(p.com.v > 0) ? 0 : redondear(p.com.t === 'f' ? p.com.v * cant : precio * cant * p.com.v / 100);
+/* Comisión de un servicio cobrado: un porcentaje del precio o un monto fijo por cada vez. Si el servicio no dice nada, vale el
+   porcentaje de quien lo hizo (t.pct). com = { t: 'n' } es «no lleva», aunque la persona tenga el suyo */
+const pctDe = id => { const t = S.trabajadores.find(x => x.id === id); return t && t.pct > 0 ? +t.pct : 0; };
+function comServ(p, precio, cant = 1, emp = '') {
+  const c = p && p.com; if (c && c.t === 'n') return 0;
+  return redondear(c && c.v > 0 ? (c.t === 'f' ? c.v * cant : precio * cant * c.v / 100) : precio * cant * pctDe(emp) / 100);
+}
 const comTxt = p => p.com && p.com.v > 0 ? (p.com.t === 'f' ? money(p.com.v) : p.com.v + '%') : '';
 const trabNom = (id, n) => (S.trabajadores.find(t => t.id === id) || {}).nombre || n || '';
 /* Los trabajadores para elegir; si el que lo hizo ya no trabaja, sigue saliendo en su venta */
@@ -9376,7 +9391,7 @@ function datosServ(p) {
   if (!p.servicio) return {};
   const cant = V.cant[p.id], precio = V.pre[p.id] ?? p.precio, e = V.emp[p.id] || '', v = V.antes[p.id];
   const igual = v && v.serv && v.cant === cant && v.precio === precio && (v.empId || '') === e;
-  const com = !e ? 0 : igual ? v.com || 0 : comServ(p, precio, cant);
+  const com = !e ? 0 : igual ? v.com || 0 : comServ(p, precio, cant, e);
   return { precio, serv: 1, ...(e ? { empId: e, empNombre: trabNom(e, v && v.empNombre) } : {}), ...(com ? { com } : {}) };
 }
 /* En el cobro: quién hizo cada servicio, para su comisión y su historial */
@@ -9796,15 +9811,49 @@ function ventaDeServ(l, extra) {
   for (const s of l) {
     const p = S.productos.find(x => x.id === s.id), emp = extra.empId || '';
     if (p && p.servicio) { V.cant[p.id] = 1; V.pre[p.id] = s.precio; if (emp) V.emp[p.id] = emp; }
-    else V.huerfanos.push({ productoId: s.id, nombre: s.n, cant: 1, precio: s.precio, costo: 0, serv: 1, ...(emp ? { empId: emp, empNombre: trabNom(emp, extra.empNombre) } : {}) });
+    else { const com = emp ? comServ(null, s.precio, 1, emp) : 0; V.huerfanos.push({ productoId: s.id, nombre: s.n, cant: 1, precio: s.precio, costo: 0, serv: 1, ...(emp ? { empId: emp, empNombre: trabNom(emp, extra.empNombre) } : {}), ...(com ? { com } : {}) }); }
   }
 }
-function completarCita(id) { cobrarCita(id); }
-function cobrarCita(id) {
-  const c = citas().find(x => x.id === id); if (!c) return;
-  const v = ventaDeCita(c); if (v) { if ($('#dlg').open) cerrar(); return pendiente(v) ? abrirPago([v.id]) : toast('Esta cita ya está cobrada'); }
-  if (!(totCita(c) > 0)) { abrirCita(id); return aviso('Ponle precio al servicio antes de cobrar.'); }
-  ventaDeServ(c.servicios, { nuevoId: 'cita-' + c.id, citaId: c.id, cliente: c.cliente, empId: c.empId, empNombre: c.empNombre }); cobrar();
+/* ---------- Completar una cita: ¿cómo pagó? Un toque y la venta queda anotada ----------
+   La venta se llama «cita-<id>»: aunque se toque dos veces, o en dos aparatos, es la misma venta y suma una sola vez */
+let CO = null;
+function completarCita(id) {
+  if (SOLO_BOD) return abrirAppCompleta('servicios');
+  const c = citaDe(id); if (!c) return; const v = ventaDeCita(c);
+  if (v) { if ($('#dlg').open) cerrar(); return pendiente(v) ? abrirPago([v.id]) : toast('Esta cita ya está cobrada'); }
+  CO = { id, empId: c.empId || '', antes: false }; coPinta();
+}
+const comCita = (c, emp) => emp ? redondear(c.servicios.reduce((a, s) => { const p = S.productos.find(x => x.id === s.id && x.servicio); return a + comServ(p, +s.precio || 0, 1, emp); }, 0)) : 0;
+function coPinta() {
+  const c = citaDe(CO.id); if (!c) return cerrar(); const tot = totCita(c), act = S.trabajadores.filter(t => t.activo !== false), com = comCita(c, CO.empId), j = ja(c.id), alto = $('#dlg .dlg-b')?.scrollTop || 0;
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Completar cita')}<div class="dlg-b">
+      <div class="cobro-tot"><span>${c.cliente ? sinTrad(c.cliente) : 'Sin nombre'}</span><b class="num">${money(tot)}</b><span class="co-s">${c.servicios.map(s => sinTrad(s.n)).join(', ')}</span></div>
+      ${act.length && !c.empId ? `<label class="f">¿Quién lo hizo?</label><div class="chips" id="coEmp">${act.map(t => `<button type="button" class="${CO.empId === t.id ? 'on' : ''}" aria-pressed="${CO.empId === t.id}" onclick="CO.empId=CO.empId===${ja(t.id)}?'':${ja(t.id)};coPinta()"><i class="pto cx-${colEmp(t.id)}"></i>${sinTrad(t.nombre)}</button>`).join('')}</div>` : ''}
+      ${com ? `<p class="co-com">${ic('trabajadores', 18)}<span><span>Comisión de</span> ${sinTrad(trabNom(CO.empId, c.empNombre))}: <b class="num">${money(com)}</b></span></p>` : ''}
+      ${tot > 0 ? `${c.fecha < hoy() ? `<label class="f">¿Qué día entró el dinero?</label><div class="seg2" id="coDia"><button type="button" class="${CO.antes ? '' : 'on'}" onclick="CO.antes=false;coPinta()">Hoy</button><button type="button" class="${CO.antes ? 'on' : ''}" onclick="CO.antes=true;coPinta()">El día de la cita</button></div>` : ''}
+        <label class="f">¿Cómo pagó?</label><div class="metodos m5 co-m">${[...METODOS, 'Por cobrar'].map(x => `<button type="button" class="${x === 'Por cobrar' ? 'pc' : ''}" data-m="${x}" onclick="pagarCita(this.dataset.m)">${ic(MET_IC[x], 26)}${x === 'Por cobrar' ? 'Fiado (por cobrar)' : x}</button>`).join('')}</div>
+        <p class="small muted" style="margin:.625rem 0 0">Al tocar cómo pagó, la venta queda anotada.</p>
+        <div class="vc-b"><button type="button" class="btn line" onclick="cobrarCita(${j},CO.empId)">${ic('ajustes', 18)}Devuelta, nota o comprobante</button><button type="button" class="btn line" onclick="citaGratis(${j})">${ic('regalo', 18)}No se cobró</button></div>`
+      : `<p class="hint" style="margin-top:1rem">Esta cita no tiene precio.</p><div class="vc-b"><button type="button" class="btn line" onclick="abrirCita(${j})">${ic('lapiz', 18)}Ponerle precio</button><button type="button" class="btn line" onclick="citaGratis(${j})">${ic('check', 18)}Completar sin cobrar</button></div>`}
+    </div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal(); $('#dlg .dlg-b').scrollTop = alto;
+}
+/* Quién la hizo queda también en la cita */
+function ponQuien(c, emp) { if (emp && emp !== c.empId) { c.empId = emp; c.empNombre = trabNom(emp); } }
+function pagarCita(m) {
+  const c = CO && citaDe(CO.id); if (!c || ventaDeCita(c)) return; const fiado = m === 'Por cobrar', emp = CO.empId || c.empId, fecha = CO.antes ? c.fecha + 'T' + (c.hora || '12:00') : '';
+  if (fiado && !c.cliente) { cobrarCita(c.id, emp, 'pendiente'); return aviso('Escribe el nombre del cliente para dejarla fiada.'); }
+  ponQuien(c, emp); CO = null;
+  ventaDeServ(c.servicios, { nuevoId: 'cita-' + c.id, citaId: c.id, cliente: c.cliente, empId: emp, empNombre: c.empNombre, fecha, ...(fiado ? { estado: 'pendiente' } : { estado: 'pagado', metodo: m }) }); guardarVenta();
+}
+function citaGratis(id) {
+  const c = citaDe(id); if (!c || ventaDeCita(c)) return; const avisar = conDeshacer('Cita completada sin cobrar');
+  if (CO && CO.id === id) ponQuien(c, CO.empId); ponEst(c, 'completada'); c.gratis = 1; guardar(); cerrar(); render(); avisar();
+}
+/* La misma pantalla de cobro de Vender, con todas sus opciones */
+function cobrarCita(id, emp, estado = 'pagado') {
+  const c = citaDe(id); if (!c || ventaDeCita(c)) return; ponQuien(c, emp);
+  ventaDeServ(c.servicios, { nuevoId: 'cita-' + c.id, citaId: c.id, cliente: c.cliente, empId: c.empId, empNombre: c.empNombre, estado }); cobrar();
 }
 let RS = null;
 function registrarServicio() {
@@ -9846,7 +9895,7 @@ function vCatServ(paq) {
 let SV = null;
 function abrirServicio(id, nuevoPaq) {
   const p = id ? S.productos.find(x => x.id === id) : null, com = p && p.com, paq = nuevoPaq || !!(p && p.paquete);
-  SV = { id: p ? p.id : '', paq: paq ? (p ? p.paquete : []).map(x => x.id).filter(x => S.productos.some(y => y.id === x)) : null, t: com && com.v > 0 ? com.t : '' };
+  SV = { id: p ? p.id : '', paq: paq ? (p ? p.paquete : []).map(x => x.id).filter(x => S.productos.some(y => y.id === x)) : null, t: com && (com.v > 0 || com.t === 'n') ? com.t : '' };
   $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(paq ? (p ? 'Editar paquete' : 'Crear paquete') : p ? 'Editar servicio' : 'Crear servicio')}<div class="dlg-b">
       <label class="f" for="svN">Nombre *</label><input class="in" id="svN" maxlength="80" autocomplete="off" placeholder="Ej: ${paq ? 'Paquete relajante' : esc(giroAct().ej[0][0])}" value="${esc(p ? p.nombre : '')}">
       ${paq ? `<label class="f">¿Qué incluye? *</label><div id="svPq"></div>` : ''}
@@ -9854,14 +9903,17 @@ function abrirServicio(id, nuevoPaq) {
         <div><label class="f" for="svD">Duración (minutos)</label><input class="in num" id="svD" type="number" min="0" step="5" inputmode="numeric" placeholder="30" value="${p && +p.duracion ? +p.duracion : ''}"></div></div>
       <div${paq ? ' hidden' : ''}><label class="f" for="svC">Categoría</label><input class="in" id="svC" list="svCs" maxlength="40" autocomplete="off" placeholder="Ej: ${esc(giroAct().ej[0][3])}" value="${esc(p ? catDe(p) : paq ? 'Paquetes' : '')}"></div>
       <datalist id="svCs">${[...new Set([...servicios().map(catDe), ...giroAct().ej.map(e => e[3])])].map(c => `<option value="${esc(c)}">`).join('')}</datalist>
-      <label class="f">Comisión de quien lo hace</label><div class="seg2 pz-ts">${[['', 'No lleva'], ['p', 'Porcentaje'], ['f', 'Monto fijo']].map(([k, n]) => `<button type="button" class="${SV.t === k ? 'on' : ''}" onclick="SV.t='${k}';marcar(this);svCom()">${n}</button>`).join('')}</div>
-      <div id="svComB"><label class="f" for="svV" id="svVl"></label><input class="in num" id="svV" type="number" min="0" step="any" inputmode="decimal" value="${com && com.v > 0 ? com.v : ''}"></div>
+      <label class="f">Comisión de quien lo hace</label><div class="seg2 sv-ct">${[['', 'La del empleado'], ['p', 'Porcentaje'], ['f', 'Monto fijo'], ['n', 'No lleva']].map(([k, n]) => `<button type="button" class="${SV.t === k ? 'on' : ''}" onclick="SV.t='${k}';marcar(this);svCom()">${n}</button>`).join('')}</div>
+      <p class="small muted" id="svComX" style="margin:.5rem 0 0"></p><div id="svComB"><label class="f" for="svV" id="svVl"></label><input class="in num" id="svV" type="number" min="0" step="any" inputmode="decimal" value="${com && com.v > 0 ? com.v : ''}"></div>
       <label class="f" for="svK">Costo de materiales <span class="muted" style="font-weight:400">(opcional)</span></label><input class="in num" id="svK" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="${p && p.costo ? p.costo : ''}">
       ${p ? `<label class="encargo-c"><input type="checkbox" id="svA" ${p.activo === false ? '' : 'checked'}><span><b>Se ofrece ahora</b><small>Si lo apagas deja de salir en Vender y en las citas</small></span></label>` : ''}
     </div><div class="dlg-f">${p ? `<button type="button" class="btn del" onclick="borrarProducto('${p.id}')">${ic('basura', 18)}Eliminar</button>` : `<button type="button" class="btn line big" onclick="guardarServicio(true)">${ic('plus', 18)}Guardar y agregar otro</button>`}<button type="button" class="btn dark big" onclick="guardarServicio()">${p ? 'Guardar cambios' : paq ? 'Crear paquete' : 'Crear servicio'}</button></div></div>`;
   if (!$('#dlg').open) $('#dlg').showModal(); svCom(); if (paq) svPaq(); if (!p) setTimeout(() => $('#svN')?.focus(), 50);
 }
-function svCom() { $('#svComB').style.display = SV.t ? '' : 'none'; $('#svVl').textContent = SV.t === 'f' ? 'Cuánto gana cada vez' : 'Qué porcentaje del precio gana'; }
+function svCom() {
+  const hay = S.trabajadores.some(t => t.activo !== false && pctDe(t.id)); $('#svComX').hidden = SV.t !== ''; $('#svComX').textContent = hay ? 'Cada quien gana el porcentaje que tiene en su ficha.' : 'Nadie tiene comisión en su ficha todavía, así que no gana comisión.';
+  $('#svComB').style.display = SV.t === 'p' || SV.t === 'f' ? '' : 'none'; $('#svVl').textContent = SV.t === 'f' ? 'Cuánto gana cada vez' : 'Qué porcentaje del precio gana';
+}
 /* Lo que trae el paquete. Al elegir, propone la duración sumada y enseña cuánto costaría por separado */
 function svPaq(id) {
   if (id) { const i = SV.paq.indexOf(id); if (i >= 0) SV.paq.splice(i, 1); else SV.paq.push(id); }
@@ -9873,11 +9925,11 @@ function guardarServicio(otro) {
   const nombre = $('#svN').value.trim(), v = num($('#svV').value), antes = SV.id && S.productos.find(x => x.id === SV.id);
   if (!nombre) { $('#svN').focus(); return aviso(SV.paq ? 'Escribe el nombre del paquete.' : 'Escribe el nombre del servicio.'); }
   if (SV.paq && !SV.paq.length) return aviso('Elige qué servicios trae el paquete.');
-  if (SV.t && !(v > 0)) { $('#svV').focus(); return aviso('Escribe cuánto es la comisión.'); }
+  if ((SV.t === 'p' || SV.t === 'f') && !(v > 0)) { $('#svV').focus(); return aviso('Escribe cuánto es la comisión.'); }
   if (SV.t === 'p' && v > 100) return aviso('El porcentaje no puede pasar de 100.');
   const p = { id: uid(), dibujo: '', foto: '', stock: null, ...(antes || {}), nombre, precio: redondear(num($('#svP').value)), costo: redondear(num($('#svK').value)), categoria: $('#svC').value.trim() || 'Servicios', servicio: true, ...(SV.paq ? { paquete: SV.paq.map(id => ({ id, n: (S.productos.find(x => x.id === id) || {}).nombre || '' })) } : {}) };
   const dur = Math.round(num($('#svD').value)); if (dur > 0) p.duracion = dur; else delete p.duracion;
-  if (SV.t) p.com = { t: SV.t, v: redondear(v) }; else delete p.com;
+  if (SV.t) p.com = { t: SV.t, v: SV.t === 'n' ? 0 : redondear(v) }; else delete p.com;
   if ($('#svA') && !$('#svA').checked) p.activo = false; else delete p.activo;
   const i = S.productos.findIndex(x => x.id === p.id); if (i >= 0) S.productos[i] = p; else S.productos.push(p);
   guardar(); cerrar(); render(); toast(antes ? 'Cambios guardados' : SV.paq ? 'Paquete creado' : 'Servicio creado');
