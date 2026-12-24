@@ -2238,6 +2238,41 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
   .ag-n>.chips button{flex:none}
   .ci-e button{padding:.25rem 2px;font-size:var(--t1)}
 }
+/* Dos columnas en ventanas estrechas sin que una tarjeta empuje a la otra, y cifras completas en teléfonos muy chicos */
+.ini-g>.card{min-width:0}
+.ini-g .ini-fila .nm{min-width:0;overflow-wrap:anywhere}
+.kpis.apila .kpi .val{flex:none}
+@media (min-width:900px) and (max-width:1099px){.ini-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ============ CASILLAS PROPIAS ============ */
+.tabla.xc{--c:var(--cx)}
+.tabla.xc .trow>.d-only{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabla.xc .c-est b{font-size:var(--t3)}
+.tabla.xc .c-con .t{white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.sp-p.gr .in{flex:1;width:auto;min-width:0;text-align:left}
+.encargo-c small i{font-style:normal}
+.encargo-c small b{font-weight:600}
+.pz-crea{display:flex;align-items:center;gap:.875rem;width:100%;min-height:4rem;margin-bottom:.75rem;padding:.625rem 1rem;border:var(--b) solid var(--ink);border-radius:.875rem;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pz-crea>svg{flex:none}
+.pz-crea>span{min-width:0;line-height:1.35}
+.pz-crea b{display:block;font-weight:600}
+.pz-crea small{display:block;color:var(--muted);font-size:var(--t1)}
+.pz-crea:active{background:var(--suave)}
+@media (hover:hover){.pz-crea:hover{background:var(--suave)}}
+.cs-l{display:grid;gap:.5rem}
+.cs-f{display:grid;grid-template-columns:minmax(0,1fr) 8rem 2.5rem 2.5rem;gap:.375rem;align-items:center}
+.cs-f .ops{grid-column:1/-1}
+.cs-m{width:100%;margin-top:.5rem}
+.cs-b{margin-top:1.75rem;padding-top:1rem;border-top:var(--b) solid var(--line)}
+.cs-b p{margin:0 0 .75rem}
+@media (max-width:640px){.ag-n .searchbox{width:100%;max-width:none}.ag-n .searchbox .search{width:100%}}
+@media (max-width:480px){
+  .cs-f{grid-template-columns:minmax(0,1fr) 2.5rem 2.5rem;padding:.625rem .25rem .625rem .625rem;border:var(--b) solid var(--line);border-radius:.875rem}
+  .cs-f>input:first-child{grid-column:1;grid-row:1}
+  .cs-f>.pz-b{grid-row:1}
+  .cs-f>select{grid-column:1/-1;margin-right:.375rem;width:auto}
+  .cs-f .ops{margin-right:.375rem;width:auto}
+}
 
 /* ============ TOQUE, MOVIMIENTO Y PANTALLAS GRANDES ============ */
 /* Botones fáciles de tocar en teléfonos y tabletas */
@@ -3544,6 +3579,16 @@ async function syncNuevas(cols) {
   const { filas } = await bajarTodo(cols), cambio = syncAplicar([...filas.values()]);
   SY.cols = cols; syncGuardarEstado(); if (cambio) { guardarSinSync(); syncRepintar(); }
 }
+/* Si el diseño o las casillas de un empleado ya no son los del dueño (restauró una copia vieja, por ejemplo), vuelve a traer los del dueño */
+async function syncDelDueno() {
+  if (esDueno() || !SYNC_DUENO.every(c => (SY.cols || []).includes(c))) return;
+  const loc = docsLocales(), suyo = k => SYNC_DUENO.includes(partirK(k).c), sobran = [...loc.keys()].filter(k => suyo(k) && !(k in SY.base));
+  const mal = Object.keys(SY.base).some(k => suyo(k) && (!loc.has(k) || huella(loc.get(k)) !== SY.base[k])); if (!sobran.length && !mal) return;
+  if (sobran.includes('diseno|diseno')) S.diseno = null;
+  if (S.casillas) S.casillas = S.casillas.filter(x => x && !sobran.includes('casillas|' + x.id));
+  if (mal) syncAplicar([...(await bajarTodo(SYNC_DUENO)).filas.values()]);
+  syncGuardarEstado(); guardarSinSync(); syncRepintar();
+}
 /* Primera vez en este aparato: baja lo del servidor y lo junta con lo que hay aquí (no se pierde nada) */
 async function syncUnirse() {
   const { filas, rev } = await bajarTodo();
@@ -3595,6 +3640,7 @@ async function syncAhora() {
       if (j.cols && String(j.cols) !== String(SY.cols)) { await syncNuevas(j.cols); continue; }
       if (!j.mas && lote.length === pend.length) { if (SY.union) { SY.union = false; syncGuardarEstado(); } break; }
     }
+    await syncDelDueno();
     Object.assign(SYNC_EST, { ok: true, t: Date.now(), error: '' });
   } catch (e) {
     Object.assign(SYNC_EST, { ok: false, error: e.message || 'sin conexión' });
@@ -5462,8 +5508,8 @@ function botHacer(acciones, respuesta, original) {
       botDecir(a.que === 'persona' ? botInfoPersona(a.nombre || a.producto) : a.que === 'calculo' ? (botMatematica('cuanto es ' + (a.expresion || '')) || 'No pude hacer esa cuenta.') : botConsulta(a.que, a.periodo, a.producto)); respuesta = '';
     } else if (a.tipo === 'decir') {
       botDecir(String(a.texto || '')); respuesta = '';
-    } else if (a.tipo === 'ir' && BOT_VISTAS[a.vista]) {
-      const v = a.vista; botDecir('Te abro ' + BOT_VISTAS[v] + '.'); respuesta = '';
+    } else if (a.tipo === 'ir' && (BOT_VISTAS[a.vista] || casDe(String(a.vista).slice(2)))) {
+      const v = a.vista; botDecir('Te abro ' + (BOT_VISTAS[v] || casDe(v.slice(2)).nombre) + '.'); respuesta = '';
       if (v !== 'bot') setTimeout(() => ir(v), 900);
     }
   }
@@ -5891,8 +5937,9 @@ function botEntender(t) {
   const ir = n.match(/^(?:bo[td] )?(?:abre|abrir|abreme|ve a|vete a|ir a|llevame a|entra a|entrar a|pasame a|quiero ver|ensename|muestrame)\s+(?:la |el |los |las |a )?(?:seccion (?:de )?|pantalla (?:de )?|parte (?:de )?)?(.+)$/);
   if (ir) {
     const w = ir[1], v = /vend/.test(w) ? 'vender' : /por cobrar|cobrar|deben/.test(w) ? 'porcobrar' : /linea|pedidos/.test(w) ? 'enlinea' : /super/.test(w) ? 'supermercados' : /balance/.test(w) ? 'balance'
-      : /impuesto|itbis/.test(w) ? 'impuestos' : /estadistic|grafic/.test(w) ? 'estadisticas' : /servicio|\bcitas?\b|agenda|turnos?\b|comision/.test(w) && (servOn() || invT().nav === 'Servicios') ? (servOn() ? 'servicios' : 'inventario') : /inventario|stock|productos/.test(w) ? 'inventario' : /cliente/.test(w) ? 'clientes' : /proveedor/.test(w) ? 'proveedores' : /trabajador|empleado/.test(w) ? 'trabajadores'
+      : /impuesto|itbis/.test(w) ? 'impuestos' : /estadistic|grafic/.test(w) ? 'estadisticas' : /servicio|\bcitas?\b|agenda|turnos?\b|comision/.test(w) && !esPersonal() && (servOn() || /servicio/.test(w)) ? (!servOn() && invT().nav === 'Servicios' ? 'inventario' : 'servicios') : /inventario|stock|productos/.test(w) ? 'inventario' : /cliente/.test(w) ? 'clientes' : /proveedor/.test(w) ? 'proveedores' : /trabajador|empleado/.test(w) ? 'trabajadores'
       : /historial/.test(w) ? 'historial' : /config|ajuste/.test(w) ? 'config' : /^planes?\b/.test(w) ? 'planes' : /^inicio\b/.test(w) ? 'inicio' : '';
+    const mia = casillas().find(c => botNorm(c.nombre) === w.trim()); if (mia) return [{ tipo: 'ir', vista: 'x-' + mia.id }];
     if (v) return [{ tipo: 'ir', vista: v }];
   }
   /* Cuentas: «cuánto es 25 por 40», «1500 entre 3», «el 10% de 800», «cuánto cuestan 12 de res» */
@@ -6568,6 +6615,8 @@ function piezas(z) {
       if ((k === 'historial' && !esDueno()) || (k === 'supermercados' && !tipoAct().comida)) continue;
       l.push({ k, i: k === 'servicios' ? icoServ() : i, l: k === 'inventario' ? invT().nav : t, fija: k === 'config', ...(k === 'servicios' && !S.config.servOn ? { o: true } : {}) });
     }
+    /* Las que creó el dueño van antes del primer título o línea */
+    if (casillas().length) { const j = l.findIndex(x => x.sep); l.splice(j < 0 ? l.length : j, 0, ...casillas().map(piezaCas)); }
     return l;
   }
   if (z === 'accesos') {
@@ -6583,17 +6632,18 @@ function piezas(z) {
     ];
     /* Un botón que abre cualquier sección, con el nombre y el icono que tenga en el menú */
     const como = new Map(listaDis('menu').map(x => [x.k, x]));
-    for (const { k } of piezas('menu')) { const m = como.get(k); if (!m.sep && !['inicio', 'bot', 'consejos'].includes(m.k)) l.push({ k: 'ir-' + m.k, i: m.i, l: m.n || m.l, lp: m.n || m.lp ? 1 : 0, fn: `ir('${esc(m.k)}')`, o: true }); }
+    for (const { k } of piezas('menu')) { const m = como.get(k); if (!m.sep && !['inicio', 'bot', 'consejos'].includes(m.k)) l.push({ k: 'ir-' + m.k, i: m.i, l: m.n || m.l, lp: m.n || m.lp ? 1 : 0, fn: `ir('${esc(m.k)}')`, o: true, ...(m.cas && m.c ? { c: m.c } : {}) }); }
     return l;
   }
+  const mias = casillas().map(x => ({ ...piezaCas(x), t: 'mediano' }));
   return p ? [
     { k: 'queda', i: 'billete', l: 'Te queda este mes', t: 'grande' }, { k: 'gastas', i: 'stats', l: 'En qué gastas este mes', t: 'mediano' },
     { k: 'siguesasi', i: 'tendencia', l: 'Si sigues así…', t: 'mediano' }, { k: 'metas', i: 'estrella', l: 'Mis metas', t: 'mediano' },
-    { k: 'entra', i: 'entra', l: 'De dónde viene tu dinero', t: 'mediano', o: true },
+    { k: 'entra', i: 'entra', l: 'De dónde viene tu dinero', t: 'mediano', o: true }, ...mias,
   ] : [
     { k: 'vendido', i: 'vender', l: 'Vendido hoy', t: 'grande' }, ...(servOn() ? [{ k: 'citas', i: 'calendario', l: 'Citas de hoy', t: 'mediano', o: !S.config.servOn }] : []), { k: 'top', i: 'estrella', l: 'Lo más vendido hoy', t: 'mediano' }, { k: 'cobrar', i: 'reloj', l: 'Por cobrar', t: 'mediano' },
     ...((invT().usaStock && invT() !== INV_PROD) || S.productos.some(x => x.stock != null) ? [{ k: 'acaba', i: 'caja', l: 'Se está acabando', t: 'mediano' }] : []),
-    { k: 'mes', i: 'calendario', l: 'Este mes', t: 'mediano', o: true }, { k: 'pagar', i: 'proveedores', l: 'Por pagar', t: 'mediano', o: true }, { k: 'gastos', i: 'gasto', l: 'En qué gastas este mes', t: 'mediano', o: true },
+    { k: 'mes', i: 'calendario', l: 'Este mes', t: 'mediano', o: true }, { k: 'pagar', i: 'proveedores', l: 'Por pagar', t: 'mediano', o: true }, { k: 'gastos', i: 'gasto', l: 'En qué gastas este mes', t: 'mediano', o: true }, ...mias,
   ];
 }
 /* Las piezas como las dejó el dueño. Lo que llega de otro aparato o de una copia se limpia antes de usarse */
@@ -6615,7 +6665,7 @@ function listaDis(z) {
 }
 const visibles = z => listaDis(z).filter(x => !x.o);
 /* Lo mínimo que se guarda de cada pieza */
-const minDis = (z, l) => { const t = Object.fromEntries(piezas(z).map(x => [x.k, x.t])); return l.map(x => ({ k: x.k, ...(x.n ? { n: x.n } : {}), ...(x.ci ? { i: x.i } : {}), ...(x.c ? { c: x.c } : {}), ...(x.t && x.t !== t[x.k] ? { t: x.t } : {}), ...(x.o ? { o: 1 } : {}) })); };
+const minDis = (z, l) => { const b = new Map(piezas(z).map(x => [x.k, x])); return l.map(x => { const d = b.get(x.k) || {}; return { k: x.k, ...(x.n ? { n: x.n } : {}), ...(x.ci ? { i: x.i } : {}), ...(x.c && x.c !== d.c ? { c: x.c } : {}), ...(x.t && x.t !== d.t ? { t: x.t } : {}), ...(x.o ? { o: 1 } : {}) }; }); };
 /* El menú de la izquierda: un título o una línea sin nada debajo no sale */
 function piezasMenu() {
   const l = visibles('menu');
@@ -6631,7 +6681,7 @@ function tituloCas(titulo) {
 }
 
 /* ---------- Inicio con las piezas del dueño ---------- */
-const chipCas = x => x.ci || x.c ? `<span class="fle chip">${ic(x.i, 14)}</span>` : '';
+const chipCas = x => x.ci || x.c || x.cas ? `<span class="fle chip">${ic(x.i, 14)}</span>` : '';
 const tarIni = (x, cls, cuerpo) => `<section class="card${cls}${claseCas(x)}"><h3>${chipCas(x)}${nomCas(x)}</h3>${cuerpo}</section>`;
 const miniIni = (x, v, sub, fn, tono = '') => `<button type="button" class="card mini${claseCas(x)}" onclick="${fn}"><span class="mini-t">${chipCas(x)}${nomCas(x)}</span><b class="cifra num ${tono}">${v}</b><span class="mini-s">${sub}</span></button>`;
 /* Reparte n piezas en filas parejas: con 4 de a 3 salen 2 y 2, no 3 y 1 */
@@ -6642,11 +6692,11 @@ function accesosIni() {
   return `<div class="ini-acc${n === 4 ? '' : ' libre'}" style="--n:${pc};--m:${cel}">${l.map(x => accesoIni(x.i, nomCas(x), x.fn, ((x.tono || '') + claseCas(x)).trim())).join('')}</div>`;
 }
 function tarjetasIni(tarjeta) {
-  let h = '', grupo = [];
-  const suelta = () => { if (!grupo.length) return; const chico = grupo[0].t === 'chico'; h += filasDe(grupo, chico ? 4 : 3).map(f => `<div class="${chico ? 'ini-ch' : 'ini-g'}" style="--n:${f.length}">${f.map(x => tarjeta[x.k](x)).join('')}</div>`).join(''); grupo = []; };
+  let h = '', grupo = []; const hace = x => x.cas ? tarCas(x) : tarjeta[x.k](x);
+  const suelta = () => { if (!grupo.length) return; const chico = grupo[0].t === 'chico'; h += filasDe(grupo, chico ? 4 : 3).map(f => `<div class="${chico ? 'ini-ch' : 'ini-g'}" style="--n:${f.length}">${f.map(hace).join('')}</div>`).join(''); grupo = []; };
   for (const x of visibles('inicio')) {
-    if (!tarjeta[x.k]) continue;
-    if (x.t === 'grande') { suelta(); h += tarjeta[x.k](x); continue; }
+    if (!tarjeta[x.k] && !x.cas) continue;
+    if (x.t === 'grande') { suelta(); h += hace(x); continue; }
     if (grupo.length && grupo[0].t !== x.t) suelta();
     grupo.push(x);
   }
@@ -6654,11 +6704,11 @@ function tarjetasIni(tarjeta) {
 }
 
 /* ---------- Personalizar: el modo edición ---------- */
-const pzSucio = () => !!PZ && JSON.stringify(PZ.d) !== PZ.ini;
+const pzSucio = () => !!PZ && JSON.stringify([PZ.d, PZ.cas]) !== PZ.ini;
 function personalizar(z = 'menu') {
   if (!esDueno()) return aviso('Solo el dueño puede personalizar Grow.');
   if (SOLO_BOD) return abrirAppCompleta('inicio');
-  if (!PZ) { const d = {}; for (const q in ZONAS) d[q] = minDis(q, listaDis(q)); PZ = { d, modo: modoDis(), ini: JSON.stringify(d) }; }
+  if (!PZ) { const d = {}; for (const q in ZONAS) d[q] = minDis(q, listaDis(q)); const cas = JSON.parse(JSON.stringify(casillas())); PZ = { d, cas, modo: modoDis(), ini: JSON.stringify([d, cas]) }; }
   PZ.z = z; if ($('#dlg').open) cerrar(); ir('personalizar');
 }
 function vPersonalizar() {
@@ -6674,6 +6724,7 @@ function vPersonalizar() {
     html: `<div class="pz${PZ.z === 'ver' ? ' ver' : ''}"><div class="pz-a">
       <div class="seg2 pz-z">${[...Object.entries(ZONAS), ['ver', 'Vista previa']].map(([k, t]) => `<button type="button" class="${k === PZ.z ? 'on' : ''}${k === 'ver' ? ' solo-m' : ''}" onclick="PZ.z='${k}';render()">${t}</button>`).join('')}</div>
       <div class="pz-l"><p class="pz-ay">${ayuda} <span>Arrastra para ordenar y toca el nombre para cambiarlo. Quitar solo oculta: tus datos se quedan.</span></p>
+        <button type="button" class="pz-crea" onclick="abrirCas()">${ic('plus', 20)}<span><b>Crear mi propia casilla</b><small>Anota lo que quieras: propinas, préstamos, garantías…</small></span></button>
         <ul class="pz-lista" id="pzLista">${si.map(fila).join('')}</ul>${si.length ? '' : '<p class="small muted">No hay nada a la vista. Agrega algo de abajo.</p>'}
         ${no.length ? `<h3 class="pz-h">Puedes agregar</h3><div class="pz-no">${no.map(x => `<button type="button" data-k="${esc(x.k)}" onclick="pzVer(this,true)"><span class="ti${claseCas(x)}">${ic(x.sep ? 'nota' : x.i, 18)}</span><span class="nm">${nomCas(x)}</span>${ic('plus', 16)}</button>`).join('')}</div>` : ''}</div></div>
       <div class="pz-v"><h3>Así queda Inicio</h3><div class="pz-m" inert aria-hidden="true"><div>${vInicio().html}</div></div></div></div>
@@ -6699,6 +6750,7 @@ function pzVer(b, si) {
 /* Editar una pieza: nombre, icono, color y, en las tarjetas, el tamaño */
 function pzEditar(b) {
   const k = typeof b === 'string' ? b : pzK(b), x = listaDis(PZ.z).find(y => y.k === k); if (!x) return;
+  if (x.cas && PZ.z === 'menu') return abrirCas(k.slice(2)); /* una casilla propia se cambia completa: nombre, datos y cómo suma */
   PZE = { k, i: x.ci ? x.i : '', c: x.c || '', t: x.t || '' };
   const base = piezas(PZ.z).find(y => y.k === k);
   $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Cambiar casilla')}<div class="dlg-b">
@@ -6714,7 +6766,7 @@ const selIcono = (i, en, base) => `<div class="pz-is" role="group" aria-label="I
 function pzListo() {
   const x = PZ.d[PZ.z].find(y => y.k === PZE.k); if (!x) return cerrar();
   const n = $('#pzN').value.trim(), base = piezas(PZ.z).find(y => y.k === PZE.k), pon = (k, v) => { if (v) x[k] = v; else delete x[k]; };
-  pon('n', n === base.l ? '' : n); pon('i', PZE.i); pon('c', PZE.c); pon('t', PZE.t === base.t ? '' : PZE.t);
+  pon('n', n === base.l ? '' : n); pon('i', PZE.i); pon('c', PZE.c === (base.c || '') ? '' : PZE.c); pon('t', PZE.t === base.t ? '' : PZE.t);
   cerrar(); render();
 }
 function pzQuitarDlg() { const x = PZ.d[PZ.z].find(y => y.k === PZE.k); if (x) x.o = 1; cerrar(); render(); toast('Quitada. Tus datos se quedan.'); }
@@ -6724,6 +6776,9 @@ function pzOriginal() {
 }
 function pzGuardar() {
   if (!PZ) return;
+  /* Solo las casillas que se crearon o cambiaron aquí: las que otro aparato agregó mientras tanto se quedan */
+  const era = new Map(JSON.parse(PZ.ini)[1].map(c => [c.id, JSON.stringify(c)]));
+  for (const c of PZ.cas) if (era.get(c.id) !== JSON.stringify(c)) { const l = S.casillas ||= [], i = l.findIndex(x => x.id === c.id); if (i >= 0) l[i] = c; else l.push(c); }
   const g = {}; for (const q in ZONAS) if (JSON.stringify(PZ.d[q]) !== JSON.stringify(minDis(q, piezas(q)))) g[q] = PZ.d[q];
   const d = { ...(S.diseno || {}) }; if (Object.keys(g).length) d[PZ.modo] = g; else delete d[PZ.modo];
   if (Object.keys(d).length) S.diseno = d; else if (S.diseno) S.diseno = null;
@@ -6775,7 +6830,7 @@ function ir(v) {
   const antes = document.querySelector('.side .nav.on')?.getBoundingClientRect();
   const cambia = UI.vista !== v;
   UI.vista = v; UI.ordenar = false; try { localStorage.setItem(KEY + '_vista', v); } catch (e) {}
-  if (cambia) GRAF_VISTO = {};
+  if (cambia) { GRAF_VISTO = {}; UI.bcas = ''; UI.casMas = 0; }
   menu(false); render(); window.scrollTo(0, 0);
   if (!cambia) return;
   const nuevo = document.querySelector('.side .nav.on'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6820,6 +6875,7 @@ document.addEventListener('pointerdown', e => {
 function render() {
   if (esPersonal() && SOLO_NEGOCIO.includes(UI.vista)) UI.vista = 'inicio';
   if (UI.vista === 'personalizar' && !(PZ && PZ.modo === modoDis() && esDueno())) { PZ = null; UI.vista = 'inicio'; }
+  if (UI.vista.startsWith('x-') && !casDe(UI.vista.slice(2))) UI.vista = 'inicio';
   if (RESUMEN === null) pedirResumen();
   const creador = !!RESUMEN && puedeCreador();
   if (UI.vista === 'creador' && !creador) UI.vista = 'inicio';
@@ -6842,7 +6898,7 @@ function render() {
   $('.side-nav').scrollTop = altoMenu;
   document.title = SOLO_BOD ? 'XIOM.IA · ' + S.config.negocio : S.config.negocio + (esPersonal() ? ' · Mis finanzas' : ' · Gestión de ventas');
   $('#fav').href = S.config.logo || 'iconos/favicon.svg';
-  const vista = { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, servicios: vServicios, porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, impuestos: vImpuestos, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador, personalizar: vPersonalizar }[UI.vista]();
+  const vista = UI.vista.startsWith('x-') ? vCasilla() : { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, servicios: vServicios, porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, impuestos: vImpuestos, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador, personalizar: vPersonalizar }[UI.vista]();
   $('#pageH').innerHTML = `<button class="hamb" onclick="menu(true)" aria-label="${NUEVA ? 'Abrir menú (hay una actualización)' : 'Abrir menú'}">${ic('menu', 24)}${NUEVA ? '<span class="burger-dot" aria-hidden="true"></span>' : ''}</button><img class="mlogo" src="${logoSrc()}" alt="" ${LOGO_ERR}><h1>${tituloCas(vista.titulo)}</h1><div class="acts">${vista.acciones || ''}${SOLO_BOD ? (UI.vista !== 'bot' ? `<button class="btn gray sm" onclick="UI.vista='bot';render()" title="Volver al chat" aria-label="Volver a XIOM.IA">${ic('bot', 16)}<span class="nc-t">XIOM.IA</span></button>` : '') + `<button class="btn gray sm" onclick="abrirAppCompleta()" title="Abrir la app completa" aria-label="Abrir la app completa">${ic('menu', 16)}<span class="nc-t">App</span></button>` : ''}</div>`;
   $('#pageH').classList.toggle('una', !SOLO_BOD && ((vista.acciones || '').match(/<button|<a /g) || []).length === 1);
   if (!(UI.vista === 'bot' && botParcial(vista.html))) $('#main').innerHTML = vista.html;
@@ -7120,6 +7176,7 @@ function vFinanzas() {
 }
 let IG = null;
 function abrirIngreso(id) {
+  const rg = regDeMov(id); if (rg) return abrirRegistroCas('', rg.id);
   const m = id ? S.movimientos.find(x => x.id === id) : null;
   IG = { id: m ? m.id : null, concepto: m ? m.concepto || '' : '', total: m ? m.total : 0, categoria: m ? m.categoria || 'Salario' : 'Salario', fecha: m ? m.fecha.slice(0, 10) : hoy(), nota: m ? m.nota || '' : '' };
   $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(m ? 'Editar ingreso' : 'Nuevo ingreso')}<div class="dlg-b">
@@ -7371,7 +7428,7 @@ function estadoVenta(m) {
   return s;
 }
 function nuevaVenta() { V = estadoVenta(null); ir('vender'); }
-function abrirVenta(id) { V = estadoVenta(S.movimientos.find(x => x.id === id)); ir('vender'); }
+function abrirVenta(id) { const rg = regDeMov(id); if (rg) return abrirRegistroCas('', rg.id); V = estadoVenta(S.movimientos.find(x => x.id === id)); ir('vender'); }
 
 /* Categorías de productos: la que tenga el producto, o una deducida del nombre */
 function catDe(p) {
@@ -8106,6 +8163,7 @@ function verCierre(id) {
 let G = null;
 function cabeceraDlg(titulo) { return `<div class="dlg-h"><h3>${titulo}</h3><button class="x" onclick="cerrar()" aria-label="Cerrar">${ic('x', 18)}</button></div>`; }
 function abrirGasto(id, pre) {
+  const rg = regDeMov(id); if (rg) return abrirRegistroCas('', rg.id); /* se corrige donde se anotó */
   const m = id ? S.movimientos.find(x => x.id === id) : null;
   if (m && m.fiscal) return abrirFiscal('gasto', id);
   G = { id: m ? m.id : null, concepto: m ? m.concepto : '', total: m ? m.total : 0, categoria: m ? m.categoria : (CATS[0] || 'Otros'), metodo: m ? m.metodo : 'Efectivo', estado: m && pendiente(m) ? 'pendiente' : 'pagado', proveedor: m ? m.proveedor || '' : '', fecha: m ? m.fecha : ahora(), nota: m ? m.nota || '' : '', trabajadorId: m ? m.trabajadorId || '' : '', itbisMes: m ? m.itbisMes || '' : '', ...pre };
@@ -8207,6 +8265,7 @@ function borrarFila(id) {
   borrarMov(id);
 }
 function borrarMov(id) {
+  const rg = regDeMov(id); if (rg) return borrarRegistroCas(rg.id, true);
   const m = S.movimientos.find(x => x.id === id);
   if (!m) return;
   const avisar = conDeshacer(m.tipo === 'venta' ? 'Venta de ' + money(m.total) + ' eliminada' : 'Gasto de ' + money(m.total) + ' eliminado');
@@ -9375,6 +9434,183 @@ function botServicios(n) {
     return l.length ? `Tienes ${l.length} cita${l.length === 1 ? '' : 's'} para ${cuando}:\n` + l.map(c => `• ${horaCita(c)}: ${c.cliente || 'Sin nombre'}, ${c.servicios.map(s => s.n).join(' y ')}${c.empId ? ' con ' + trabNom(c.empId, c.empNombre) : ''} (${ventaDeCita(c) ? 'cobrada' : EST_CITA[c.estado][0].toLowerCase()})`).join('\n') : `No tienes citas para ${cuando}.`;
   }
   return null;
+}
+
+/* ---------- Casillas propias ----------
+   S.casillas = [{ id, nombre, icono, color, campos: [{ id, n, t, ops, off }], dinero: 'venta' | 'gasto' | 'nada', dineroId: campo que suma }]
+   S.registros = [{ id, casId, casNombre, fecha, v: { campo: valor }, suma, dineroId }]. Las casillas las crea el dueño; los registros, cualquiera.
+   Un registro que suma tiene UN movimiento, «reg-<id>»: se corrigen y se borran juntos. Cambiar «cómo suma» vale para lo que se anote después. */
+const T_CAMPO = { texto: 'Texto', numero: 'Número', dinero: 'Dinero', fecha: 'Fecha', lista: 'Lista', si: 'Sí o no' };
+const SUMA = () => ({ nada: 'No afecta', venta: esPersonal() ? 'Como ingreso' : 'Como venta', gasto: 'Como gasto' });
+const casOk = c => c && /^[\w-]{1,60}$/.test(c.id) && Array.isArray(c.campos);
+const casillas = () => ((PZ && UI.vista === 'personalizar' ? PZ.cas : S.casillas) || []).filter(casOk);
+const casDe = id => casillas().find(c => c.id === id);
+const icoCas = c => Object.hasOwn(ICONOS, c.icono) ? c.icono : 'nota';
+const piezaCas = c => ({ k: 'x-' + c.id, i: icoCas(c), l: c.nombre || 'Mi casilla', lp: 1, cas: 1, o: true, ...(Object.hasOwn(COLORES, c.color) ? { c: c.color } : {}) });
+const registrosDe = id => (S.registros || []).filter(r => r && r.casId === id && r.v).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)) || String(b.id).localeCompare(String(a.id)));
+const camposDe = c => c.campos.filter(f => f && f.id && !f.off);
+const valCampo = (f, v) => v == null || v === '' ? '' : f.t === 'dinero' ? money(+v || 0) : f.t === 'numero' ? (+v || 0).toLocaleString('en-US', { maximumFractionDigits: 4 }) : f.t === 'fecha' ? fechaCorta(String(v)) : f.t === 'si' ? (v ? 'Sí' : 'No') : String(v);
+/* Un valor en pantalla: lo que escribió la persona no se traduce */
+const verCampo = (f, v) => ['texto', 'lista'].includes(f.t) ? sinTrad(valCampo(f, v)) : `<span>${esc(valCampo(f, v))}</span>`;
+const tituloReg = (c, r) => { const f = c.campos.find(f => ['texto', 'lista'].includes(f.t) && r.v[f.id]); return f ? String(r.v[f.id]) : ''; };
+const movDeReg = r => S.movimientos.find(m => m.id === 'reg-' + r.id);
+const regDeMov = id => typeof id === 'string' && id.startsWith('reg-') ? (S.registros || []).find(r => r.id === id.slice(4) && casDe(r.casId)) : null;
+
+/* ---------- La pantalla de una casilla propia ---------- */
+function vCasilla() {
+  const c = casDe(UI.vista.slice(2)), cs = camposDe(c), todos = registrosDe(c.id), per = (UI.casPer ||= {})[c.id] || (c.dinero !== 'nada' ? 'mes' : 'todo'), q = sinTilde(UI.bcas);
+  const l = todos.filter(r => (per === 'todo' || String(r.fecha).slice(0, per === 'dia' ? 10 : 7) === hoy().slice(0, per === 'dia' ? 10 : 7)) && (!q || cs.some(f => sinTilde(valCampo(f, r.v[f.id])).includes(q))));
+  const plata = c.campos.find(f => f.id === c.dineroId) || cs.find(f => f.t === 'dinero'), sum = f => redondear(l.reduce((a, r) => a + (+r.v[f.id] || 0), 0)), tono = c.dinero === 'venta' ? 'd-ent' : c.dinero === 'gasto' ? 'd-sal' : '';
+  const otros = cs.filter(f => f !== plata && (f.t === 'numero' || f.t === 'dinero')).slice(0, plata ? 1 : 2);
+  const tit = cs.find(f => ['texto', 'lista'].includes(f.t)) || cs.find(f => f !== plata) || cs[0], cols = cs.filter(f => f !== tit && f !== plata).slice(0, 3);
+  const kpi = (n, v, t = '') => `<div class="kpi ${t}"><div><div class="lbl">${n}</div><div class="val num ${t}">${v}</div></div></div>`;
+  const filas = l.slice(0, UI.casMas || 200).map(r => { const m = r.suma && movDeReg(r), chicos = cs.filter(f => f !== tit && f !== plata && r.v[f.id] != null && r.v[f.id] !== '');
+    return `<div class="trow" onclick="abrirRegistroCas('',${ja(r.id)})"><div class="c-con"><div><div class="t">${tit && valCampo(tit, r.v[tit.id]) ? verCampo(tit, r.v[tit.id]) : '<span class="muted">Sin nombre</span>'}</div><div class="s"><span>${fechaCorta(String(r.fecha))}</span>${r.suma && !m && +r.v[r.dineroId] > 0 ? ' · <span>No suma en Balance</span>' : ''}</div>${chicos.length ? `<div class="s m-only">${chicos.map(f => `${sinTrad(f.n)}: ${verCampo(f, r.v[f.id])}`).join(' · ')}</div>` : ''}</div></div>
+      ${cols.map(f => `<div class="d-only${['numero', 'dinero'].includes(f.t) ? ' num' : ''}">${valCampo(f, r.v[f.id]) ? verCampo(f, r.v[f.id]) : '<span class="muted">—</span>'}</div>`).join('')}
+      <div class="c-r c-est">${plata && +r.v[plata.id] ? `<b class="num ${r.suma === 'venta' ? 'd-ent' : r.suma === 'gasto' ? 'd-sal' : ''}">${money(+r.v[plata.id])}</b>` : ''}</div></div>`; }).join('');
+  return {
+    titulo: sinTrad(c.nombre),
+    acciones: `${esDueno() && !SOLO_BOD ? `<button class="btn line" onclick="personalizar();abrirCas(${ja(c.id)})">${ic('ajustes', 18)}<span>Cambiar<span class="hide-m">&nbsp;casilla</span></span></button>` : ''}<button class="btn dark" onclick="abrirRegistroCas(${ja(c.id)})">${ic('plus', 18)}Agregar</button>`,
+    html: `${todos.length ? `<div class="ag-n"><div class="chips">${[['dia', 'Hoy'], ['mes', 'Este mes'], ['todo', 'Todo']].map(([k, n]) => `<button type="button" class="${per === k ? 'on' : ''}" onclick="UI.casPer[${ja(c.id)}]='${k}';render()">${n}</button>`).join('')}</div>
+        <div class="searchbox">${ic('buscar', 18)}<input class="search" placeholder="Buscar..." aria-label="Buscar" value="${esc(UI.bcas || '')}" oninput="UI.bcas=this.value;const p=this.selectionStart;render();const s=$('#main .search');s.focus();s.setSelectionRange(p,p)"></div></div>
+      <div class="kpis">${kpi('Registros', l.length)}${plata ? kpi(sinTrad(plata.n), money(sum(plata)), sum(plata) ? tono : '') : ''}${otros.map(f => kpi(sinTrad(f.n), f.t === 'dinero' ? money(sum(f)) : sum(f).toLocaleString('en-US'))).join('')}</div>` : ''}
+    <div class="tabla xc" style="--cx:minmax(0,2fr) ${cols.map(() => 'minmax(0,1fr) ').join('')}minmax(96px,.9fr)">${filas ? `<div class="thead"><div>${tit ? sinTrad(tit.n) : ''}</div>${cols.map(f => `<div>${sinTrad(f.n)}</div>`).join('')}<div class="r">${plata ? sinTrad(plata.n) : ''}</div></div>${filas}`
+      : todos.length ? '<p class="muted" style="padding:1.25rem">No hay nada con ese filtro.</p>' : vacio(icoCas(c), 'Todavía no hay nada anotado aquí.', ['Agregar', `abrirRegistroCas(${ja(c.id)})`])}</div>
+    ${l.length > (UI.casMas || 200) ? `<button class="btn line" onclick="UI.casMas=(UI.casMas||200)+200;render()">Ver más</button>` : ''}
+    ${c.dinero !== 'nada' && todos.length ? `<p class="small muted">${c.dinero === 'venta' ? (esPersonal() ? 'Lo que anotas aquí suma como ingreso en tu Balance.' : 'Lo que anotas aquí suma como venta en tu Balance.') : 'Lo que anotas aquí suma como gasto en tu Balance.'}</p>` : ''}`,
+  };
+}
+/* Su tarjeta en Inicio: lo del mes y lo último anotado */
+function tarCas(x) {
+  const c = casDe(x.k.slice(2)); if (!c) return '';
+  const l = registrosDe(c.id), mes = l.filter(r => String(r.fecha).slice(0, 7) === hoy().slice(0, 7)), plata = c.campos.find(f => f.id === c.dineroId) || camposDe(c).find(f => f.t === 'dinero'), tot = plata ? redondear(mes.reduce((a, r) => a + (+r.v[plata.id] || 0), 0)) : 0, tono = !tot ? '' : c.dinero === 'venta' ? 'd-ent' : c.dinero === 'gasto' ? 'd-sal' : '';
+  if (x.t === 'chico') return miniIni(x, plata ? money(tot) : mes.length, 'Este mes', `ir('${x.k}')`, tono);
+  return tarIni(x, '', l.length ? `${plata ? `<div class="cifra num ${tono}">${money(tot)}</div><p class="ini-s">Este mes</p>` : ''}<div class="ini-l">${l.slice(0, x.t === 'grande' ? 10 : 5).map(r => { const t = tituloReg(c, r); return `<div class="ini-fila"><span class="nm">${t ? sinTrad(t) : fechaCorta(String(r.fecha))}</span><span class="num">${plata && +r.v[plata.id] ? `<b>${money(+r.v[plata.id])}</b>` : `<span class="muted small">${fechaCorta(String(r.fecha))}</span>`}</span></div>`; }).join('')}</div><button class="btn line sm ini-ver" onclick="ir('${x.k}')">Ver todo</button>` : vacio(icoCas(c), 'Todavía no hay nada anotado aquí.', ['Agregar', `abrirRegistroCas('${c.id}')`, 'plus', 'suave']));
+}
+
+/* ---------- Anotar en una casilla ---------- */
+let RG = null;
+function abrirRegistroCas(casId, id) {
+  const r = id ? (S.registros || []).find(x => x.id === id) : null, c = casDe(r ? r.casId : casId); if (!c) return;
+  const suma = r ? r.suma || '' : c.dinero !== 'nada' ? c.dinero : '', dineroId = r ? r.dineroId || '' : suma ? c.dineroId : '', m = r && movDeReg(r);
+  RG = { id: r ? r.id : '', casId: c.id, suma, dineroId, sin: !!(r && r.suma && !m && +r.v[r.dineroId] > 0), campos: c.campos.filter(f => f && f.id && (!f.off || (r && r.v[f.id] != null && r.v[f.id] !== ''))) };
+  const pon = (f, i) => { const v = r ? r.v[f.id] : '', a = `class="in" id="rg${i}"`, val = esc(v ?? '');
+    return f.t === 'dinero' ? `<div class="sp-p gr"><span>${esc(S.config.moneda)}</span><input class="in num" id="rg${i}" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="${val}"></div>` : f.t === 'numero' ? `<input ${a} type="number" step="any" inputmode="decimal" placeholder="0" value="${val}">` : f.t === 'fecha' ? `<input ${a} type="date" value="${val}">`
+      : f.t === 'lista' ? `<select ${a}><option value=""></option>${[...new Set([...(f.ops || []), ...(v ? [v] : [])])].map(o => `<option value="${esc(o)}" ${o === v ? 'selected' : ''} translate="no">${esc(o)}</option>`).join('')}</select>`
+      : f.t === 'si' ? `<div class="seg2" id="rg${i}">${[[1, 'Sí'], [0, 'No']].map(([b, n]) => `<button type="button" data-v="${b}" class="${(v === true && b) || (v === false && !b) ? 'on' : ''}" onclick="marcar(this)">${n}</button>`).join('')}</div>` : `<input ${a} maxlength="300" autocomplete="off" value="${val}">`; };
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(sinTrad(c.nombre))}<div class="dlg-b">
+      ${RG.campos.map((f, i) => `<label class="f" for="rg${i}">${sinTrad(f.n)}${f.id === dineroId ? ` <span class="muted" style="font-weight:400">${RG.sin ? '(no suma en Balance)' : suma === 'venta' ? (esPersonal() ? '(suma como ingreso)' : '(suma como venta)') : '(suma como gasto)'}</span>` : ''}</label>${pon(f, i)}`).join('')}
+      ${suma && !RG.sin ? `<label class="f">Medio de pago</label><div class="chips" id="rgMet">${METODOS.map((x, i) => `<button type="button" class="${m ? (m.metodo === x ? 'on' : '') : i ? '' : 'on'}" data-m="${x}" onclick="marcar(this)">${x}</button>`).join('')}</div>` : ''}
+      <label class="f" for="rgF">Fecha</label><input class="in" id="rgF" type="datetime-local" value="${esc(r ? String(r.fecha).slice(0, 16) : ahora())}">
+    </div><div class="dlg-f">${r ? `<button type="button" class="btn del" onclick="borrarRegistroCas(${ja(r.id)})">${ic('basura', 18)}Eliminar</button>` : ''}<button type="button" class="btn ${suma === 'venta' ? 'ent' : suma === 'gasto' ? 'sale' : 'dark'} big" onclick="guardarRegistroCas()">${r ? 'Guardar cambios' : 'Guardar'}</button></div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal(); if (!r && !TACTIL) setTimeout(() => $('#rg0')?.focus?.(), 50);
+}
+function guardarRegistroCas() {
+  const c = casDe(RG.casId); if (!c) return cerrar();
+  const r0 = RG.id && (S.registros || []).find(x => x.id === RG.id), v = { ...(r0 ? r0.v : {}) }; let hay = false;
+  RG.campos.forEach((f, i) => {
+    const e = $('#rg' + i); let x = f.t === 'si' ? e.querySelector('.on')?.dataset.v : e.value.trim();
+    if (x == null || x === '') { delete v[f.id]; return; }
+    v[f.id] = f.t === 'si' ? x === '1' : f.t === 'dinero' ? redondear(num(x)) : f.t === 'numero' ? num(x) : x; hay = true;
+  });
+  if (!hay) return aviso('Escribe algo antes de guardar.');
+  const monto = RG.suma ? redondear(+v[RG.dineroId] || 0) : 0; if (monto < 0) return aviso('El monto no puede ser menor que cero.');
+  const r = { id: RG.id || uid(), casId: c.id, casNombre: c.nombre, fecha: $('#rgF').value || (r0 ? r0.fecha : ahora()), v, ...(RG.suma ? { suma: RG.suma, dineroId: RG.dineroId } : {}) };
+  const l = S.registros ||= [], i = l.findIndex(x => x.id === r.id); if (i >= 0) l[i] = r; else l.push(r);
+  if (RG.suma && !RG.sin) sumarRegistro(r, c, monto, $('#rgMet .on')?.dataset.m || 'Efectivo');
+  guardar(); cerrar(); render(); toast(RG.id ? 'Cambios guardados' : 'Anotado');
+}
+/* El único movimiento de un registro: se crea, se corrige o se quita con él */
+function sumarRegistro(r, c, monto, metodo) {
+  const id = 'reg-' + r.id, i = S.movimientos.findIndex(m => m.id === id), viejo = S.movimientos[i], tit = tituloReg(c, r), txt = (c.nombre + (tit ? ': ' + tit : '')).slice(0, 90);
+  if (!(monto > 0)) { if (viejo) S.movimientos.splice(i, 1); return; }
+  const base = { ...(viejo || { nota: '' }), id, tipo: r.suma, fecha: r.fecha, total: monto, metodo, estado: viejo ? viejo.estado : 'pagado' };
+  const m = r.suma === 'gasto' ? { ...base, concepto: txt, categoria: c.nombre, proveedor: viejo ? viejo.proveedor || '' : '' }
+    : esPersonal() ? { ...base, concepto: txt, categoria: c.nombre, cliente: '', items: [] }
+    : { ...base, items: [], libre: monto, libreDesc: txt, descuento: 0, costo: 0, cliente: viejo ? viejo.cliente || '' : '', recibido: 0, num: viejo && viejo.num || (S.config.numFactura = (S.config.numFactura || 0) + 1) };
+  if (viejo) S.movimientos[i] = m; else S.movimientos.push(m);
+}
+function borrarRegistroCas(id, delBalance) {
+  const r = (S.registros || []).find(x => x.id === id); if (!r) return;
+  const suma = movDeReg(r), avisar = conDeshacer(!suma ? 'Eliminado' : delBalance ? 'Eliminado, también de su casilla' : r.suma === 'gasto' ? 'Eliminado, también de tus gastos' : esPersonal() ? 'Eliminado, también de tus ingresos' : 'Eliminado, también de tus ventas');
+  S.registros = S.registros.filter(x => x.id !== id); if (suma) S.movimientos = S.movimientos.filter(m => m !== suma);
+  guardar(); if ($('#dlg').open) cerrar(); render(); avisar();
+}
+
+/* ---------- Crear o cambiar una casilla propia (dentro de Personalizar) ---------- */
+let CAS = null;
+function abrirCas(id) {
+  const c = id ? casDe(id) : null;
+  if (!c && casillas().length >= 30) return aviso('Puedes tener hasta 30 casillas propias.');
+  CAS = c ? JSON.parse(JSON.stringify(c)) : { id: uid(), nombre: '', icono: 'nota', color: '', campos: [{ id: uid(), n: 'Descripción', t: 'texto' }, { id: uid(), n: 'Monto', t: 'dinero' }], dinero: 'nada', nueva: 1 };
+  pintarCas(); if (!$('#dlg').open) $('#dlg').showModal(); if (!c && !TACTIL) setTimeout(() => $('#csN')?.focus(), 50);
+}
+function pintarCas() {
+  const cs = CAS.campos, vis = cs.filter(f => !f.off), off = cs.filter(f => f.off), plata = vis.filter(f => f.t === 'dinero'), arriba = $('#dlg .dlg-b')?.scrollTop || 0;
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(CAS.nueva ? 'Crear casilla' : 'Cambiar casilla')}<div class="dlg-b">
+      <label class="f" for="csN">Nombre *</label><input class="in" id="csN" maxlength="40" autocomplete="off" placeholder="Ej: Propinas, Préstamos, Garantías" value="${esc(CAS.nombre)}" oninput="CAS.nombre=this.value">
+      <label class="f">¿Qué quieres anotar?</label><div class="cs-l">${vis.map((f, j) => `<div class="cs-f" data-id="${esc(f.id)}"><input class="in" maxlength="40" autocomplete="off" aria-label="Nombre del dato" placeholder="Nombre del dato" value="${esc(f.n)}" oninput="csCampo(this).n=this.value">
+          <select class="in" aria-label="Tipo de dato" onchange="csTipo(this)">${Object.entries(T_CAMPO).map(([k, n]) => `<option value="${k}" ${k === f.t ? 'selected' : ''}>${n}</option>`).join('')}</select>
+          <button type="button" class="pz-b" onclick="csSube(this)" ${j ? '' : 'disabled'} title="Subir" aria-label="Subir">${ic('arriba', 18)}</button><button type="button" class="pz-b" onclick="csQuita(this)" ${vis.length > 1 ? '' : 'disabled'} title="Quitar" aria-label="Quitar">${ic('x', 18)}</button>
+          ${f.t === 'lista' ? `<input class="in ops" maxlength="600" aria-label="Opciones de la lista" placeholder="Opciones separadas por coma: Efectivo, Vale, Cheque" value="${esc((f.ops || []).join(', '))}" oninput="csCampo(this).ops=csOps(this.value)">` : ''}</div>`).join('')}</div>
+      ${vis.length < 12 ? `<button type="button" class="btn line cs-m" onclick="csMas()">${ic('plus', 18)}Agregar otro dato</button>` : ''}
+      ${off.length ? `<p class="small muted" style="margin:.75rem 0 .375rem">Datos que quitaste. Lo que ya estaba anotado se guarda.</p><div class="chips">${off.map(f => `<button type="button" data-id="${esc(f.id)}" onclick="delete CAS.campos.find(f=>f.id===this.dataset.id).off;pintarCas()">${ic('plus', 14)}${sinTrad(f.n)}</button>`).join('')}</div>` : ''}
+      <label class="f">¿El dinero suma en tu Balance?</label><div class="seg2 pz-ts">${Object.entries(SUMA()).map(([k, n]) => `<button type="button" class="${CAS.dinero === k ? 'on' : ''}" onclick="csSuma('${k}')">${n}</button>`).join('')}</div>
+      ${CAS.dinero !== 'nada' && plata.length > 1 ? `<label class="f" for="csD">¿Cuál de los montos suma?</label><select class="in" id="csD" onchange="CAS.dineroId=this.value">${plata.map(f => `<option value="${esc(f.id)}" ${f.id === CAS.dineroId ? 'selected' : ''} translate="no">${esc(f.n)}</option>`).join('')}</select>` : ''}
+      <p class="small muted" style="margin:.5rem 0 0">${{ nada: 'Solo lo anotas aquí. Tus ventas y ganancias quedan igual.', venta: esPersonal() ? 'Cada registro entra una vez en tus ingresos.' : 'Cada registro entra una vez en tus ventas y en tu ganancia.', gasto: 'Cada registro sale una vez de tu ganancia, como un gasto.' }[CAS.dinero]}${!CAS.nueva && registrosDe(CAS.id).length ? ' <span>Si lo cambias, vale para lo que anotes después.</span>' : ''}</p>
+      <label class="f">Color</label>${selColor(CAS.color, 'CAS.color')}
+      <label class="f">Icono</label>${selIcono(CAS.icono, 'CAS.icono')}
+      ${CAS.nueva || !(S.casillas || []).some(c => c.id === CAS.id) ? '' : `<div class="cs-b"><p class="small muted">Quitarla solo la oculta y sus datos se quedan. Borrarla los elimina para siempre.</p><button type="button" class="btn del" onclick="pedirBorrarCas()">${ic('basura', 18)}Borrar casilla y datos</button></div>`}
+    </div><div class="dlg-f">${CAS.nueva ? '' : `<button type="button" class="btn line" onclick="csOcultar()">${ic('ojono', 18)}Quitar</button>`}<button type="button" class="btn dark big" onclick="csListo()">Listo</button></div></div>`;
+  $('#dlg .dlg-b').scrollTop = arriba;
+}
+const csCampo = e => CAS.campos.find(f => f.id === e.closest('.cs-f').dataset.id);
+const csOps = t => [...new Set(t.split(',').map(x => x.trim()).filter(Boolean))].slice(0, 40);
+const csUsado = f => registrosDe(CAS.id).some(r => r.v[f.id] != null && r.v[f.id] !== '');
+/* Si ya hay datos anotados, cambiar el tipo haría ilegible lo viejo: se guarda aparte y sigue uno nuevo con el mismo nombre */
+function csTipo(e) {
+  const f = csCampo(e); if (f.t === e.value) return;
+  if (csUsado(f)) { const n = { id: uid(), n: f.n, t: e.value }; CAS.campos.splice(CAS.campos.indexOf(f), 0, n); f.off = 1; f.n += ' (antes)'; toast('Lo que ya anotaste queda guardado aparte'); } else { f.t = e.value; delete f.ops; }
+  csDinero(); pintarCas();
+}
+function csSube(e) { const f = csCampo(e), vis = CAS.campos.filter(x => !x.off), a = vis[vis.indexOf(f) - 1]; if (!a) return; const l = CAS.campos, i = l.indexOf(f), j = l.indexOf(a); [l[i], l[j]] = [l[j], l[i]]; pintarCas(); }
+function csQuita(e) { const f = csCampo(e); if (csUsado(f)) f.off = 1; else CAS.campos.splice(CAS.campos.indexOf(f), 1); csDinero(); pintarCas(); }
+function csMas() { CAS.campos.push({ id: uid(), n: '', t: 'texto' }); pintarCas(); $$('#dlg .cs-f input:not(.ops)').at(-1)?.focus(); }
+function csSuma(k) { CAS.dinero = k; csDinero(true); pintarCas(); }
+/* Para sumar hace falta un dato de dinero: si no hay, se agrega «Monto»; si quitaron el último, deja de sumar */
+function csDinero(crear) {
+  const pl = () => CAS.campos.filter(f => !f.off && f.t === 'dinero');
+  if (CAS.dinero === 'nada') { delete CAS.dineroId; return; }
+  if (!pl().length) { if (crear) CAS.campos.push({ id: uid(), n: 'Monto', t: 'dinero' }); else { CAS.dinero = 'nada'; delete CAS.dineroId; toast('Sin un dato de dinero, ya no suma en Balance'); return; } }
+  if (!pl().some(f => f.id === CAS.dineroId)) CAS.dineroId = pl()[0].id;
+}
+function csListo() {
+  const n = CAS.nombre.trim(), vis = CAS.campos.filter(f => !f.off); if (!n) { $('#csN').focus(); return aviso('Escribe el nombre de la casilla.'); }
+  if (vis.some(f => !f.n.trim())) return aviso('Ponle nombre a cada dato.');
+  if (vis.some(f => f.t === 'lista' && !(f.ops || []).length)) return aviso('Escribe las opciones de la lista.');
+  if (casillas().some(c => c.id !== CAS.id && clave(c.nombre) === clave(n))) return aviso('Ya tienes una casilla con ese nombre.');
+  const nueva = CAS.nueva; delete CAS.nueva; CAS.nombre = n; CAS.campos.forEach(f => { f.n = f.n.trim(); });
+  const i = PZ.cas.findIndex(c => c.id === CAS.id); if (i >= 0) PZ.cas[i] = CAS; else PZ.cas.push(CAS);
+  /* Entra al menú y, si la creó mirando los botones o las tarjetas de Inicio, también ahí */
+  if (nueva) { const m = PZ.d.menu, j = m.findIndex(x => /^sep-/.test(x.k) && !x.o); m.splice(j < 0 ? m.length : j, 0, { k: 'x-' + CAS.id }); if (PZ.z === 'inicio' || PZ.z === 'accesos') PZ.d[PZ.z].push({ k: (PZ.z === 'accesos' ? 'ir-x-' : 'x-') + CAS.id }); else PZ.z = 'menu'; }
+  cerrar(); render(); toast(nueva ? 'Casilla lista. Toca Guardar para que se quede.' : 'Toca Guardar para que se quede.');
+}
+function csOcultar() { const x = PZ.d.menu.find(y => y.k === 'x-' + CAS.id); if (x) x.o = 1; cerrar(); render(); toast('Quitada. Tus datos se quedan.'); }
+/* Borrar de verdad: aparte, con dos confirmaciones, y diciendo qué pasa con sus ventas o gastos */
+function pedirBorrarCas(segura) {
+  const c = (S.casillas || []).find(x => x.id === CAS.id); if (!c) return;
+  const l = registrosDe(c.id), ms = l.map(movDeReg).filter(Boolean), t = redondear(ms.reduce((a, m) => a + m.total, 0)), quita = !!$('#csTam')?.checked;
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Borrar casilla y datos')}<div class="dlg-b">
+      <p style="margin:0 0 .75rem"><span>${segura ? 'Es la última confirmación. Se borra para siempre' : 'Se borra para siempre'}</span> <b>${sinTrad(c.nombre)}</b> <span>${l.length === 1 ? 'con 1 registro.' : `con ${l.length} registros.`}</span></p>
+      ${ms.length ? `<label class="encargo-c"><input type="checkbox" id="csTam" ${quita ? 'checked' : ''} ${segura ? 'disabled' : ''}><span><b>${esPersonal() ? 'Quitar también sus ingresos y gastos del Balance' : 'Quitar también sus ventas y gastos del Balance'}</b><small>${ms.length === 1 ? '1 movimiento' : `${ms.length} movimientos`} · <b class="num">${money(t)}</b> · <i>Si no lo marcas, siguen en tu Balance.</i></small></span></label>` : ''}
+      <p class="small muted" style="margin:.75rem 0 0">Si solo no quieres verla, toca Volver y luego Quitar: no pierdes nada.</p>
+    </div><div class="dlg-f"><button type="button" class="btn line big" onclick="pintarCas()">Volver</button><button type="button" class="btn bad big" onclick="${segura ? `borrarCas(${quita})` : 'pedirBorrarCas(true)'}">${ic('basura', 18)}${segura ? 'Sí, borrar para siempre' : 'Borrar'}</button></div></div>`;
+}
+function borrarCas(quita) {
+  const id = CAS.id, regs = new Set(registrosDe(id).map(r => 'reg-' + r.id)), copia = JSON.stringify([S, PZ]);
+  S.casillas = (S.casillas || []).filter(c => c.id !== id); S.registros = (S.registros || []).filter(r => r.casId !== id); if (quita) S.movimientos = S.movimientos.filter(m => !regs.has(m.id));
+  if (PZ) { PZ.cas = PZ.cas.filter(c => c.id !== id); const sin = d => { for (const z in d) if (Array.isArray(d[z])) d[z] = d[z].filter(x => x.k !== 'x-' + id && x.k !== 'ir-x-' + id); }; sin(PZ.d); const [d, cas] = JSON.parse(PZ.ini); sin(d); PZ.ini = JSON.stringify([d, cas.filter(c => c.id !== id)]); }
+  guardar(); cerrar(); render(); toast('Casilla borrada', { deshacer: () => { const [s, p] = JSON.parse(copia); S = s; if (PZ) PZ = p; guardar(); render(); toast('Restaurado'); } });
 }
 
 /* ---------- Estadísticas ---------- */
@@ -11575,7 +11811,75 @@ const LLAVE = 'grow_idioma';
 let idioma = ''; try { idioma = localStorage.getItem(LLAVE) || ''; } catch (e) {}
 if (!idioma) idioma = 'es'; /* español por defecto; el inglés, solo si la persona lo elige */
 const EN = idioma === 'en';
-const T = `Lo que más pide:|Orders most:
+const T = `Sí|Yes
+casilla|section
+Crear mi propia casilla|Create my own section
+Anota lo que quieras: propinas, préstamos, garantías…|Track anything: tips, loans, warranties…
+Crear casilla|Create section
+Ej: Propinas, Préstamos, Garantías|e.g. Tips, Loans, Warranties
+¿Qué quieres anotar?|What do you want to track?
+Nombre del dato|Field name
+Tipo de dato|Field type
+Texto|Text
+Número|Number
+Dinero|Money
+Sí o no|Yes or no
+Opciones de la lista|List options
+Opciones separadas por coma: Efectivo, Vale, Cheque|Options separated by commas: Cash, Voucher, Check
+Agregar otro dato|Add another field
+Datos que quitaste. Lo que ya estaba anotado se guarda.|Fields you removed. What was already recorded is kept.
+¿El dinero suma en tu Balance?|Does the money count in your Balance?
+No afecta|No effect
+Como venta|As a sale
+Como ingreso|As income
+Como gasto|As an expense
+¿Cuál de los montos suma?|Which amount counts?
+Solo lo anotas aquí. Tus ventas y ganancias quedan igual.|It is only recorded here. Your sales and profit stay the same.
+Cada registro entra una vez en tus ventas y en tu ganancia.|Each entry counts once in your sales and your profit.
+Cada registro entra una vez en tus ingresos.|Each entry counts once in your income.
+Cada registro sale una vez de tu ganancia, como un gasto.|Each entry comes out of your profit once, as an expense.
+Si lo cambias, vale para lo que anotes después.|If you change it, it applies to what you record from now on.
+Quitarla solo la oculta y sus datos se quedan. Borrarla los elimina para siempre.|Removing it only hides it and keeps its data. Deleting it erases the data forever.
+Borrar casilla y datos|Delete section and data
+Se borra para siempre|This permanently deletes
+Es la última confirmación. Se borra para siempre|This is the last confirmation. It permanently deletes
+con 1 registro.|with 1 entry.
+Quitar también sus ventas y gastos del Balance|Also remove its sales and expenses from Balance
+Quitar también sus ingresos y gastos del Balance|Also remove its income and expenses from Balance
+Si no lo marcas, siguen en tu Balance.|If you leave this unchecked, they stay in your Balance.
+Si solo no quieres verla, toca Volver y luego Quitar: no pierdes nada.|If you just don't want to see it, tap Back and then Remove: you lose nothing.
+Sí, borrar para siempre|Yes, delete forever
+Puedes tener hasta 30 casillas propias.|You can have up to 30 sections of your own.
+Lo que ya anotaste queda guardado aparte|What you already recorded is kept separately
+Sin un dato de dinero, ya no suma en Balance|Without a money field, it no longer counts in Balance
+Escribe el nombre de la casilla.|Enter the section name.
+Ponle nombre a cada dato.|Name every field.
+Escribe las opciones de la lista.|Enter the list options.
+Ya tienes una casilla con ese nombre.|You already have a section with that name.
+Casilla lista. Toca Guardar para que se quede.|Section ready. Tap Save to keep it.
+Toca Guardar para que se quede.|Tap Save to keep it.
+Casilla borrada|Section deleted
+Registros|Entries
+Todavía no hay nada anotado aquí.|Nothing recorded here yet.
+No hay nada con ese filtro.|Nothing matches that filter.
+No suma en Balance|Doesn't count in Balance
+Lo que anotas aquí suma como venta en tu Balance.|What you record here counts as a sale in your Balance.
+Lo que anotas aquí suma como ingreso en tu Balance.|What you record here counts as income in your Balance.
+Lo que anotas aquí suma como gasto en tu Balance.|What you record here counts as an expense in your Balance.
+(suma como venta)|(counts as a sale)
+(suma como ingreso)|(counts as income)
+(suma como gasto)|(counts as an expense)
+(no suma en Balance)|(doesn't count in Balance)
+Escribe algo antes de guardar.|Enter something before saving.
+El monto no puede ser menor que cero.|The amount can't be less than zero.
+Eliminado|Deleted
+Eliminado, también de su casilla|Deleted, also from its section
+Eliminado, también de tus ventas|Deleted, also from your sales
+Eliminado, también de tus ingresos|Deleted, also from your income
+Eliminado, también de tus gastos|Deleted, also from your expenses
+Ver todo|See all
+1 movimiento|1 transaction
+Lo que más pide:|Orders most:
 Lo que más te vende:|Sells you most:
 Nueva cita|New appointment
 Citas de hoy|Today's appointments
@@ -13427,7 +13731,7 @@ Grow ahora es blanco y negro: fondo blanco, textos y botones negros. El color qu
 Intro nueva con el logo en 3D al abrir la app. Se salta con un toque y se apaga en Configuraciones.|New intro with the 3D logo when you open the app. Tap to skip it, or turn it off in Settings.
 Tus ventas, productos y cuentas siguen igual.|Your sales, products and accounts stay the same.`;
 const D = new Map(T.split('\n').map(l => l.split('|')));
-const R = [[/^(\d+) hechos este mes$/, '$1 done this month'], [/^(\d+) vendidas este mes$/, '$1 sold this month'], [/^\((\d+) en total\)$/, '($1 in total)'], [/^(\d+) por atender$/, '$1 to go'], [/^(\d+) servicios?$/, (m, a) => a + (a === '1' ? ' service' : ' services')], [/^(\d+) servicios? · ver detalle$/, (m, a) => a + (a === '1' ? ' service' : ' services') + ' · see details'], [/^(Agregaste|Pasaste) (\d+) servicios$/, (m, a, b) => (a === 'Pasaste' ? 'You moved ' : 'You added ') + b + ' services'], [/^Comisión de (.+)$/, 'Commission for $1'], [/^(Pendiente|En proceso|Terminado|Cancelado): (.+)$/, (m, a, b) => D.get(a) + ': ' + b], [/^Quitar (.+)$/, 'Remove $1'], [/^(\d+) gastos? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid expense' : ' unpaid expenses')], [/^(\d+) metas?$/, (m, a) => a + (a === '1' ? ' goal' : ' goals')], [/^Se declara y se paga hasta el (.+)$/, 'File and pay by $1'], [/^La fecha para pagar era el (.+)$/, 'Payment was due on $1'], [/^Pago anotado el (.+)$/, 'Payment recorded on $1'], [/^Ese NCF ya está registrado el (.+)\.$/, 'That NCF is already recorded on $1.'], [/^Factura guardada: rebaja (.+)$/, 'Invoice saved: deducts $1'], [/^Es una factura de (.+)\. Solo rebajan.+$/, (m, a) => 'This is a ' + (D.get(a[0].toUpperCase() + a.slice(1)) || a).toLowerCase() + ' invoice. Only tax credit invoices (B01 or E31) are deductible.'], [/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
+const R = [[/^con (\d+) registros\.$/, 'with $1 entries.'], [/^(\d+) movimientos · $/, '$1 transactions · '], [/^(\d+) movimientos ·$/, '$1 transactions ·'], [/^(\d+) hechos este mes$/, '$1 done this month'], [/^(\d+) vendidas este mes$/, '$1 sold this month'], [/^\((\d+) en total\)$/, '($1 in total)'], [/^(\d+) por atender$/, '$1 to go'], [/^(\d+) servicios?$/, (m, a) => a + (a === '1' ? ' service' : ' services')], [/^(\d+) servicios? · ver detalle$/, (m, a) => a + (a === '1' ? ' service' : ' services') + ' · see details'], [/^(Agregaste|Pasaste) (\d+) servicios$/, (m, a, b) => (a === 'Pasaste' ? 'You moved ' : 'You added ') + b + ' services'], [/^Comisión de (.+)$/, 'Commission for $1'], [/^(Pendiente|En proceso|Terminado|Cancelado): (.+)$/, (m, a, b) => D.get(a) + ': ' + b], [/^Quitar (.+)$/, 'Remove $1'], [/^(\d+) gastos? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid expense' : ' unpaid expenses')], [/^(\d+) metas?$/, (m, a) => a + (a === '1' ? ' goal' : ' goals')], [/^Se declara y se paga hasta el (.+)$/, 'File and pay by $1'], [/^La fecha para pagar era el (.+)$/, 'Payment was due on $1'], [/^Pago anotado el (.+)$/, 'Payment recorded on $1'], [/^Ese NCF ya está registrado el (.+)\.$/, 'That NCF is already recorded on $1.'], [/^Factura guardada: rebaja (.+)$/, 'Invoice saved: deducts $1'], [/^Es una factura de (.+)\. Solo rebajan.+$/, (m, a) => 'This is a ' + (D.get(a[0].toUpperCase() + a.slice(1)) || a).toLowerCase() + ' invoice. Only tax credit invoices (B01 or E31) are deductible.'], [/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
   [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (\D{0,5}[\d,.]+)$/, 'Charge $1'], [/^(\d+) productos?$/, '$1 products'],
   [/^(\d+) ventas? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid sale' : ' unpaid sales')], [/^(\d+) ventas?$/, (m, a) => a + (a === '1' ? ' sale' : ' sales')], [/^(\d+) unid\.$/, '$1 units'], [/^(\d+) quedan?$/, '$1 left'],
   [/^En (\d+) meses$/, 'In $1 months'], [/^de (\D{0,5}[\d,.]+)$/, 'of $1'], [/^Te quedaron (.+)$/, '$1 left over'], [/^Te faltaron (.+)$/, 'Short by $1'],
