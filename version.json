@@ -1,11 +1,21 @@
 {
-  "version": "2.7.1",
-  "nombre": "Animación sin avisos",
+  "version": "2.8",
+  "nombre": "XIOM.IA sin internet",
   "fecha": "2026-12-23",
   "novedades": [
-    "Quitamos el aviso «Toca para oír» de la animación del logo."
+    "XIOM.IA ahora contesta aunque no haya internet o falle el servidor: tus ventas, gastos, clientes, inventario e impuestos.",
+    "Pregúntale cómo usar cualquier parte de Grow, o pídele consejos para vender más, poner precios o cuadrar la caja.",
+    "Entiende más fechas: «¿cuánto vendí la semana pasada?», «¿y en noviembre?», «compara este mes con el anterior»."
   ],
   "historial": [
+    {
+      "version": "2.7.1",
+      "nombre": "Animación sin avisos",
+      "fecha": "2026-12-23",
+      "novedades": [
+        "Quitamos el aviso «Toca para oír» de la animación del logo."
+      ]
+    },
     {
       "version": "2.7",
       "nombre": "Planes a color",

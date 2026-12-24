@@ -19,6 +19,7 @@ if(new URLSearchParams(location.search).get('solo')==='bod')document.documentEle
 <script>/* Intro de Grow: una sola vez por visita. Se descarga aparte, sin frenar la app; si no llega o algo falla, la app se muestra igual */
 (() => { const K = 'empanadas_app_v1', h = document.documentElement; try { if (sessionStorage.getItem(K + '_intro') === '1' || /"intro":false/.test(localStorage.getItem(K) || '')) return; } catch (e) { return; }
 const ver = () => h.classList.remove('con-intro'), s = document.createElement('script'); h.classList.add('con-intro'); s.src = 'intro.js'; s.onerror = ver; document.head.append(s); setTimeout(ver, 6000); })();</script>
+<script src="saber.js" defer></script>
 <link rel="apple-touch-icon" href="iconos/apple-logo-ig-180.png">
 <link rel="apple-touch-icon" sizes="167x167" href="iconos/apple-logo-ig-167.png">
 <link rel="apple-touch-icon" sizes="152x152" href="iconos/apple-logo-ig-152.png">
@@ -4169,7 +4170,7 @@ function vBot() {
     const vivo = botTextoVivo(m), tras = vivo.fin ? ` bot-tras" style="animation-delay:${vivo.fin}ms` : '';
     const hecho = m.hecho ? `<div class="bot-hecho${m.deshecho ? ' deshecho' : ''}${tras}"><span class="hi">${ic(m.deshecho ? 'girar' : 'check', 15)}</span><div class="ht"><b>${m.deshecho ? 'Deshecho' : 'Anotado'}</b><span>${esc(m.hecho)}</span></div>
       ${m.deshacer && !m.deshecho ? `<button class="hd" onclick="botDeshacer(${k})">${ic('girar', 14)}Deshacer</button>` : ''}</div>` : '';
-    const opciones = m === ultimo && m.opciones && (BOT.flujo || BOT.duda || BOT.propuesta) ? `<div class="bot-op${tras}">${m.opciones.map(o => `<button class="chip" data-t="${esc(o)}" onclick="botEnviar(this.dataset.t)">${esc(o)}</button>`).join('')}</div>` : '';
+    const opciones = m === ultimo && m.opciones && (BOT.flujo || BOT.duda || BOT.propuesta || m.libre) && m.opciones.length ? `<div class="bot-op${tras}">${m.opciones.map(o => `<button class="chip" data-t="${esc(o)}" onclick="botEnviar(this.dataset.t)">${esc(o)}</button>`).join('')}</div>` : '';
     const acc = `<div class="bot-acc${tras}">
         <button class="bot-ab" onclick="botCopiar(${k})" aria-label="Copiar" title="Copiar">${ic('copiar', 16)}</button>
         <button class="bot-ab bot-oir" onclick="botOir(${k})" aria-label="Escuchar o parar" title="Escuchar">${ic('voz', 16)}${ic('parar', 13)}</button>
@@ -4613,8 +4614,10 @@ const BOT_ESTILO = {
 /* Palabra que no conoce en un pedido («vendí 5 de chivo»): la pregunta en vez de adivinar */
 function botDesconocida(t) {
   const n = botNorm(t);
+  /* «escríbeme un anuncio», «cómo imprimo una factura»: no es un pedido, aunque diga «un» */
+  if (!/\d|\b(vend|fia|anot|agreg|dame|pon|cobr|registr|apunt|llev)/.test(n) && !/\b(dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta)\b/.test(n) || (haySaber() && GrowSabe.explica(t))) return '';
   if (/\b(gast|pagu|pago|compr|cost|hice|hize|prepar)/.test(n)) return '';
-  const nada = /^(unidades?|pesos?|platos?|empanadas?|cajas?|paquetes?|veces|vez|poco|rato|ratico|momento|ahora|hoy|ayer|manana|dias?|semanas?|horas?|minutos?|mas|menos|por|entre|cada|para|que|pero|porque|todos?|todas?)$/;
+  const nada = /^(unidades?|pesos?|platos?|empanadas?|cajas?|paquetes?|veces|vez|poco|rato|ratico|momento|ahora|hoy|ayer|manana|dias?|semanas?|horas?|minutos?|mas|menos|por|entre|cada|para|que|pero|porque|todos?|todas?|productos?|articulos?|servicios?|clientes?|proveedor(?:es)?|trabajador(?:es)?|empleados?|ventas?|gastos?|facturas?|recibos?|descuentos?|fiados?|deudas?|pedidos?)$/;
   const rx = new RegExp('(?:\\d+|\\b(?:' + BOT_NUM_PAL + '))\\s+(?:de\\s+|del\\s+)?([a-zñ]{3,})', 'g');
   for (const m of n.matchAll(rx)) {
     const w = m[1]; if (nada.test(w)) continue;
@@ -5046,6 +5049,21 @@ async function botOrdenes(t) {
   return false;
 }
 
+/* saber.js: lo que XIOM.IA sabe sin internet */
+const haySaber = () => typeof GrowSabe === 'object';
+function botSaber(t) {
+  if (!haySaber()) return null;
+  try { const d = GrowSabe.contesta(t); return d; } catch (e) { console.error(e); return null; }
+}
+/* Órdenes sin IA: ventas, inventario y «recuerda que…». Devuelve { acciones } o { falta } (producto que no existe) */
+function botSinNube(t) {
+  if (haySaber()) try {
+    const r = GrowSabe.aprender(t); if (r) return { acciones: [r] };
+    const v = GrowSabe.leer(t); if (v) return v.falta ? v : { acciones: [v.accion] };
+  } catch (e) { console.error(e); }
+  if (/[¿?]/.test(t)) return null;
+  const a = botLeerSimple(t); return a ? { acciones: [a] } : null;
+}
 async function botEnviar(t, porVoz = false, repetir = false) {
   t = String(t || '').trim(); if (!t || BOT.ocupado) return;
   const crudo = t; t = botOirBien(t, porVoz); /* arregla lo que el micrófono entendió mal y las palabras que le enseñaste */
@@ -5073,6 +5091,9 @@ async function botEnviar(t, porVoz = false, repetir = false) {
   /* Respuesta a una pregunta de XIOM.IA (nombre del cliente, confirmar pago) */
   if (BOT.flujo && !/\d/.test(t) && botResponder(t)) return botPintar();
   const original = t;
+  /* Cómo se usa Grow, impuestos, consejos y preguntas con tus números: lo contesta saber.js, sin IA y sin internet */
+  const sabe = botSaber(t);
+  if (sabe) { botDecir(sabe.texto, { opciones: sabe.opciones, libre: true }); if (BOT.flujo) botPreguntar(); return botPintar(); }
   /* Preguntas («cuánto gané hoy», «resumen», «quién me debe») y «abre inventario»: aquí mismo, sin gastar IA */
   const local = botEntender(t);
   if (local) { if (BOT.flujo) { BOT.cola.unshift(BOT.flujo); BOT.flujo = null; } botHacer(local, '', t); return botPintar(); }
@@ -5081,8 +5102,11 @@ async function botEnviar(t, porVoz = false, repetir = false) {
   if (duda) { botPreguntarDuda(duda, original, porVoz); return botPintar(); }
   t = botCadaUno(t);
   if (BOT.flujo) { BOT.cola.unshift(BOT.flujo); BOT.flujo = null; } /* la venta que estaba preguntando sigue después */
+  /* Si la IA acaba de fallar, no se espera otra vez por ella: lo que se entienda aquí se contesta de una vez */
+  if (Date.now() < (BOT.caida || 0) || !navigator.onLine) { const a = botSinNube(t); if (a) { a.falta ? botDecir(a.falta, { libre: true }) : botHacer(a.acciones, '', t); return botPintar(); } }
   BOT.ocupado = true; BOT.parado = false; BOT.estado = ''; botPintar();
   try {
+    if (!navigator.onLine) throw Object.assign(new Error('sin internet'), { tipo: 'red' });
     if (!waListo()) throw Object.assign(new Error('sin servidor'), { tipo: 'sin_servidor' });
     const j = await botLlamar({ texto: t, negocio: S.config.negocio, categorias: CATS, usuario: SES ? SES.yo.nombre : '',
       productos: S.productos.map(p => ({ id: p.id, nombre: p.nombre, precio: p.precio, tipo: botTipo(p), sabor: partirNombre(p.nombre).resto.replace(/^(de|con)\s+/i, ''), categoria: catDe(p) })),
@@ -5097,15 +5121,19 @@ async function botEnviar(t, porVoz = false, repetir = false) {
     if (e.tipo === 'parado') {
       if (BOT.parado !== 'callado') botDecir('Lo paré. No anoté nada.', { reintentar: original });
     } else {
-      /* Sin la IA, lo sencillo («10 de pollo y 10 de res») se entiende aquí mismo */
-      const a = botLeerSimple(t);
-      if (a) botHacer([a], '', t);
-      else botDecir({
-        sin_ia: `Por hoy se acabó la inteligencia artificial gratis. Vuelvo a entender todo a las ${horaReinicioIA()}. Mientras tanto entiendo cosas sencillas como «10 de pollo y 10 de res».`,
-        sin_servidor: 'Para entender todo lo que dices necesito el servidor conectado (Configuraciones › WhatsApp automático). Sin él solo entiendo cosas como «10 de pollo y 10 de res».',
-        tiempo: 'El servidor tardó demasiado en contestar. Toca Reintentar en un momento.',
-        red: 'No pude hablar con el servidor. Revisa que haya internet y toca Reintentar.',
-      }[e.tipo] || String(e.message || 'No pude entender ahora mismo').replace(/[.\s]*$/, '.') + ' Toca Reintentar en un momento.', { error: true, ...(e.tipo === 'sin_servidor' || e.tipo === 'sin_ia' ? {} : { reintentar: original }) });
+      /* Sin la IA se contesta con lo que Grow sabe por su cuenta; si no lo sabe, lo dice y propone preguntas parecidas */
+      if (e.tipo) BOT.caida = Date.now() + (e.tipo === 'sin_ia' ? 600000 : 120000);
+      const a = botSinNube(t), g = !a && haySaber() ? GrowSabe.guia(t, .5) : null;
+      if (a && a.acciones) botHacer(a.acciones, '', t);
+      else if (a) botDecir(a.falta, { libre: true });
+      else if (g) botDecir(g.texto, { opciones: g.opciones, libre: true });
+      else botDecir(({
+        sin_ia: `Esa pregunta necesita la inteligencia artificial, y por hoy se acabó la gratis. Vuelve a las ${horaReinicioIA().replace(/\.$/, '')}.`,
+        sin_servidor: 'Esa pregunta necesita la inteligencia artificial, y el servidor no está conectado (Configuraciones › WhatsApp automático).',
+        tiempo: 'Esa pregunta necesita la inteligencia artificial, y ahora mismo no contesta.',
+        red: 'Esa pregunta necesita la inteligencia artificial, y ahora mismo no hay conexión con ella.',
+      }[e.tipo] || 'Esa pregunta necesita la inteligencia artificial, y ahora mismo está fallando.') + ' Sin ella te contesto sobre tus ventas, gastos, clientes, inventario, impuestos y cómo usar Grow.',
+      { error: true, libre: true, opciones: haySaber() ? GrowSabe.parecidas(t) : [], ...(e.tipo === 'sin_servidor' || e.tipo === 'sin_ia' ? {} : { reintentar: original }) });
     }
   }
   BOT.parado = false;
@@ -5319,7 +5347,7 @@ function botRango(periodo) {
   const desde = { hoy: hoyS, ayer: ymd(new Date(d.getTime() - 86400000)), semana: ymd(new Date(d.getTime() - ((d.getDay() + 6) % 7) * 86400000)), mes: hoyS.slice(0, 8) + '01', anio: hoyS.slice(0, 5) + '01-01', todo: '0000' }[periodo] || hoyS;
   return { desde, hasta: periodo === 'ayer' ? desde : '9999', nom: BOT_PERIODOS[periodo] || 'hoy' };
 }
-const BOT_VISTAS = { vender: 'Vender', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', supermercados: 'Supermercados', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones' };
+const BOT_VISTAS = { inicio: 'Inicio', impuestos: 'Impuestos', planes: 'Planes', vender: 'Vender', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', supermercados: 'Supermercados', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones' };
 const plural_ = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
 function botConsulta(que, periodo, producto) {
   const { desde, hasta, nom } = botRango(periodo);
@@ -5354,7 +5382,7 @@ function botConsulta(que, periodo, producto) {
     case 'pedidos': { const n = (S.pedidosWeb || []).filter(w => w.estado === 'nuevo').length, c = (S.pedidosWeb || []).filter(w => ['aceptado', 'preparando', 'listo'].includes(w.estado)).length; return n || c ? `Pedidos en línea: ${plural_(n, 'nuevo', 'nuevos')} esperando que lo aceptes y ${plural_(c, 'en curso', 'en curso')}.` : 'No hay pedidos en línea pendientes.'; }
     case 'supermercados': { const l = superPend(); if (!l.length) return 'Los supermercados no te deben nada.'; const g = {}; l.forEach(f => g[f.nombre || 'Supermercado'] = (g[f.nombre || 'Supermercado'] || 0) + (f.total || 0)); return 'Los supermercados te deben ' + money(l.reduce((s, f) => s + (f.total || 0), 0)) + ':\n' + Object.entries(g).map(([n, v]) => '• ' + n + ': ' + money(v)).join('\n'); }
     case 'clientes': { const n = S.contactos.filter(c => c.tipo === 'venta').length; return `Tienes ${plural_(n, 'cliente guardado', 'clientes guardados')}.`; }
-    case 'ayuda': return 'Puedo anotar ventas («10 de res a Juana, ya pagó»), fiados, gastos («gasté 450 en gas») e inventario («hice 30 de pollo»).\nTambién te digo cuánto vendiste, gastaste o ganaste, quién te debe, qué queda en inventario, cómo está la caja, y te hago un resumen. Y te abro cualquier sección: «abre inventario».\nY ahora predigo: «¿cuántas preparo mañana?», «¿qué día vendo más?», «¿hay gastos raros?» y «¿qué clientes dejaron de venir?».';
+    case 'ayuda': return 'Puedo anotar ventas («10 de res a Juana, ya pagó»), fiados, gastos («gasté 450 en gas») e inventario («hice 30 de pollo»).\nTambién te digo cuánto vendiste, gastaste o ganaste, quién te debe, qué queda en inventario, cómo está la caja, y te hago un resumen. Y te abro cualquier sección: «abre inventario».\nY ahora predigo: «¿cuántas preparo mañana?», «¿qué día vendo más?», «¿hay gastos raros?» y «¿qué clientes dejaron de venir?».\nTambién te explico cómo usar Grow y te doy consejos para el negocio. Todo esto funciona aunque no haya internet.';
     case 'resumen': {
       const l = [`Resumen de ${nom}:`, `• Vendiste ${money(t.ventas)} (${plural_(t.nVentas, 'venta', 'ventas')}, ${plural_(t.unid, 'unidad', 'unidades')}).`, `• Gastaste ${money(t.gastos)}.`, `• ${t.ventas - t.gastos >= 0 ? 'Ganaste' : 'Perdiste'} ${money(Math.abs(t.ventas - t.gastos))}.`];
       const top = masVendidos(3); if (top.length) l.push('• Lo más vendido: ' + top.map(([n, v]) => n + ' (' + v + ')').join(', ') + '.');
@@ -5649,7 +5677,7 @@ function botEntender(t) {
   if (ir) {
     const w = ir[1], v = /vend/.test(w) ? 'vender' : /por cobrar|cobrar|deben/.test(w) ? 'porcobrar' : /linea|pedidos/.test(w) ? 'enlinea' : /super/.test(w) ? 'supermercados' : /balance/.test(w) ? 'balance'
       : /impuesto|itbis/.test(w) ? 'impuestos' : /estadistic|grafic/.test(w) ? 'estadisticas' : /inventario|stock|productos/.test(w) ? 'inventario' : /cliente/.test(w) ? 'clientes' : /proveedor/.test(w) ? 'proveedores' : /trabajador|empleado/.test(w) ? 'trabajadores'
-      : /historial/.test(w) ? 'historial' : /config|ajuste/.test(w) ? 'config' : '';
+      : /historial/.test(w) ? 'historial' : /config|ajuste/.test(w) ? 'config' : /^planes?\b/.test(w) ? 'planes' : /^inicio\b/.test(w) ? 'inicio' : '';
     if (v) return [{ tipo: 'ir', vista: v }];
   }
   /* Cuentas: «cuánto es 25 por 40», «1500 entre 3», «el 10% de 800», «cuánto cuestan 12 de res» */
@@ -10335,7 +10363,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '2.7.1', nombre: 'Animación sin avisos' };
+const VERSION = { num: '2.8', nombre: 'XIOM.IA sin internet' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -10666,7 +10694,11 @@ const LLAVE = 'grow_idioma';
 let idioma = ''; try { idioma = localStorage.getItem(LLAVE) || ''; } catch (e) {}
 if (!idioma) idioma = 'es'; /* español por defecto; el inglés, solo si la persona lo elige */
 const EN = idioma === 'en';
-const T = `Animación sin avisos|Animation without prompts
+const T = `XIOM.IA sin internet|XIOM.IA offline
+XIOM.IA ahora contesta aunque no haya internet o falle el servidor: tus ventas, gastos, clientes, inventario e impuestos.|XIOM.IA now answers even with no internet or if the server fails: your sales, expenses, customers, inventory and taxes.
+Pregúntale cómo usar cualquier parte de Grow, o pídele consejos para vender más, poner precios o cuadrar la caja.|Ask it how to use any part of Grow, or for tips on selling more, setting prices or balancing the register.
+Entiende más fechas: «¿cuánto vendí la semana pasada?», «¿y en noviembre?», «compara este mes con el anterior».|It understands more dates: “¿cuánto vendí la semana pasada?”, “¿y en noviembre?”, “compara este mes con el anterior”.
+Animación sin avisos|Animation without prompts
 Quitamos el aviso «Toca para oír» de la animación del logo.|We removed the “Tap for sound” prompt from the logo animation.
 En el teléfono, la animación del logo ya puede oírse: tócala al abrir la app y empieza otra vez con sonido.|On your phone, the logo animation can now be heard: tap it when you open the app and it starts again with sound.
 Los precios no cambian.|Prices stay the same.
