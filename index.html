@@ -2064,6 +2064,113 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
 .plan-dlg .btn.ok{border-color:var(--co);background:linear-gradient(180deg,var(--cf),var(--co))}
 @media (max-width:480px){.planes-w .pd-t{gap:.75rem;padding:1rem}.pd-w{padding:.875rem .875rem 1.125rem}.pd-e{padding-left:.875rem}.planes-w .pt-i{width:2.625rem;height:2.625rem}}
 
+/* ============ CASILLAS EDITABLES ============
+   Colores que elige el dueño para una casilla. El dinero conserva siempre su verde y su rojo. */
+.cc-negro{--cf:#2b2b2b;--co:#111;--cs:#ececec;--ct:#111}
+.cc-azul{--cf:#1d5fd6;--co:#1b52bb;--cs:#e7effd;--ct:#1b52bb}
+.cc-turquesa{--cf:#0b7a83;--co:#095f66;--cs:#dff3f5;--ct:#0a666e}
+.cc-verde{--cf:#0a8049;--co:#066638;--cs:#e6f7ee;--ct:#087443}
+.cc-violeta{--cf:#6d3fe0;--co:#5327c0;--cs:#f0ebfe;--ct:#5b2fc9}
+.cc-rosa{--cf:#c2266f;--co:#9d1b58;--cs:#fde8f1;--ct:#a81d5f}
+.cc-ambar{--cf:#8a5200;--co:#6e4100;--cs:#fff0cf;--ct:#7f4a00}
+.cc-rojo{--cf:#c4162f;--co:#9c0f24;--cs:#fdebed;--ct:#b4142b}
+.side button.nav .ti.cc,.side button.nav.on .ti.cc,.tabbar .tab .ti.cc,.tabbar .tab.on .ti.cc{color:var(--ct)}
+.tabbar .tab.on .ti.cc{background:var(--cs)}
+.tabbar .tab.principal .ti.cc{background:linear-gradient(135deg,var(--cf),var(--co));color:#fff}
+.side button.nav>span[translate],.tab .tl>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab .tl:has(>span){max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ini-acc.libre{display:flex;flex-wrap:wrap}
+.ini-acc.libre>button{flex:1 1 calc((100% - (var(--n) - 1)*.75rem)/var(--n) - 1px);min-width:0}
+.ini-s:has(.res-sube){display:flex;align-items:center;gap:.375rem}
+.ini-acc span[translate]{overflow-wrap:anywhere}
+.ini-acc.libre button>span:last-child{min-width:0}
+.btn.per{margin-block:-.25rem}
+.ini-acc .cc:not(.pri) .ai{background:var(--cs);color:var(--ct)}
+.ini-acc .pri.cc{border-color:var(--co);background:linear-gradient(135deg,var(--cf),var(--co));color:#fff}
+.card.cc:not(.d-deb){background:linear-gradient(160deg,var(--cs),#fff 46%)}
+.card.cc .muted,.card.cc .ini-s{color:var(--ink2)}
+.fle.chip{background:var(--suave);color:var(--ink)}
+.cc .fle.chip{background:#fff;color:var(--ct);box-shadow:inset 0 0 0 var(--b) var(--cs)}
+.card h3>span[translate]{overflow-wrap:anywhere}
+/* Tarjetas chicas de Inicio: una cifra y una línea */
+.ini-ch{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1.25rem}
+.mini{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;min-width:0;margin:0;padding:1rem;font:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+.mini:active{transform:scale(.985)}
+@media (hover:hover){.mini:hover{transform:translateY(-2px);box-shadow:var(--s2)}}
+.mini-t{font-size:var(--t2);font-weight:600;color:var(--ink2);line-height:1.35}
+.mini .cifra{max-width:100%;overflow:hidden;font-size:var(--t5);text-overflow:ellipsis;white-space:nowrap}
+.mini-s{color:var(--muted);font-size:var(--t1);line-height:1.4}
+.ini>.card:not(.res):not(.arranca) .ini-l{columns:2;column-gap:2rem}
+.ini>.card:not(.res):not(.arranca) .ini-fila{break-inside:avoid}
+@media (max-width:899px){
+  .ini-acc.libre>button{flex-basis:calc((100% - (var(--m) - 1)*.5rem)/var(--m) - 1px)}
+  .ini-ch{grid-template-columns:1fr 1fr;gap:.75rem}
+  .ini-ch>:last-child:nth-child(odd){grid-column:1/-1}
+  .mini{padding:.875rem}
+  .ini>.card:not(.res):not(.arranca) .ini-l{columns:1}
+}
+/* ---------- Personalizar ---------- */
+.pz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,27.5rem);gap:1.75rem;align-items:start}
+.pz>*{min-width:0}
+.pz-z{grid-template-columns:repeat(3,1fr);margin-bottom:.875rem}
+.pz-z .solo-m{display:none}
+.pz-ay{margin:0 0 .875rem;color:var(--ink2);line-height:1.5}
+.pz-lista{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin:0;padding:0;list-style:none}
+.pz-f{display:flex;align-items:center;gap:.25rem;min-height:3.5rem;padding:.25rem .375rem .25rem 0;border:var(--b) solid var(--line);border-radius:.875rem;background:var(--card)}
+.pz-f.sep{border-style:dashed;background:var(--verde-s2)}
+.pz-f.va{position:relative;z-index:5;border-color:var(--ink);box-shadow:var(--s2);cursor:grabbing}
+.pz-as{flex:none;display:grid;place-items:center;width:2.5rem;height:3rem;color:var(--muted);cursor:grab;touch-action:none}
+.pz-n{flex:1;display:flex;align-items:center;gap:.75rem;min-width:0;min-height:3rem;padding:0 .5rem 0 0;border:0;border-radius:var(--r2);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pz-n .ti,.pz-no .ti{flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:.625rem;background:var(--suave);color:var(--ink2)}
+.pz-n .ti.cc,.pz-no .ti.cc{background:var(--cs);color:var(--ct)}
+.pz-f.sep .pz-n{padding-left:.25rem}
+.pz-t{flex:1;min-width:0;line-height:1.3}
+.pz-t b{display:block;overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.pz-t small{display:block;overflow:hidden;color:var(--muted);font-size:var(--t1);text-overflow:ellipsis;white-space:nowrap}
+.pz-tam{flex:none;padding:2px .625rem;border-radius:var(--rp);background:var(--suave);color:var(--ink2);font-size:var(--t1)}
+.pz-lap{flex:none;color:var(--muted)}
+.pz-b{flex:none;display:grid;place-items:center;width:2.5rem;height:2.75rem;padding:0;border:0;border-radius:var(--r2);background:none;color:var(--ink2);cursor:pointer}
+.pz-b:disabled{opacity:.25;cursor:default}
+.pz-b.fija{color:var(--muted);cursor:default}
+@media (hover:hover){button.pz-b:not(:disabled):hover,.pz-n:hover{background:var(--suave);color:var(--ink)}.pz-no button:hover{border-color:#b7b7b7;box-shadow:var(--s2)}}
+.pz-h{margin:1.5rem 0 .75rem}
+.pz-no{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(14.375rem,100%),1fr));gap:.5rem}
+.pz-no button{display:flex;align-items:center;gap:.625rem;min-width:0;min-height:3.25rem;padding:.375rem .75rem .375rem .5rem;border:var(--b) dashed var(--line2);border-radius:.875rem;background:var(--card);color:var(--ink);font:inherit;font-weight:500;text-align:left;cursor:pointer}
+.pz-no .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pz-no>button>svg{flex:none;color:var(--muted)}
+.pz-v{position:sticky;top:5.5rem}
+.pz-v h3{margin:0 0 .75rem}
+.pz-m{overflow:hidden;max-height:calc(100vh - 14.375rem);padding:.875rem;border:var(--b) solid var(--line);border-radius:1rem;background:var(--verde-s2);user-select:none}
+.pz-m>div{width:65rem;zoom:.394}
+.pz-bar{position:sticky;bottom:0;z-index:20;display:flex;justify-content:flex-end;gap:.75rem;margin:1.5rem calc(50% - 50vw) 0;margin-inline:0;padding:.875rem 0 calc(.875rem + env(safe-area-inset-bottom));border-top:var(--b) solid var(--line);background:#fff}
+.pz-bar .btn{min-width:10rem}
+.pz-ts{grid-template-columns:repeat(3,1fr)}
+.pz-cs{display:flex;flex-wrap:wrap;gap:.5rem}
+.pz-cs button{display:grid;place-items:center;width:2.5625rem;height:2.5625rem;padding:0;border:2px solid transparent;border-radius:50%;background:linear-gradient(135deg,var(--cf),var(--co));background-clip:content-box;color:#fff;cursor:pointer}
+.pz-cs button.orig{border:0;background:linear-gradient(135deg,#fff 46%,var(--line2) 47% 53%,#fff 54%);box-shadow:inset 0 0 0 var(--b) var(--line2);color:var(--ink)}
+.pz-cs button svg{opacity:0}
+.pz-cs button.on{box-shadow:0 0 0 2px var(--ink)}
+.pz-cs button.on svg{opacity:1}
+.pz-is{display:grid;grid-template-columns:repeat(auto-fill,minmax(3rem,1fr));gap:.375rem}
+.pz-is button{display:grid;place-items:center;height:3rem;padding:0;border:var(--b) solid var(--line);border-radius:.75rem;background:#fff;color:var(--ink2);cursor:pointer}
+.pz-is button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+@media (max-width:1199px){.pz{grid-template-columns:minmax(0,1fr) minmax(0,21.25rem)}.pz-m>div{zoom:.3}}
+@media (max-width:899px){
+  .pz{display:block}
+  .pz-z{grid-template-columns:1fr 1fr}
+  .pz-z .solo-m{display:flex}
+  .pz-v,.pz.ver .pz-l{display:none}
+  .pz.ver .pz-v{display:block;position:static}
+  .pz-m{max-height:none;padding:0;border:0;border-radius:0;background:none}
+  .pz-m>div{width:auto;zoom:1}
+  .pz-as{width:2.25rem}
+  .pz-b{width:2.375rem}
+  .pz-n{gap:.625rem;padding-right:2px}
+  .pz-n .pz-lap{display:none}
+  .pz-bar{margin-inline:-1rem;padding-inline:1rem}
+  .pz-bar .btn{flex:1;min-width:0}
+}
+
 /* ============ TOQUE, MOVIMIENTO Y PANTALLAS GRANDES ============ */
 /* Botones fáciles de tocar en teléfonos y tabletas */
 @media (pointer:coarse){
@@ -2206,6 +2313,28 @@ const IC = {
   basura: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   tienda: '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7M10 20v-4h4v4"/>',
   carrito: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6"/>',
+  ojo: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  ojono: '<path d="M10 5.7A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.7 3.5M6.3 7.5A16.5 16.5 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.2-1M9.9 10.1a2.8 2.8 0 0 0 4 4M4 4l16 16"/>',
+  agarre: '<path stroke-width="2.6" d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>',
+  lapiz: '<path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.7 18.5z"/><path d="M14 6.8l3.2 3.2"/>',
+  ajustes: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>',
+  nota: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+  calendario: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/>',
+  tijera: '<circle cx="6" cy="6" r="2.8"/><circle cx="6" cy="18" r="2.8"/><path d="M8.3 7.7L20 19M8.3 16.3L20 5"/>',
+  auto: '<path d="M5 11l1.7-4.7A2 2 0 0 1 8.6 5h6.8a2 2 0 0 1 1.9 1.3L19 11M4.5 11h15A1.5 1.5 0 0 1 21 12.5V17H3v-4.5A1.5 1.5 0 0 1 4.5 11zM5.5 17v2M18.5 17v2M6.8 14h.01M17.2 14h.01"/>',
+  telefono: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.3h2"/>',
+  compu: '<rect x="4.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M2.5 19h19"/>',
+  nieve: '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.5 3.8L12 6.3l2.5-2.5M9.5 20.2l2.5-2.5 2.5 2.5"/>',
+  gota: '<path d="M12 3s6.5 6.6 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 9.6 12 3 12 3z"/>',
+  estrella: '<path d="M12 3.2l2.7 5.5 6 .9-4.3 4.2 1 6L12 17l-5.4 2.8 1-6-4.3-4.2 6-.9z"/>',
+  flor: '<circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6.2" r="3.2"/><circle cx="17.5" cy="10.2" r="3.2"/><circle cx="15.4" cy="16.7" r="3.2"/><circle cx="8.6" cy="16.7" r="3.2"/><circle cx="6.5" cy="10.2" r="3.2"/>',
+  pincel: '<path d="M19.5 3.5c.9.9.7 2-.1 3.1L12.5 15 9 11.5l7.4-7.9c1-.9 2.2-1 3.1-.1zM8.5 12.5c-2.5 0-3.8 1.6-3.8 3.7 0 1.9-1 3-2.2 3.5 3.2 1.6 9.3 1 9.3-3.9"/>',
+  taza: '<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2.5M12.5 3v2.5"/>',
+  huella: '<circle cx="5.8" cy="11" r="1.9"/><circle cx="9.8" cy="6.2" r="1.9"/><circle cx="14.7" cy="6.2" r="1.9"/><circle cx="18.5" cy="11" r="1.9"/><path d="M12.2 11.5c-2.7 0-5.2 3-5.2 5.5 0 1.7 1.2 2.5 2.6 2.5 1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c1.4 0 2.6-.8 2.6-2.5 0-2.5-2.5-5.5-5.2-5.5z"/>',
+  hoja: '<path d="M6 17.5C4.5 9.5 10 4.5 20 4.5c0 10-5.5 15.5-14 13zM4 21c.5-4 3.5-8.5 8.5-10.5"/>',
+  pesa: '<path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/>',
+  musica: '<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  maleta: '<rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M8.5 8V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V8M3 13.5h18"/>',
   inicio: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h4.5v-6h4v6h4.5V10"/>',
   idioma: '<path d="M3 5.5h10M8 3.5v2M11 5.5c-1 4-3.8 7-7.5 8.5M5 8.5c1.3 2.4 3.4 4.3 6 5.3"/><path d="M12 20.5l4.5-10.5 4.5 10.5M13.6 17h5.8"/>',
   empanada: '<path d="M2.5 17.5h19"/><path d="M3.5 17.5a8.5 8.5 0 0 1 17 0"/><path d="M7 17.5a5 5 0 0 1 10 0"/>',
@@ -3270,6 +3399,10 @@ const SYNC_COLS = ['productos', 'movimientos', 'contactos', 'trabajadores', 'cie
 /* Ajustes que son de cada aparato y no se copian a los demás */
 const CONFIG_LOCAL = ['waUrl', 'waClave', 'webDesde', 'gastosDesde', 'gastosVisto', 'intro', 'ultimoRespaldo', 'pinMin', 'syncOff'];
 /* Al unirse un aparato nuevo: si tiene un producto, contacto, etc. con el mismo nombre que uno del servidor, es el mismo */
+/* Lo que solo entiende el servidor nuevo (contesta «cols»): citas, casillas propias y sus registros. El diseño viaja como un documento aparte.
+   El diseño y las casillas solo los cambia el dueño: un empleado siempre acepta los del servidor y nunca sube los suyos. */
+const SYNC_NUEVAS = ['citas', 'casillas', 'registros'], SYNC_DUENO = ['diseno', 'casillas'];
+const soloDueno = c => SYNC_DUENO.includes(c) && !esDueno();
 const SYNC_NOMBRE = { productos: x => x.nombre, eventos: x => x.nombre, trabajadores: x => x.nombre, supers: x => x.nombre, contactos: x => (x.tipo || '') + '|' + x.nombre };
 const SYNC_KEY = KEY + '_sync';
 let SY = { rev: 0, base: {}, listo: false, url: '' };
@@ -3284,7 +3417,8 @@ function configSync() { const c = { ...S.config }; CONFIG_LOCAL.forEach(k => del
 function configLocal() { const l = {}; CONFIG_LOCAL.forEach(k => { if (k in S.config) l[k] = S.config[k]; }); return l; }
 function docsLocales() {
   const m = new Map();
-  for (const c of SYNC_COLS) for (const x of S[c] || []) if (x && x.id != null && x.id !== '') m.set(c + '|' + x.id, x);
+  for (const c of [...SYNC_COLS, ...SYNC_NUEVAS]) for (const x of S[c] || []) if (x && x.id != null && x.id !== '') m.set(c + '|' + x.id, x);
+  if (S.diseno || 'diseno|diseno' in SY.base) m.set('diseno|diseno', { diseno: S.diseno || null });
   m.set('config|config', configSync());
   m.set('caja|caja', { caja: S.caja || null });
   return m;
@@ -3295,7 +3429,7 @@ function syncPendientes() {
   const loc = docsLocales(), out = [];
   for (const [k, v] of loc) { const h = huella(v); if (SY.base[k] !== h) out.push({ k, ...partirK(k), v, h }); }
   for (const k in SY.base) if (!loc.has(k)) out.push({ k, ...partirK(k), v: null, h: null });
-  return out;
+  return out.filter(x => SYNC_COLS.includes(x.c) || x.c === 'config' || x.c === 'caja' || ((SY.cols || []).includes(x.c) && !soloDueno(x.c)));
 }
 /* Mete en este aparato lo que llegó del servidor. No pisa algo que se cambió aquí y aún no se subió. */
 function syncAplicar(filas) {
@@ -3303,10 +3437,12 @@ function syncAplicar(filas) {
   for (const r of filas) {
     const k = r.c + '|' + r.id, h = r.v == null ? null : huella(r.v), actual = loc.get(k);
     const hActual = actual === undefined ? undefined : huella(actual);
-    if (k in SY.base ? hActual !== SY.base[k] && hActual !== h : actual !== undefined && hActual !== h && r.c !== 'config' && r.c !== 'caja') continue; /* cambiado aquí: se sube en la próxima vuelta */
+    if (!soloDueno(r.c)) if (k in SY.base ? hActual !== SY.base[k] && hActual !== h : actual !== undefined && hActual !== h && r.c !== 'config' && r.c !== 'caja') continue; /* cambiado aquí: se sube en la próxima vuelta */
     if (r.c === 'config') { if (r.v && hActual !== h) { S.config = { ...r.v, ...configLocal() }; cambio = true; } }
     else if (r.c === 'caja') { const v = r.v ? r.v.caja || null : null; if (hActual !== h) { S.caja = v; cambio = true; } }
-    else if (SYNC_COLS.includes(r.c)) {
+    else if (r.c === 'diseno') { if (hActual !== h) { S.diseno = r.v ? r.v.diseno || null : null; cambio = true; } }
+    else if (SYNC_COLS.includes(r.c) || SYNC_NUEVAS.includes(r.c)) {
+      if (r.v == null && !S[r.c]) { delete SY.base[k]; continue; }
       const arr = S[r.c] || (S[r.c] = []), i = arr.findIndex(x => String(x.id) === r.id);
       if (r.v == null) { if (i >= 0) { arr.splice(i, 1); cambio = true; } }
       else if (i < 0) { arr.push(r.v); cambio = true; }
@@ -3319,17 +3455,22 @@ function syncAplicar(filas) {
 /* Pinta lo que llegó sin molestar: si hay una ventana abierta o estás escribiendo, espera a que termines */
 function syncRepintar() {
   const a = document.activeElement, escribiendo = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
-  if ($('#dlg').open || escribiendo || (typeof candadoAbierto === 'function' && candadoAbierto())) { SYNC_EST.pintar = true; return; }
+  if ($('#dlg').open || escribiendo || PZA || (typeof candadoAbierto === 'function' && candadoAbierto())) { SYNC_EST.pintar = true; return; }
   SYNC_EST.pintar = false; render(); if (typeof pintarCntBandeja === 'function') pintarCntBandeja();
 }
-async function bajarTodo() {
+async function bajarTodo(cols) {
   const filas = new Map(); let rev = 0;
   for (let i = 0; i < 200; i++) {
-    const j = await waApi('/sync', { desde: rev, cambios: [] });
+    const j = await waApi('/sync', { desde: rev, cambios: [], app: 2, ...(cols ? { cols } : {}) });
     for (const r of j.cambios || []) filas.set(r.c + '|' + r.id, r);
-    rev = j.rev; if (!j.mas) break;
+    rev = j.rev; if (!cols) SY.cols = j.cols; if (!j.mas) break;
   }
   return { filas, rev };
+}
+/* El servidor ya acepta lo nuevo: se baja desde el principio, porque la versión anterior de la app no lo conocía y lo pasó por alto */
+async function syncNuevas(cols) {
+  const { filas } = await bajarTodo(cols), cambio = syncAplicar([...filas.values()]);
+  SY.cols = cols; syncGuardarEstado(); if (cambio) { guardarSinSync(); syncRepintar(); }
 }
 /* Primera vez en este aparato: baja lo del servidor y lo junta con lo que hay aquí (no se pierde nada) */
 async function syncUnirse() {
@@ -3338,10 +3479,10 @@ async function syncUnirse() {
   SY.base = {};
   if (vivas.length) {
     const mapa = {}; /* id de producto de aquí → id del mismo producto en el servidor */
-    for (const c of SYNC_COLS) {
+    for (const c of [...SYNC_COLS, ...SYNC_NUEVAS]) {
       const delServidor = vivas.filter(r => r.c === c).map(r => r.v), ids = new Set(delServidor.map(x => String(x.id)));
       const nombre = SYNC_NOMBRE[c], porNombre = new Map(nombre ? delServidor.map(x => [String(nombre(x) || '').trim().toLowerCase(), x]) : []);
-      const soloAqui = (S[c] || []).filter(x => {
+      const soloAqui = soloDueno(c) ? [] : (S[c] || []).filter(x => {
         if (ids.has(String(x.id)) || muertas.has(c + '|' + x.id)) return false;
         const igual = nombre && porNombre.get(String(nombre(x) || '').trim().toLowerCase());
         if (igual) { if (c === 'productos') mapa[x.id] = igual.id; return false; }
@@ -3351,10 +3492,11 @@ async function syncUnirse() {
         if (c === 'productos' && delServidor.length) return S.movimientos.some(m => (m.items || []).some(it => it.productoId === x.id));
         return true;
       });
-      S[c] = [...delServidor, ...soloAqui];
+      if (S[c] || delServidor.length) S[c] = [...delServidor, ...soloAqui];
     }
     for (const m of S.movimientos) for (const it of m.items || []) if (mapa[it.productoId]) it.productoId = mapa[it.productoId];
-    const cfg = filas.get('config|config'), caja = filas.get('caja|caja');
+    const cfg = filas.get('config|config'), caja = filas.get('caja|caja'), dis = filas.get('diseno|diseno');
+    if (dis && dis.v) S.diseno = dis.v.diseno || null; else if (S.diseno && !esDueno()) S.diseno = null;
     if (cfg && cfg.v) S.config = { ...cfg.v, ...configLocal() };
     if (caja && caja.v) S.caja = caja.v.caja || null;
     for (const r of vivas) SY.base[r.c + '|' + r.id] = huella(r.v);
@@ -3372,12 +3514,13 @@ async function syncAhora() {
     for (let vuelta = 0; vuelta < 30; vuelta++) {
       const pend = syncPendientes(), lote = []; let peso = 0;
       for (const p of pend) { const n = p.v == null ? 50 : JSON.stringify(p.v).length; if (lote.length && (peso + n > 2500000 || lote.length >= 300)) break; lote.push(p); peso += n; }
-      const j = await waApi('/sync', { desde: SY.rev, cambios: lote.map(p => ({ c: p.c, id: p.id, v: p.v })), sinHistorial: !!SY.union });
+      const j = await waApi('/sync', { desde: SY.rev, cambios: lote.map(p => ({ c: p.c, id: p.id, v: p.v })), sinHistorial: !!SY.union, app: 2 });
       for (const p of lote) { if (p.h == null) delete SY.base[p.k]; else SY.base[p.k] = p.h; }
       if ((j.max || 0) < SY.rev) { SY.listo = false; syncGuardarEstado(); break; } /* el servidor se vació: la próxima vuelta se vuelve a unir */
       const cambio = syncAplicar(j.cambios || []);
       SY.rev = j.rev; syncGuardarEstado();
       if (cambio) { guardarSinSync(); syncRepintar(); }
+      if (j.cols && String(j.cols) !== String(SY.cols)) { await syncNuevas(j.cols); continue; }
       if (!j.mas && lote.length === pend.length) { if (SY.union) { SY.union = false; syncGuardarEstado(); } break; }
     }
     Object.assign(SYNC_EST, { ok: true, t: Date.now(), error: '' });
@@ -3398,7 +3541,7 @@ async function cargarConectados() {
   try { CON = (await waApi('/app/conectados')).usuarios; } catch (e) { CON = { error: e.message }; }
   if (UI.vista === 'config') { const el = $('#conLista'); if (el) el.innerHTML = conHtml(); }
 }
-const VISTA_TXT = { inicio: 'Inicio', vender: 'Vender', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', supermercados: 'Supermercados', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones', ahorros: 'Ahorros', consejos: 'Consejos' };
+const VISTA_TXT = { inicio: 'Inicio', vender: 'Vender', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', supermercados: 'Supermercados', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones', ahorros: 'Ahorros', consejos: 'Consejos', personalizar: 'Personalizar' };
 function haceTxt(s) { return s == null ? 'Nunca ha entrado' : s < 60 ? 'hace ' + s + ' s' : s < 3600 ? 'hace ' + Math.round(s / 60) + ' min' : s < 86400 ? 'hace ' + Math.round(s / 3600) + ' h' : 'hace ' + Math.round(s / 86400) + ' d'; }
 function conHtml() {
   if (!CON) return '<p class="small muted">Cargando…</p>';
@@ -6159,9 +6302,9 @@ function dinero(n) {
 }
 /* Resumen de una pantalla: una cifra principal, las demás en filas alineadas y, si la hay, su gráfica al lado.
    filas = grupos de [texto, valor, clase, icono si no es el de la clase]. Todo llega ya escapado. */
-function resumen({ t, v, mal, bien, nota, filas, al, ico }) {
-  return `<section class="card res${al ? ' con-g' : ' g' + filas.length}${mal ? ' d-sal' : bien ? ' d-ent' : ''}">
-    <div class="res-p"><h3>${mal || bien ? `<span class="fle ${mal ? 'd-sal' : 'd-ent'}">${ic(ico || (mal ? 'sale' : 'entra'), 14)}</span>` : ''}${t}</h3><div class="res-n${mal ? ' neg' : ''}">${v}</div>${nota ? `<p class="res-d">${nota}</p>` : ''}</div>
+function resumen({ t, v, mal, bien, nota, filas, al, ico, chip = '', cls = '' }) {
+  return `<section class="card res${al ? ' con-g' : ' g' + filas.length}${mal ? ' d-sal' : bien ? ' d-ent' : ''}${cls}">
+    <div class="res-p"><h3>${chip || (mal || bien ? `<span class="fle ${mal ? 'd-sal' : 'd-ent'}">${ic(ico || (mal ? 'sale' : 'entra'), 14)}</span>` : '')}${t}</h3><div class="res-n${mal ? ' neg' : ''}">${v}</div>${nota ? `<p class="res-d">${nota}</p>` : ''}</div>
     ${filas.map(g => `<dl class="res-f">${g.map(([l, x, c, i]) => `<div><dt>${{ 'd-ent': 1, 'd-sal': 1, 'd-deb': 1, 'd-azul': 1 }[c] ? `<span class="fle ${c}">${ic(i || (c === 'd-ent' ? 'entra' : c === 'd-sal' ? 'sale' : 'reloj'), 14)}</span>` : ''}${l}</dt><dd class="num ${c || ''}">${x}</dd></div>`).join('')}</dl>`).join('')}
     ${al ? `<div class="res-g">${al}</div>` : ''}</section>`;
 }
@@ -6327,6 +6470,226 @@ function abrirFiltro() {
   $('#dlg').showModal();
 }
 
+/* ============ Casillas: cada negocio acomoda su Grow ============
+   S.diseno = { negocio: { menu, accesos, inicio }, personal: { … } }. Cada lista lleva piezas { k, n: nombre, i: icono, c: color, t: tamaño, o: oculta }.
+   Sin diseño guardado todo sale como siempre. Ocultar nunca borra datos. Solo lo cambia el dueño, y viaja aparte de la configuración
+   porque la configuración cambia con cada venta. Una pieza que el diseño guardado no conozca entra sola en su lugar de siempre. */
+const COLORES = { negro: 'Negro', azul: 'Azul', turquesa: 'Turquesa', verde: 'Verde', violeta: 'Violeta', rosa: 'Rosa', ambar: 'Ámbar', rojo: 'Rojo' };
+const TAMANOS = { chico: 'Chico', mediano: 'Mediano', grande: 'Grande' };
+const ZONAS = { menu: 'Menú', accesos: 'Botones de Inicio', inicio: 'Tarjetas de Inicio' };
+const ICONOS = { inicio: 'Casa', vender: 'Etiqueta', carrito: 'Carrito', bolsa: 'Bolsa', tienda: 'Tienda', billete: 'Billete', banco: 'Banco', tarjeta: 'Tarjeta', stats: 'Gráfica', tendencia: 'Tendencia', balance: 'Recibo', nota: 'Lista', caja: 'Paquete', clientes: 'Personas', trabajadores: 'Trabajadores', proveedores: 'Camión', calendario: 'Calendario', reloj: 'Reloj', campana: 'Campana', mensaje: 'Mensaje', telefono: 'Teléfono', compu: 'Computadora', herramienta: 'Herramienta', tijera: 'Tijeras', flor: 'Flor', gota: 'Gota', pincel: 'Pincel', auto: 'Carro', nieve: 'Frío', rayo: 'Rayo', llama: 'Fuego', corazon: 'Corazón', estrella: 'Estrella', regalo: 'Regalo', camisa: 'Ropa', taza: 'Taza', huella: 'Mascota', hoja: 'Hoja', pesa: 'Gimnasio', musica: 'Música', foto: 'Cámara', libro: 'Libro', maleta: 'Maleta', casa: 'Local', ruta: 'Ruta', megafono: 'Megáfono', fiesta: 'Fiesta', escudo: 'Escudo', foco: 'Idea', web: 'Mundo' };
+let PZ = null, PZE = null, PZA = null; /* borrador del diseño, pieza que se edita y pieza que se arrastra */
+const modoDis = () => esPersonal() ? 'personal' : 'negocio';
+const disAct = () => PZ && UI.vista === 'personalizar' ? PZ.d : (S.diseno && S.diseno[modoDis()]) || {};
+const disenada = z => Array.isArray(disAct()[z]);
+/* Lo que escribió la persona no se traduce ni se interpreta */
+const nomCas = x => x.n || x.lp ? `<span translate="no">${esc(x.n || x.l)}</span>` : x.l;
+const claseCas = x => x.c ? ' cc cc-' + x.c : '';
+/* Las piezas que existen para esta cuenta, en su orden de siempre. o: sale oculta hasta que la agreguen */
+function piezas(z) {
+  const p = esPersonal();
+  if (z === 'menu') {
+    const l = [];
+    for (const n of p ? NAV_PERSONAL : NAV) {
+      if (typeof n === 'string') { l.push(n === '—' ? { k: 'sep-linea', sep: 1, l: 'Línea' } : { k: 'sep-gente', sep: 1, l: n.slice(1) }); continue; }
+      const [k, i, t] = n;
+      if ((k === 'historial' && !esDueno()) || (k === 'supermercados' && !tipoAct().comida)) continue;
+      l.push({ k, i, l: k === 'inventario' ? invT().nav : t, fija: k === 'config' });
+    }
+    return l;
+  }
+  if (z === 'accesos') {
+    const l = p ? [
+      { k: 'ingreso', i: 'plus', l: 'Agregar ingreso', fn: 'abrirIngreso()', tono: 'pri d-ent' }, { k: 'gasto', i: 'minus', l: 'Agregar gasto', fn: 'abrirGasto()', tono: 'pri d-sal' },
+      { k: 'meta', i: 'billete', l: 'Nueva meta', fn: 'abrirMeta()', tono: 'd-ent' }, { k: 'consejos', i: 'bot', l: 'Consejos con IA', fn: "ir('consejos')", tono: 'd-ia' },
+    ] : [
+      { k: 'venta', i: 'vender', l: 'Nueva venta', fn: 'nuevaVenta()', tono: 'pri d-ent' }, { k: 'gasto', i: 'minus', l: 'Nuevo gasto', fn: 'abrirGasto()', tono: 'pri d-sal' },
+      S.caja ? { k: 'caja', i: 'cerrar', l: 'Cerrar caja', fn: 'cerrarCaja()', tono: 'd-ent' } : { k: 'caja', i: 'abrir', l: 'Abrir caja', fn: 'abrirCaja()', tono: 'd-ent' },
+      { k: 'bot', i: 'bot', l: 'Preguntar a XIOM.IA', fn: "ir('bot')", tono: 'd-ia' },
+      { k: 'cliente', i: 'clientes', l: 'Nuevo cliente', fn: "abrirContacto('venta')", o: true },
+    ];
+    /* Un botón que abre cualquier sección, con el nombre y el icono que tenga en el menú */
+    const como = new Map(listaDis('menu').map(x => [x.k, x]));
+    for (const { k } of piezas('menu')) { const m = como.get(k); if (!m.sep && !['inicio', 'bot', 'consejos'].includes(m.k)) l.push({ k: 'ir-' + m.k, i: m.i, l: m.n || m.l, lp: m.n || m.lp ? 1 : 0, fn: `ir('${esc(m.k)}')`, o: true }); }
+    return l;
+  }
+  return p ? [
+    { k: 'queda', i: 'billete', l: 'Te queda este mes', t: 'grande' }, { k: 'gastas', i: 'stats', l: 'En qué gastas este mes', t: 'mediano' },
+    { k: 'siguesasi', i: 'tendencia', l: 'Si sigues así…', t: 'mediano' }, { k: 'metas', i: 'estrella', l: 'Mis metas', t: 'mediano' },
+    { k: 'entra', i: 'entra', l: 'De dónde viene tu dinero', t: 'mediano', o: true },
+  ] : [
+    { k: 'vendido', i: 'vender', l: 'Vendido hoy', t: 'grande' }, { k: 'top', i: 'estrella', l: 'Lo más vendido hoy', t: 'mediano' }, { k: 'cobrar', i: 'reloj', l: 'Por cobrar', t: 'mediano' },
+    ...(invT().usaStock || S.productos.some(x => x.stock != null) ? [{ k: 'acaba', i: 'caja', l: 'Se está acabando', t: 'mediano' }] : []),
+    { k: 'mes', i: 'calendario', l: 'Este mes', t: 'mediano', o: true }, { k: 'pagar', i: 'proveedores', l: 'Por pagar', t: 'mediano', o: true }, { k: 'gastos', i: 'gasto', l: 'En qué gastas este mes', t: 'mediano', o: true },
+  ];
+}
+/* Las piezas como las dejó el dueño. Lo que llega de otro aparato o de una copia se limpia antes de usarse */
+function listaDis(z) {
+  const defs = piezas(z), g = disAct()[z];
+  if (!Array.isArray(g)) return defs;
+  const faltan = new Map(defs.map(x => [x.k, x])), r = [];
+  for (const x of g) {
+    const d = x && faltan.get(x.k); if (!d) continue; faltan.delete(x.k);
+    const n = typeof x.n === 'string' ? x.n.trim().slice(0, 40) : '';
+    r.push({ ...d, o: !!x.o && !d.fija, ...(n ? { n } : {}), ...(Object.hasOwn(ICONOS, x.i) ? { i: x.i, ci: 1 } : {}), ...(Object.hasOwn(COLORES, x.c) ? { c: x.c } : {}), ...(d.t && Object.hasOwn(TAMANOS, x.t) ? { t: x.t } : {}) });
+  }
+  defs.forEach((d, i) => {
+    if (!faltan.has(d.k)) return;
+    let en = 0; for (let j = i - 1; j >= 0; j--) { const p = r.findIndex(x => x.k === defs[j].k); if (p >= 0) { en = p + 1; break; } }
+    r.splice(en, 0, d);
+  });
+  return r;
+}
+const visibles = z => listaDis(z).filter(x => !x.o);
+/* Lo mínimo que se guarda de cada pieza */
+const minDis = (z, l) => { const t = Object.fromEntries(piezas(z).map(x => [x.k, x.t])); return l.map(x => ({ k: x.k, ...(x.n ? { n: x.n } : {}), ...(x.ci ? { i: x.i } : {}), ...(x.c ? { c: x.c } : {}), ...(x.t && x.t !== t[x.k] ? { t: x.t } : {}), ...(x.o ? { o: 1 } : {}) })); };
+/* El menú de la izquierda: un título o una línea sin nada debajo no sale */
+function piezasMenu() {
+  const l = visibles('menu');
+  return disenada('menu') ? l.filter((x, i) => !x.sep || (l[i + 1] && !l[i + 1].sep && (i || x.k !== 'sep-linea'))) : l;
+}
+/* Al entrar, la primera pantalla: Inicio o, si lo quitaron del menú, la primera casilla */
+const vistaPrimera = () => { const l = piezasMenu().filter(x => !x.sep); return l.some(x => x.k === 'inicio') ? 'inicio' : l[0].k; };
+/* Una sección con otro nombre también lo lleva arriba, en su título */
+function tituloCas(titulo) {
+  if (!disenada('menu')) return titulo;
+  const x = listaDis('menu').find(m => m.k === UI.vista);
+  return x && x.n && titulo === x.l ? nomCas(x) : titulo;
+}
+
+/* ---------- Inicio con las piezas del dueño ---------- */
+const chipCas = x => x.ci || x.c ? `<span class="fle chip">${ic(x.i, 14)}</span>` : '';
+const tarIni = (x, cls, cuerpo) => `<section class="card${cls}${claseCas(x)}"><h3>${chipCas(x)}${nomCas(x)}</h3>${cuerpo}</section>`;
+const miniIni = (x, v, sub, fn, tono = '') => `<button type="button" class="card mini${claseCas(x)}" onclick="${fn}"><span class="mini-t">${chipCas(x)}${nomCas(x)}</span><b class="cifra num ${tono}">${v}</b><span class="mini-s">${sub}</span></button>`;
+/* Reparte n piezas en filas parejas: con 4 de a 3 salen 2 y 2, no 3 y 1 */
+function filasDe(l, max) { const n = Math.ceil(l.length / max), r = []; let i = 0; for (let f = 0; f < n; f++) { const c = Math.ceil((l.length - i) / (n - f)); r.push(l.slice(i, i + c)); i += c; } return r; }
+function accesosIni() {
+  const l = visibles('accesos'); if (!l.length) return '';
+  const n = l.length, pc = n <= 5 ? n : n === 6 ? 3 : 4, cel = n <= 4 ? n : n <= 6 ? 3 : 4;
+  return `<div class="ini-acc${n === 4 ? '' : ' libre'}" style="--n:${pc};--m:${cel}">${l.map(x => accesoIni(x.i, nomCas(x), x.fn, ((x.tono || '') + claseCas(x)).trim())).join('')}</div>`;
+}
+function tarjetasIni(tarjeta) {
+  let h = '', grupo = [];
+  const suelta = () => { if (!grupo.length) return; const chico = grupo[0].t === 'chico'; h += filasDe(grupo, chico ? 4 : 3).map(f => `<div class="${chico ? 'ini-ch' : 'ini-g'}" style="--n:${f.length}">${f.map(x => tarjeta[x.k](x)).join('')}</div>`).join(''); grupo = []; };
+  for (const x of visibles('inicio')) {
+    if (!tarjeta[x.k]) continue;
+    if (x.t === 'grande') { suelta(); h += tarjeta[x.k](x); continue; }
+    if (grupo.length && grupo[0].t !== x.t) suelta();
+    grupo.push(x);
+  }
+  suelta(); return h;
+}
+
+/* ---------- Personalizar: el modo edición ---------- */
+const pzSucio = () => !!PZ && JSON.stringify(PZ.d) !== PZ.ini;
+function personalizar(z = 'menu') {
+  if (!esDueno()) return aviso('Solo el dueño puede personalizar Grow.');
+  if (SOLO_BOD) return abrirAppCompleta('inicio');
+  if (!PZ) { const d = {}; for (const q in ZONAS) d[q] = minDis(q, listaDis(q)); PZ = { d, modo: modoDis(), ini: JSON.stringify(d) }; }
+  PZ.z = z; if ($('#dlg').open) cerrar(); ir('personalizar');
+}
+function vPersonalizar() {
+  const z = ZONAS[PZ.z] ? PZ.z : 'menu', l = listaDis(z), si = l.filter(x => !x.o), no = l.filter(x => x.o);
+  const fila = (x, j) => `<li class="pz-f${x.sep ? ' sep' : ''}" data-k="${esc(x.k)}"><span class="pz-as" title="Arrastra para ordenar">${ic('agarre', 20)}</span>
+      <button type="button" class="pz-n" onclick="pzEditar(this)" title="Cambiar">${x.sep ? '' : `<span class="ti${claseCas(x)}">${ic(x.i, 20)}</span>`}<span class="pz-t"><b>${nomCas(x)}</b>${x.n ? `<small>${x.lp ? `<span translate="no">${esc(x.l)}</span>` : x.l}</small>` : x.sep ? `<small>${x.k === 'sep-linea' ? 'Separa el menú' : 'Título del menú'}</small>` : ''}</span>${z === 'inicio' ? `<span class="pz-tam">${TAMANOS[x.t]}</span>` : ''}<span class="pz-lap">${ic('lapiz', 16)}</span></button>
+      <button type="button" class="pz-b" data-d="-1" onclick="pzMover(this)" ${j ? '' : 'disabled'} title="Subir" aria-label="Subir">${ic('arriba', 18)}</button><button type="button" class="pz-b" data-d="1" onclick="pzMover(this)" ${j < si.length - 1 ? '' : 'disabled'} title="Bajar" aria-label="Bajar">${ic('abajo', 18)}</button>
+      ${x.fija ? `<span class="pz-b fija" title="Configuraciones siempre se ve">${ic('candado', 18)}</span>` : `<button type="button" class="pz-b" onclick="pzVer(this,false)" title="Quitar" aria-label="Quitar">${ic('ojo', 18)}</button>`}</li>`;
+  const ayuda = { menu: 'Son las casillas del menú. El menú cambia mientras editas.', accesos: 'Son los botones grandes de arriba en Inicio.', inicio: 'Son los cuadros de Inicio. Toca uno para cambiar su tamaño.' }[z];
+  return {
+    titulo: 'Personalizar',
+    acciones: `<button class="btn line" onclick="pzOriginal()">${ic('girar', 18)}<span>Restaurar<span class="hide-m">&nbsp;diseño original</span></span></button>`,
+    html: `<div class="pz${PZ.z === 'ver' ? ' ver' : ''}"><div class="pz-a">
+      <div class="seg2 pz-z">${[...Object.entries(ZONAS), ['ver', 'Vista previa']].map(([k, t]) => `<button type="button" class="${k === PZ.z ? 'on' : ''}${k === 'ver' ? ' solo-m' : ''}" onclick="PZ.z='${k}';render()">${t}</button>`).join('')}</div>
+      <div class="pz-l"><p class="pz-ay">${ayuda} <span>Arrastra para ordenar y toca el nombre para cambiarlo. Quitar solo oculta: tus datos se quedan.</span></p>
+        <ul class="pz-lista" id="pzLista">${si.map(fila).join('')}</ul>${si.length ? '' : '<p class="small muted">No hay nada a la vista. Agrega algo de abajo.</p>'}
+        ${no.length ? `<h3 class="pz-h">Puedes agregar</h3><div class="pz-no">${no.map(x => `<button type="button" data-k="${esc(x.k)}" onclick="pzVer(this,true)"><span class="ti${claseCas(x)}">${ic(x.sep ? 'nota' : x.i, 18)}</span><span class="nm">${nomCas(x)}</span>${ic('plus', 16)}</button>`).join('')}</div>` : ''}</div></div>
+      <div class="pz-v"><h3>Así queda Inicio</h3><div class="pz-m" inert aria-hidden="true"><div>${vInicio().html}</div></div></div></div>
+      <div class="pz-bar"><button type="button" class="btn line big" onclick="pzCancelar()">Cancelar</button><button type="button" class="btn dark big" onclick="pzGuardar()">${ic('check', 18)}Guardar</button></div>`,
+  };
+}
+const pzK = b => b.closest('[data-k]').dataset.k;
+/* Cambia el orden de las que se ven; las ocultas conservan su lugar para cuando vuelvan */
+function pzOrden(ks) {
+  const l = PZ.d[PZ.z], oc = new Set(listaDis(PZ.z).filter(x => x.o).map(x => x.k)), por = new Map(l.map(x => [x.k, x])); let i = 0;
+  PZ.d[PZ.z] = l.map(x => oc.has(x.k) || !ks.includes(x.k) ? x : por.get(ks[i++]));
+}
+function pzMover(b) {
+  const k = pzK(b), d = +b.dataset.d, ks = visibles(PZ.z).map(x => x.k), i = ks.indexOf(k); if (i < 0 || !ks[i + d]) return;
+  [ks[i], ks[i + d]] = [ks[i + d], ks[i]]; pzOrden(ks); render();
+  const f = $$('#pzLista .pz-f').find(x => x.dataset.k === k), n = f?.querySelector(`[data-d="${d}"]`); (n && !n.disabled ? n : f?.querySelector('.pz-b:not(:disabled)'))?.focus();
+}
+function pzVer(b, si) {
+  const k = pzK(b), x = PZ.d[PZ.z].find(y => y.k === k); if (!x) return;
+  if (si) delete x.o; else x.o = 1;
+  render(); toast(si ? 'Agregada' : 'Quitada. Tus datos se quedan.');
+}
+/* Editar una pieza: nombre, icono, color y, en las tarjetas, el tamaño */
+function pzEditar(b) {
+  const k = typeof b === 'string' ? b : pzK(b), x = listaDis(PZ.z).find(y => y.k === k); if (!x) return;
+  PZE = { k, i: x.ci ? x.i : '', c: x.c || '', t: x.t || '' };
+  const base = piezas(PZ.z).find(y => y.k === k);
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Cambiar casilla')}<div class="dlg-b">
+    <label class="f" for="pzN">Nombre</label><input class="in" id="pzN" maxlength="40" autocomplete="off" placeholder="${esc(x.l)}" value="${esc(x.n || '')}">
+    ${x.sep ? '' : `${x.t ? `<label class="f">Tamaño</label><div class="seg2 pz-ts">${Object.entries(TAMANOS).map(([t, n]) => `<button type="button" class="${t === x.t ? 'on' : ''}" onclick="PZE.t='${t}';marcar(this)">${n}</button>`).join('')}</div>` : ''}
+    <label class="f">Color</label>${selColor(x.c || '', 'PZE.c')}
+    <label class="f">Icono</label>${selIcono(PZE.i, 'PZE.i', base.i)}`}</div>
+    <div class="dlg-f">${x.fija ? '' : `<button type="button" class="btn line" onclick="pzQuitarDlg()">${ic('ojono', 18)}Quitar</button>`}<button type="button" class="btn dark big" onclick="pzListo()">Listo</button></div></div>`;
+  $('#dlg').showModal();
+}
+const selColor = (c, en, original = true) => `<div class="pz-cs" role="group" aria-label="Color">${[...(original ? [['', 'Original']] : []), ...Object.entries(COLORES)].map(([k, n]) => `<button type="button" class="${k ? 'cc cc-' + k : 'orig'}${k === c ? ' on' : ''}" onclick="${en}='${k}';marcar(this)" title="${n}" aria-label="${n}">${ic('check', 16)}</button>`).join('')}</div>`;
+const selIcono = (i, en, base) => `<div class="pz-is" role="group" aria-label="Icono">${[...(base ? [['', 'Original', base]] : []), ...Object.entries(ICONOS).map(([k, n]) => [k, n, k])].map(([k, n, d]) => `<button type="button" class="${k === i ? 'on' : ''}" onclick="${en}='${k}';marcar(this)" title="${n}" aria-label="${n}">${ic(d, 22)}</button>`).join('')}</div>`;
+function pzListo() {
+  const x = PZ.d[PZ.z].find(y => y.k === PZE.k); if (!x) return cerrar();
+  const n = $('#pzN').value.trim(), base = piezas(PZ.z).find(y => y.k === PZE.k), pon = (k, v) => { if (v) x[k] = v; else delete x[k]; };
+  pon('n', n === base.l ? '' : n); pon('i', PZE.i); pon('c', PZE.c); pon('t', PZE.t === base.t ? '' : PZE.t);
+  cerrar(); render();
+}
+function pzQuitarDlg() { const x = PZ.d[PZ.z].find(y => y.k === PZE.k); if (x) x.o = 1; cerrar(); render(); toast('Quitada. Tus datos se quedan.'); }
+function pzOriginal() {
+  for (const q in ZONAS) PZ.d[q] = minDis(q, piezas(q));
+  render(); toast('Diseño original puesto. Toca Guardar para que se quede.');
+}
+function pzGuardar() {
+  if (!PZ) return;
+  const g = {}; for (const q in ZONAS) if (JSON.stringify(PZ.d[q]) !== JSON.stringify(minDis(q, piezas(q)))) g[q] = PZ.d[q];
+  const d = { ...(S.diseno || {}) }; if (Object.keys(g).length) d[PZ.modo] = g; else delete d[PZ.modo];
+  if (Object.keys(d).length) S.diseno = d; else if (S.diseno) S.diseno = null;
+  PZ = null; guardar(); ir(vistaPrimera()); toast('Diseño guardado');
+}
+function pzCancelar(v) { const habia = pzSucio(); PZ = null; if ($('#dlg').open) cerrar(); ir(v || vistaPrimera()); if (habia) toast('No se cambió nada'); }
+/* Salir con cambios sin guardar: que decida la persona */
+function pzSalir(v) {
+  menu(false);
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Tienes cambios sin guardar')}<div class="dlg-b"><p style="margin:0">Guarda tu diseño o sigue como estaba antes.</p></div>
+    <div class="dlg-f"><button type="button" class="btn line" onclick="pzCancelar(${ja(v)})">No guardar</button><button type="button" class="btn dark big" onclick="cerrar();pzGuardar();ir(${ja(v)})">Guardar</button></div></div>`;
+  $('#dlg').showModal();
+}
+addEventListener('beforeunload', e => { if (pzSucio()) e.preventDefault(); });
+/* Arrastrar: se mueven las otras filas, así el dedo nunca pierde la suya */
+document.addEventListener('pointerdown', e => {
+  const a = e.target.closest?.('.pz-as'); if (!a || e.button > 0 || PZA) return;
+  e.preventDefault(); const f = a.closest('.pz-f'); PZA = { f, id: e.pointerId, y: e.clientY, dy: e.clientY - f.getBoundingClientRect().top, v: 0 };
+  f.classList.add('va'); navigator.vibrate?.(15);
+  (function auto() {
+    if (!PZA) return;
+    const b = 90, v = PZA.y < b ? -(b - PZA.y) / 6 : PZA.y > innerHeight - b ? (PZA.y - innerHeight + b) / 6 : 0;
+    if (v) { scrollBy(0, v); pzArrastra(); }
+    requestAnimationFrame(auto);
+  })();
+});
+function pzArrastra() {
+  const { f, y, dy } = PZA, h = f.offsetHeight, top = y - dy, medio = top + h / 2, l = f.parentNode, m = e => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; };
+  for (let n = f.nextElementSibling; n && medio > m(n); n = f.nextElementSibling) l.insertBefore(n, f);
+  for (let n = f.previousElementSibling; n && medio < m(n); n = f.previousElementSibling) f.after(n);
+  PZA.v = top - (f.getBoundingClientRect().top - PZA.v); f.style.transform = `translateY(${PZA.v}px)`;
+}
+document.addEventListener('pointermove', e => { if (PZA && e.pointerId === PZA.id) { PZA.y = e.clientY; pzArrastra(); } });
+for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, e => {
+  if (!PZA || e.pointerId !== PZA.id) return;
+  const { f } = PZA; PZA = null; f.classList.remove('va'); f.style.transform = '';
+  if (PZ && f.isConnected) { pzOrden([...f.parentNode.children].map(x => x.dataset.k)); render(); }
+});
+
 /* ============ Render principal ============ */
 const NAV = [
   ['inicio', 'inicio', 'Inicio'], ['vender', 'vender', 'Vender'], ['bot', 'bot', 'XIOM.IA'], ['porcobrar', 'reloj', 'Por cobrar'], ['enlinea', 'web', 'Pedidos en línea'], ['balance', 'balance', 'Balance'], ['estadisticas', 'stats', 'Estadísticas'], ['impuestos', 'banco', 'Impuestos'], ['inventario', 'caja', 'Inventario'], ['supermercados', 'tienda', 'Supermercados'],
@@ -6335,6 +6698,7 @@ const NAV = [
 function menu(on) { document.body.classList.toggle('menu', on); if (on) document.querySelector('.side .nav.on')?.scrollIntoView({ block: 'nearest' }); }
 function ir(v) {
   if (SOLO_BOD && v !== 'bot') return abrirAppCompleta(v);
+  if (PZ && UI.vista === 'personalizar' && v !== 'personalizar') { if (pzSucio()) return pzSalir(v); PZ = null; }
   const antes = document.querySelector('.side .nav.on')?.getBoundingClientRect();
   const cambia = UI.vista !== v;
   UI.vista = v; UI.ordenar = false; try { localStorage.setItem(KEY + '_vista', v); } catch (e) {}
@@ -6382,6 +6746,7 @@ document.addEventListener('pointerdown', e => {
 
 function render() {
   if (esPersonal() && SOLO_NEGOCIO.includes(UI.vista)) UI.vista = 'inicio';
+  if (UI.vista === 'personalizar' && !(PZ && PZ.modo === modoDis() && esDueno())) { PZ = null; UI.vista = 'inicio'; }
   if (RESUMEN === null) pedirResumen();
   const creador = !!RESUMEN && puedeCreador();
   if (UI.vista === 'creador' && !creador) UI.vista = 'inicio';
@@ -6390,24 +6755,21 @@ function render() {
   const altoMenu = $('.side-nav')?.scrollTop || 0;
   $('#side').innerHTML = `<button class="brand" onclick="introGrow(true)" title="Ver la animación del logo">
     <span class="bl"><img class="logo" src="${logoSrc()}" alt="" ${LOGO_ERR}></span>
-    <span class="bt"><span class="bn">${esc(S.config.negocio)}</span><span class="b3">${esPersonal() ? 'Mis finanzas' : 'Gestión de ventas'}</span></span></button><div class="side-nav">` + (esPersonal() ? NAV_PERSONAL : NAV).flatMap(n => creador && n[0] === 'config' ? [n, ['creador', 'escudo', 'Panel del creador']] : [n]).map(n => {
-    if (n === '—') return '<hr>';
-    if (typeof n === 'string') return `<div class="sec">${n.slice(1)}</div>`;
-    let [k, i, l] = n;
-    if (k === 'inventario') l = invT().nav;
-    if (k === 'historial' && !esDueno()) return '';
-    if (k === 'supermercados' && !tipoAct().comida) return '';
+    <span class="bt"><span class="bn">${esc(S.config.negocio)}</span><span class="b3">${esPersonal() ? 'Mis finanzas' : 'Gestión de ventas'}</span></span></button><div class="side-nav">` + piezasMenu().flatMap(n => creador && n.k === 'config' ? [n, { k: 'creador', i: 'escudo', l: 'Panel del creador' }] : [n]).map(n => {
+    if (n.k === 'sep-linea') return '<hr>';
+    if (n.sep) return `<div class="sec">${nomCas(n)}</div>`;
+    const { k, i } = n, l = nomCas(n);
     const nWeb = k === 'enlinea' ? (S.pedidosWeb || []).filter(w => w.estado === 'nuevo').length + GASTOS_PEND : 0;
     const nPed = k === 'porcobrar' ? S.movimientos.filter(m => m.tipo === 'venta' && pendiente(m)).length : 0;
     const nSup = k === 'supermercados' ? (S.facturasSuper || []).filter(f => f.estado === 'pendiente').length : 0;
     const extra = nWeb ? `<span class="cnt nuevo" title="Pedidos nuevos">${nWeb}</span>` : nSup ? `<span class="cnt" title="Pedidos de supermercados por cobrar">${nSup}</span>` : nPed ? `<span class="cnt" title="Pedidos por cobrar">${nPed}</span>` : k === 'clientes' && nCob ? `<span class="cnt" title="Clientes que te deben">${nCob}</span>` : k === 'proveedores' && nPag ? `<span class="cnt bad" title="Gastos por pagar">${nPag}</span>` : '';
-    return `<button class="nav ${UI.vista === k ? 'on' : ''}" data-k="${k}" onclick="ir('${k}')" ${UI.vista === k ? 'aria-current="page"' : ''}><span class="ti">${ic(i, 19)}</span>${l}${extra}</button>`;
+    return `<button class="nav ${UI.vista === k ? 'on' : ''}" data-k="${k}" onclick="ir('${k}')" ${UI.vista === k ? 'aria-current="page"' : ''}><span class="ti${claseCas(n)}">${ic(i, 19)}</span>${l}${extra}</button>`;
   }).join('') + (puedeInstalar() && TACTIL ? `<button class="nav" onclick="menu(false);instalarYa()"><span class="ti">${ic('descargar', 19)}</span>Instalar en el teléfono</button>` : '') + `<div class="side-ver"><button class="ver" onclick="menu(false);abrirNovedades()" title="Ver lo nuevo de esta versión">Versión ${VERSION.num}</button></div></div><div class="side-pie">` + (NUEVA ? `<button class="actualizar" onclick="menu(false);abrirAvisoNueva()"><span class="ai">${ic('descargar', 18)}</span><span>Actualización lista<small>Versión ${esc(NUEVA.version)} · ${esc(NUEVA.nombre || '')}</small></span></button>` : '') + (puedeInstalar() ? `<button class="instalar" onclick="menu(false);${TACTIL ? 'abrirInstalar' : 'instalarYa'}()"><img src="logo-grow.svg" alt=""><span>${TACTIL ? 'Instalar la app<small>Tenla en tu pantalla de inicio</small>' : 'Descargar app de escritorio<small>Tenla en tu laptop, a un clic</small>'}</span></button>` : '') + (pinActivo() ? `<button class="bloq" onclick="menu(false);bloquear()">${ic('candado', 16)}Bloquear</button>` : '') + (typeof cajaUsuario === 'function' ? cajaUsuario() : '') + '</div>';
   $('.side-nav').scrollTop = altoMenu;
   document.title = SOLO_BOD ? 'XIOM.IA · ' + S.config.negocio : S.config.negocio + (esPersonal() ? ' · Mis finanzas' : ' · Gestión de ventas');
   $('#fav').href = S.config.logo || 'iconos/favicon.svg';
-  const vista = { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, impuestos: vImpuestos, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador }[UI.vista]();
-  $('#pageH').innerHTML = `<button class="hamb" onclick="menu(true)" aria-label="${NUEVA ? 'Abrir menú (hay una actualización)' : 'Abrir menú'}">${ic('menu', 24)}${NUEVA ? '<span class="burger-dot" aria-hidden="true"></span>' : ''}</button><img class="mlogo" src="${logoSrc()}" alt="" ${LOGO_ERR}><h1>${vista.titulo}</h1><div class="acts">${vista.acciones || ''}${SOLO_BOD ? (UI.vista !== 'bot' ? `<button class="btn gray sm" onclick="UI.vista='bot';render()" title="Volver al chat" aria-label="Volver a XIOM.IA">${ic('bot', 16)}<span class="nc-t">XIOM.IA</span></button>` : '') + `<button class="btn gray sm" onclick="abrirAppCompleta()" title="Abrir la app completa" aria-label="Abrir la app completa">${ic('menu', 16)}<span class="nc-t">App</span></button>` : ''}</div>`;
+  const vista = { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, impuestos: vImpuestos, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador, personalizar: vPersonalizar }[UI.vista]();
+  $('#pageH').innerHTML = `<button class="hamb" onclick="menu(true)" aria-label="${NUEVA ? 'Abrir menú (hay una actualización)' : 'Abrir menú'}">${ic('menu', 24)}${NUEVA ? '<span class="burger-dot" aria-hidden="true"></span>' : ''}</button><img class="mlogo" src="${logoSrc()}" alt="" ${LOGO_ERR}><h1>${tituloCas(vista.titulo)}</h1><div class="acts">${vista.acciones || ''}${SOLO_BOD ? (UI.vista !== 'bot' ? `<button class="btn gray sm" onclick="UI.vista='bot';render()" title="Volver al chat" aria-label="Volver a XIOM.IA">${ic('bot', 16)}<span class="nc-t">XIOM.IA</span></button>` : '') + `<button class="btn gray sm" onclick="abrirAppCompleta()" title="Abrir la app completa" aria-label="Abrir la app completa">${ic('menu', 16)}<span class="nc-t">App</span></button>` : ''}</div>`;
   $('#pageH').classList.toggle('una', !SOLO_BOD && ((vista.acciones || '').match(/<button|<a /g) || []).length === 1);
   if (!(UI.vista === 'bot' && botParcial(vista.html))) $('#main').innerHTML = vista.html;
   if (UI.vista === 'vender') { gridProds(); cartRender(); }
@@ -6454,17 +6816,21 @@ document.fonts?.ready.then(ajustarCifras);
 
 function pintarTabs() {
   const barra = $('#tabbar'); if (!barra) return;
-  const ver = !SOLO_BOD && UI.vista !== 'bot';
+  const ver = !SOLO_BOD && UI.vista !== 'bot' && UI.vista !== 'personalizar';
   document.body.classList.toggle('con-tabs', ver);
   document.body.dataset.v = UI.vista;
   if (!ver) return;
-  const cosas = esPersonal()
+  let cosas = esPersonal()
     ? [['inicio', 'inicio', 'Inicio'], ['balance', 'balance', 'Movimientos'], ['ahorros', 'billete', 'Ahorros'], ['estadisticas', 'stats', 'Estadísticas']]
     : [['inicio', 'inicio', 'Inicio'], ['porcobrar', 'reloj', 'Por cobrar'], ['vender', 'vender', 'Vender'], ['balance', 'balance', 'Balance']];
+  if (disenada('menu')) { /* la misma barra con los nombres del dueño; lo que quitó del menú deja su lugar a la primera casilla que no esté */
+    const hay = piezasMenu().filter(x => !x.sep), base = cosas.map(c => c[0]), otras = hay.filter(x => !base.includes(x.k) && !['config', 'planes', 'bot'].includes(x.k));
+    cosas = cosas.map(c => { const x = hay.find(y => y.k === c[0]) || otras.shift(); return x && [x.k, x.i, x.n || x.k !== c[0] ? nomCas(x) : c[2], x]; }).filter(Boolean);
+  }
   const nPed = S.movimientos.filter(m => m.tipo === 'venta' && pendiente(m)).length;
   const nWeb = esPersonal() ? 0 : (S.pedidosWeb || []).filter(w => w.estado === 'nuevo').length + (GASTOS_PEND || 0);
   const aqui = cosas.some(c => c[0] === UI.vista);
-  barra.innerHTML = cosas.map(([k, i, l]) => `<button type="button" class="tab${k === 'vender' ? ' principal' : ''}${UI.vista === k ? ' on' : ''}" data-k="${k}" onclick="ir('${k}')"${UI.vista === k ? ' aria-current="page"' : ''}><span class="ti">${ic(i, 21)}</span><span class="tl">${l}</span>${k === 'porcobrar' && nPed ? `<span class="cnt">${nPed}</span>` : ''}</button>`).join('')
+  barra.innerHTML = cosas.map(([k, i, l, x]) => `<button type="button" class="tab${k === 'vender' ? ' principal' : ''}${UI.vista === k ? ' on' : ''}" data-k="${k}" onclick="ir('${k}')"${UI.vista === k ? ' aria-current="page"' : ''}><span class="ti${x ? claseCas(x) : ''}">${ic(i, 21)}</span><span class="tl">${l}</span>${k === 'porcobrar' && nPed ? `<span class="cnt">${nPed}</span>` : ''}</button>`).join('')
     + `<button type="button" class="tab${aqui ? '' : ' on'}" onclick="menu(true)" aria-label="Más opciones${nWeb ? ' (' + nWeb + ' pendientes en pedidos en línea)' : NUEVA ? ' (hay una actualización)' : ''}"><span class="ti">${ic('menu', 21)}</span><span class="tl">Más</span>${nWeb ? `<span class="cnt nuevo">${nWeb}</span>` : NUEVA ? '<span class="punto"></span>' : ''}</button>`;
 }
 /* Con el teclado del teléfono abierto la barra de abajo estorba: se esconde mientras escribes */
@@ -6482,42 +6848,66 @@ function vInicio() {
   if (esPersonal()) return vInicioPersonal();
   const delDia = S.movimientos.filter(m => (m.fecha || '').slice(0, 10) === hoy()), t = totales(delDia), vendido = t.ventas + t.porCobrar;
   const cobrar = S.movimientos.filter(m => m.tipo === 'venta' && pendiente(m)), totCobrar = cobrar.reduce((a, m) => a + m.total, 0);
-  const deben = Object.values(cobrar.reduce((o, m) => { const n = m.cliente || 'Sin nombre'; (o[n] ||= { n, v: 0 }).v += m.total; return o; }, {})).sort((a, b) => b.v - a.v).slice(0, 3);
+  const deben = Object.values(cobrar.reduce((o, m) => { const n = m.cliente || 'Sin nombre'; (o[n] ||= { n, v: 0 }).v += m.total; return o; }, {})).sort((a, b) => b.v - a.v);
   const dias = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); const f = ymd(d), vs = S.movimientos.filter(m => m.tipo === 'venta' && (m.fecha || '').slice(0, 10) === f); return { d, f, hoy: i === 6, n: vs.length, v: vs.reduce((a, m) => a + m.total, 0) }; });
   const totSem = dias.reduce((a, d) => a + d.v, 0), ayer = dias[5].v;
   const prod = {};
   delDia.filter(m => m.tipo === 'venta').forEach(m => (m.items || []).forEach(i => { const p = prod[i.nombre] ||= { n: i.nombre, id: i.productoId, u: 0, ing: 0 }; p.u += i.cant; p.ing += i.cant * i.precio; }));
-  const top = Object.values(prod).sort((a, b) => b.u - a.u || b.ing - a.ing).slice(0, 5);
-  const conStock = S.productos.filter(p => p.stock != null), bajos = conStock.filter(p => p.stock <= 5).sort((a, b) => a.stock - b.stock).slice(0, 5);
+  const top = Object.values(prod).sort((a, b) => b.u - a.u || b.ing - a.ing).slice(0, 10);
+  const conStock = S.productos.filter(p => p.stock != null), bajos = conStock.filter(p => p.stock <= 5).sort((a, b) => a.stock - b.stock);
   const caja = S.caja ? resumenCaja(S.caja) : null, hayVentas = S.movimientos.some(m => m.tipo === 'venta');
   const nota = vendido > ayer && ayer > 0 ? `<span class="res-sube">${ic('tendencia', 18)}</span><span><b class="num">${money(vendido - ayer)}</b> <span>más que ayer</span></span>`
     : ayer > 0 ? `<span><span>Ayer vendiste</span> <b class="num">${money(ayer)}</b></span>` : vendido > 0 ? 'Ayer no hubo ventas.' : 'Todavía no hay ventas hoy.';
   const semana = totSem ? `<div class="gf-h"><h3>Ventas de los últimos 7 días</h3><p><b class="num">${money(totSem)}</b> <span>en la semana${cobrar.some(m => (m.fecha || '') >= dias[0].f) ? ', contando lo fiado' : ''}</span></p></div>
       ${grafica('semana', { tit: 'Ventas de los últimos 7 días', alto: 236, resalta: true, series: [{ n: 'Vendido', c: 'var(--g1)' }], puntos: dias.map(d => ({ x: d.hoy ? (enIngles() ? 'today' : 'hoy') : d.d.toLocaleDateString(LOC, { weekday: 'short' }), t: diaTxt(d.d), v: [d.v], s: d.n + (d.n === 1 ? ' venta' : ' ventas'), hoy: d.hoy })) })}`
     : vacio('stats', 'Aquí verás tus ventas de los últimos 7 días.', ...(hayVentas ? [['Nueva venta', 'nuevaVenta()', 'plus', 'suave']] : []));
-  return {
-    titulo: 'Inicio',
-    acciones: '',
-    html: `<div class="ini">${saludoIni(S.config.negocio)}
-    <div class="ini-acc">
-      ${accesoIni('vender', 'Nueva venta', 'nuevaVenta()', 'pri d-ent')}
-      ${accesoIni('minus', 'Nuevo gasto', 'abrirGasto()', 'pri d-sal')}
-      ${S.caja ? accesoIni('cerrar', 'Cerrar caja', 'cerrarCaja()', 'd-ent') : accesoIni('abrir', 'Abrir caja', 'abrirCaja()', 'd-ent')}
-      ${accesoIni('bot', 'Preguntar a XIOM.IA', "ir('bot')", 'd-ia')}
-    </div>
-    ${hayVentas ? '' : primerosPasos('Deja tu negocio listo', 'Tres pasos y empiezas a vender con todo anotado.', [
+  const pasos = hayVentas ? '' : primerosPasos('Deja tu negocio listo', 'Tres pasos y empiezas a vender con todo anotado.', [
       { ok: S.productos.length > 0, t: 'Agrega lo que vendes', x: 'Con su precio y lo que te cuesta.', b: 'Agregar productos', fn: "ir('inventario')" },
       { ok: !!S.caja || S.cierres.length > 0, t: 'Abre la caja', x: 'Con el efectivo con que empiezas el día.', b: 'Abrir caja', fn: 'abrirCaja()' },
       { ok: false, t: 'Registra tu primera venta', x: 'Toca lo que se lleva el cliente y cobra.', b: 'Nueva venta', fn: 'nuevaVenta()' },
-    ])}
-    ${resumen({ t: 'Vendido hoy', v: dinero(vendido), bien: vendido > 0, nota, al: semana, filas: [[['Ventas de hoy', t.nVentas], ['Gastos de hoy', money(t.gastos), t.gastos ? 'd-sal' : ''], caja ? ['En caja (esperado)', money(caja.esperado), caja.esperado > 0 ? 'd-ent' : ''] : ['Caja', 'Cerrada']]] })}
+    ]);
+  /* Cada tarjeta sabe dibujarse en sus tres tamaños. Sin tamaño (Inicio de siempre) sale mediana, y «Vendido hoy», grande */
+  const cuantos = x => x.t === 'grande' ? 10 : 5, mes = totales(S.movimientos.filter(m => (m.fecha || '').slice(0, 7) === hoy().slice(0, 7)));
+  const pagar = S.movimientos.filter(m => m.tipo === 'gasto' && pendiente(m)), totPagar = pagar.reduce((a, m) => a + m.total, 0);
+  const fila3 = l => `<div class="ini-l">${l.map(([t, v, c]) => `<div class="ini-fila"><span>${t}</span><b class="num ${c || ''}">${v}</b></div>`).join('')}</div>`;
+  const tarjeta = {
+    vendido: x => x.t === 'chico' ? miniIni(x, money(vendido), `<span>${t.nVentas} venta${t.nVentas === 1 ? '' : 's'}</span>`, "ir('balance')", vendido ? 'd-ent' : '')
+      : x.t === 'mediano' ? tarIni(x, '', `<div class="cifra num${vendido > 0 ? ' d-ent' : ''}">${money(vendido)}</div><p class="ini-s">${nota}</p>${fila3([['Ventas de hoy', t.nVentas], ['Gastos de hoy', money(t.gastos), t.gastos ? 'd-sal' : ''], caja ? ['En caja (esperado)', money(caja.esperado), 'd-ent'] : ['Caja', 'Cerrada']])}`)
+      : resumen({ t: nomCas(x), chip: chipCas(x), cls: claseCas(x), v: dinero(vendido), bien: vendido > 0, nota, al: semana, filas: [[['Ventas de hoy', t.nVentas], ['Gastos de hoy', money(t.gastos), t.gastos ? 'd-sal' : ''], caja ? ['En caja (esperado)', money(caja.esperado), caja.esperado > 0 ? 'd-ent' : ''] : ['Caja', 'Cerrada']]] }),
+    top: x => x.t === 'chico' ? miniIni(x, top[0] ? `<span translate="no">${esc(top[0].n)}</span>` : '—', top[0] ? `<span>${top[0].u} unid.</span>` : 'Todavía no hay ventas hoy.', "ir('estadisticas')")
+      : tarIni(x, '', top.length ? `<div class="ini-l">${top.slice(0, cuantos(x)).map(p => `<div class="ini-fila"><span class="pn">${avatar(p.n, p.id)}<span class="nm">${esc(p.n)}</span></span><span class="num"><b>${p.u}</b> <span class="small muted">unid.</span></span></div>`).join('')}</div>` : vacio(tipoAct().ico, 'Lo que vendas hoy saldrá aquí, de más a menos.', ...(hayVentas ? [['Nueva venta', 'nuevaVenta()', 'plus', 'suave']] : []))),
+    cobrar: x => x.t === 'chico' ? miniIni(x, money(totCobrar), cobrar.length ? `<span>${cobrar.length} venta${cobrar.length === 1 ? '' : 's'} sin pagar</span>` : 'Nadie te debe.', "ir('porcobrar')", cobrar.length ? 'd-deb' : '')
+      : tarIni(x, cobrar.length ? ' d-deb' : '', cobrar.length ? `<div class="cifra num">${money(totCobrar)}</div><p class="ini-s">${cobrar.length} venta${cobrar.length === 1 ? '' : 's'} sin pagar</p><div class="ini-l">${deben.slice(0, x.t === 'grande' ? 10 : 3).map(c => `<div class="ini-fila"><span class="pn">${avatar(c.n, 'c-' + c.n)}<span class="nm">${esc(c.n)}</span></span><b class="num d-deb">${money(c.v)}</b></div>`).join('')}</div><button class="btn line sm ini-ver" onclick="ir('porcobrar')">Ver y cobrar</button>` : vacio('reloj', 'Nadie te debe. Las ventas fiadas saldrán aquí.')),
+    acaba: x => x.t === 'chico' ? miniIni(x, bajos.length, bajos.length === 1 ? 'producto con pocas unidades' : 'productos con pocas unidades', "ir('inventario')", bajos.length ? 'd-deb' : '')
+      : tarIni(x, '', bajos.length ? `<div class="ini-l">${bajos.slice(0, cuantos(x)).map(p => `<div class="ini-fila"><span class="pn">${avatar(p.nombre, p.id)}<span class="nm">${esc(p.nombre)}</span></span><span class="pill-st ${p.stock <= 0 ? 'r' : ''}">${p.stock <= 0 ? 'Agotado' : p.stock + (p.stock === 1 ? ' queda' : ' quedan')}</span></div>`).join('')}</div><button class="btn line sm ini-ver" onclick="ir('inventario')">Ir al inventario</button>`
+        : conStock.length ? vacio('check', 'Nada por reponer. Te aviso cuando queden 5 o menos.') : vacio('caja', 'Pon cuántas unidades tienes y te aviso cuando queden pocas.', ['Ir al inventario', "ir('inventario')", '', 'suave'])),
+    mes: x => x.t === 'chico' ? miniIni(x, cifra(mes.balance), 'Te quedó este mes', "ir('estadisticas')", tonoN(mes.balance))
+      : tarIni(x, '', `<div class="cifra num ${tonoN(mes.balance)}">${cifra(mes.balance)}</div><p class="ini-s">Lo que entró menos lo que salió.</p>${fila3([['Entró', money(mes.ventas), mes.ventas ? 'd-ent' : ''], ['Salió', money(mes.gastos), mes.gastos ? 'd-sal' : ''], ['Ventas', mes.nVentas]])}<button class="btn line sm ini-ver" onclick="ir('estadisticas')">Ver estadísticas</button>`),
+    pagar: x => x.t === 'chico' ? miniIni(x, money(totPagar), pagar.length ? `<span>${pagar.length} gasto${pagar.length === 1 ? '' : 's'} sin pagar</span>` : 'No debes nada.', "ir('proveedores')", pagar.length ? 'd-sal' : '')
+      : tarIni(x, '', pagar.length ? `<div class="cifra num d-sal">${money(totPagar)}</div><p class="ini-s">${pagar.length} gasto${pagar.length === 1 ? '' : 's'} sin pagar</p><div class="ini-l">${pagar.slice(-cuantos(x)).map(m => `<div class="ini-fila"><span class="nm">${esc(m.proveedor || m.concepto || m.categoria)}</span><b class="num d-sal">${money(m.total)}</b></div>`).join('')}</div><button class="btn line sm ini-ver" onclick="ir('proveedores')">Ver y pagar</button>` : vacio('check', 'No debes nada. Lo que compres a crédito saldrá aquí.')),
+    gastos: x => gastosIni(x, hoy().slice(0, 7)),
+  };
+  const siempre = k => tarjeta[k](piezas('inicio').find(x => x.k === k));
+  return {
+    titulo: 'Inicio',
+    acciones: esDueno() && !SOLO_BOD ? `<button class="btn line per" onclick="personalizar()">${ic('ajustes', 18)}Personalizar</button>` : '',
+    html: disenada('accesos') || disenada('inicio') ? `<div class="ini">${saludoIni(S.config.negocio)}${accesosIni()}${pasos}${tarjetasIni(tarjeta)}</div>` : `<div class="ini">${saludoIni(S.config.negocio)}
+    ${accesosIni()}
+    ${pasos}
+    ${siempre('vendido')}
     ${hayVentas || S.productos.length ? `<div class="ini-g">
-      <section class="card"><h3>Lo más vendido hoy</h3>${top.length ? `<div class="ini-l">${top.map(p => `<div class="ini-fila"><span class="pn">${avatar(p.n, p.id)}<span class="nm">${esc(p.n)}</span></span><span class="num"><b>${p.u}</b> <span class="small muted">unid.</span></span></div>`).join('')}</div>` : vacio(tipoAct().ico, 'Lo que vendas hoy saldrá aquí, de más a menos.', ...(hayVentas ? [['Nueva venta', 'nuevaVenta()', 'plus', 'suave']] : []))}</section>
-      <section class="card${cobrar.length ? ' d-deb' : ''}"><h3>Por cobrar</h3>${cobrar.length ? `<div class="cifra num">${money(totCobrar)}</div><p class="ini-s">${cobrar.length} venta${cobrar.length === 1 ? '' : 's'} sin pagar</p><div class="ini-l">${deben.map(c => `<div class="ini-fila"><span class="pn">${avatar(c.n, 'c-' + c.n)}<span class="nm">${esc(c.n)}</span></span><b class="num d-deb">${money(c.v)}</b></div>`).join('')}</div><button class="btn line sm ini-ver" onclick="ir('porcobrar')">Ver y cobrar</button>` : vacio('reloj', 'Nadie te debe. Las ventas fiadas saldrán aquí.')}</section>
-      ${invT().usaStock || conStock.length ? `<section class="card"><h3>Se está acabando</h3>${bajos.length ? `<div class="ini-l">${bajos.map(p => `<div class="ini-fila"><span class="pn">${avatar(p.nombre, p.id)}<span class="nm">${esc(p.nombre)}</span></span><span class="pill-st ${p.stock <= 0 ? 'r' : ''}">${p.stock <= 0 ? 'Agotado' : p.stock + (p.stock === 1 ? ' queda' : ' quedan')}</span></div>`).join('')}</div><button class="btn line sm ini-ver" onclick="ir('inventario')">Ir al inventario</button>`
-        : conStock.length ? vacio('check', 'Nada por reponer. Te aviso cuando queden 5 o menos.') : vacio('caja', 'Pon cuántas unidades tienes y te aviso cuando queden pocas.', ['Ir al inventario', "ir('inventario')", '', 'suave'])}</section>` : ''}
+      ${siempre('top')}
+      ${siempre('cobrar')}
+      ${invT().usaStock || conStock.length ? siempre('acaba') : ''}
     </div>` : ''}</div>`,
   };
+}
+/* En qué se va el dinero del mes: la misma tarjeta para el negocio y para las finanzas personales */
+function gastosIni(x, ym) {
+  const o = {}; S.movimientos.filter(m => m.tipo === 'gasto' && (m.fecha || '').slice(0, 7) === ym && !pendiente(m)).forEach(m => { const c = m.categoria || 'Otros'; o[c] = (o[c] || 0) + m.total; });
+  const tot = Object.values(o).reduce((a, v) => a + v, 0), mas = Object.entries(o).sort((a, b) => b[1] - a[1])[0];
+  return x.t === 'chico' ? miniIni(x, money(tot), mas ? `<span>${esc(mas[0])}</span>` : 'Aún no hay gastos este mes.', "UI.tab='egr';ir('balance')", tot ? 'd-sal' : '')
+    : tarIni(x, '', barras(o, 'sale', x.t === 'grande' ? 12 : 6) || vacio('billete', 'Aún no hay gastos este mes.', ['Agregar gasto', 'abrirGasto()', 'minus', 'suave']));
 }
 
 /* ============ Grow para mí: finanzas personales ============
@@ -6584,34 +6974,48 @@ const mesTxt = ym => mayus(parseYmd(ym + '-01').toLocaleDateString(LOC, { month:
 function vInicioPersonal() {
   const act = ymMes(), cur = resumenMes(act), p = proyeccion(), meses = mesesLista(6).map(resumenMes), hayMov = S.movimientos.length > 0;
   const porCat = {}; S.movimientos.filter(m => m.tipo === 'gasto' && (m.fecha || '').slice(0, 7) === act && !pendiente(m)).forEach(m => { const c = m.categoria || 'Otros'; porCat[c] = (porCat[c] || 0) + m.total; });
-  const metas = (S.metas || []).slice(0, 4), tasa = cur.ing > 0 ? Math.round(cur.ahorro / cur.ing * 100) : 0;
+  const metas = S.metas || [], tasa = cur.ing > 0 ? Math.round(cur.ahorro / cur.ing * 100) : 0;
   const nota = cur.ahorro < 0 ? (cur.ing > 0 ? 'Has gastado más de lo que ganaste.' : 'Todavía no anotas ingresos este mes.')
     : cur.ing > 0 ? `<span><span>Es el</span> <b class="num">${tasa}%</b> <span>de lo que ganaste.</span></span>` : 'Anota lo que ganas y lo que gastas.';
   const series = [{ n: 'Ingresos', c: 'var(--g1)', f: 'entra' }, { n: 'Gastos', c: 'var(--g2)', f: 'sale' }];
   const seis = meses.some(m => m.n) ? `<div class="gf-h"><h3>Tus últimos 6 meses</h3>${leyenda(series)}</div>
       ${grafica('meses', { tit: 'Ingresos y gastos de los últimos 6 meses', alto: 236, series, puntos: meses.map(m => ({ x: nombreMes(m.ym), t: mesTxt(m.ym), v: [m.ing, m.gas], s: m.n ? (m.ahorro < 0 ? 'Te faltaron ' : 'Te quedaron ') + money(Math.abs(m.ahorro)) : '', hoy: m.ym === act })) })}`
     : vacio('stats', 'Aquí verás mes a mes lo que entra y lo que sale.');
-  return {
-    titulo: 'Inicio', acciones: '',
-    html: `<div class="ini">${saludoIni('Tus finanzas')}
-    <div class="ini-acc">
-      ${accesoIni('plus', 'Agregar ingreso', 'abrirIngreso()', 'pri d-ent')}
-      ${accesoIni('minus', 'Agregar gasto', 'abrirGasto()', 'pri d-sal')}
-      ${accesoIni('billete', 'Nueva meta', 'abrirMeta()', 'd-ent')}
-      ${accesoIni('bot', 'Consejos con IA', "ir('consejos')", 'd-ia')}
-    </div>
-    ${hayMov ? '' : primerosPasos('Empieza anotando tu dinero', 'En pocos días verás en qué se va y cuánto puedes ahorrar.', [
+  const total = totalAhorrado(), siGasta = cur.gas ? 'd-sal' : '', siEntra = cur.ing ? 'd-ent' : '';
+  const tarjeta = {
+    queda: x => x.t === 'chico' ? miniIni(x, cifra(cur.ahorro), nota, "ir('balance')", tonoN(cur.ahorro))
+      : x.t === 'mediano' ? tarIni(x, '', `<div class="cifra num ${tonoN(cur.ahorro)}">${cifra(cur.ahorro)}</div><p class="ini-s">${nota}</p><div class="ini-l"><div class="ini-fila"><span>Ingresos del mes</span><b class="num ${siEntra}">${money(cur.ing)}</b></div><div class="ini-fila"><span>Gastos del mes</span><b class="num ${siGasta}">${money(cur.gas)}</b></div><div class="ini-fila"><span>Ahorrado en metas</span><b class="num ${total ? 'd-ent' : ''}">${money(total)}</b></div></div>`)
+      : resumen({ t: nomCas(x), chip: chipCas(x), cls: claseCas(x), v: dinero(cur.ahorro), mal: cur.ahorro < 0, bien: cur.ahorro > 0, nota, al: seis, filas: [[['Ingresos del mes', money(cur.ing), siEntra], ['Gastos del mes', money(cur.gas), siGasta], ['Ahorrado en metas', money(total), total ? 'd-ent' : '']]] }),
+    gastas: x => gastosIni(x, act),
+    siguesasi: x => x.t === 'chico' ? miniIni(x, p ? cifra(total + p.ahorro * 12) : '—', p ? 'En 12 meses' : 'Con unos días anotados te lo digo.', "ir('consejos')", p ? tonoN(total + p.ahorro * 12) : '')
+      : tarIni(x, ' pron', p ? `<p class="ini-s"><span>Con tu ahorro promedio de</span> <b class="num ${p.ahorro < 0 ? 'neg' : 'pos'}">${cifra(p.ahorro)}</b> <span>al mes</span></p>
+        <dl class="res-f">${[3, 6, 10, 12].map(n => { const v = total + p.ahorro * n; return `<div><dt>En ${n} meses</dt><dd class="num ${tonoN(v)}">${cifra(v)}</dd></div>`; }).join('')}</dl>
+        <button class="btn line sm ini-ver" onclick="ir('consejos')">Ver más y consejos con IA</button>` : vacio('tendencia', 'Con unos días anotados te diré cuánto tendrás en 3, 6 y 12 meses.')),
+    metas: x => x.t === 'chico' ? miniIni(x, money(total), metas.length === 1 ? '1 meta' : metas.length + ' metas', "ir('ahorros')", total ? 'd-ent' : '')
+      : tarIni(x, '', metas.length ? metas.slice(0, x.t === 'grande' ? 8 : 4).map(m => { const e = metaEstado(m, p); return `<div class="meta-m"><div class="meta-l"><span class="nm">${esc(m.nombre)}</span><b class="num">${e.pct}%</b></div><div class="barra"><i style="width:${e.pct}%"></i></div><p class="meta-d num"><span>${money(m.ahorrado || 0)}</span> <span>de ${money(m.objetivo)}</span></p></div>`; }).join('') + `<button class="btn line sm ini-ver" onclick="ir('ahorros')">Ver mis ahorros</button>` : vacio('billete', 'Ponle nombre y monto a lo que quieres lograr y ve cuánto te falta.', ['Crear una meta', 'abrirMeta()', 'plus', 'suave'])),
+    entra: x => {
+      const o = {}; S.movimientos.filter(m => m.tipo === 'venta' && (m.fecha || '').slice(0, 7) === act && !pendiente(m)).forEach(m => { const c = m.categoria || 'Otros'; o[c] = (o[c] || 0) + m.total; });
+      const mas = Object.entries(o).sort((a, b) => b[1] - a[1])[0];
+      return x.t === 'chico' ? miniIni(x, money(cur.ing), mas ? `<span>${esc(mas[0])}</span>` : 'Todavía no anotas ingresos este mes.', "UI.tab='ing';ir('balance')", siEntra)
+        : tarIni(x, '', barras(o, '', x.t === 'grande' ? 12 : 6) || vacio('billete', 'Todavía no anotas ingresos este mes.', ['Agregar ingreso', 'abrirIngreso()', 'plus', 'suave']));
+    },
+  };
+  const pasos = hayMov ? '' : primerosPasos('Empieza anotando tu dinero', 'En pocos días verás en qué se va y cuánto puedes ahorrar.', [
       { ok: false, t: 'Anota lo que ganas', x: 'Tu salario, un trabajo extra o lo que recibas.', b: 'Agregar un ingreso', fn: 'abrirIngreso()' },
       { ok: false, t: 'Anota lo que gastas', x: 'Comida, casa, transporte, lo que sea.', b: 'Agregar un gasto', fn: 'abrirGasto()' },
-      { ok: (S.metas || []).length > 0, t: 'Ponte una meta', x: 'Un viaje, una moto, un fondo de emergencia.', b: 'Crear una meta', fn: 'abrirMeta()' },
-    ])}
-    ${resumen({ t: 'Te queda este mes', v: dinero(cur.ahorro), mal: cur.ahorro < 0, bien: cur.ahorro > 0, nota, al: seis, filas: [[['Ingresos del mes', money(cur.ing), cur.ing ? 'd-ent' : ''], ['Gastos del mes', money(cur.gas), cur.gas ? 'd-sal' : ''], ['Ahorrado en metas', money(totalAhorrado()), totalAhorrado() ? 'd-ent' : '']]] })}
+      { ok: metas.length > 0, t: 'Ponte una meta', x: 'Un viaje, una moto, un fondo de emergencia.', b: 'Crear una meta', fn: 'abrirMeta()' },
+    ]);
+  const siempre = k => tarjeta[k](piezas('inicio').find(x => x.k === k));
+  return {
+    titulo: 'Inicio', acciones: esDueno() && !SOLO_BOD ? `<button class="btn line per" onclick="personalizar()">${ic('ajustes', 18)}Personalizar</button>` : '',
+    html: disenada('accesos') || disenada('inicio') ? `<div class="ini">${saludoIni('Tus finanzas')}${accesosIni()}${pasos}${tarjetasIni(tarjeta)}</div>` : `<div class="ini">${saludoIni('Tus finanzas')}
+    ${accesosIni()}
+    ${pasos}
+    ${siempre('queda')}
     <div class="ini-g">
-      <section class="card"><h3>En qué gastas este mes</h3>${barras(porCat, 'sale', 6) || vacio('billete', 'Aún no hay gastos este mes.', ['Agregar gasto', 'abrirGasto()', 'minus', 'suave'])}</section>
-      <section class="card pron"><h3>Si sigues así…</h3>${p ? `<p class="ini-s"><span>Con tu ahorro promedio de</span> <b class="num ${p.ahorro < 0 ? 'neg' : 'pos'}">${cifra(p.ahorro)}</b> <span>al mes</span></p>
-        <dl class="res-f">${[3, 6, 10, 12].map(n => { const v = totalAhorrado() + p.ahorro * n; return `<div><dt>En ${n} meses</dt><dd class="num ${tonoN(v)}">${cifra(v)}</dd></div>`; }).join('')}</dl>
-        <button class="btn line sm ini-ver" onclick="ir('consejos')">Ver más y consejos con IA</button>` : vacio('tendencia', 'Con unos días anotados te diré cuánto tendrás en 3, 6 y 12 meses.')}</section>
-      <section class="card"><h3>Mis metas</h3>${metas.length ? metas.map(m => { const e = metaEstado(m, p); return `<div class="meta-m"><div class="meta-l"><span class="nm">${esc(m.nombre)}</span><b class="num">${e.pct}%</b></div><div class="barra"><i style="width:${e.pct}%"></i></div><p class="meta-d num"><span>${money(m.ahorrado || 0)}</span> <span>de ${money(m.objetivo)}</span></p></div>`; }).join('') + `<button class="btn line sm ini-ver" onclick="ir('ahorros')">Ver mis ahorros</button>` : vacio('billete', 'Ponle nombre y monto a lo que quieres lograr y ve cuánto te falta.', ['Crear una meta', 'abrirMeta()', 'plus', 'suave'])}</section>
+      ${siempre('gastas')}
+      ${siempre('siguesasi')}
+      ${siempre('metas')}
     </div></div>`,
   };
 }
@@ -8615,6 +9019,9 @@ function vConfig() {
       </div>
       <div style="margin-top:1rem"><button class="btn dark" onclick="guardarCfg()">Guardar cambios</button></div>
     </div>`),
+    ...(esDueno() ? [grupoCfg('diseno', 'ajustes', 'Personalizar', 'Menú, botones y tarjetas a tu gusto', `<div class="card" style="max-width:45rem"><h3>Personalizar</h3>
+      <p class="small muted" style="margin-top:0">Agrega, quita, renombra y ordena las casillas del menú y de Inicio. Lo ven todos los que usan esta cuenta. Quitar una casilla solo la oculta: sus datos se quedan.</p>
+      <button class="btn dark" onclick="personalizar()">${ic('ajustes', 18)}Personalizar</button></div>`)] : []),
     grupoCfg('cuenta', 'escudo', 'Cuenta y seguridad', esPersonal() ? 'PIN y tu cuenta' : 'PIN, tu cuenta y usuarios', `<div class="card" style="max-width:45rem"><h3>Seguridad</h3>${tarjetaSeguridad()}</div>
     ${tarjetaCreador()}${tarjetaCuenta()}${esPersonal() ? '' : tarjetaConectados() + tarjetaUsuarios()}`),
     grupoCfg('conexion', 'mensaje', esPersonal() ? 'Tus aparatos' : 'WhatsApp y tus aparatos', esPersonal() ? 'Sincronización' : 'Pedidos en línea y sincronización', `${esDueno() && !esPersonal() ? `<div class="card" style="max-width:45rem"><h3>WhatsApp automático</h3>
@@ -8881,7 +9288,7 @@ $('#fileIn').addEventListener('change', e => {
     if (!d.productos || !d.movimientos || !d.config) throw new Error();
     if (!copiaSegura(d)) { aviso('Ese archivo tiene datos raros y no se restauró, por seguridad. Usa una copia descargada desde la app.'); return; }
     if (!confirm('Esto reemplazará tus datos actuales por los de la copia (' + d.movimientos.length + ' movimientos). ¿Continuar?')) return;
-    d.contactos ||= []; d.trabajadores ||= []; d.cierres ||= []; d.bandeja ||= []; d.supers ||= []; d.facturasSuper ||= []; d.pedidosWeb ||= []; d.eventos ||= []; if (d.caja === undefined) d.caja = null; S = d; V = null; guardar(); render(); toast('Copia restaurada');
+    d.contactos ||= []; d.trabajadores ||= []; d.cierres ||= []; d.bandeja ||= []; d.supers ||= []; d.facturasSuper ||= []; d.pedidosWeb ||= []; d.eventos ||= []; if (d.caja === undefined) d.caja = null; for (const k of ['diseno', ...SYNC_NUEVAS]) if (!(k in d) && S[k]) d[k] = S[k]; /* una copia vieja no conoce el diseño ni las casillas: se quedan los de ahora */ S = d; V = null; guardar(); render(); toast('Copia restaurada');
   }).catch(() => aviso('El archivo no es una copia válida.')).finally(() => e.target.value = '');
 });
 function borrarTodo() {
@@ -10694,7 +11101,112 @@ const LLAVE = 'grow_idioma';
 let idioma = ''; try { idioma = localStorage.getItem(LLAVE) || ''; } catch (e) {}
 if (!idioma) idioma = 'es'; /* español por defecto; el inglés, solo si la persona lo elige */
 const EN = idioma === 'en';
-const T = `XIOM.IA sin internet|XIOM.IA offline
+const T = `Personalizar|Customize
+Menú, botones y tarjetas a tu gusto|Menu, buttons and cards your way
+Agrega, quita, renombra y ordena las casillas del menú y de Inicio. Lo ven todos los que usan esta cuenta. Quitar una casilla solo la oculta: sus datos se quedan.|Add, remove, rename and sort the sections in the menu and on Home. Everyone using this account sees it. Removing a section only hides it: its data stays.
+Menú|Menu
+Botones de Inicio|Home buttons
+Tarjetas de Inicio|Home cards
+Vista previa|Preview
+Son las casillas del menú. El menú cambia mientras editas.|These are the menu sections. The menu changes as you edit.
+Son los botones grandes de arriba en Inicio.|These are the big buttons at the top of Home.
+Son los cuadros de Inicio. Toca uno para cambiar su tamaño.|These are the boxes on Home. Tap one to change its size.
+Arrastra para ordenar y toca el nombre para cambiarlo. Quitar solo oculta: tus datos se quedan.|Drag to sort and tap the name to change it. Removing only hides: your data stays.
+diseño original|original design
+Línea|Line
+Separa el menú|Separates the menu
+Título del menú|Menu heading
+Puedes agregar|You can add
+Así queda Inicio|How Home will look
+No hay nada a la vista. Agrega algo de abajo.|Nothing is showing. Add something from below.
+Cambiar casilla|Edit section
+Tamaño|Size
+Chico|Small
+Mediano|Medium
+Grande|Large
+Icono|Icon
+Original|Original
+Negro|Black
+Azul|Blue
+Turquesa|Teal
+Verde|Green
+Violeta|Violet
+Rosa|Pink
+Ámbar|Amber
+Rojo|Red
+Subir|Move up
+Bajar|Move down
+Arrastra para ordenar|Drag to sort
+Configuraciones siempre se ve|Settings always shows
+Solo el dueño puede personalizar Grow.|Only the owner can customize Grow.
+Agregada|Added
+Quitada. Tus datos se quedan.|Removed. Your data stays.
+Diseño original puesto. Toca Guardar para que se quede.|Original design is back. Tap Save to keep it.
+Diseño guardado|Design saved
+No se cambió nada|Nothing was changed
+Tienes cambios sin guardar|You have unsaved changes
+Guarda tu diseño o sigue como estaba antes.|Save your design or go back to how it was.
+No guardar|Don't save
+Nuevo cliente|New customer
+Este mes|This month
+Te quedó este mes|Left over this month
+Lo que entró menos lo que salió.|What came in minus what went out.
+Entró|Came in
+Salió|Went out
+Ver estadísticas|See statistics
+Ver y pagar|See and pay
+No debes nada.|You owe nothing.
+No debes nada. Lo que compres a crédito saldrá aquí.|You owe nothing. What you buy on credit will show up here.
+Nadie te debe.|Nobody owes you.
+producto con pocas unidades|product running low
+productos con pocas unidades|products running low
+En 12 meses|In 12 months
+Con unos días anotados te lo digo.|After a few days of records I'll tell you.
+Etiqueta|Tag
+Carrito|Cart
+Bolsa|Bag
+Tienda|Store
+Billete|Bill
+Banco|Bank
+Gráfica|Chart
+Tendencia|Trend
+Recibo|Receipt
+Lista|List
+Paquete|Package
+Personas|People
+Camión|Truck
+Calendario|Calendar
+Campana|Bell
+Mensaje|Message
+Teléfono|Phone
+Computadora|Computer
+Herramienta|Tool
+Tijeras|Scissors
+Flor|Flower
+Gota|Drop
+Pincel|Brush
+Carro|Car
+Frío|Cold
+Rayo|Lightning
+Fuego|Fire
+Corazón|Heart
+Estrella|Star
+Taza|Cup
+Mascota|Pet
+Hoja|Leaf
+Gimnasio|Gym
+Música|Music
+Cámara|Camera
+Libro|Book
+Maleta|Suitcase
+Local|Shop
+Ruta|Route
+Megáfono|Megaphone
+Fiesta|Party
+Escudo|Shield
+Idea|Idea
+Mundo|World
+XIOM.IA sin internet|XIOM.IA offline
 XIOM.IA ahora contesta aunque no haya internet o falle el servidor: tus ventas, gastos, clientes, inventario e impuestos.|XIOM.IA now answers even with no internet or if the server fails: your sales, expenses, customers, inventory and taxes.
 Pregúntale cómo usar cualquier parte de Grow, o pídele consejos para vender más, poner precios o cuadrar la caja.|Ask it how to use any part of Grow, or for tips on selling more, setting prices or balancing the register.
 Entiende más fechas: «¿cuánto vendí la semana pasada?», «¿y en noviembre?», «compara este mes con el anterior».|It understands more dates: “¿cuánto vendí la semana pasada?”, “¿y en noviembre?”, “compara este mes con el anterior”.
@@ -12271,7 +12783,7 @@ Grow ahora es blanco y negro: fondo blanco, textos y botones negros. El color qu
 Intro nueva con el logo en 3D al abrir la app. Se salta con un toque y se apaga en Configuraciones.|New intro with the 3D logo when you open the app. Tap to skip it, or turn it off in Settings.
 Tus ventas, productos y cuentas siguen igual.|Your sales, products and accounts stay the same.`;
 const D = new Map(T.split('\n').map(l => l.split('|')));
-const R = [[/^Se declara y se paga hasta el (.+)$/, 'File and pay by $1'], [/^La fecha para pagar era el (.+)$/, 'Payment was due on $1'], [/^Pago anotado el (.+)$/, 'Payment recorded on $1'], [/^Ese NCF ya está registrado el (.+)\.$/, 'That NCF is already recorded on $1.'], [/^Factura guardada: rebaja (.+)$/, 'Invoice saved: deducts $1'], [/^Es una factura de (.+)\. Solo rebajan.+$/, (m, a) => 'This is a ' + (D.get(a[0].toUpperCase() + a.slice(1)) || a).toLowerCase() + ' invoice. Only tax credit invoices (B01 or E31) are deductible.'], [/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
+const R = [[/^(\d+) gastos? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid expense' : ' unpaid expenses')], [/^(\d+) metas?$/, (m, a) => a + (a === '1' ? ' goal' : ' goals')], [/^Se declara y se paga hasta el (.+)$/, 'File and pay by $1'], [/^La fecha para pagar era el (.+)$/, 'Payment was due on $1'], [/^Pago anotado el (.+)$/, 'Payment recorded on $1'], [/^Ese NCF ya está registrado el (.+)\.$/, 'That NCF is already recorded on $1.'], [/^Factura guardada: rebaja (.+)$/, 'Invoice saved: deducts $1'], [/^Es una factura de (.+)\. Solo rebajan.+$/, (m, a) => 'This is a ' + (D.get(a[0].toUpperCase() + a.slice(1)) || a).toLowerCase() + ' invoice. Only tax credit invoices (B01 or E31) are deductible.'], [/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
   [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (\D{0,5}[\d,.]+)$/, 'Charge $1'], [/^(\d+) productos?$/, '$1 products'],
   [/^(\d+) ventas? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid sale' : ' unpaid sales')], [/^(\d+) ventas?$/, (m, a) => a + (a === '1' ? ' sale' : ' sales')], [/^(\d+) unid\.$/, '$1 units'], [/^(\d+) quedan?$/, '$1 left'],
   [/^En (\d+) meses$/, 'In $1 months'], [/^de (\D{0,5}[\d,.]+)$/, 'of $1'], [/^Te quedaron (.+)$/, '$1 left over'], [/^Te faltaron (.+)$/, 'Short by $1'],
