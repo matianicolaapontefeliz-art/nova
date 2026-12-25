@@ -18,6 +18,7 @@ repositorio. **El servidor no está aquí y no se probó**: lo que debe hacer es
 | 8 | Personas de un evento y total de un gasto sin tope real; textos sin recortar al enviar. | Baja | Topes (5000 personas, RD$5.000.000) y recortes. | `pedir/index.html` |
 | 9 | Borrar la cuenta desde la web no cancelaba los avisos del teléfono. | Baja | Se cancelan. | `pedir/borrar-cuenta.html` |
 | 10 | Faltaban términos y condiciones y un consentimiento explícito; la política no mencionaba datos del delivery ni a Google Maps. | Legal | Nueva `terminos.html`, casilla «18 años + términos + privacidad», política corregida. | `pedir/` |
+| 11 | Al restaurar una copia de seguridad, el archivo podía cambiar la dirección del servidor de WhatsApp (`waUrl`) y su clave, y la app habría mandado ahí las credenciales del negocio. El navegador lo bloqueaba con la política de contenido (CSP), pero no era una defensa suficiente. | Media | La conexión de WhatsApp se toma siempre del aparato, nunca del archivo; y la conexión de la copia nunca se usa. Un servidor propio (`https`) en una copia sigue siendo válido. | `index.html` |
 
 **Ya estaba bien** (no se tocó): CSP en todas las páginas, protección contra iframes, `esc()` en todos los textos de
 clientes, validación estricta de fotos del delivery, `rel="noopener"` en todos los enlaces, `id` de productos filtrados,
