@@ -72,6 +72,7 @@ const GUIA = [
 ['quien hizo una venta | que es el historial | como veo quien borro algo | ver lo que hicieron mis empleados', 'En Historial ves quién vendió, cobró, borró o cambió algo, y a qué hora. Solo lo ve el dueño.', 'Historial'],
 /* ---------- Reportes ---------- */
 ['como veo mis ganancias | donde veo cuanto gane | como veo las estadisticas | donde estan las graficas', 'En Balance ves lo que entró y lo que salió; en Estadísticas, las gráficas y cuánto subiste o bajaste contra el período anterior. Arriba eliges día, semana, mes, año o un rango. También me puedes preguntar: «¿cuánto gané este mes?».', 'Estadísticas'],
+['como cambio las graficas | cambiar el tipo de grafica | como pongo otra grafica | como quito una grafica | grafica de dona', 'En Estadísticas, cada gráfica tiene arriba a la derecha una lista para cambiar su tipo: columnas, líneas, barras, dona… Con Elegir gráficas decides cuáles se ven.', 'Estadísticas'],
 ['como descargo un reporte | como saco un pdf | como exporto a excel | reporte para el contador | imprimir reporte', 'En Balance o Estadísticas toca Ver reporte. El reporte completo en PDF o Excel está en Configuraciones › Respaldo y datos. El de ITBIS está en Impuestos.', 'Balance'],
 ['que significa balance | que es el balance | diferencia entre ingresos y egresos', 'Balance es lo que entró (ingresos) menos lo que salió (egresos). Lo fiado no cuenta como ingreso hasta que te paguen, y lo que debes no cuenta como egreso hasta que lo pagues.', 'Balance'],
 /* ---------- Impuestos ---------- */
