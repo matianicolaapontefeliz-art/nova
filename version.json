@@ -1,15 +1,27 @@
 {
-  "version": "3.1",
-  "nombre": "Citas y tipos de negocio",
-  "fecha": "2026-12-24",
+  "version": "3.2",
+  "nombre": "Citas por mes",
+  "fecha": "2026-12-25",
   "novedades": [
-    "Elige tu tipo de negocio (barbería, peluquería, uñas, spa, tienda u otro) y Grow te pone sus casillas y servicios de ejemplo. Si ya usabas Grow, cámbialo cuando quieras en Configuraciones › Tu negocio.",
-    "Calendario de citas por día y por semana, con una columna y un color por empleado. La misma persona no puede tener dos citas a la vez.",
-    "Al completar una cita Grow pregunta cómo pagó, anota la venta una sola vez y calcula la comisión.",
-    "Pon tu horario y tus días libres, mueve o cancela citas con un toque, y manda el recordatorio por WhatsApp ya escrito.",
-    "En cada cliente puedes anotar lo que prefiere, como su corte o su tinte. Tus datos de antes siguen igual."
+    "En Citas ves el mes completo. Toca un día y se abre la lista de las personas citadas, con su hora, su servicio, quién las atiende y cuánto suma el día.",
+    "Al guardar o mover una cita se abre su día, para que la veas ahí mismo. Al cerrar una cita vuelves a su día.",
+    "Pon tus descansos fijos, como el almuerzo, y Grow no ofrece esas horas. Todo lo de las citas está junto en Configuraciones › Citas y servicios.",
+    "Un aviso te dice si quedaron citas sin cerrar de días anteriores, y debajo del calendario salen las próximas.",
+    "En tu equipo ves cuántas citas tiene hoy cada quien. Las vistas Día, Semana y Lista ya no están: todo sale del mes."
   ],
   "historial": [
+    {
+      "version": "3.1",
+      "nombre": "Citas y tipos de negocio",
+      "fecha": "2026-12-24",
+      "novedades": [
+        "Elige tu tipo de negocio (barbería, peluquería, uñas, spa, tienda u otro) y Grow te pone sus casillas y servicios de ejemplo. Si ya usabas Grow, cámbialo cuando quieras en Configuraciones › Tu negocio.",
+        "Calendario de citas por día y por semana, con una columna y un color por empleado. La misma persona no puede tener dos citas a la vez.",
+        "Al completar una cita Grow pregunta cómo pagó, anota la venta una sola vez y calcula la comisión.",
+        "Pon tu horario y tus días libres, mueve o cancela citas con un toque, y manda el recordatorio por WhatsApp ya escrito.",
+        "En cada cliente puedes anotar lo que prefiere, como su corte o su tinte. Tus datos de antes siguen igual."
+      ]
+    },
     {
       "version": "3.0",
       "nombre": "Servicios y casillas",
