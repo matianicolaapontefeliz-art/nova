@@ -545,12 +545,16 @@ dialog:has(.dlg.ancho){width:min(57.5rem,100%)}
 .gf{position:relative;border-radius:var(--r1);cursor:default;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .gf:focus-visible{outline-offset:.25rem}
 .gf svg{display:block;width:100%;height:100%;overflow:visible;font-family:var(--texto);font-weight:500;font-variant-numeric:tabular-nums}
-.gf line{stroke:var(--line);stroke-width:1}
-.gf line.cero{stroke:var(--line2)}
+.gf line{stroke:var(--line2);stroke-width:1;stroke-dasharray:1 4;stroke-linecap:round}
+.gf line.cero{stroke-dasharray:none}
 .gf text{fill:var(--muted)}
 .gf text.hoy{fill:var(--ink);font-weight:700}
 .gf .cur{fill:var(--suave);opacity:0;transition:opacity .14s}
-.gf.ver .cur{opacity:1}
+.gf.lin.ver .cur{opacity:1}
+.gf text.val{fill:var(--ink);font-size:12px;font-weight:600}
+.gf .bq,.gf .val{transition:opacity .16s}
+.gf.ver .bq:not(.si){opacity:.3}
+.gf.ver .val:not(.si){opacity:.25}
 .gf path{transform-box:fill-box;transform-origin:50% 100%}
 .gf path.cae{transform-origin:50% 0}
 .gf.nace path{animation:nace .52s var(--ease) both;animation-delay:calc(60ms + var(--i)*12ms)}
@@ -577,15 +581,7 @@ dialog:has(.dlg.ancho){width:min(57.5rem,100%)}
 .gf.corta .gf-tip span,.gf.corta .gf-tip b,.gf.corta .gf-tip small{line-height:1.35}
 .gf.corta .gf-tip b{margin:0;padding:0}
 /* Lista con barras: nombre, parte del total y monto en columnas */
-.barras{display:grid;grid-template-columns:minmax(0,1fr) auto auto;margin:0;padding:0;list-style:none}
-.barras li{display:contents}
-.barras .nm,.meta-l .nm,.ini-fila .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.barras .pc{padding-left:1rem;color:var(--muted);text-align:right}
-.barras b{padding-left:1rem;text-align:right;white-space:nowrap}
-.barras i{grid-column:1/-1;height:.5rem;margin:.375rem 0 1rem;border-radius:2px .25rem .25rem 2px;background:var(--g1)}
-.barras li:last-child i{margin-bottom:0}
-.barras.sale i{background:var(--g2)}
-.barras i.pend{background:var(--g1-s)}
+.meta-l .nm,.ini-fila .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ============ VENDER, CAJA Y COBRO ============ */
 .pv{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start;padding-bottom:4.375rem}
@@ -1955,14 +1951,11 @@ body:is([data-v=clientes],[data-v=inventario],[data-v=estadisticas],[data-v=crea
 .gasto-tot.sale .gmonto:focus-within{border-bottom-color:var(--sal-f)}
 .gmonto input::placeholder{color:inherit;opacity:.75}
 /* Gráficos y barras */
-.barras i{background:linear-gradient(90deg,var(--ent-f),var(--g1))}
-.barras.sale i{background:linear-gradient(90deg,var(--sal-o),#d9304a)}
-.barras i.pend{background:linear-gradient(90deg,#d58a08,var(--deb-f))}
 .barra i{background:linear-gradient(90deg,var(--ent-f),var(--g1))}
 .gf-l span{display:inline-flex;align-items:center}
 .gf-l .i{margin-left:.25rem;color:var(--ink2)}
 /* Movimiento: las tarjetas se elevan y las barras crecen */
-.barras i,.barra i{animation:crece .7s var(--ease) both;transform-origin:0 50%}
+.barra i{animation:crece .7s var(--ease) both;transform-origin:0 50%}
 @keyframes crece{from{transform:scaleX(0)}}
 #main :is(.kpis,.res,.ini-g>.card,.cols>.card,.metas-g>.card,.card:has(>.gf)){transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
 @media (hover:hover){#main :is(.kpis,.res,.ini-g>.card,.cols>.card,.metas-g>.card,.card:has(>.gf)):hover{transform:translateY(-2px);box-shadow:var(--s2)}}
@@ -1988,7 +1981,6 @@ body:is([data-v=bot],[data-v=consejos]) :is(#main,#pageH) :is(.btn.dark,.btn.ok)
 dd.num:is(.pos,.neg,.d-ent,.d-sal,.d-deb){margin-right:-.4375rem}
 .caja-stats b:is(.pos,.neg,.d-ent,.d-sal),.caja-stats .ef b{margin-left:-.4375rem;max-width:calc(100% + .875rem)}
 td>.num:is(.pos,.neg,.d-ent,.d-sal,.d-deb),[data-l]>.num{display:inline-block}
-.barras b.num{justify-self:end;margin-left:.5625rem;align-self:center}
 /* Las cifras grandes, en un verde y un rojo más vivos */
 .res.d-ent .res-n,.res.d-ent .res-n small,.cobro-tot>b{color:var(--ent-v)}
 .res.d-sal .res-n,.res.d-sal .res-n small{color:var(--sal-v)}
@@ -2417,12 +2409,15 @@ button.mes-d:active{background:#dcdcdc}
 .est-g>.card:last-child:nth-child(odd){grid-column:1/-1}
 .est-p{margin:-.375rem 0 .875rem;color:var(--ink2);font-size:var(--t1)}
 .est-p b{color:var(--ink)}
-.bh{display:grid;gap:.875rem;margin:0;padding:0;list-style:none}
-.bh-t{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
-.bh-t span{min-width:0;overflow-wrap:anywhere;font-weight:500}
-.bh-t b{flex:none}
-.bh small{display:block;color:var(--muted);font-size:.8125rem;line-height:1.45}
-.bh i.b{display:block;height:.625rem;margin-top:.3125rem;border-radius:0 .25rem .25rem 0;background:var(--g1);animation:crece .7s var(--ease) both;transform-origin:0 50%}
+.bh{margin:0;padding:0;list-style:none}
+.bh li{display:grid;grid-template-columns:minmax(4.5rem,34%) minmax(0,1fr);column-gap:.75rem;align-items:center}
+.bh-n{overflow-wrap:anywhere;font-size:var(--t1);line-height:1.3;text-align:right}
+.bh-b,.bh small{border-left:var(--b) solid var(--line2)}
+.bh-b{display:flex;align-items:center;gap:.5rem;align-self:stretch;padding:.4375rem 0;font-size:var(--t1);font-weight:600}
+.bh small{grid-column:2;margin-top:-.25rem;padding:0 0 .4375rem .5rem;color:var(--muted);font-size:.8125rem;line-height:1.4}
+.bh i.b{flex:none;width:max(2px,calc((100% - var(--r)) * var(--p)));height:1.5rem;border-radius:0 2px 2px 0;transition:opacity .16s;animation:crece .7s var(--ease) both;transform-origin:0 50%}
+.bh b{white-space:nowrap}
+@media (hover:hover){.bh:hover li:not(:hover) .b{opacity:.35}}
 .sg{display:flex;gap:2px;height:1.125rem;margin-bottom:.875rem;overflow:hidden;border-radius:.375rem}
 .sg i{flex:var(--n) 1 0;min-width:.25rem;border-radius:2px;background:var(--c)}
 .sg-l{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}
@@ -2437,8 +2432,9 @@ button.mes-d:active{background:#dcdcdc}
 .dona .sg-l{flex:1 1 15rem}
 .est-t{display:flex;align-items:center;justify-content:space-between;gap:.5rem .75rem;margin-bottom:.875rem}
 .est-t h3{flex:1;min-width:0;margin:0}
-.est-t select.in{flex:none;width:auto;max-width:9.5rem;min-height:2.5rem;height:2.5rem;padding:0 2rem 0 .75rem;font-size:var(--t1)}
-.est-l{margin:-.25rem 0 .75rem}
+.est-t select.in{flex:none;width:auto;max-width:9.5rem;min-height:2.5rem;height:2.5rem;padding:0 2.25rem 0 .75rem;font-size:var(--t1)}
+.est-l{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;margin:-.25rem 0 .75rem}
+.est-u{color:var(--muted);font-size:var(--t1)}
 .est-op{display:grid;margin:0;padding:0;list-style:none}
 .est-op label{display:flex;align-items:center;gap:.75rem;min-height:3.25rem;border-bottom:var(--b) solid var(--line);cursor:pointer}
 .est-op li:last-child label{border-bottom:0}
@@ -6751,12 +6747,17 @@ function primerosPasos(tit, sub, pasos) {
       <span class="paso-n">${x.ok ? ic('check', 18) : i + 1}</span><div class="paso-t"><b>${x.t}</b><span>${x.x}</span></div>
       ${x.ok ? '<span class="paso-l">Listo</span>' : `<button type="button" class="btn ${i === va ? tonoBtn(x.fn, 'dark') : 'line'}" onclick="${x.fn}">${x.b}</button>`}</li>`).join('')}</ol></section>`;
 }
-/* Lista con barras: nombre, parte del total y monto, siempre alineados */
+/* Barras horizontales: el nombre a la izquierda, la barra desde un mismo eje y el valor en la punta. l = [{ n: nombre ya escapado, v, tx: valor escrito, sub, c: color }] */
+function filasBar(l, color = 'var(--g1)') {
+  const mayor = Math.max(...l.map(x => x.v), 0) || 1, largo = Math.max(...l.map(x => String(x.tx).length));
+  return `<ol class="bh" style="--r:calc(${largo}ch + .75rem)">${l.map(x => `<li><span class="bh-n">${x.n}</span><div class="bh-b"><i class="b" style="--p:${(x.v / mayor).toFixed(4)};background:${x.c || color}"></i><b class="num">${x.tx}</b></div>${x.sub ? `<small>${x.sub}</small>` : ''}</li>`).join('')}</ol>`;
+}
+/* Un total por categoría, de mayor a menor, con su parte del total */
 function barras(obj, cls = '', max = 99) {
   const e = Object.entries(obj).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
   if (!e.length) return '';
-  const mayor = e[0][1], tot = e.reduce((a, x) => a + x[1], 0);
-  return `<ul class="barras ${cls}">${e.slice(0, max).map(([k, v]) => `<li><span class="nm">${esc(k)}</span><span class="pc num">${Math.round(v / tot * 100)}%</span><b class="num ${k === 'Por cobrar' ? 'd-deb' : cls === 'sale' ? 'd-sal' : 'd-ent'}">${money(v)}</b><i class="${k === 'Por cobrar' ? 'pend' : ''}" style="width:${Math.max(1, v / mayor * 100)}%"></i></li>`).join('')}</ul>`;
+  const tot = e.reduce((a, x) => a + x[1], 0);
+  return filasBar(e.slice(0, max).map(([k, v]) => ({ n: esc(k), v, tx: money(v), sub: `<span class="num">${Math.round(v / tot * 100)}%</span>`, c: k === 'Por cobrar' ? '#d58a08' : '' })), cls === 'sale' ? 'var(--g2)' : 'var(--g1)');
 }
 
 /* ---------- Gráficas ----------
@@ -6764,7 +6765,7 @@ function barras(obj, cls = '', max = 99) {
    al pasar el cursor o con las flechas del teclado. Lleva además una tabla para lectores de pantalla.
    g = { tit, alto, espejo, resalta, series: [{ n, c }], puntos: [{ x: texto del eje, t: nombre completo, v: [valores], s: detalle, hoy }] }
    tipo: 'linea' une los valores (la primera serie lleva área; un valor null corta la línea, para lo que aún no ha pasado).
-   espejo: la segunda serie baja desde la línea del cero (lo que entra, arriba; lo que sale, abajo). resalta: solo la barra de hoy va en negro. */
+   espejo: la segunda serie baja desde la línea del cero (lo que entra, arriba; lo que sale, abajo). resalta: solo la barra de hoy va en el color fuerte. */
 const GRAF = {};
 let GRAF_VISTO = {};
 function grafica(id, g) {
@@ -6778,8 +6779,10 @@ function pasoEje(max, rayas) {
   const b = max / rayas, base = 10 ** Math.floor(Math.log10(b)), r = b / base;
   return Math.max(S.config.decimales > 0 ? .01 : 1, (r <= 1 ? 1 : r <= 2 ? 2 : r <= 5 ? 5 : 10) * base);
 }
-const ejeTxt = (v, tope) => tope >= 1e6 ? (v ? +(v / 1e6).toFixed(2) + ' M' : '0') : v.toLocaleString('en-US', { maximumFractionDigits: 2 });
-function anchoTxt(t) { const c = anchoTxt.c ||= document.createElement('canvas').getContext('2d'); c.font = '500 14px Inter, system-ui, sans-serif'; return c.measureText(t).width; }
+/* El valor escrito sobre una barra: 850, 4.9K, 1.2M */
+const breve = v => { const a = Math.abs(v), c = (x, u) => +x.toFixed(x >= 100 ? 0 : 1) + u; return a >= 999950 ? c(a / 1e6, 'M') : a >= 1000 ? c(a / 1000, 'K') : String(Math.round(a * 10) / 10); };
+const ejeTxt = (v, tope) => tope >= 1e6 ? (v ? +(v / 1e6).toFixed(2) + 'M' : '0') : tope >= 1e4 ? (v ? +(v / 1000).toFixed(1) + 'K' : '0') : v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+function anchoTxt(t) { const c = anchoTxt.c ||= document.createElement('canvas').getContext('2d'); c.font = '500 13px Inter, system-ui, sans-serif'; return c.measureText(t).width; }
 const VE_GRAF = window.ResizeObserver && new ResizeObserver(() => requestAnimationFrame(pintarGraficas));
 function pintarGraficas() {
   const u = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
@@ -6788,28 +6791,34 @@ function pintarGraficas() {
     if (!g || !W || el._w === W) continue;
     el._w = W; el._i = -1; VE_GRAF?.observe(el);
     const firma = JSON.stringify(g.puntos.map(x => x.v)); el.classList.toggle('nace', GRAF_VISTO[id] !== firma); GRAF_VISTO[id] = firma;
-    const n = g.puntos.length, H = g.alto, arriba = 10, pie = 30, red = v => Math.round(v * 100) / 100;
+    const n = g.puntos.length, H = g.alto, lin = g.tipo === 'linea', arriba = lin ? 10 : 24, pie = 30, red = v => Math.round(v * 100) / 100;
     const sube = Math.max(0, ...g.puntos.map(x => g.espejo ? x.v[0] : Math.max(...x.v))), baja = g.espejo ? Math.max(0, ...g.puntos.map(x => x.v[1])) : 0;
     const paso0 = pasoEje(Math.max(sube, baja, 1), H > 240 ? 4 : 3), paso = g.fmt ? Math.max(1, paso0) : paso0, tope = Math.ceil(sube / paso - 1e-9) * paso || (baja ? 0 : paso);
     const marcas = []; for (let v = 0; v <= tope + paso / 1e6; v += paso) marcas.push(v); for (let v = -paso; v >= -baja; v -= paso) marcas.push(v);
     const L = Math.ceil(Math.max(...marcas.map(v => anchoTxt(ejeTxt(Math.abs(v), tope || baja))))) + 14, cw = (W - L) / n;
     const y = v => red(arriba + (H - arriba - pie) * (tope - v) / (tope + baja)), y0 = y(0);
-    const dos = g.series.length > 1 && !g.espejo, sep = cw < 14 ? .5 : 1, bw = red(Math.max(2, Math.min(24, dos ? (cw * (cw < 14 ? .86 : .74) - sep * 2) / 2 : cw * (cw < 14 ? .74 : .6))));
-    /* Barra recta en la línea del cero y redondeada en la punta */
-    const color = (x, k) => `url(#gg-${id}-${g.resalta && !x.hoy ? 's' : k})`;
-    const HONDO = { 'var(--g1)': 'var(--ent-f)', 'var(--g1-s)': '#6cc29a', 'var(--g2)': 'var(--sal-o)', 'var(--azul-f)': 'var(--azul)' };
-    const tinte = (n, c) => `<linearGradient id="gg-${id}-${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c}"/><stop offset="1" style="stop-color:${HONDO[c] || c}"/></linearGradient>`;
-    const barra = (x, v, k, i) => { const h = Math.max(2, Math.abs(y(v) - y0)), s = v < 0 ? -1 : 1, r = red(Math.min(4, bw / 2, h)), f = red(y0 - s * h); x = red(x);
-      return `<path class="${v < 0 ? 'cae' : ''}" style="--i:${i};fill:${color(g.puntos[i], k)}" d="M${x} ${y0}V${red(f + s * r)}Q${x} ${f} ${red(x + r)} ${f}H${red(x + bw - r)}Q${red(x + bw)} ${f} ${red(x + bw)} ${red(f + s * r)}V${y0}Z"/>`; };
+    /* Barras anchas y de color plano, pegadas por grupo */
+    const dos = g.series.length > 1 && !g.espejo, sep = cw < 14 ? .25 : 1, bw = red(Math.max(2, Math.min(dos ? 40 : 56, dos ? (cw * .84 - sep * 2) / 2 : cw * (cw < 14 ? .84 : .74))));
+    const xb = (i, k) => { const cx = L + cw * (i + .5); return red(dos ? (k ? cx + sep : cx - bw - sep) : cx - bw / 2); };
+    const barra = (x, v, k, i) => { const h = Math.max(2, Math.abs(y(v) - y0)), c = v < 0 ? -1 : 1, r = red(Math.min(2, bw / 2, h)), f = red(y0 - c * h);
+      return `<path class="bq${v < 0 ? ' cae' : ''}" data-i="${i}" style="--i:${i};fill:${g.resalta && !g.puntos[i].hoy ? 'var(--g1-s)' : g.series[k].c}" d="M${x} ${y0}V${red(f + c * r)}Q${x} ${f} ${red(x + r)} ${f}H${red(x + bw - r)}Q${red(x + bw)} ${f} ${red(x + bw)} ${red(f + c * r)}V${y0}Z"/>`; };
+    /* El valor encima, si las barras dan el ancho. Si lo tapa la barra de al lado se corre hacia afuera; si ni así cabe, sale al tocar */
+    const valores = () => { if (lin || (dos ? bw < 17 : cw < 26)) return ''; const ya = [], bs = []; let t = '';
+      g.puntos.forEach((x, i) => x.v.forEach((v, k) => { if (v) { const a = y(g.espejo && k ? -v : v); bs.push([xb(i, k), xb(i, k) + bw, Math.min(a, y0), Math.max(a, y0)]); } }));
+      const choca = q => [...ya, ...bs].some(o => q[0] < o[1] - .5 && q[1] > o[0] + .5 && q[2] < o[3] && q[3] > o[2]);
+      g.puntos.forEach((x, i) => x.v.forEach((v, k) => { if (!v) return; const abajo = g.espejo && k, tx = breve(v), an = anchoTxt(tx), x0 = xb(i, k), yy = abajo ? y(-v) + 15 : y(v) - 6;
+        const pos = [x0 + bw / 2, ...(dos ? [k ? x0 + an / 2 : x0 + bw - an / 2] : [])].find(cx => cx - an / 2 > L - 12 && cx + an / 2 <= W + 4 && !choca([cx - an / 2, cx + an / 2, yy - 10, yy + 1])); if (pos === undefined) return;
+        ya.push([pos - an / 2 - 1, pos + an / 2 + 1, yy - 10, yy + 1]); t += `<text class="val" data-i="${i}" x="${red(pos)}" y="${red(yy)}" text-anchor="middle">${tx}</text>`; }));
+      return t; };
     const an = g.puntos.map(x => anchoTxt(x.x)); let salto = 1; while (an.some((a, i) => i % salto === 0 && i + salto < n && (a + an[i + salto]) / 2 + 8 > cw * salto)) salto++;
-    const lin = g.tipo === 'linea', xl = i => red(L + cw * (i + .5));
+    const xl = i => red(L + cw * (i + .5));
     const trazos = () => g.series.map((q, k) => { const pt = g.puntos.map((x, i) => x.v[k] == null ? null : [xl(i), y(x.v[k])]).filter(Boolean); if (!pt.length) return '';
       const d = 'M' + pt.map(a => a.join(' ')).join('L'), f = pt[pt.length - 1];
       return (k ? '' : `<path class="ln ar" style="fill:${q.c}" d="${d}L${f[0]} ${y0}L${pt[0][0]} ${y0}Z"/>`) + `<path class="ln" style="stroke:${q.c}" d="${d}"/>` + (k ? '' : `<circle class="fin" r="4.5" cx="${f[0]}" cy="${f[1]}" style="fill:${q.c}"/>`); }).reverse().join('') + g.series.map(q => `<circle class="pt" r="4.5" style="fill:${q.c}"/>`).join('');
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" font-size="14" aria-hidden="true"><defs>${g.series.map((x, k) => tinte(k, x.c)).join('')}${tinte('s', 'var(--g1-s)')}</defs><rect class="cur" y="${arriba - 6}" width="${lin ? 1.5 : red(cw)}" height="${H - arriba - pie + (lin ? 6 : 12)}" rx="${lin ? 0 : 8}"/>
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" font-size="13" aria-hidden="true"><rect class="cur" y="${arriba - 6}" width="${lin ? 1.5 : red(cw)}" height="${H - arriba - pie + (lin ? 6 : 12)}" rx="${lin ? 0 : 8}"/>
       ${marcas.map(v => `<line class="${v ? '' : 'cero'}" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 12}" y="${y(v) + 5}" text-anchor="end">${ejeTxt(Math.abs(v), tope || baja)}</text>`).join('')}
-      ${lin ? trazos() : ''}${g.puntos.map((x, i) => { const cx = L + cw * (i + .5); return (lin ? [] : x.v).map((v, k) => !v ? '' : barra(dos ? (k ? cx + sep : cx - bw - sep) : cx - bw / 2, g.espejo && k ? -v : v, k, i)).join('')
-        + (i % salto === 0 ? `<text class="${x.hoy ? 'hoy' : ''}" x="${red(cx)}" y="${H - 6}" text-anchor="middle">${esc(x.x)}</text>` : ''); }).join('')}</svg><div class="gf-tip" role="status" hidden></div>`;
+      ${lin ? trazos() : ''}${g.puntos.map((x, i) => { const cx = L + cw * (i + .5); return (lin ? [] : x.v).map((v, k) => !v ? '' : barra(xb(i, k), g.espejo && k ? -v : v, k, i)).join('')
+        + (i % salto === 0 ? `<text class="${x.hoy ? 'hoy' : ''}" x="${red(cx)}" y="${H - 6}" text-anchor="middle">${esc(x.x)}</text>` : ''); }).join('')}${valores()}</svg><div class="gf-tip" role="status" hidden></div>`;
     el._x = { g, L, cw, u, n, y, lin }; el.classList.toggle('corta', W < 480); el.classList.toggle('lin', lin);
     const cual = e => Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - el.getBoundingClientRect().left) / u - L) / cw)));
     el.onpointermove = e => { if (e.pointerType === 'mouse' || e.buttons) verPunto(el, cual(e)); };
@@ -6826,6 +6835,7 @@ function verPunto(el, i) {
   const venia = el._i >= 0; el._i = i; el.classList.toggle('ver', i >= 0); tip.hidden = i < 0; if (i < 0) return;
   const punto = x.g.puntos[i], nodo = (t, c, s) => { const n = document.createElement(t); if (c) n.className = c; if (s != null) n.textContent = s; return n; };
   el.querySelector('.cur').setAttribute('x', x.L + x.cw * (x.lin ? i + .5 : i) - (x.lin ? .75 : 0));
+  el.querySelectorAll('[data-i]').forEach(b => b.classList.toggle('si', +b.dataset.i === i));
   if (x.lin) el.querySelectorAll('.pt').forEach((c, k) => { const v = punto.v[k]; c.style.display = v == null ? 'none' : ''; if (v != null) { c.setAttribute('cx', x.L + x.cw * (i + .5)); c.setAttribute('cy', x.y(v)); } });
   tip.replaceChildren(nodo('small', '', punto.t), ...x.g.series.map((s, k) => { if (punto.v[k] == null) return ''; const f = nodo('div'), c = nodo('i'); c.style.background = x.g.resalta && !punto.hoy ? 'var(--g1-s)' : s.c; f.append(c, nodo('span', '', s.n), nodo('b', 'num', (x.g.fmt || money)(punto.v[k]))); return f; }), ...(punto.s ? [nodo('small', '', punto.s)] : []));
   if (el.classList.contains('corta')) { tip.style.transform = ''; return; }
@@ -10377,8 +10387,8 @@ function delta(x, antes, bueno = 1) {
 const tarjetas = l => `<div class="kp${l.length < 3 ? ' k2' : ''}">${l.map(([t, v, d, sub]) => `<div><span>${t}</span><b class="num">${v}</b>${d || ''}${sub ? `<small>${sub}</small>` : ''}</div>`).join('')}</div>`;
 /* Barras por nombre, de mayor a menor. l = [{ n: nombre ya escapado, v: valor, tx: valor escrito, sub }] */
 function barrasNom(l, max = 8) {
-  const mayor = Math.max(...l.map(x => x.v), 1), mas = l.length > max && !UI.estTodo;
-  return `<ol class="bh">${l.slice(0, mas ? max : 999).map(x => `<li><div class="bh-t"><span>${x.n}</span><b class="num">${x.tx}</b></div>${x.sub ? `<small>${x.sub}</small>` : ''}<i class="b" style="width:${Math.max(1, x.v / mayor * 100)}%"></i></li>`).join('')}</ol>${mas ? `<button type="button" class="btn line" style="width:100%;margin-top:1rem" onclick="UI.estTodo=true;render()">Ver todo</button>` : ''}`;
+  const mas = l.length > max && !UI.estTodo;
+  return `${filasBar(l.slice(0, mas ? max : 999))}${mas ? `<button type="button" class="btn line" style="width:100%;margin-top:1rem" onclick="UI.estTodo=true;render()">Ver todo</button>` : ''}`;
 }
 /* Cómo se reparte un total, en barra partida o en dona. l = [{ n, v, tx, c | cls }]; sin color propio, los de PAL en orden y de la sexta en adelante van juntas en Otros */
 const PAL = ['#0fa968', '#1b52bb', '#a8256f', '#5b2fc9', '#d58a08'];
@@ -10420,10 +10430,11 @@ function acumulado(r, movs, antes, prev, tipo) {
   const k0 = pt[0].k, ya = k0.length === 2 ? (r[0] === hoy() ? ahora().slice(11, 13) : '99') : hoy().slice(0, k0.length); let s1 = 0, s2 = 0;
   const puntos = pt.map((x, i) => {
     s1 += x.v[0]; s2 = k0.length === 2 ? pa.filter(y => y.k <= x.k).reduce((t, y) => t + y.v[0], 0) : s2 + (pa[i]?.v[0] || 0);
-    return { x: x.x, t: x.t, v: [x.k > ya && !pt.slice(i).some(y => y.v[0]) ? null : redondear(s1), ...(hay ? [redondear(s2)] : [])] };
+    return { k: x.k, x: x.x, t: x.t, v: [x.k > ya && !pt.slice(i).some(y => y.v[0]) ? null : redondear(s1), ...(hay ? [redondear(s2)] : [])] };
   });
   const series = [{ n: 'Este período', c: 'var(--g1)' }, ...(hay ? [{ n: 'Período anterior', c: '#8c8c8c' }] : [])];
-  return `${hay ? `<div class="est-l">${leyenda(series)}</div>` : ''}${grafica('acum', { tipo, tit: esPersonal() ? 'Ingresos acumulados' : 'Ventas acumuladas del período', alto: 240, series, puntos })}`;
+  const sem = porSemana(puntos, tipo);
+  return `${hay || sem ? `<div class="est-l">${hay ? leyenda(series) : ''}${notaSem(sem)}</div>` : ''}${grafica('acum', { tipo, tit: esPersonal() ? 'Ingresos acumulados' : 'Ventas acumuladas del período', alto: 240, series, puntos: sem ? semanas(puntos, true) : puntos })}`;
 }
 /* Lo que cada quien prefiere ver en este aparato: el tipo de cada gráfica (t) y las que quitó (o) */
 const KEY_GRAF = KEY + '_graf';
@@ -10447,7 +10458,15 @@ function tarjGraf(id, t, tipos, pinta) {
 const reparto = (l, fmt, max) => tipo => !l.some(x => x.v > 0) ? '' : tipo === 'dona' ? dona(l, fmt) : tipo === 'partida' ? partida(l, fmt) : barrasNom(l.filter(x => x.v > 0).map(x => ({ ...x, tx: fmt(redondear(x.v)) })), max);
 /* En línea, lo que todavía no pasa se deja en blanco en vez de caer a cero */
 const sinFuturo = (pt, r) => { const k0 = pt[0]?.k || '', ya = k0.length === 2 ? (r[0] === hoy() ? ahora().slice(11, 13) : '99') : hoy().slice(0, k0.length); return pt.map((x, i) => x.k > ya && !pt.slice(i).some(y => y.v.some(Boolean)) ? { ...x, v: x.v.map(() => null) } : x); };
-const dosSeries = (id, tit, alto, series, pt, tipo) => `<div class="est-l">${leyenda(series)}</div>${grafica(id, { tit, alto, series, puntos: pt, tipo: tipo === 'linea' ? 'linea' : '', espejo: tipo === 'espejo' })}`;
+const porSemana = (pt, tipo) => innerWidth < 640 && tipo !== 'linea' && pt.length > 16 && pt[0].k?.length === 10;
+/* fin: el valor con que cierra la semana (para lo acumulado) en vez de la suma */
+function semanas(pt, fin) {
+  const l = []; for (let i = 0; i < pt.length; i += 7) { const g = pt.slice(i, i + 7), a = g[0], z = g[g.length - 1];
+    l.push({ k: a.k, x: g.length > 1 && /^\d+$/.test(a.x) ? a.x + '–' + z.x : a.x, t: g.length > 1 ? new Intl.DateTimeFormat(LOC, { day: 'numeric', month: 'long' }).formatRange(parseYmd(a.k), parseYmd(z.k)) : a.t, v: a.v.map((_, k) => { const n = g.map(x => x.v[k]).filter(v => v != null); return !n.length ? null : fin ? n[n.length - 1] : redondear(n.reduce((s, v) => s + v, 0)); }) }); }
+  return l;
+}
+const notaSem = si => si ? '<span class="est-u">Por semana</span>' : '';
+const dosSeries = (id, tit, alto, series, pt, tipo) => `<div class="est-l">${leyenda(series)}${notaSem(porSemana(pt, tipo))}</div>${grafica(id, { tit, alto, series, puntos: porSemana(pt, tipo) ? semanas(pt) : pt, tipo: tipo === 'linea' ? 'linea' : '', espejo: tipo === 'espejo' })}`;
 /* Clientes con nombre que vinieron en el período: los que ya habían venido antes y los nuevos; y cuánto dejó cada uno */
 function clientesPer(r, ventas) {
   const antes = new Set(), van = {};
@@ -10507,7 +10526,7 @@ function vEstadisticas() {
   ] : [
     cPer, cAcum,
     ...(sv ? [tarjGraf('citas', 'Cómo terminaron las citas', ['partida', 'dona', 'barras'], reparto([['Atendidas', '#0fa968'], ['Por atender', '#1b52bb'], ['Canceladas', '#8c8c8c'], ['No asistieron', '#c4162f']].map(([n, c], i) => ({ n, c, v: nEst[i] })), String)),
-      tarjGraf('citasdia', 'Citas del período', ['columnas', 'linea'], tipo => { const l = citasPt(); return l.length ? grafica('citasdia', { tit: 'Citas del período', alto: 240, fmt: String, tipo: tipo === 'linea' ? 'linea' : '', series: [{ n: 'Citas', c: 'var(--g1)' }], puntos: l }) : ''; })] : []),
+      tarjGraf('citasdia', 'Citas del período', ['columnas', 'linea'], tipo => { const l = citasPt(); const sem = porSemana(l, tipo); return l.length ? (sem ? `<div class="est-l">${notaSem(true)}</div>` : '') + grafica('citasdia', { tit: 'Citas del período', alto: 240, fmt: String, tipo: tipo === 'linea' ? 'linea' : '', series: [{ n: 'Citas', c: 'var(--g1)' }], puntos: sem ? semanas(l) : l }) : ''; })] : []),
     tarjGraf('mapa', sv ? 'Tus días y horas más llenos' : 'Cuándo vendes más', ['mapa', 'dia', 'hora'], tipo => !largo ? '' : sv ? mapaHoras(cit.filter(c => c.hora && !c.sinHora && c.estado !== 'cancelado').map(c => [c.fecha, +c.hora.slice(0, 2)]), 'Lo más lleno:', tipo, 'Citas') : mapaHoras(ventas.map(m => [m.fecha.slice(0, 10), +m.fecha.slice(11, 13)]), 'Tu mejor momento:', tipo, 'Ventas')),
     ...(servOn() && S.trabajadores.length ? [tarjGraf('quien', 'Lo que hizo cada quien', T, tipo => reparto(gen.map(x => ({ n: x.id ? `${tipo === 'barras' ? `<i class="pto cx-${colEmp(x.id)}"></i> ` : ''}${sinTrad(x.n)}` : 'Sin asignar', cls: x.id ? 'cx-' + colEmp(x.id) : 'cx-gris', v: x.tot, sub: x.u + (x.u === 1 ? ' servicio' : ' servicios') })), money)(tipo))] : []),
     tarjGraf('serv', sv ? 'Lo que más se hizo' : 'Productos más vendidos', T, reparto(top.map(x => ({ n: sinTrad(x.n), v: x.u, sub: `<span>Vendido</span> ${money(redondear(x.ing))}${x.cos ? ` · <span>Ganancia est.</span> ${cifra(redondear(x.ing - x.cos))}` : ''}` })), String)),
@@ -12358,7 +12377,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.5', nombre: 'Gráficas a tu gusto' };
+const VERSION = { num: '3.6', nombre: 'Barras más claras' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -12815,6 +12834,10 @@ Próximas citas|Upcoming appointments
 Citas sin cerrar|Open appointments
 De días anteriores. Cóbralas o márcalas.|From previous days. Charge or update them.
 Total del día|Day total
+Barras más claras|Clearer bars
+Las barras de todas las gráficas ahora son más anchas y claras, con el valor escrito encima.|Bars in every chart are now wider and clearer, with the value written on top.
+Toca una barra y se resalta sola, mientras las demás se apagan.|Tap a bar and it stands out while the others fade.
+En el teléfono, las barras de un mes se juntan por semana para que se lean bien. En Líneas sigues viendo cada día.|On the phone, a month's bars are grouped by week so they are easy to read. Lines still shows every day.
 Columnas|Columns
 Líneas|Lines
 Arriba y abajo|Up and down

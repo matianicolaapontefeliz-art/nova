@@ -1,13 +1,23 @@
 {
-  "version": "3.5",
-  "nombre": "Gráficas a tu gusto",
+  "version": "3.6",
+  "nombre": "Barras más claras",
   "fecha": "2026-12-25",
   "novedades": [
-    "Cambia el tipo de cada gráfica: columnas, líneas, barras, dona, barra partida o mapa. Grow recuerda lo que elijas en ese aparato.",
-    "Con Elegir gráficas decides cuáles ves y cuáles no.",
-    "Gráficas nuevas: citas del período, clientes nuevos y fijos, tus mejores clientes y los últimos seis meses."
+    "Las barras de todas las gráficas ahora son más anchas y claras, con el valor escrito encima.",
+    "Toca una barra y se resalta sola, mientras las demás se apagan.",
+    "En el teléfono, las barras de un mes se juntan por semana para que se lean bien. En Líneas sigues viendo cada día."
   ],
   "historial": [
+    {
+      "version": "3.5",
+      "nombre": "Gráficas a tu gusto",
+      "fecha": "2026-12-25",
+      "novedades": [
+        "Cambia el tipo de cada gráfica: columnas, líneas, barras, dona, barra partida o mapa. Grow recuerda lo que elijas en ese aparato.",
+        "Con Elegir gráficas decides cuáles ves y cuáles no.",
+        "Gráficas nuevas: citas del período, clientes nuevos y fijos, tus mejores clientes y los últimos seis meses."
+      ]
+    },
     {
       "version": "3.4",
       "nombre": "Estadísticas con gráficas",
