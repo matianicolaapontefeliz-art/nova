@@ -10892,6 +10892,8 @@ $('#fileIn').addEventListener('change', e => {
     if (!d.productos || !d.movimientos || !d.config) throw new Error();
     if (!copiaSegura(d)) { aviso('Ese archivo tiene datos raros y no se restauró, por seguridad. Usa una copia descargada desde la app.'); return; }
     if (!confirm('Esto reemplazará tus datos actuales por los de la copia (' + d.movimientos.length + ' movimientos). ¿Continuar?')) return;
+    /* La dirección del servidor de WhatsApp y su clave son de este aparato: un archivo ajeno no puede cambiarlas (ahí iría la clave) */
+    for (const k of ['waUrl', 'waClave']) { if (k in S.config) d.config[k] = S.config[k]; else delete d.config[k]; }
     d.contactos ||= []; d.trabajadores ||= []; d.cierres ||= []; d.bandeja ||= []; d.supers ||= []; d.facturasSuper ||= []; d.pedidosWeb ||= []; d.eventos ||= []; if (d.caja === undefined) d.caja = null; for (const k of ['diseno', ...SYNC_NUEVAS]) if (!(k in d) && S[k]) d[k] = S[k]; /* una copia vieja no conoce el diseño ni las casillas: se quedan los de ahora */ S = d; V = null; guardar(); render(); toast('Copia restaurada');
   }).catch(() => aviso('El archivo no es una copia válida.')).finally(() => e.target.value = '');
 });
@@ -12377,7 +12379,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.6', nombre: 'Barras más claras' };
+const VERSION = { num: '3.7', nombre: 'Copias más seguras' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -12834,6 +12836,8 @@ Próximas citas|Upcoming appointments
 Citas sin cerrar|Open appointments
 De días anteriores. Cóbralas o márcalas.|From previous days. Charge or update them.
 Total del día|Day total
+Copias más seguras|Safer backups
+Restaurar una copia ya no cambia la conexión de WhatsApp de tu aparato: esa conexión se queda como está.|Restoring a backup no longer changes your device's WhatsApp connection: it stays as it is.
 Barras más claras|Clearer bars
 Las barras de todas las gráficas ahora son más anchas y claras, con el valor escrito encima.|Bars in every chart are now wider and clearer, with the value written on top.
 Toca una barra y se resalta sola, mientras las demás se apagan.|Tap a bar and it stands out while the others fade.

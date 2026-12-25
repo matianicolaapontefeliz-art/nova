@@ -1,13 +1,21 @@
 {
-  "version": "3.6",
-  "nombre": "Barras más claras",
+  "version": "3.7",
+  "nombre": "Copias más seguras",
   "fecha": "2026-12-25",
   "novedades": [
-    "Las barras de todas las gráficas ahora son más anchas y claras, con el valor escrito encima.",
-    "Toca una barra y se resalta sola, mientras las demás se apagan.",
-    "En el teléfono, las barras de un mes se juntan por semana para que se lean bien. En Líneas sigues viendo cada día."
+    "Restaurar una copia ya no cambia la conexión de WhatsApp de tu aparato: esa conexión se queda como está."
   ],
   "historial": [
+    {
+      "version": "3.6",
+      "nombre": "Barras más claras",
+      "fecha": "2026-12-25",
+      "novedades": [
+        "Las barras de todas las gráficas ahora son más anchas y claras, con el valor escrito encima.",
+        "Toca una barra y se resalta sola, mientras las demás se apagan.",
+        "En el teléfono, las barras de un mes se juntan por semana para que se lean bien. En Líneas sigues viendo cada día."
+      ]
+    },
     {
       "version": "3.5",
       "nombre": "Gráficas a tu gusto",
