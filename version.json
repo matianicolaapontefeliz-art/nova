@@ -1,14 +1,24 @@
 {
-  "version": "3.4",
-  "nombre": "Estadísticas con gráficas",
+  "version": "3.5",
+  "nombre": "Gráficas a tu gusto",
   "fecha": "2026-12-25",
   "novedades": [
-    "Estadísticas nuevas, con varios tipos de gráficas: columnas, líneas, barras y un mapa de tus días y horas más llenos.",
-    "Cada cifra te dice cuánto subió o bajó contra el período anterior.",
-    "Ves cómo terminaron tus citas, qué servicios se hacen más, cuánto hizo cada quien y cómo te pagaron.",
-    "Estadísticas abre en el mes y recuerda el período que elijas, sin cambiar el de Balance."
+    "Cambia el tipo de cada gráfica: columnas, líneas, barras, dona, barra partida o mapa. Grow recuerda lo que elijas en ese aparato.",
+    "Con Elegir gráficas decides cuáles ves y cuáles no.",
+    "Gráficas nuevas: citas del período, clientes nuevos y fijos, tus mejores clientes y los últimos seis meses."
   ],
   "historial": [
+    {
+      "version": "3.4",
+      "nombre": "Estadísticas con gráficas",
+      "fecha": "2026-12-25",
+      "novedades": [
+        "Estadísticas nuevas, con varios tipos de gráficas: columnas, líneas, barras y un mapa de tus días y horas más llenos.",
+        "Cada cifra te dice cuánto subió o bajó contra el período anterior.",
+        "Ves cómo terminaron tus citas, qué servicios se hacen más, cuánto hizo cada quien y cómo te pagaron.",
+        "Estadísticas abre en el mes y recuerda el período que elijas, sin cambiar el de Balance."
+      ]
+    },
     {
       "version": "3.3",
       "nombre": "Calendario primero",

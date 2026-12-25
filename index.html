@@ -2428,8 +2428,23 @@ button.mes-d:active{background:#dcdcdc}
 .sg-l{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}
 .sg-l li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:.5rem}
 .sg-l i{width:.75rem;height:.75rem;border-radius:.25rem;background:var(--c)}
-.sg-l span:last-of-type{color:var(--muted)}
+.sg-l li>span:nth-of-type(2){color:var(--muted)}
 .sg-l b{min-width:3rem;text-align:right}
+.dona{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem 1.5rem}
+.dona svg{flex:none;width:10rem;height:10rem}
+.dona circle{fill:none;stroke:var(--c);stroke-width:6.5}
+.dona text{fill:var(--ink);font-family:var(--texto);font-weight:700;letter-spacing:-.02em}
+.dona .sg-l{flex:1 1 15rem}
+.est-t{display:flex;align-items:center;justify-content:space-between;gap:.5rem .75rem;margin-bottom:.875rem}
+.est-t h3{flex:1;min-width:0;margin:0}
+.est-t select.in{flex:none;width:auto;max-width:9.5rem;min-height:2.5rem;height:2.5rem;padding:0 2rem 0 .75rem;font-size:var(--t1)}
+.est-l{margin:-.25rem 0 .75rem}
+.est-op{display:grid;margin:0;padding:0;list-style:none}
+.est-op label{display:flex;align-items:center;gap:.75rem;min-height:3.25rem;border-bottom:var(--b) solid var(--line);cursor:pointer}
+.est-op li:last-child label{border-bottom:0}
+.est-op span{flex:1;min-width:0;font-weight:500}
+.est-op small{display:block;color:var(--muted);font-weight:400}
+.est-op input{flex:none;width:1.375rem;height:1.375rem;margin:0}
 .hm{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:.8125rem;text-align:center}
 .hm th{padding:.125rem 0;color:var(--muted);font-weight:500;white-space:nowrap}
 .hm tr>:first-child{width:3rem;padding-right:.375rem;text-align:right}
@@ -10365,26 +10380,41 @@ function barrasNom(l, max = 8) {
   const mayor = Math.max(...l.map(x => x.v), 1), mas = l.length > max && !UI.estTodo;
   return `<ol class="bh">${l.slice(0, mas ? max : 999).map(x => `<li><div class="bh-t"><span>${x.n}</span><b class="num">${x.tx}</b></div>${x.sub ? `<small>${x.sub}</small>` : ''}<i class="b" style="width:${Math.max(1, x.v / mayor * 100)}%"></i></li>`).join('')}</ol>${mas ? `<button type="button" class="btn line" style="width:100%;margin-top:1rem" onclick="UI.estTodo=true;render()">Ver todo</button>` : ''}`;
 }
-/* Una barra partida: cómo se reparte un total. l = [{ n, v, tx, c }], siempre en el mismo orden y color */
-function partida(l) {
-  l = l.filter(x => x.v > 0); const t = l.reduce((a, x) => a + x.v, 0);
-  return `<div class="sg" aria-hidden="true">${l.map(x => `<i style="--n:${x.v / t};--c:${x.c}"></i>`).join('')}</div><ul class="sg-l">${l.map(x => `<li><i style="--c:${x.c}"></i><span>${x.n}</span><span class="num">${Math.round(x.v / t * 100)}%</span><b class="num">${x.tx ?? x.v}</b></li>`).join('')}</ul>`;
+/* Cómo se reparte un total, en barra partida o en dona. l = [{ n, v, tx, c | cls }]; sin color propio, los de PAL en orden y de la sexta en adelante van juntas en Otros */
+const PAL = ['#0fa968', '#1b52bb', '#a8256f', '#5b2fc9', '#d58a08'];
+function partes(l, fmt) {
+  l = l.filter(x => x.v > 0); if (l.length > 5) l = [...l.slice(0, 5), { n: 'Otros', c: '#8c8c8c', v: l.slice(5).reduce((a, x) => a + x.v, 0) }];
+  return l.map((x, i) => ({ ...x, tx: fmt(redondear(x.v)), k: x.cls ? `class="${x.cls}"` : '', c: x.cls ? '' : `--c:${x.c || PAL[i]};` }));
+}
+const listaPartes = (l, t) => `<ul class="sg-l">${l.map(x => `<li><i ${x.k} style="${x.c}"></i><span>${x.n}</span><span class="num">${Math.round(x.v / t * 100)}%</span><b class="num">${x.tx}</b></li>`).join('')}</ul>`;
+function partida(l, fmt = String) {
+  l = partes(l, fmt); const t = l.reduce((a, x) => a + x.v, 0);
+  return `<div class="sg" aria-hidden="true">${l.map(x => `<i ${x.k} style="--n:${x.v / t};${x.c}"></i>`).join('')}</div>${listaPartes(l, t)}`;
+}
+function dona(l, fmt = String) {
+  l = partes(l, fmt); const t = l.reduce((a, x) => a + x.v, 0), tx = fmt(redondear(t)), hueco = l.length > 1 ? .9 : 0; let va = 0;
+  return `<div class="dona"><svg viewBox="0 0 42 42" aria-hidden="true">${l.map(x => { const w = x.v / t * 100, d = Math.max(.4, w - hueco), r = `<circle ${x.k} style="${x.c}" cx="21" cy="21" r="15.915" stroke-dasharray="${d.toFixed(2)} ${(100 - d).toFixed(2)}" stroke-dashoffset="${(25 - va).toFixed(2)}"/>`; va += w; return r; }).join('')}<text x="21" y="21" text-anchor="middle" dominant-baseline="central" font-size="${Math.min(7, 33 / tx.length).toFixed(2)}">${esc(tx)}</text></svg>${listaPartes(l, t)}</div>`;
 }
 const COLOR_PAGO = { Efectivo: '#0fa968', Transferencia: '#1b52bb', Tarjeta: '#a8256f', Otro: '#5b2fc9', 'Por cobrar': '#d58a08' };
 /* Días contra horas: más oscuro, más lleno. l = [[fecha, hora]] */
-function mapaHoras(l, tit, pico) {
+function mapaHoras(l, pico, tipo, uno) {
   if (l.length < 3) return '';
   const c = {}, hs = l.map(x => x[1]), h12 = h => ((h % 12) || 12) + (h < 12 ? ' am' : ' pm'); let max = 0, mk = '';
   l.forEach(([f, h]) => { const k = parseYmd(f).getDay() + '-' + h; c[k] = (c[k] || 0) + 1; if (c[k] > max) { max = c[k]; mk = k; } });
   const dia = (d, w) => new Date(2023, 0, 1 + d).toLocaleDateString(LOC, { weekday: w }), a = [226, 245, 235], b = [8, 100, 62];
   const lum = q => q.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
   const celda = (d, h) => { const n = c[d + '-' + h]; if (!n) return '<td></td>'; const t = max > 1 ? (n - 1) / (max - 1) : .5, q = a.map((v, i) => Math.round(v + (b[i] - v) * t)); return `<td style="background:rgb(${q});color:${lum(q) > .18 ? '#111' : '#fff'}">${n}</td>`; };
+  if (tipo !== 'mapa') { /* las mismas cuentas, sumadas por día de la semana o por hora */
+    const ks = []; if (tipo === 'dia') ks.push(0, 1, 2, 3, 4, 5, 6); else for (let h = Math.min(...hs); h <= Math.max(...hs); h++) ks.push(h);
+    const n = ks.map(k => l.filter(([f, h]) => (tipo === 'dia' ? parseYmd(f).getDay() : h) === k).length), mejor = ks[n.indexOf(Math.max(...n))];
+    return `<p class="est-p"><span>${pico}</span> <b>${tipo === 'dia' ? esc(dia(mejor, 'long')) : h12(mejor)}</b></p>` + grafica('mapa', { tit: 'Cuándo hay más movimiento', alto: 240, fmt: String, series: [{ n: uno, c: 'var(--g1)' }], puntos: ks.map((k, i) => ({ x: tipo === 'dia' ? dia(k, 'short').replace('.', '') : h12(k), t: tipo === 'dia' ? mayus(dia(k, 'long')) : h12(k), v: [n[i]] })) });
+  }
   const filas = []; for (let h = Math.min(...hs); h <= Math.max(...hs); h++) filas.push(h);
   const [pd, ph] = mk.split('-').map(Number);
-  return `<section class="card"><h3>${tit}</h3><p class="est-p"><span>${pico}</span> <b>${esc(dia(pd, 'long'))} · ${h12(ph)}</b></p><table class="hm"><tr><td style="background:none"></td>${[0, 1, 2, 3, 4, 5, 6].map(d => `<th scope="col">${esc(dia(d, 'short').replace('.', ''))}</th>`).join('')}</tr>${filas.map(h => `<tr><th scope="row">${h12(h)}</th>${[0, 1, 2, 3, 4, 5, 6].map(d => celda(d, h)).join('')}</tr>`).join('')}</table></section>`;
+  return `<p class="est-p"><span>${pico}</span> <b>${esc(dia(pd, 'long'))} · ${h12(ph)}</b></p><table class="hm"><tr><td style="background:none"></td>${[0, 1, 2, 3, 4, 5, 6].map(d => `<th scope="col">${esc(dia(d, 'short').replace('.', ''))}</th>`).join('')}</tr>${filas.map(h => `<tr><th scope="row">${h12(h)}</th>${[0, 1, 2, 3, 4, 5, 6].map(d => celda(d, h)).join('')}</tr>`).join('')}</table>`;
 }
 /* Lo vendido sumado día a día, contra el período anterior completo */
-function acumulado(r, movs, antes, prev) {
+function acumulado(r, movs, antes, prev, tipo) {
   const v = m => m.tipo === 'venta', pt = puntosPeriodo(r, movs.filter(v)), pa = prev ? puntosPeriodo(prev.todo, antes.filter(v)) : [], hay = pa.some(x => x.v[0]);
   if (pt.length < 2) return '';
   const k0 = pt[0].k, ya = k0.length === 2 ? (r[0] === hoy() ? ahora().slice(11, 13) : '99') : hoy().slice(0, k0.length); let s1 = 0, s2 = 0;
@@ -10393,7 +10423,46 @@ function acumulado(r, movs, antes, prev) {
     return { x: x.x, t: x.t, v: [x.k > ya && !pt.slice(i).some(y => y.v[0]) ? null : redondear(s1), ...(hay ? [redondear(s2)] : [])] };
   });
   const series = [{ n: 'Este período', c: 'var(--g1)' }, ...(hay ? [{ n: 'Período anterior', c: '#8c8c8c' }] : [])];
-  return `<section class="card"><div class="gf-h"><h3>Ventas acumuladas</h3>${hay ? leyenda(series) : ''}</div>${grafica('acum', { tipo: 'linea', tit: 'Ventas acumuladas del período', alto: 240, series, puntos })}</section>`;
+  return `${hay ? `<div class="est-l">${leyenda(series)}</div>` : ''}${grafica('acum', { tipo, tit: esPersonal() ? 'Ingresos acumulados' : 'Ventas acumuladas del período', alto: 240, series, puntos })}`;
+}
+/* Lo que cada quien prefiere ver en este aparato: el tipo de cada gráfica (t) y las que quitó (o) */
+const KEY_GRAF = KEY + '_graf';
+let EST = { t: {}, o: [] }, EST_LISTA = [];
+try { const g = JSON.parse(localStorage.getItem(KEY_GRAF)); if (g && g.t && Array.isArray(g.o)) EST = g; } catch (e) {}
+const guardaEst = () => { try { localStorage.setItem(KEY_GRAF, JSON.stringify(EST)); } catch (e) {} };
+const TIPOS_GRAF = { columnas: 'Columnas', linea: 'Líneas', espejo: 'Arriba y abajo', barras: 'Barras', dona: 'Dona', partida: 'Barra partida', mapa: 'Mapa', dia: 'Por día', hora: 'Por hora' };
+function estTipo(id, v) { EST.t[id] = v; guardaEst(); delete GRAF_VISTO[id]; render(); $(`#main select[data-g="${id}"]`)?.focus({ preventScroll: true }); }
+function estVer(id, si) { EST.o = EST.o.filter(x => x !== id); if (!si) EST.o.push(id); guardaEst(); render(); }
+function elegirGraficas() {
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Elegir gráficas')}<div class="dlg-b"><p class="hint" style="margin-top:0">Marca las que quieres ver. Para cambiar el tipo de una, usa la lista que tiene arriba a la derecha.</p>
+    <ul class="est-op">${EST_LISTA.map(x => `<li><label><span>${x.t}${x.hay ? '' : '<small>Sin datos en este período</small>'}</span><input type="checkbox" data-g="${x.id}" ${EST.o.includes(x.id) ? '' : 'checked'} onchange="estVer('${x.id}',this.checked)"></label></li>`).join('')}</ul></div>
+    <div class="dlg-f"><button type="button" class="btn line big" onclick="EST={t:{},o:[]};guardaEst();render();elegirGraficas()">Restaurar</button><button type="button" class="btn dark big" onclick="cerrar()">Listo</button></div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal();
+}
+/* Una tarjeta con su selector de tipo; el primero de la lista es el de siempre. pinta(tipo) devuelve el contenido, o '' si no hay datos */
+function tarjGraf(id, t, tipos, pinta) {
+  const tipo = tipos.includes(EST.t[id]) ? EST.t[id] : tipos[0], cuerpo = pinta(tipo) || '';
+  return { id, t, hay: !!cuerpo, html: `<section class="card" data-c="${id}"><div class="est-t"><h3>${t}</h3><select class="in" data-g="${id}" aria-label="Tipo de gráfica" onchange="estTipo('${id}',this.value)">${tipos.map(k => `<option value="${k}" ${k === tipo ? 'selected' : ''}>${TIPOS_GRAF[k]}</option>`).join('')}</select></div>${cuerpo}</section>` };
+}
+const reparto = (l, fmt, max) => tipo => !l.some(x => x.v > 0) ? '' : tipo === 'dona' ? dona(l, fmt) : tipo === 'partida' ? partida(l, fmt) : barrasNom(l.filter(x => x.v > 0).map(x => ({ ...x, tx: fmt(redondear(x.v)) })), max);
+/* En línea, lo que todavía no pasa se deja en blanco en vez de caer a cero */
+const sinFuturo = (pt, r) => { const k0 = pt[0]?.k || '', ya = k0.length === 2 ? (r[0] === hoy() ? ahora().slice(11, 13) : '99') : hoy().slice(0, k0.length); return pt.map((x, i) => x.k > ya && !pt.slice(i).some(y => y.v.some(Boolean)) ? { ...x, v: x.v.map(() => null) } : x); };
+const dosSeries = (id, tit, alto, series, pt, tipo) => `<div class="est-l">${leyenda(series)}</div>${grafica(id, { tit, alto, series, puntos: pt, tipo: tipo === 'linea' ? 'linea' : '', espejo: tipo === 'espejo' })}`;
+/* Clientes con nombre que vinieron en el período: los que ya habían venido antes y los nuevos; y cuánto dejó cada uno */
+function clientesPer(r, ventas) {
+  const antes = new Set(), van = {};
+  S.movimientos.forEach(m => { if (m.tipo === 'venta' && m.cliente && m.fecha.slice(0, 10) < r[0]) antes.add(clave(m.cliente)); });
+  ventas.forEach(m => { if (!(m.cliente || '').trim()) return; const x = van[clave(m.cliente)] ||= { n: m.cliente, tot: 0, u: 0 }; x.tot += m.total; x.u++; });
+  const l = Object.entries(van), ya = l.filter(([k]) => antes.has(k)).length;
+  return { nuevos: l.length - ya, ya, l: l.map(x => x[1]).sort((a, b) => b.tot - a.tot) };
+}
+/* Los seis meses que terminan en el que se mira */
+function seisMeses(b, met) {
+  const f = parseYmd(b > hoy() ? hoy() : b), l = [];
+  for (let i = 5; i >= 0; i--) { const d = new Date(f.getFullYear(), f.getMonth() - i, 1), k = ymd(d).slice(0, 7); l.push({ k, x: d.toLocaleDateString(LOC, { month: 'short' }).replace('.', ''), t: mesTxt(k), v: [0, 0] }); }
+  const por = Object.fromEntries(l.map(x => [x.k, x]));
+  S.movimientos.forEach(m => { const x = por[m.fecha.slice(0, 7)]; if (!x || !met(m)) return; if (m.tipo === 'venta') x.v[0] += m.total; else if (!pendiente(m)) x.v[1] += m.total; });
+  return l.filter(x => x.v.some(Boolean)).length > 1 ? l.map(x => ({ ...x, v: x.v.map(redondear) })) : [];
 }
 function vEstadisticas() {
   const yo = esPersonal(), sv = esServ(), r = rango(), prev = previo(r), movs = movsPeriodo(), t = totales(movs);
@@ -10423,26 +10492,40 @@ function vEstadisticas() {
       sv && !t.costo ? ['Servicios hechos', gen.reduce((a, x) => a + x.u, 0)] : ['Margen bruto (est.)', margen + '%']];
   const largo = parseYmd(r[1]) - parseYmd(r[0]) >= 6 * 864e5;
   const estado = c => hecha(c) ? 0 : c.falto ? 3 : c.estado === 'cancelado' ? 2 : 1, nEst = [0, 0, 0, 0]; cit.forEach(c => nEst[estado(c)]++);
+  const ptPer = hay ? puntosPeriodo(r, movs) : [], cl = yo ? null : clientesPer(r, ventas), meses = seisMeses(r[1], met);
+  const citasPt = () => { const v = cit.filter(c => c.estado !== 'cancelado'); return v.length ? puntosPeriodo(r, v.map(c => ({ tipo: 'venta', total: 1, fecha: c.fecha + 'T' + (c.hora || '12:00') }))).map(x => ({ ...x, v: [x.v[0]], s: '' })) : []; };
+  const deObj = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ n: esc(k), v }));
+  const T = ['barras', 'dona', 'partida'], gastosCat = tipo => !gastosM.length ? '' : tipo === 'barras' ? barras(porCat, 'sale') : reparto(deObj(porCat), money)(tipo);
+  const cPer = tarjGraf('periodo', yo ? 'Ingresos y gastos' : 'Ventas y gastos', ['columnas', 'linea', 'espejo'], tipo => hay ? dosSeries('periodo', yo ? 'Ingresos y gastos del período' : 'Ventas y gastos del período', innerWidth < 640 ? 240 : 300, series, tipo === 'linea' ? sinFuturo(ptPer, r) : ptPer, tipo) : '');
+  const cAcum = tarjGraf('acum', yo ? 'Ingresos acumulados' : 'Ventas acumuladas', ['linea', 'columnas'], tipo => ventas.length ? acumulado(r, movs, antesTodo, prev, tipo) : '');
+  const cMeses = tarjGraf('meses', 'Últimos seis meses', ['columnas', 'linea', 'espejo'], tipo => meses.length ? dosSeries('seis', 'Últimos seis meses', 240, series, meses, tipo) : '');
   const cards = yo ? [
-    ventas.length ? acumulado(r, movs, antesTodo, prev).replace('Ventas acumuladas<', 'Ingresos acumulados<') : '',
-    hay ? `<section class="card"><h3>En qué gastas</h3>${barras(porCat, 'sale') || vacio('gasto', 'Sin gastos en este período.', gasto)}</section>` : '',
-    hay ? `<section class="card"><h3>De dónde viene tu dinero</h3>${barras(entrada) || vacio('billete', 'Sin ingresos en este período.', [...nueva, 'plus', 'suave'])}</section>` : '',
+    cPer, cAcum,
+    tarjGraf('gastos', 'En qué gastas', T, gastosCat),
+    tarjGraf('entrada', 'De dónde viene tu dinero', T, tipo => !ventas.length ? '' : tipo === 'barras' ? barras(entrada) : reparto(deObj(entrada), money)(tipo)),
+    cMeses,
   ] : [
-    ventas.length ? acumulado(r, movs, antesTodo, prev) : '',
-    cit.length ? `<section class="card"><h3>Cómo terminaron las citas</h3>${partida([['Atendidas', '#0fa968'], ['Por atender', '#1b52bb'], ['Canceladas', '#8c8c8c'], ['No asistieron', '#c4162f']].map(([n, c], i) => ({ n, c, v: nEst[i] })))}</section>` : '',
-    !largo ? '' : sv ? mapaHoras(cit.filter(c => c.hora && !c.sinHora && c.estado !== 'cancelado').map(c => [c.fecha, +c.hora.slice(0, 2)]), 'Tus días y horas más llenos', 'Lo más lleno:') : mapaHoras(ventas.map(m => [m.fecha.slice(0, 10), +m.fecha.slice(11, 13)]), 'Cuándo vendes más', 'Tu mejor momento:'),
-    gen.length && S.trabajadores.length ? `<section class="card"><h3>Lo que hizo cada quien</h3>${barrasNom(gen.map(x => ({ n: x.id ? `<i class="pto cx-${colEmp(x.id)}"></i> ${sinTrad(x.n)}` : 'Sin asignar', v: x.tot, tx: money(redondear(x.tot)), sub: x.u + (x.u === 1 ? ' servicio' : ' servicios') })))}</section>` : '',
-    top.length ? `<section class="card"><h3>${sv ? 'Lo que más se hizo' : 'Productos más vendidos'}</h3>${barrasNom(top.map(x => ({ n: sinTrad(x.n), v: x.u, tx: +x.u.toFixed(2), sub: `<span>Vendido</span> ${money(redondear(x.ing))}${x.cos ? ` · <span>Ganancia est.</span> ${cifra(redondear(x.ing - x.cos))}` : ''}` })))}</section>` : '',
-    ventas.length ? `<section class="card"><h3>Cómo te pagaron</h3>${partida(Object.keys(COLOR_PAGO).map(k => ({ n: k, c: COLOR_PAGO[k], v: entrada[k] || 0, tx: money(redondear(entrada[k] || 0)) })))}</section>` : '',
-    gastosM.length ? `<section class="card"><h3>Gastos por categoría</h3>${barras(porCat, 'sale')}</section>` : '',
+    cPer, cAcum,
+    ...(sv ? [tarjGraf('citas', 'Cómo terminaron las citas', ['partida', 'dona', 'barras'], reparto([['Atendidas', '#0fa968'], ['Por atender', '#1b52bb'], ['Canceladas', '#8c8c8c'], ['No asistieron', '#c4162f']].map(([n, c], i) => ({ n, c, v: nEst[i] })), String)),
+      tarjGraf('citasdia', 'Citas del período', ['columnas', 'linea'], tipo => { const l = citasPt(); return l.length ? grafica('citasdia', { tit: 'Citas del período', alto: 240, fmt: String, tipo: tipo === 'linea' ? 'linea' : '', series: [{ n: 'Citas', c: 'var(--g1)' }], puntos: l }) : ''; })] : []),
+    tarjGraf('mapa', sv ? 'Tus días y horas más llenos' : 'Cuándo vendes más', ['mapa', 'dia', 'hora'], tipo => !largo ? '' : sv ? mapaHoras(cit.filter(c => c.hora && !c.sinHora && c.estado !== 'cancelado').map(c => [c.fecha, +c.hora.slice(0, 2)]), 'Lo más lleno:', tipo, 'Citas') : mapaHoras(ventas.map(m => [m.fecha.slice(0, 10), +m.fecha.slice(11, 13)]), 'Tu mejor momento:', tipo, 'Ventas')),
+    ...(servOn() && S.trabajadores.length ? [tarjGraf('quien', 'Lo que hizo cada quien', T, tipo => reparto(gen.map(x => ({ n: x.id ? `${tipo === 'barras' ? `<i class="pto cx-${colEmp(x.id)}"></i> ` : ''}${sinTrad(x.n)}` : 'Sin asignar', cls: x.id ? 'cx-' + colEmp(x.id) : 'cx-gris', v: x.tot, sub: x.u + (x.u === 1 ? ' servicio' : ' servicios') })), money)(tipo))] : []),
+    tarjGraf('serv', sv ? 'Lo que más se hizo' : 'Productos más vendidos', T, reparto(top.map(x => ({ n: sinTrad(x.n), v: x.u, sub: `<span>Vendido</span> ${money(redondear(x.ing))}${x.cos ? ` · <span>Ganancia est.</span> ${cifra(redondear(x.ing - x.cos))}` : ''}` })), String)),
+    ...(UI.per === 'todo' ? [] : [tarjGraf('clientes', 'Clientes nuevos y fijos', ['dona', 'partida', 'barras'], reparto([{ n: 'Ya habían venido', c: '#1b52bb', v: cl.ya }, { n: 'Nuevos', c: '#0fa968', v: cl.nuevos }], String))]),
+    tarjGraf('mejores', 'Tus mejores clientes', T, reparto(cl.l.map(x => ({ n: sinTrad(x.n), v: x.tot, sub: x.u + (x.u === 1 ? ' venta' : ' ventas') })), money, 5)),
+    tarjGraf('pagos', 'Cómo te pagaron', ['partida', 'dona', 'barras'], reparto(Object.keys(COLOR_PAGO).map(k => ({ n: k, c: COLOR_PAGO[k], v: entrada[k] || 0 })), money)),
+    tarjGraf('gastos', 'Gastos por categoría', T, gastosCat),
+    cMeses,
   ];
+  EST_LISTA = cards; const ver = cards.filter(x => x.hay && !EST.o.includes(x.id)), ancha = ver[0]?.id === 'periodo' ? ver.shift() : null;
   return {
     titulo: 'Estadísticas',
     acciones: `<button class="btn gray" onclick="exportarCSV(movsPeriodo())">${ic('pdf', 18)}Ver reporte</button>`,
     html: barraFiltros(false) + cab + tarjetas(cifras) + (prev && (tot(p) || p.gastos || atP) ? `<p class="kp-n">${prev.tx}</p>` : '') + `
-    <section class="card"><div class="gf-h"><h3>${yo ? 'Ingresos y gastos' : 'Ventas y gastos'}</h3>${hay ? leyenda(series) : ''}</div>
-      ${hay ? grafica('periodo', { tit: yo ? 'Ingresos y gastos del período' : 'Ventas y gastos del período', alto: innerWidth < 640 ? 240 : 300, series, puntos: puntosPeriodo(r, movs) }) : vacio('stats', yo ? 'No hay nada anotado en este período.' : 'No hay ventas ni gastos en este período.', nueva, gasto)}</section>
-    <div class="cols est-g">${cards.join('')}</div>`,
+    ${hay || cit.length ? `<div class="cal-r"><h3>Gráficas</h3><button type="button" class="btn line sm" onclick="elegirGraficas()">${ic('filtro', 16)}Elegir gráficas</button></div>` : ''}
+    ${ancha ? ancha.html : hay || cit.length ? '' : `<section class="card">${vacio('stats', yo ? 'No hay nada anotado en este período.' : 'No hay ventas ni gastos en este período.', nueva, gasto)}</section>`}
+    ${!ancha && !ver.length && (hay || cit.length) ? `<section class="card">${vacio('stats', 'Quitaste todas las gráficas. Toca Elegir gráficas para volver a verlas.')}</section>` : ''}
+    <div class="cols est-g">${ver.map(x => x.html).join('')}</div>`,
   };
 }
 /* Las barras del período elegido: por hora si es un día, por día hasta dos meses y por mes si es más largo */
@@ -12275,7 +12358,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.4', nombre: 'Estadísticas con gráficas' };
+const VERSION = { num: '3.5', nombre: 'Gráficas a tu gusto' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -12732,6 +12815,31 @@ Próximas citas|Upcoming appointments
 Citas sin cerrar|Open appointments
 De días anteriores. Cóbralas o márcalas.|From previous days. Charge or update them.
 Total del día|Day total
+Columnas|Columns
+Líneas|Lines
+Arriba y abajo|Up and down
+Barras|Bars
+Dona|Donut
+Barra partida|Split bar
+Mapa|Map
+Por hora|Per hour
+Tipo de gráfica|Chart type
+Elegir gráficas|Choose charts
+Gráficas|Charts
+Sin datos en este período|No data in this period
+Marca las que quieres ver. Para cambiar el tipo de una, usa la lista que tiene arriba a la derecha.|Check the ones you want to see. To change a chart's type, use the list at its top right.
+Citas del período|Appointments in the period
+Clientes nuevos y fijos|New and returning customers
+Ya habían venido|Returning
+Nuevos|New
+Tus mejores clientes|Your best customers
+Últimos seis meses|Last six months
+Cuándo hay más movimiento|When it's busiest
+Quitaste todas las gráficas. Toca Elegir gráficas para volver a verlas.|You removed every chart. Tap Choose charts to see them again.
+Gráficas a tu gusto|Charts your way
+Cambia el tipo de cada gráfica: columnas, líneas, barras, dona, barra partida o mapa. Grow recuerda lo que elijas en ese aparato.|Change the type of every chart: columns, lines, bars, donut, split bar or map. Grow remembers your choice on that device.
+Con Elegir gráficas decides cuáles ves y cuáles no.|Choose charts lets you decide which ones you see.
+Gráficas nuevas: citas del período, clientes nuevos y fijos, tus mejores clientes y los últimos seis meses.|New charts: appointments in the period, new and returning customers, your best customers and the last six months.
 Comparado con ayer a esta hora|Compared with yesterday at this time
 Comparado con el día anterior|Compared with the previous day
 Comparado con los mismos días de la semana anterior|Compared with the same days last week
