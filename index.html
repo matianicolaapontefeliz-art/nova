@@ -555,6 +555,14 @@ dialog:has(.dlg.ancho){width:min(57.5rem,100%)}
 .gf path.cae{transform-origin:50% 0}
 .gf.nace path{animation:nace .52s var(--ease) both;animation-delay:calc(60ms + var(--i)*12ms)}
 @keyframes nace{from{transform:scaleY(0)}}
+.gf .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.gf .ln.ar{opacity:.12;stroke:none}
+.gf.nace .ln,.gf.nace .fin{animation:aparece .6s ease both}
+@keyframes aparece{from{opacity:0}}
+.gf circle{stroke:var(--card);stroke-width:2}
+.gf .pt{opacity:0}
+.gf.ver .pt{opacity:1}
+.gf.lin .cur{fill:var(--line2)}
 .gf-tip{position:absolute;top:0;left:0;z-index:2;min-width:9.25rem;padding:.625rem .875rem;border:var(--b) solid var(--line);border-radius:.75rem;background:#fff;box-shadow:var(--s2);font-size:var(--t1);line-height:1.5;white-space:nowrap;pointer-events:none;transition:transform .16s var(--ease)}
 .gf-tip small{display:block;color:var(--muted);font-size:var(--t1)}
 .gf-tip div{display:flex;align-items:center;gap:.5rem}
@@ -2394,6 +2402,39 @@ button.mes-d:active{background:#dcdcdc}
 .px-m{margin-bottom:.625rem;color:var(--muted);font-size:var(--t1);text-align:center}
 .est-c b{display:block;font-size:var(--t5);font-weight:700;line-height:1.3}
 .est-c span{color:var(--muted);font-size:.8125rem}
+/* Estadísticas: cifras con su cambio, barras por nombre, barra partida y mapa de horas */
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.75rem}
+@media (min-width:860px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}.kp.k2{grid-template-columns:1fr 1fr}}
+.kp>div{display:flex;flex-direction:column;gap:.125rem;min-width:0;padding:.875rem 1rem;border:var(--b) solid var(--line);border-radius:var(--r3);background:var(--card);box-shadow:var(--s1)}
+.kp span{color:var(--ink2);font-size:var(--t1)}
+.kp b{overflow:hidden;font-size:var(--t4);font-weight:700;line-height:1.35;letter-spacing:-.02em;text-overflow:ellipsis;white-space:nowrap}
+.kp small{color:var(--muted);font-size:.8125rem;line-height:1.4}
+.dl{display:inline-flex;align-items:center;gap:.1875rem;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.kp .dl,.res-d .dl{color:var(--ink2)}
+.kp .dl.bien,.res-d .dl.bien{color:var(--ent)}
+.kp .dl.mal,.res-d .dl.mal{color:var(--sal)}
+.kp-n{margin:0 0 1rem;color:var(--muted);font-size:.8125rem}
+.est-g>.card:last-child:nth-child(odd){grid-column:1/-1}
+.est-p{margin:-.375rem 0 .875rem;color:var(--ink2);font-size:var(--t1)}
+.est-p b{color:var(--ink)}
+.bh{display:grid;gap:.875rem;margin:0;padding:0;list-style:none}
+.bh-t{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
+.bh-t span{min-width:0;overflow-wrap:anywhere;font-weight:500}
+.bh-t b{flex:none}
+.bh small{display:block;color:var(--muted);font-size:.8125rem;line-height:1.45}
+.bh i.b{display:block;height:.625rem;margin-top:.3125rem;border-radius:0 .25rem .25rem 0;background:var(--g1);animation:crece .7s var(--ease) both;transform-origin:0 50%}
+.sg{display:flex;gap:2px;height:1.125rem;margin-bottom:.875rem;overflow:hidden;border-radius:.375rem}
+.sg i{flex:var(--n) 1 0;min-width:.25rem;border-radius:2px;background:var(--c)}
+.sg-l{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}
+.sg-l li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:.5rem}
+.sg-l i{width:.75rem;height:.75rem;border-radius:.25rem;background:var(--c)}
+.sg-l span:last-of-type{color:var(--muted)}
+.sg-l b{min-width:3rem;text-align:right}
+.hm{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:.8125rem;text-align:center}
+.hm th{padding:.125rem 0;color:var(--muted);font-weight:500;white-space:nowrap}
+.hm tr>:first-child{width:3rem;padding-right:.375rem;text-align:right}
+.hm td{height:1.75rem;padding:0;border-radius:.25rem;background:var(--suave);font-weight:600;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.bh i.b,.gf.nace .ln,.gf.nace .fin{animation:none}}
 /* Próximas citas: la hora y el nombre, grandes */
 .px{margin-bottom:.875rem}
 .px-d{padding:.625rem 1rem;border-bottom:var(--b) solid var(--line);background:var(--suave);font-size:var(--t1);font-weight:600}
@@ -6707,13 +6748,14 @@ function barras(obj, cls = '', max = 99) {
    Una sola pieza para todas. Se dibuja al ancho real de su tarjeta, con cifras redondas en el eje, y dice el valor al tocar,
    al pasar el cursor o con las flechas del teclado. Lleva además una tabla para lectores de pantalla.
    g = { tit, alto, espejo, resalta, series: [{ n, c }], puntos: [{ x: texto del eje, t: nombre completo, v: [valores], s: detalle, hoy }] }
+   tipo: 'linea' une los valores (la primera serie lleva área; un valor null corta la línea, para lo que aún no ha pasado).
    espejo: la segunda serie baja desde la línea del cero (lo que entra, arriba; lo que sale, abajo). resalta: solo la barra de hoy va en negro. */
 const GRAF = {};
 let GRAF_VISTO = {};
 function grafica(id, g) {
   GRAF[id] = g;
   return `<div class="gf" data-gf="${id}" style="height:${g.alto / 16}rem" role="group" tabindex="0" aria-label="${esc(g.tit)}"></div>
-    <div class="oculta"><table><caption>${esc(g.tit)}</caption><tr><th>Fecha</th>${g.series.map(s => `<th>${esc(s.n)}</th>`).join('')}</tr>${g.puntos.filter(x => x.v.some(Boolean)).map(x => `<tr><th>${esc(x.t)}</th>${x.v.map(v => `<td>${esc((g.fmt || money)(v))}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    <div class="oculta"><table><caption>${esc(g.tit)}</caption><tr><th>Fecha</th>${g.series.map(s => `<th>${esc(s.n)}</th>`).join('')}</tr>${g.puntos.filter(x => x.v.some(Boolean)).map(x => `<tr><th>${esc(x.t)}</th>${x.v.map(v => `<td>${v == null ? '—' : esc((g.fmt || money)(v))}</td>`).join('')}</tr>`).join('')}</table></div>`;
 }
 const leyenda = series => `<div class="gf-l">${series.map(s => `<span><i style="background:${s.c}"></i>${s.n}${s.f ? ic(s.f, 14) : ''}</span>`).join('')}</div>`;
 /* El eje sube de 1, 2 o 5 en 5: 0, 10,000, 20,000… */
@@ -6745,11 +6787,15 @@ function pintarGraficas() {
     const barra = (x, v, k, i) => { const h = Math.max(2, Math.abs(y(v) - y0)), s = v < 0 ? -1 : 1, r = red(Math.min(4, bw / 2, h)), f = red(y0 - s * h); x = red(x);
       return `<path class="${v < 0 ? 'cae' : ''}" style="--i:${i};fill:${color(g.puntos[i], k)}" d="M${x} ${y0}V${red(f + s * r)}Q${x} ${f} ${red(x + r)} ${f}H${red(x + bw - r)}Q${red(x + bw)} ${f} ${red(x + bw)} ${red(f + s * r)}V${y0}Z"/>`; };
     const an = g.puntos.map(x => anchoTxt(x.x)); let salto = 1; while (an.some((a, i) => i % salto === 0 && i + salto < n && (a + an[i + salto]) / 2 + 8 > cw * salto)) salto++;
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" font-size="14" aria-hidden="true"><defs>${g.series.map((x, k) => tinte(k, x.c)).join('')}${tinte('s', 'var(--g1-s)')}</defs><rect class="cur" y="${arriba - 6}" width="${red(cw)}" height="${H - arriba - pie + 12}" rx="8"/>
+    const lin = g.tipo === 'linea', xl = i => red(L + cw * (i + .5));
+    const trazos = () => g.series.map((q, k) => { const pt = g.puntos.map((x, i) => x.v[k] == null ? null : [xl(i), y(x.v[k])]).filter(Boolean); if (!pt.length) return '';
+      const d = 'M' + pt.map(a => a.join(' ')).join('L'), f = pt[pt.length - 1];
+      return (k ? '' : `<path class="ln ar" style="fill:${q.c}" d="${d}L${f[0]} ${y0}L${pt[0][0]} ${y0}Z"/>`) + `<path class="ln" style="stroke:${q.c}" d="${d}"/>` + (k ? '' : `<circle class="fin" r="4.5" cx="${f[0]}" cy="${f[1]}" style="fill:${q.c}"/>`); }).reverse().join('') + g.series.map(q => `<circle class="pt" r="4.5" style="fill:${q.c}"/>`).join('');
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" font-size="14" aria-hidden="true"><defs>${g.series.map((x, k) => tinte(k, x.c)).join('')}${tinte('s', 'var(--g1-s)')}</defs><rect class="cur" y="${arriba - 6}" width="${lin ? 1.5 : red(cw)}" height="${H - arriba - pie + (lin ? 6 : 12)}" rx="${lin ? 0 : 8}"/>
       ${marcas.map(v => `<line class="${v ? '' : 'cero'}" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 12}" y="${y(v) + 5}" text-anchor="end">${ejeTxt(Math.abs(v), tope || baja)}</text>`).join('')}
-      ${g.puntos.map((x, i) => { const cx = L + cw * (i + .5); return x.v.map((v, k) => !v ? '' : barra(dos ? (k ? cx + sep : cx - bw - sep) : cx - bw / 2, g.espejo && k ? -v : v, k, i)).join('')
+      ${lin ? trazos() : ''}${g.puntos.map((x, i) => { const cx = L + cw * (i + .5); return (lin ? [] : x.v).map((v, k) => !v ? '' : barra(dos ? (k ? cx + sep : cx - bw - sep) : cx - bw / 2, g.espejo && k ? -v : v, k, i)).join('')
         + (i % salto === 0 ? `<text class="${x.hoy ? 'hoy' : ''}" x="${red(cx)}" y="${H - 6}" text-anchor="middle">${esc(x.x)}</text>` : ''); }).join('')}</svg><div class="gf-tip" role="status" hidden></div>`;
-    el._x = { g, L, cw, u, n }; el.classList.toggle('corta', W < 480);
+    el._x = { g, L, cw, u, n, y, lin }; el.classList.toggle('corta', W < 480); el.classList.toggle('lin', lin);
     const cual = e => Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - el.getBoundingClientRect().left) / u - L) / cw)));
     el.onpointermove = e => { if (e.pointerType === 'mouse' || e.buttons) verPunto(el, cual(e)); };
     el.onpointerdown = e => verPunto(el, cual(e));
@@ -6764,8 +6810,9 @@ function verPunto(el, i) {
   const x = el._x, tip = el.querySelector('.gf-tip'); if (!x || !tip || el._i === i) return;
   const venia = el._i >= 0; el._i = i; el.classList.toggle('ver', i >= 0); tip.hidden = i < 0; if (i < 0) return;
   const punto = x.g.puntos[i], nodo = (t, c, s) => { const n = document.createElement(t); if (c) n.className = c; if (s != null) n.textContent = s; return n; };
-  el.querySelector('.cur').setAttribute('x', x.L + x.cw * i);
-  tip.replaceChildren(nodo('small', '', punto.t), ...x.g.series.map((s, k) => { const f = nodo('div'), c = nodo('i'); c.style.background = x.g.resalta && !punto.hoy ? 'var(--g1-s)' : s.c; f.append(c, nodo('span', '', s.n), nodo('b', 'num', (x.g.fmt || money)(punto.v[k]))); return f; }), ...(punto.s ? [nodo('small', '', punto.s)] : []));
+  el.querySelector('.cur').setAttribute('x', x.L + x.cw * (x.lin ? i + .5 : i) - (x.lin ? .75 : 0));
+  if (x.lin) el.querySelectorAll('.pt').forEach((c, k) => { const v = punto.v[k]; c.style.display = v == null ? 'none' : ''; if (v != null) { c.setAttribute('cx', x.L + x.cw * (i + .5)); c.setAttribute('cy', x.y(v)); } });
+  tip.replaceChildren(nodo('small', '', punto.t), ...x.g.series.map((s, k) => { if (punto.v[k] == null) return ''; const f = nodo('div'), c = nodo('i'); c.style.background = x.g.resalta && !punto.hoy ? 'var(--g1-s)' : s.c; f.append(c, nodo('span', '', s.n), nodo('b', 'num', (x.g.fmt || money)(punto.v[k]))); return f; }), ...(punto.s ? [nodo('small', '', punto.s)] : []));
   if (el.classList.contains('corta')) { tip.style.transform = ''; return; }
   const a = tip.offsetWidth, izq = (x.L + x.cw * i) * x.u, der = izq + x.cw * x.u + 6, W = el.clientWidth;
   tip.style.transition = venia ? '' : 'none';
@@ -7102,6 +7149,11 @@ function ir(v) {
   if (PZ && UI.vista === 'personalizar' && v !== 'personalizar') { if (pzSucio()) return pzSalir(v); PZ = null; }
   const antes = document.querySelector('.side .nav.on')?.getBoundingClientRect();
   const cambia = UI.vista !== v;
+  if (cambia && (v === 'estadisticas' || UI.vista === 'estadisticas')) { /* cada una recuerda su período; Estadísticas empieza en el mes */
+    const { per, ref, desde, hasta } = UI, foto = { per, ref, desde, hasta };
+    if (v === 'estadisticas') { UI.perOtras = foto; Object.assign(UI, UI.perEst || { per: 'mes', ref: hoy() }); } else { UI.perEst = foto; Object.assign(UI, UI.perOtras); }
+    UI.estTodo = false;
+  }
   UI.vista = v; UI.movio = true; UI.ordenar = false; try { localStorage.setItem(KEY + '_vista', v); } catch (e) {}
   if (cambia) { GRAF_VISTO = {}; UI.bcas = ''; UI.casMas = 0; }
   menu(false); render(); window.scrollTo(0, 0);
@@ -9630,7 +9682,7 @@ function cuentaCitas(l) {
   const at = l.filter(c => ventaDeCita(c) || c.estado === 'terminado').length, falto = l.filter(c => c.falto).length, canc = l.filter(c => c.estado === 'cancelado' && !c.falto).length;
   return `<div class="est-c">${[['Anotadas', l.length], ['Atendidas', at], ['Canceladas', canc], ['No asistieron', falto]].map(([t, n]) => `<div><b class="num">${n}</b><span>${t}</span></div>`).join('')}</div>`;
 }
-function verEstMes(mes) { UI.per = 'mes'; UI.ref = mes; ir('estadisticas'); }
+function verEstMes(mes) { UI.perEst = { per: 'mes', ref: mes }; ir('estadisticas'); }
 const citasProx = () => citas().filter(c => c.fecha >= hoy() && deEmp(c) && abiertaCita(c)).sort(ordenCita);
 /* En el teléfono, lo de quien llega sin cita queda a mano aquí */
 const btnSinCita = () => `<button type="button" class="btn line big m-only btn-sc" onclick="registrarServicio()">${ic('check', 18)}Registrar servicio sin cita</button>`;
@@ -10289,47 +10341,108 @@ function borrarCas(quita) {
 }
 
 /* ---------- Estadísticas ---------- */
-/* Las citas del período y lo que hizo cada quien */
-function estadServ([a, b], ventas) {
-  if (!esServ()) return '';
-  const l = citas().filter(c => c.fecha >= a && c.fecha <= b), por = {};
-  const de = (id, n) => por[id || ''] ||= { id, n: id ? trabNom(id, n) : '', serv: 0, tot: 0 };
-  ventas.forEach(m => (m.items || []).filter(i => i.serv).forEach(i => { const x = de(i.empId, i.empNombre); x.serv += i.cant; x.tot += i.cant * i.precio; }));
-  const gen = Object.values(por).sort((x, y) => y.tot - x.tot);
-  return `<section class="card"><h3>Citas</h3>${cuentaCitas(l)}</section>
-    ${S.trabajadores.length && gen.length ? `<section class="card"><h3>Lo que hizo cada quien</h3><table class="tbl"><tr><th>${mayus(gente()[1])}</th><th class="r">Servicios</th><th class="r">Cobrado</th></tr>${gen.map(x => `<tr><td>${x.id ? `<i class="pto cx-${colEmp(x.id)}"></i> ${sinTrad(x.n)}` : 'Sin asignar'}</td><td class="r num">${x.serv}</td><td class="r num" style="font-weight:700">${money(redondear(x.tot))}</td></tr>`).join('')}</table></section>` : ''}`;
+/* El período anterior, para comparar. Si el actual va por la mitad se compara solo hasta el mismo punto: medio mes contra medio mes */
+function previo([a, b]) {
+  const h = hoy(), D = (f, n) => sumaDias(f, n), va = a <= h && h < b;
+  if (UI.per === 'todo' || a > h) return null;
+  const mismo = (f, meses) => { const d = parseYmd(f), y = d.getFullYear(), m = d.getMonth() + meses; return ymd(new Date(y, m, Math.min(d.getDate(), new Date(y, m + 1, 0).getDate()))); };
+  if (UI.per === 'dia') return a === h ? { r: [D(a, -1), D(a, -1)], todo: [D(a, -1), D(a, -1)], lim: ahora().slice(11, 16), tx: 'Comparado con ayer a esta hora' } : { r: [D(a, -1), D(a, -1)], todo: [D(a, -1), D(a, -1)], tx: 'Comparado con el día anterior' };
+  if (UI.per === 'semana') return { r: [D(a, -7), D(va ? h : b, -7)], todo: [D(a, -7), D(b, -7)], tx: va ? 'Comparado con los mismos días de la semana anterior' : 'Comparado con la semana anterior' };
+  if (UI.per === 'mes') { const x = mismo(a, -1), fin = D(a, -1); return { r: [x, va ? mismo(h, -1) : fin], todo: [x, fin], tx: va ? 'Comparado con los mismos días del mes anterior' : 'Comparado con el mes anterior' }; }
+  if (UI.per === 'anio') { const x = mismo(a, -12), fin = D(a, -1); return { r: [x, va ? mismo(h, -12) : fin], todo: [x, fin], tx: va ? 'Comparado con la misma fecha del año anterior' : 'Comparado con el año anterior' }; }
+  const n = Math.round((parseYmd(b) - parseYmd(a)) / 864e5) + 1;
+  return { r: [D(a, -n), D(va ? h : b, -n)], todo: [D(a, -n), D(b, -n)], tx: 'Comparado con los días de antes' };
+}
+/* Cuánto subió o bajó. bueno = -1 cuando subir es malo (los gastos) */
+function delta(x, antes, bueno = 1) {
+  if (!(antes > 0)) return '';
+  const n = Math.round((x - antes) / antes * 100); if (!n) return '<span class="dl">Igual que antes</span>';
+  return `<span class="dl ${n * bueno > 0 ? 'bien' : 'mal'}">${ic(n > 0 ? 'entra' : 'sale', 14)}<span class="num" style="color:inherit;font-size:inherit">${n > 0 ? '+' : '−'}${Math.min(999, Math.abs(n))}%</span></span>`;
+}
+const tarjetas = l => `<div class="kp${l.length < 3 ? ' k2' : ''}">${l.map(([t, v, d, sub]) => `<div><span>${t}</span><b class="num">${v}</b>${d || ''}${sub ? `<small>${sub}</small>` : ''}</div>`).join('')}</div>`;
+/* Barras por nombre, de mayor a menor. l = [{ n: nombre ya escapado, v: valor, tx: valor escrito, sub }] */
+function barrasNom(l, max = 8) {
+  const mayor = Math.max(...l.map(x => x.v), 1), mas = l.length > max && !UI.estTodo;
+  return `<ol class="bh">${l.slice(0, mas ? max : 999).map(x => `<li><div class="bh-t"><span>${x.n}</span><b class="num">${x.tx}</b></div>${x.sub ? `<small>${x.sub}</small>` : ''}<i class="b" style="width:${Math.max(1, x.v / mayor * 100)}%"></i></li>`).join('')}</ol>${mas ? `<button type="button" class="btn line" style="width:100%;margin-top:1rem" onclick="UI.estTodo=true;render()">Ver todo</button>` : ''}`;
+}
+/* Una barra partida: cómo se reparte un total. l = [{ n, v, tx, c }], siempre en el mismo orden y color */
+function partida(l) {
+  l = l.filter(x => x.v > 0); const t = l.reduce((a, x) => a + x.v, 0);
+  return `<div class="sg" aria-hidden="true">${l.map(x => `<i style="--n:${x.v / t};--c:${x.c}"></i>`).join('')}</div><ul class="sg-l">${l.map(x => `<li><i style="--c:${x.c}"></i><span>${x.n}</span><span class="num">${Math.round(x.v / t * 100)}%</span><b class="num">${x.tx ?? x.v}</b></li>`).join('')}</ul>`;
+}
+const COLOR_PAGO = { Efectivo: '#0fa968', Transferencia: '#1b52bb', Tarjeta: '#a8256f', Otro: '#5b2fc9', 'Por cobrar': '#d58a08' };
+/* Días contra horas: más oscuro, más lleno. l = [[fecha, hora]] */
+function mapaHoras(l, tit, pico) {
+  if (l.length < 3) return '';
+  const c = {}, hs = l.map(x => x[1]), h12 = h => ((h % 12) || 12) + (h < 12 ? ' am' : ' pm'); let max = 0, mk = '';
+  l.forEach(([f, h]) => { const k = parseYmd(f).getDay() + '-' + h; c[k] = (c[k] || 0) + 1; if (c[k] > max) { max = c[k]; mk = k; } });
+  const dia = (d, w) => new Date(2023, 0, 1 + d).toLocaleDateString(LOC, { weekday: w }), a = [226, 245, 235], b = [8, 100, 62];
+  const lum = q => q.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+  const celda = (d, h) => { const n = c[d + '-' + h]; if (!n) return '<td></td>'; const t = max > 1 ? (n - 1) / (max - 1) : .5, q = a.map((v, i) => Math.round(v + (b[i] - v) * t)); return `<td style="background:rgb(${q});color:${lum(q) > .18 ? '#111' : '#fff'}">${n}</td>`; };
+  const filas = []; for (let h = Math.min(...hs); h <= Math.max(...hs); h++) filas.push(h);
+  const [pd, ph] = mk.split('-').map(Number);
+  return `<section class="card"><h3>${tit}</h3><p class="est-p"><span>${pico}</span> <b>${esc(dia(pd, 'long'))} · ${h12(ph)}</b></p><table class="hm"><tr><td style="background:none"></td>${[0, 1, 2, 3, 4, 5, 6].map(d => `<th scope="col">${esc(dia(d, 'short').replace('.', ''))}</th>`).join('')}</tr>${filas.map(h => `<tr><th scope="row">${h12(h)}</th>${[0, 1, 2, 3, 4, 5, 6].map(d => celda(d, h)).join('')}</tr>`).join('')}</table></section>`;
+}
+/* Lo vendido sumado día a día, contra el período anterior completo */
+function acumulado(r, movs, antes, prev) {
+  const v = m => m.tipo === 'venta', pt = puntosPeriodo(r, movs.filter(v)), pa = prev ? puntosPeriodo(prev.todo, antes.filter(v)) : [], hay = pa.some(x => x.v[0]);
+  if (pt.length < 2) return '';
+  const k0 = pt[0].k, ya = k0.length === 2 ? (r[0] === hoy() ? ahora().slice(11, 13) : '99') : hoy().slice(0, k0.length); let s1 = 0, s2 = 0;
+  const puntos = pt.map((x, i) => {
+    s1 += x.v[0]; s2 = k0.length === 2 ? pa.filter(y => y.k <= x.k).reduce((t, y) => t + y.v[0], 0) : s2 + (pa[i]?.v[0] || 0);
+    return { x: x.x, t: x.t, v: [x.k > ya && !pt.slice(i).some(y => y.v[0]) ? null : redondear(s1), ...(hay ? [redondear(s2)] : [])] };
+  });
+  const series = [{ n: 'Este período', c: 'var(--g1)' }, ...(hay ? [{ n: 'Período anterior', c: '#8c8c8c' }] : [])];
+  return `<section class="card"><div class="gf-h"><h3>Ventas acumuladas</h3>${hay ? leyenda(series) : ''}</div>${grafica('acum', { tipo: 'linea', tit: 'Ventas acumuladas del período', alto: 240, series, puntos })}</section>`;
 }
 function vEstadisticas() {
-  const yo = esPersonal(), r = rango(), movs = movsPeriodo(), t = totales(movs);
+  const yo = esPersonal(), sv = esServ(), r = rango(), prev = previo(r), movs = movsPeriodo(), t = totales(movs);
+  const met = m => !UI.met || m.metodo === UI.met, antesTodo = prev ? S.movimientos.filter(m => enRango(m, prev.todo) && met(m)) : [];
+  const corte = m => !prev?.lim || m.fecha.slice(11, 16) <= prev.lim, p = totales(antesTodo.filter(m => enRango(m, prev.r) && corte(m)));
   const ventas = movs.filter(m => m.tipo === 'venta'), gastosM = movs.filter(m => m.tipo === 'gasto' && !pendiente(m));
-  const ingTot = t.ventas + t.porCobrar, ticket = t.nVentas ? ingTot / t.nVentas : 0, margen = ingTot ? Math.round((ingTot - t.costo) / ingTot * 100) : 0;
-  const prod = {};
+  const tot = x => x.ventas + x.porCobrar, prom = x => x.nVentas ? tot(x) / x.nVentas : 0, margen = tot(t) ? Math.round((tot(t) - t.costo) / tot(t) * 100) : 0;
+  const deCitas = ([a, b]) => citas().filter(c => c.fecha >= a && c.fecha <= b), hecha = c => c.estado === 'terminado' || !!ventaDeCita(c), cit = sv ? deCitas(r) : [];
+  const at = cit.filter(hecha).length, atP = sv && prev ? deCitas(prev.r).filter(c => hecha(c) && (!prev.lim || (c.hora || '') <= prev.lim)).length : 0;
+  const prod = {}, por = {};
   ventas.forEach(m => (m.items || []).forEach(i => {
-    const p = prod[i.nombre] ||= { n: i.nombre, id: i.productoId, u: 0, ing: 0, cos: 0 };
-    p.u += i.cant; p.ing += i.cant * i.precio; p.cos += i.cant * (i.costo || 0);
+    const x = prod[i.nombre] ||= { n: i.nombre, u: 0, ing: 0, cos: 0 }; x.u += i.cant; x.ing += i.cant * i.precio; x.cos += i.cant * (i.costo || 0);
+    if (i.serv) { const g = por[i.empId || ''] ||= { id: i.empId, n: i.empId ? trabNom(i.empId, i.empNombre) : '', u: 0, tot: 0 }; g.u += i.cant; g.tot += i.cant * i.precio; }
   }));
-  const top = Object.values(prod).sort((a, b) => b.u - a.u);
+  const top = Object.values(prod).sort((a, b) => b.u - a.u || b.ing - a.ing), gen = Object.values(por).filter(x => x.tot > 0).sort((a, b) => b.tot - a.tot);
   const porCat = {}; gastosM.forEach(m => porCat[m.categoria || 'Otros'] = (porCat[m.categoria || 'Otros'] || 0) + m.total);
-  const porEntrada = {}; ventas.forEach(m => { const k = yo ? (m.categoria || 'Otros') : pendiente(m) ? 'Por cobrar' : m.metodo; porEntrada[k] = (porEntrada[k] || 0) + m.total; });
+  const entrada = {}; ventas.forEach(m => { const k = yo ? (m.categoria || 'Otros') : pendiente(m) ? 'Por cobrar' : COLOR_PAGO[m.metodo] ? m.metodo : 'Otro'; entrada[k] = (entrada[k] || 0) + m.total; });
   const series = [{ n: yo ? 'Ingresos' : 'Ventas', c: 'var(--g1)', f: 'entra' }, { n: 'Gastos', c: 'var(--g2)', f: 'sale' }];
   const nueva = yo ? ['Agregar ingreso', 'abrirIngreso()'] : ['Nueva venta', 'nuevaVenta()'], gasto = [yo ? 'Agregar gasto' : 'Nuevo gasto', 'abrirGasto()', 'minus', 'suave'];
+  const hay = ventas.length || gastosM.length;
+  const cab = resumen({ t: yo ? 'Te quedó' : 'Ganancia', v: dinero(t.balance), mal: t.balance < 0, bien: t.balance > 0, nota: `<span>${yo ? 'Ingresos menos gastos' : 'Ventas cobradas menos gastos'}</span>${delta(t.balance, p.balance)}`, filas: [] });
   const cifras = yo
-    ? resumen({ t: 'Te quedó', v: dinero(t.balance), mal: t.balance < 0, bien: t.balance > 0, nota: 'Ingresos menos gastos', filas: [[['Ingresos', money(t.ventas), t.ventas ? 'd-ent' : ''], ['Gastos', money(t.gastos), t.gastos ? 'd-sal' : '']], [['Ingresos anotados', t.nVentas], ['Gastos anotados', gastosM.length]]] })
-    : resumen({ t: 'Ganancia', v: dinero(t.balance), mal: t.balance < 0, bien: t.balance > 0, nota: 'Ventas cobradas menos gastos', filas: [[['Ventas totales', money(t.ventas), t.ventas ? 'd-ent' : ''], ['Gastos totales', money(t.gastos), t.gastos ? 'd-sal' : ''], ['Por cobrar', money(t.porCobrar), t.porCobrar ? 'd-sal' : '', 'reloj'], ['Venta promedio', money(redondear(ticket)), ticket ? 'd-ent' : '']],
-      [['N.º de ventas', t.nVentas, t.nVentas ? 'd-ent' : ''], ['Unidades vendidas', t.unid, t.unid ? 'd-ent' : ''], ['Margen bruto (est.)', margen + '%', margen > 0 ? 'd-ent' : margen < 0 ? 'd-sal' : '']]] });
+    ? [['Ingresos', money(t.ventas), delta(t.ventas, p.ventas)], ['Gastos', money(t.gastos), delta(t.gastos, p.gastos, -1)]]
+    : [['Ventas', money(tot(t)), delta(tot(t), tot(p))], ['Gastos', money(t.gastos), delta(t.gastos, p.gastos, -1)],
+      sv ? ['Citas atendidas', at, delta(at, atP)] : ['N.º de ventas', t.nVentas, delta(t.nVentas, p.nVentas)],
+      ['Venta promedio', money(redondear(prom(t))), delta(prom(t), prom(p))], ['Por cobrar', money(t.porCobrar)],
+      sv && !t.costo ? ['Servicios hechos', gen.reduce((a, x) => a + x.u, 0)] : ['Margen bruto (est.)', margen + '%']];
+  const largo = parseYmd(r[1]) - parseYmd(r[0]) >= 6 * 864e5;
+  const estado = c => hecha(c) ? 0 : c.falto ? 3 : c.estado === 'cancelado' ? 2 : 1, nEst = [0, 0, 0, 0]; cit.forEach(c => nEst[estado(c)]++);
+  const cards = yo ? [
+    ventas.length ? acumulado(r, movs, antesTodo, prev).replace('Ventas acumuladas<', 'Ingresos acumulados<') : '',
+    hay ? `<section class="card"><h3>En qué gastas</h3>${barras(porCat, 'sale') || vacio('gasto', 'Sin gastos en este período.', gasto)}</section>` : '',
+    hay ? `<section class="card"><h3>De dónde viene tu dinero</h3>${barras(entrada) || vacio('billete', 'Sin ingresos en este período.', [...nueva, 'plus', 'suave'])}</section>` : '',
+  ] : [
+    ventas.length ? acumulado(r, movs, antesTodo, prev) : '',
+    cit.length ? `<section class="card"><h3>Cómo terminaron las citas</h3>${partida([['Atendidas', '#0fa968'], ['Por atender', '#1b52bb'], ['Canceladas', '#8c8c8c'], ['No asistieron', '#c4162f']].map(([n, c], i) => ({ n, c, v: nEst[i] })))}</section>` : '',
+    !largo ? '' : sv ? mapaHoras(cit.filter(c => c.hora && !c.sinHora && c.estado !== 'cancelado').map(c => [c.fecha, +c.hora.slice(0, 2)]), 'Tus días y horas más llenos', 'Lo más lleno:') : mapaHoras(ventas.map(m => [m.fecha.slice(0, 10), +m.fecha.slice(11, 13)]), 'Cuándo vendes más', 'Tu mejor momento:'),
+    gen.length && S.trabajadores.length ? `<section class="card"><h3>Lo que hizo cada quien</h3>${barrasNom(gen.map(x => ({ n: x.id ? `<i class="pto cx-${colEmp(x.id)}"></i> ${sinTrad(x.n)}` : 'Sin asignar', v: x.tot, tx: money(redondear(x.tot)), sub: x.u + (x.u === 1 ? ' servicio' : ' servicios') })))}</section>` : '',
+    top.length ? `<section class="card"><h3>${sv ? 'Lo que más se hizo' : 'Productos más vendidos'}</h3>${barrasNom(top.map(x => ({ n: sinTrad(x.n), v: x.u, tx: +x.u.toFixed(2), sub: `<span>Vendido</span> ${money(redondear(x.ing))}${x.cos ? ` · <span>Ganancia est.</span> ${cifra(redondear(x.ing - x.cos))}` : ''}` })))}</section>` : '',
+    ventas.length ? `<section class="card"><h3>Cómo te pagaron</h3>${partida(Object.keys(COLOR_PAGO).map(k => ({ n: k, c: COLOR_PAGO[k], v: entrada[k] || 0, tx: money(redondear(entrada[k] || 0)) })))}</section>` : '',
+    gastosM.length ? `<section class="card"><h3>Gastos por categoría</h3>${barras(porCat, 'sale')}</section>` : '',
+  ];
   return {
     titulo: 'Estadísticas',
     acciones: `<button class="btn gray" onclick="exportarCSV(movsPeriodo())">${ic('pdf', 18)}Ver reporte</button>`,
-    html: barraFiltros(false) + cifras + estadServ(r, ventas) + `
-    <section class="card"><div class="gf-h"><h3>${yo ? 'Ingresos y gastos' : 'Ventas y gastos'}</h3>${ventas.length || gastosM.length ? leyenda(series) : ''}</div>
-      ${ventas.length || gastosM.length ? grafica('periodo', { tit: yo ? 'Ingresos y gastos del período' : 'Ventas y gastos del período', alto: innerWidth < 640 ? 240 : 300, series, puntos: puntosPeriodo(r, movs) }) : vacio('stats', yo ? 'No hay nada anotado en este período.' : 'No hay ventas ni gastos en este período.', nueva, gasto)}</section>
-    ${yo || !ventas.length ? '' : `<section class="card"><h3>${esServ() ? 'Lo que más se hizo' : 'Productos más vendidos'}</h3>${top.length ? `<table class="tbl"><tr><th>${esServ() ? 'Servicio o producto' : 'Producto'}</th><th class="r d-only">Unid.</th><th class="r d-only">Vendido</th><th class="r">Ganancia est.</th></tr>
-      ${top.map(p => `<tr><td><span class="pn">${avatar(p.n, p.id)}<span><span>${esc(p.n)}</span><span class="m-only num">${p.u} unid. · ${money(p.ing)}</span></span></span></td><td class="r num d-only">${p.u}</td><td class="r num d-only"><span class="num ${p.ing ? 'd-ent' : ''}">${money(p.ing)}</span></td><td class="r num" style="font-weight:700"><span class="num ${tonoN(p.ing - p.cos)}">${cifra(p.ing - p.cos)}</span></td></tr>`).join('')}</table>`
-      : vacio(tipoAct().ico, 'Sin ventas de productos en este período.')}</section>`}
-    ${ventas.length || gastosM.length ? `<div class="cols">
-      <section class="card"><h3>${yo ? 'En qué gastas' : 'Gastos por categoría'}</h3>${barras(porCat, 'sale') || vacio('gasto', 'Sin gastos en este período.', gasto)}</section>
-      <section class="card"><h3>${yo ? 'De dónde viene tu dinero' : 'Ventas por medio de pago'}</h3>${barras(porEntrada) || vacio('billete', yo ? 'Sin ingresos en este período.' : 'Sin ventas en este período.', [...nueva, 'plus', 'suave'])}</section>
-    </div>` : ''}`,
+    html: barraFiltros(false) + cab + tarjetas(cifras) + (prev && (tot(p) || p.gastos || atP) ? `<p class="kp-n">${prev.tx}</p>` : '') + `
+    <section class="card"><div class="gf-h"><h3>${yo ? 'Ingresos y gastos' : 'Ventas y gastos'}</h3>${hay ? leyenda(series) : ''}</div>
+      ${hay ? grafica('periodo', { tit: yo ? 'Ingresos y gastos del período' : 'Ventas y gastos del período', alto: innerWidth < 640 ? 240 : 300, series, puntos: puntosPeriodo(r, movs) }) : vacio('stats', yo ? 'No hay nada anotado en este período.' : 'No hay ventas ni gastos en este período.', nueva, gasto)}</section>
+    <div class="cols est-g">${cards.join('')}</div>`,
   };
 }
 /* Las barras del período elegido: por hora si es un día, por día hasta dos meses y por mes si es más largo */
@@ -10363,7 +10476,7 @@ function puntosPeriodo([a, b], movs) {
     const k = keyOf(m);
     if (m.tipo === 'venta') { ven[k] = (ven[k] || 0) + m.total; cuantas[k] = (cuantas[k] || 0) + 1; } else gas[k] = (gas[k] || 0) + m.total;
   });
-  return keys.map(k => ({ x: eje(k), t: nombre(k), v: [ven[k] || 0, gas[k] || 0], s: esPersonal() || !cuantas[k] ? '' : cuantas[k] + (cuantas[k] === 1 ? ' venta' : ' ventas') }));
+  return keys.map(k => ({ k, x: eje(k), t: nombre(k), v: [ven[k] || 0, gas[k] || 0], s: esPersonal() || !cuantas[k] ? '' : cuantas[k] + (cuantas[k] === 1 ? ' venta' : ' ventas') }));
 }
 
 /* ---------- Configuraciones ---------- */
@@ -12162,7 +12275,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.3', nombre: 'Calendario primero' };
+const VERSION = { num: '3.4', nombre: 'Estadísticas con gráficas' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -12619,6 +12732,34 @@ Próximas citas|Upcoming appointments
 Citas sin cerrar|Open appointments
 De días anteriores. Cóbralas o márcalas.|From previous days. Charge or update them.
 Total del día|Day total
+Comparado con ayer a esta hora|Compared with yesterday at this time
+Comparado con el día anterior|Compared with the previous day
+Comparado con los mismos días de la semana anterior|Compared with the same days last week
+Comparado con la semana anterior|Compared with the previous week
+Comparado con los mismos días del mes anterior|Compared with the same days of the previous month
+Comparado con el mes anterior|Compared with the previous month
+Comparado con la misma fecha del año anterior|Compared with the same date last year
+Comparado con el año anterior|Compared with the previous year
+Comparado con los días de antes|Compared with the days before
+Igual que antes|Same as before
+Este período|This period
+Ventas acumuladas|Running sales total
+Ventas acumuladas del período|Running sales total for the period
+Ingresos acumulados|Running income total
+Citas atendidas|Completed appointments
+Servicios hechos|Services done
+Cómo terminaron las citas|How appointments ended
+Por atender|Upcoming
+Tus días y horas más llenos|Your busiest days and hours
+Lo más lleno:|Busiest:
+Cuándo vendes más|When you sell most
+Tu mejor momento:|Your best time:
+Cómo te pagaron|How you were paid
+Estadísticas con gráficas|Statistics with charts
+Estadísticas nuevas, con varios tipos de gráficas: columnas, líneas, barras y un mapa de tus días y horas más llenos.|New statistics with several chart types: columns, lines, bars and a map of your busiest days and hours.
+Cada cifra te dice cuánto subió o bajó contra el período anterior.|Every figure shows how much it went up or down against the previous period.
+Ves cómo terminaron tus citas, qué servicios se hacen más, cuánto hizo cada quien y cómo te pagaron.|See how your appointments ended, which services are done most, how much each person did and how you were paid.
+Estadísticas abre en el mes y recuerda el período que elijas, sin cambiar el de Balance.|Statistics opens on the month and remembers the period you pick, without changing the one in Balance.
 En el calendario, debajo del mes, están tus próximas citas y luego las estadísticas de ese mes.|On the calendar, your upcoming appointments and that month's statistics are right below the month.
 Por la mañana|Morning
 Por la tarde|Afternoon
@@ -12633,7 +12774,6 @@ Canceladas|Canceled
 No asistieron|No-shows
 Lo que hizo cada quien|What each person did
 Lo que más se hizo|Most requested
-Servicio o producto|Service or product
 Calendario primero|Calendar first
 Si tu negocio trabaja con citas, abajo tienes Calendario, Próximas, Estadísticas y Clientes. Grow abre directo en el calendario. Inicio y Vender siguen en Más.|If your business takes appointments, the bottom bar now has Calendar, Upcoming, Statistics and Customers. Grow opens right on the calendar. Home and Sell are still under More.
 En Próximas ves tus citas por día, con la hora y el nombre de cada cliente.|Upcoming lists your appointments by day, with each client's time and name.
