@@ -9551,7 +9551,7 @@ function guardarHorario(sigue) {
 /* ---------- Citas: Día, Semana y Lista ---------- */
 const CAL_V = { dia: 'Día', semana: 'Semana', mes: 'Mes', lista: 'Lista' };
 /* Cómo las ve este aparato. Quien ya usaba la agenda empieza en la lista de siempre */
-function calV() { let v = UI.calV; if (!v) try { v = localStorage.getItem(KEY + '_cal'); } catch (e) {} return CAL_V[v] ? v : plant() ? 'dia' : 'lista'; }
+function calV() { let v = UI.calV; if (!v) try { v = localStorage.getItem(KEY + '_cal'); } catch (e) {} return CAL_V[v] ? v : 'mes'; }
 function verCal(v, dia) { UI.calV = v; UI.calTop = null; if (dia) UI.servDia = dia === hoy() ? '' : dia; else try { localStorage.setItem(KEY + '_cal', v); } catch (e) {} render(); window.scrollTo(0, 0); }
 function irDia(d) { UI.servDia = d === hoy() ? '' : d; UI.calTop = null; render(); }
 const lunesDe = f => sumaDias(f, -((parseYmd(f).getDay() + 6) % 7));
