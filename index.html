@@ -12338,7 +12338,7 @@ function abrirPin(modo) {
   const campo = (id, lab) => `<label class="f" for="${id}">${lab}</label><input class="in pinin" id="${id}" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off">`;
   $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(t)}<div class="dlg-b">
     ${modo !== 'nuevo' ? campo('pinAct', 'PIN actual') : ''}
-    ${modo !== 'quitar' ? campo('pin1', 'PIN nuevo (de 4 a 6 números)') + campo('pin2', 'Repite el PIN nuevo') : ''}
+    ${modo !== 'quitar' ? campo('pin1', 'PIN nuevo (6 números)') + campo('pin2', 'Repite el PIN nuevo') : ''}
     <p class="small" id="pinErr" style="color:var(--bad);min-height:1.25rem;margin:.625rem 0 0"></p></div>
     <div class="dlg-f"><button class="btn line big" onclick="cerrar()">Cancelar</button><button class="btn ${modo === 'quitar' ? 'del' : 'vino'} big" onclick="guardarPinDlg('${modo}')">${modo === 'quitar' ? 'Quitar PIN' : 'Guardar PIN'}</button></div></div>`;
   $('#dlg').showModal(); setTimeout(() => $('#dlg input')?.focus(), 50);
@@ -12352,7 +12352,7 @@ async function guardarPinDlg(modo) {
   }
   if (modo === 'quitar') { localStorage.removeItem(PIN_KEY); cerrar(); render(); toast('PIN quitado'); return; }
   const a = $('#pin1').value, b = $('#pin2').value;
-  if (!/^\d{4,6}$/.test(a)) return err('El PIN debe tener de 4 a 6 números');
+  if (!/^\d{6}$/.test(a)) return err('El PIN debe tener 6 números');
   if (/^(\d)\1+$/.test(a) || '0123456789'.includes(a) || '9876543210'.includes(a)) return err('Ese PIN es muy fácil de adivinar. Usa otro.');
   if (a !== b) return err('Los dos PIN no son iguales');
   await guardarPin(a); marcarActividad.t = 0; marcarActividad();
@@ -12379,7 +12379,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.7', nombre: 'Copias más seguras' };
+const VERSION = { num: '3.8', nombre: 'PIN más seguro' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -12836,6 +12836,8 @@ Próximas citas|Upcoming appointments
 Citas sin cerrar|Open appointments
 De días anteriores. Cóbralas o márcalas.|From previous days. Charge or update them.
 Total del día|Day total
+PIN más seguro|Safer PIN
+El PIN nuevo ahora tiene 6 números. Si ya tienes uno de 4, sigue funcionando; cámbialo cuando quieras.|A new PIN now has 6 digits. If you already have one with 4, it keeps working; change it whenever you like.
 Copias más seguras|Safer backups
 Restaurar una copia ya no cambia la conexión de WhatsApp de tu aparato: esa conexión se queda como está.|Restoring a backup no longer changes your device's WhatsApp connection: it stays as it is.
 Barras más claras|Clearer bars
@@ -14390,7 +14392,7 @@ Escribe BORRAR|Type BORRAR
 Escribe BORRAR para confirmar|Type BORRAR to confirm
 PIN incorrecto|Wrong PIN
 PIN actual|Current PIN
-PIN nuevo (de 4 a 6 números)|New PIN (4 to 6 digits)
+PIN nuevo (6 números)|New PIN (6 digits)
 Repite el PIN nuevo|Repeat the new PIN
 Guardar PIN|Save PIN
 Cambiar PIN|Change PIN
@@ -14399,7 +14401,7 @@ PIN quitado|PIN removed
 PIN cambiado|PIN changed
 PIN activado. La app se bloqueará sola.|PIN turned on. The app will lock itself.
 El PIN actual no es correcto|The current PIN isn't correct
-El PIN debe tener de 4 a 6 números|The PIN must have 4 to 6 digits
+El PIN debe tener 6 números|The PIN must have 6 digits
 Ese PIN es muy fácil de adivinar. Usa otro.|That PIN is too easy to guess. Use another one.
 Los dos PIN no son iguales|The two PINs don't match
 Muchos intentos. Espera un momento.|Too many attempts. Wait a moment.

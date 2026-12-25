@@ -1,11 +1,19 @@
 {
-  "version": "3.7",
-  "nombre": "Copias más seguras",
+  "version": "3.8",
+  "nombre": "PIN más seguro",
   "fecha": "2026-12-25",
   "novedades": [
-    "Restaurar una copia ya no cambia la conexión de WhatsApp de tu aparato: esa conexión se queda como está."
+    "El PIN nuevo ahora tiene 6 números. Si ya tienes uno de 4, sigue funcionando; cámbialo cuando quieras."
   ],
   "historial": [
+    {
+      "version": "3.7",
+      "nombre": "Copias más seguras",
+      "fecha": "2026-12-25",
+      "novedades": [
+        "Restaurar una copia ya no cambia la conexión de WhatsApp de tu aparato: esa conexión se queda como está."
+      ]
+    },
     {
       "version": "3.6",
       "nombre": "Barras más claras",
