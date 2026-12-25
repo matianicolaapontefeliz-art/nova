@@ -2401,6 +2401,7 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
 /* El mes, como el calendario del teléfono */
 .cal-v{grid-template-columns:repeat(4,1fr);width:min(100%,25rem)}
 .mes-t{margin-bottom:.5rem}
+.mes-dia{margin-top:1.25rem}
 .mes-t h3{font-size:var(--t6);font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .mes-t .mes-a{color:var(--muted);font-weight:600}
 .mes{overflow:hidden;border:var(--b) solid var(--line);border-radius:1rem;background:#fff}
@@ -2412,7 +2413,8 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
 .mes-d b{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;font-size:1.125rem;font-weight:600;line-height:1}
 .mes-d.fin b{color:var(--muted)}
 .mes-d.hoy b{background:#e5484d;color:#fff;font-weight:700}
-.mes-d.sel b{box-shadow:inset 0 0 0 2px #111}
+.mes-d.sel b,.mes-d.hoy.sel b{box-shadow:inset 0 0 0 2px #111}
+.mes-d.hoy.sel b{box-shadow:0 0 0 2px #fff,0 0 0 4px #111}
 .mes-d:active:not(.vacio){background:rgba(17,17,17,.06)}
 @media (hover:hover){.mes-d:not(.vacio):hover{background:rgba(17,17,17,.04)}}
 .mes-d:focus-visible{outline-offset:-2px}
@@ -9673,18 +9675,19 @@ function calMes(f) {
   const tr = UI.servEmp || '', ini = f.slice(0, 7) + '-01', d0 = parseYmd(ini), vacias = d0.getDay(), nDias = new Date(d0.getFullYear(), d0.getMonth() + 1, 0).getDate(), h = hoy();
   const enM = citas().filter(c => c.fecha.slice(0, 7) === f.slice(0, 7) && c.estado !== 'cancelado' && (!tr || c.empId === tr)).sort(ordenCita);
   const sem = [...Array(7)].map((_, i) => parseYmd(sumaDias(sumaDias(ini, -vacias), i)).toLocaleDateString(LOC, { weekday: 'narrow' }).toUpperCase()), nom = parseYmd(sumaDias(sumaDias(ini, -vacias), 0)).toLocaleDateString(LOC, { weekday: 'long' });
+  const del = citas().filter(c => c.fecha === f && (!tr || c.empId === tr)).sort(ordenCita);
   const celdas = [...Array(vacias).fill(null), ...Array.from({ length: nDias }, (_, i) => sumaDias(ini, i))];
   while (celdas.length % 7) celdas.push(null);
   const anio = d0.getFullYear() !== new Date().getFullYear() ? ` <span class="mes-a">${d0.getFullYear()}</span>` : '';
   const celda = d => {
     if (!d) return '<i class="mes-d vacio" aria-hidden="true"></i>';
     const de = enM.filter(c => c.fecha === d), x = parseYmd(d), fin = x.getDay() === 0 || x.getDay() === 6;
-    return `<button type="button" class="mes-d${fin ? ' fin' : ''}${d === h ? ' hoy' : ''}${d === f && f !== h ? ' sel' : ''}${de.length ? ' con' : ''}" onclick="verCal('dia','${d}')" aria-label="${diaTxt(x)}${de.length ? ', ' + de.length + (de.length === 1 ? ' cita' : ' citas') : ''}"><b class="num">${x.getDate()}</b>`
+    return `<button type="button" class="mes-d${fin ? ' fin' : ''}${d === h ? ' hoy' : ''}${d === f && f !== h ? ' sel' : ''}${de.length ? ' con' : ''}" onclick="irDia('${d}')" aria-label="${diaTxt(x)}${de.length ? ', ' + de.length + (de.length === 1 ? ' cita' : ' citas') : ''}"><b class="num">${x.getDate()}</b>`
       + (de.length ? `<span class="mes-p">${de.slice(0, 3).map(c => `<i class="pto cx-${colEmp(c.empId)}"></i>`).join('')}${de.length > 3 ? `<em>+${de.length - 3}</em>` : ''}</span>` + `<span class="mes-n">${de.slice(0, 2).map(c => `<span class="mes-c cx-${colEmp(c.empId)}"><span class="num">${c.sinHora || !c.hora ? '' : horaTxt(c.hora).replace(':00', '')}</span> ${c.cliente ? sinTrad(c.cliente) : 'Cita'}</span>`).join('')}${de.length > 2 ? `<em>+${de.length - 2}</em>` : ''}</span>` : '') + '</button>';
   };
   return `<div class="cal-r mes-t"><h3>${mayus(d0.toLocaleDateString(LOC, { month: 'long' }))}${anio}</h3><span class="small muted">${enM.length ? enM.length + (enM.length === 1 ? ' cita' : ' citas') : 'Sin citas este mes'}</span></div>
     <div class="mes" role="group" aria-label="${mayus(d0.toLocaleDateString(LOC, { month: 'long', year: 'numeric' }))}"><div class="mes-s" aria-hidden="true">${sem.map(l => `<span>${l}</span>`).join('')}</div><div class="mes-g">${celdas.map(celda).join('')}</div></div>
-    <p class="small muted cal-ay">Toca un día para ver sus citas o anotar una nueva.</p>`;
+    <section class="ag-s mes-dia"><h3>${diaTxt(parseYmd(f))}</h3><div class="tabla">${del.length ? del.map(c => filaCita(c)).join('') : vacio('calendario', f === h ? 'No hay citas para hoy.' : 'No hay citas ese día.', ['Nueva cita', `abrirCita('',{fecha:'${f}'})`])}</div></section>`;
 }
 function calSemana(f) {
   const l = lunesDe(f), tr = UI.servEmp || '', t = trabDe(tr), dias = [0, 1, 2, 3, 4, 5, 6].map(i => sumaDias(l, i)), corta = d => parseYmd(d).toLocaleDateString(LOC, { day: 'numeric', month: 'long' });
