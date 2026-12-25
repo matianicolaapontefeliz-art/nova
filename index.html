@@ -2381,6 +2381,23 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
 .sem-c>span{font-weight:600}
 .sem-c>small{font-size:.8125rem;color:var(--ink2)}
 .sem-c em{position:absolute;top:.375rem;right:.375rem;color:var(--c)}
+/* Calendario desplegable para elegir la fecha */
+.fp-w{position:relative}
+.fp-b{gap:.5rem;min-width:11rem;white-space:nowrap}
+.fp-fondo{position:fixed;inset:0;z-index:30;background:rgba(17,17,17,.25)}
+.fp{position:absolute;top:calc(100% + .375rem);left:0;z-index:31;width:min(20rem,calc(100vw - 2rem));padding:.75rem;border:var(--b) solid var(--line);border-radius:1rem;background:#fff;box-shadow:0 .75rem 2rem rgba(17,17,17,.2)}
+.fp-t{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
+.fp-t b{font-size:var(--t4);font-weight:700}
+.fp-s,.fp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.fp-s span{padding:.25rem 0;color:var(--muted);font-size:.75rem;font-weight:700}
+.fp-g button{display:grid;place-items:center;aspect-ratio:1;min-height:2.5rem;border:0;border-radius:50%;background:none;color:var(--ink);font-size:1rem;font-weight:600;cursor:pointer}
+.fp-g button.fin{color:var(--muted)}
+.fp-g button.hoy{background:#e5484d;color:#fff}
+.fp-g button.on:not(.hoy){background:#111;color:#fff}
+.fp-g button.on.hoy{box-shadow:0 0 0 2px #fff,0 0 0 4px #111}
+@media (hover:hover){.fp-g button:not(.hoy):not(.on):hover{background:var(--suave)}}
+.fp-ho{width:100%;margin-top:.5rem}
+@media (max-width:30rem){.fp-w{flex:1}.fp-b{width:100%}}
 /* El mes, como el calendario del teléfono */
 .cal-v{grid-template-columns:repeat(4,1fr);width:min(100%,25rem)}
 .mes-t{margin-bottom:.5rem}
@@ -9581,7 +9598,7 @@ function vAgenda() {
   if (UI.servEmp && !act.some(t => t.id === UI.servEmp)) UI.servEmp = '';
   if (!servicios().length && !citas().length) return `<div class="tabla">${vacio('calendario', 'Primero agrega tus servicios con su precio. Luego anotas las citas aquí.', ['Crear servicio', 'abrirServicio()'])}</div>`;
   return `${avisosCal()}<div class="cal-t"><div class="seg2 cal-v" role="group" aria-label="Cómo ver las citas">${Object.entries(CAL_V).map(([k, n]) => `<button type="button" class="${k === v ? 'on' : ''}" aria-pressed="${k === v}" onclick="verCal('${k}')">${n}</button>`).join('')}</div>
-      <div class="pnav pfecha"><button class="btn line" onclick="irDia('${mes ? sumaMesCal(dia, -1) : sumaDias(dia, -paso)}')" aria-label="${mes ? 'Mes anterior' : sem ? 'Semana anterior' : 'Día anterior'}" title="${mes ? 'Mes anterior' : sem ? 'Semana anterior' : 'Día anterior'}">${ic('atras', 18)}</button><input type="date" class="in" value="${dia}" onchange="irDia(this.value||hoy())" aria-label="Fecha"><button class="btn line" onclick="irDia('${mes ? sumaMesCal(dia, 1) : sumaDias(dia, paso)}')" aria-label="${mes ? 'Mes siguiente' : sem ? 'Semana siguiente' : 'Día siguiente'}" title="${mes ? 'Mes siguiente' : sem ? 'Semana siguiente' : 'Día siguiente'}">${ic('adelante', 18)}</button>${dia === hoy() ? '' : `<button class="btn line" onclick="irDia('')">Hoy</button>`}</div>
+      <div class="pnav pfecha"><button class="btn line" onclick="irDia('${mes ? sumaMesCal(dia, -1) : sumaDias(dia, -paso)}')" aria-label="${mes ? 'Mes anterior' : sem ? 'Semana anterior' : 'Día anterior'}" title="${mes ? 'Mes anterior' : sem ? 'Semana anterior' : 'Día anterior'}">${ic('atras', 18)}</button>${selFecha(dia)}<button class="btn line" onclick="irDia('${mes ? sumaMesCal(dia, 1) : sumaDias(dia, paso)}')" aria-label="${mes ? 'Mes siguiente' : sem ? 'Semana siguiente' : 'Día siguiente'}" title="${mes ? 'Mes siguiente' : sem ? 'Semana siguiente' : 'Día siguiente'}">${ic('adelante', 18)}</button>${dia === hoy() ? '' : `<button class="btn line" onclick="irDia('')">Hoy</button>`}</div>
       ${esDueno() ? `<button class="btn line cal-ho" onclick="abrirHorario()">${ic('reloj', 18)}Horario</button>` : ''}</div>
     ${act.length > 1 ? `<div class="chips cal-q">${[{ id: '' }, ...act].map(t => `<button type="button" class="${(UI.servEmp || '') === t.id ? 'on' : ''}" aria-pressed="${(UI.servEmp || '') === t.id}" onclick="UI.servEmp=${ja(t.id)};render()">${t.id ? `<i class="pto cx-${colEmp(t.id)}"></i>${sinTrad(t.nombre)}` : 'Todos'}</button>`).join('')}</div>` : ''}
     ${mes ? calMes(dia) : sem ? calSemana(dia) : v === 'dia' ? calDia(dia) : calLista(dia)}`;
@@ -9633,6 +9650,24 @@ function bloqueCita(c, estilo) {
   const v = ventaDeCita(c), e = v ? 'completada' : estC(c), serv = c.servicios.map(s => sinTrad(s.n)).join(', '), et = EST_C[e][0];
   return `<button type="button" class="cal-b cx-${colEmp(c.empId)} e-${e}${(durCita(c) || 30) < 40 ? ' corta' : ''}" ${TACTIL || v ? '' : `draggable="true" ondragstart="CARR={id:${ja(c.id)},y:event.clientY-this.getBoundingClientRect().top};event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain','')"`} style="${estilo}" onclick="verCita(${ja(c.id)})" title="${esc(horaCita(c))} · ${esc(c.cliente || 'Sin nombre')}"><b><span class="num">${horaCita(c).replace(/ .*$/, '')}</span> ${c.cliente ? sinTrad(c.cliente) : 'Sin nombre'}</b><small>${serv}${!c.empId || trabDe(c.empId) ? '' : ' · ' + sinTrad(c.empNombre || '')}</small><em>${icoEst[e] ? ic(icoEst[e], 14) : ''}${et}</em></button>`;
 }
+/* Elegir la fecha: un calendario que se abre debajo del botón, con la cuadrícula del mes (en vez del selector del navegador) */
+function selFecha(dia) {
+  const x = parseYmd(dia), txt = mayus(x.toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace(/\./g, '')), abierto = !!UI.fPick;
+  let pop = '';
+  if (abierto) {
+    const ini = UI.fPick, d0 = parseYmd(ini), vac = d0.getDay(), n = new Date(d0.getFullYear(), d0.getMonth() + 1, 0).getDate(), h = hoy();
+    const cab = [...Array(7)].map((_, i) => parseYmd(sumaDias(sumaDias(ini, -vac), i)).toLocaleDateString(LOC, { weekday: 'narrow' }).toUpperCase());
+    const cel = [...Array(vac).fill(null), ...Array.from({ length: n }, (_, i) => sumaDias(ini, i))]; while (cel.length % 7) cel.push(null);
+    pop = `<div class="fp-fondo" onclick="UI.fPick='';render()"></div><div class="fp" role="dialog" aria-label="Elegir fecha">
+      <div class="fp-t"><button type="button" class="btn line" onclick="fpMes(-1)" aria-label="Mes anterior">${ic('atras', 18)}</button><b>${mayus(d0.toLocaleDateString(LOC, { month: 'long', year: 'numeric' }))}</b><button type="button" class="btn line" onclick="fpMes(1)" aria-label="Mes siguiente">${ic('adelante', 18)}</button></div>
+      <div class="fp-s" aria-hidden="true">${cab.map(l => `<span>${l}</span>`).join('')}</div>
+      <div class="fp-g">${cel.map(d => { if (!d) return '<i></i>'; const y = parseYmd(d), fin = y.getDay() === 0 || y.getDay() === 6; return `<button type="button" class="num${fin ? ' fin' : ''}${d === h ? ' hoy' : ''}${d === dia ? ' on' : ''}" onclick="fpElige('${d}')" aria-label="${diaTxt(y)}"${d === dia ? ' aria-current="date"' : ''}>${y.getDate()}</button>`; }).join('')}</div>
+      <button type="button" class="btn line fp-ho" onclick="fpElige('${h}')">Hoy</button></div>`;
+  }
+  return `<div class="fp-w"><button type="button" class="btn line fp-b" onclick="UI.fPick=UI.fPick?'':'${dia.slice(0, 7)}-01';render()" aria-haspopup="dialog" aria-expanded="${abierto}">${ic('calendario', 18)}<span>${txt}</span></button>${pop}</div>`;
+}
+function fpMes(n) { UI.fPick = sumaMesCal(UI.fPick, n); render(); }
+function fpElige(d) { UI.fPick = ''; irDia(d); }
 /* El mes: una cuadrícula como la del calendario del teléfono. Empieza en domingo, hoy va en círculo rojo, y tocar un día lo abre */
 function calMes(f) {
   const tr = UI.servEmp || '', ini = f.slice(0, 7) + '-01', d0 = parseYmd(ini), vacias = d0.getDay(), nDias = new Date(d0.getFullYear(), d0.getMonth() + 1, 0).getDate(), h = hoy();
