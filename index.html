@@ -2185,7 +2185,7 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
 .ag-m{min-width:10.5rem;text-align:center;font-weight:600}
 .ag-s{margin-bottom:1.5rem}
 .ag-s h3{margin:0 0 .75rem}
-.ag-f{display:grid;grid-template-columns:5.25rem minmax(0,1fr) auto 6.75rem 7.25rem;align-items:center;gap:.25rem 1.25rem;min-height:4.5rem;padding:.75rem 1.25rem;border-bottom:var(--b) solid var(--line);cursor:pointer;transition:background-color .15s}
+.ag-f{display:grid;grid-template-columns:5.25rem minmax(0,1fr) auto 6.75rem 11rem;align-items:center;gap:.25rem 1.25rem;min-height:4.5rem;padding:.75rem 1.25rem;border-bottom:var(--b) solid var(--line);cursor:pointer;transition:background-color .15s}
 .ag-f:last-child{border-bottom:0}
 .ag-f:active{background:var(--verde-s2)}
 .ag-f:focus-visible{outline-offset:-2px}
@@ -2193,10 +2193,13 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
 .ag-h b,.ag-c b{display:block;font-weight:600;line-height:1.35}
 .ag-h small,.ag-c small{display:block;color:var(--muted);font-size:var(--t1);line-height:1.4}
 .ag-h b{white-space:nowrap}
+.ag-ya{margin-top:.375rem;background:#111;color:#fff}
 .ag-c{min-width:0}
 .ag-c b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ag-t{font-weight:600;text-align:right}
-.ag-b{justify-self:end}
+.ag-b{display:flex;gap:.5rem;justify-self:end}
+.ag-b:empty{display:none}
+.ag-wa{flex:none;width:2.75rem;padding:0}
 .ini-h{flex:none;min-width:4.5rem;font-weight:600}
 /* Servicios elegidos, con su precio a la vista para poder cambiarlo */
 .sp{margin-bottom:.625rem;border:var(--b) solid var(--line);border-radius:.875rem}
@@ -2222,12 +2225,13 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
 .ct-f .nm{flex:1;min-width:0;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
 @media (max-width:760px),(min-width:900px) and (max-width:1020px){
   .ag-f{grid-template-columns:5.125rem minmax(0,1fr) auto;gap:.375rem .625rem;padding:.875rem 1rem}
-  .ag-h{grid-row:1/3;align-self:start}
+  .ag-h{grid-row:1/4;align-self:start}
   .ag-c{grid-row:1;align-self:start}
   .ag-c b{white-space:normal}
   .ag-t{grid-column:3;grid-row:1;align-self:start}
-  .ag-e{grid-column:2;grid-row:2}
-  .ag-b{grid-column:3;grid-row:2}
+  .ag-e{grid-column:2/-1;grid-row:2;justify-self:start}
+  .ag-b{grid-column:2/-1;grid-row:3;justify-self:stretch;margin-top:.25rem}
+  .ag-b .btn:first-child:not(.ag-wa){flex:1}
   .tabla.sv .c-con .t{white-space:normal}
   .tabla.sv .c-est .btn:not(.sale-s){display:none}
 }
@@ -2301,7 +2305,7 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
   .ini-acc.libre>.cita-b{flex:1 0 100%;flex-direction:row;justify-content:center;align-items:center;gap:.75rem;min-height:4rem;font-size:var(--t3);font-weight:600}
 }
 
-/* ============ CITAS: DÍA, SEMANA Y LISTA ============ */
+/* ============ CITAS: EL MES Y EL PANEL DE CADA DÍA ============ */
 /* Un color por persona. Ni verde ni rojo: esos son del dinero */
 .cx-azul{--c:#1b52bb;--cs:#e4edfd}
 .cx-violeta{--c:#5b2fc9;--cs:#ede7fe}
@@ -2313,15 +2317,19 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
 .cx-gris{--c:#4a4a4a;--cs:#ececec}
 .pto{display:inline-block;flex:none;width:.625rem;height:.625rem;margin-right:2px;border-radius:50%;background:var(--c)}
 .ag-c small .pto,.vc-f .pto{margin-right:.375rem}
-.cal-t{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-bottom:.75rem}
-.cal-t .pfecha input[type=date]{width:11rem}
-.cal-v button{min-height:2.75rem}
-.cal-ho{margin-left:auto}
+.cal-t{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem}
+.cal-t h2{flex:1;min-width:0;margin:0;font-size:var(--t6);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.cal-t h2 span{color:var(--muted);font-weight:500}
+.cal-f{display:flex;gap:.375rem}
+.cal-f .btn{width:2.875rem;padding:0}
 .cal-q{margin-bottom:1rem}
-.cal-r{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2rem;margin:0 0 .625rem}
+.cal-r{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:0 0 .625rem}
 .cal-r h3{margin:0}
-.cal-r button{border:0;min-height:2rem;cursor:pointer}
-.cal-ay{margin:.625rem 0 1.25rem}
+.cal-an{display:flex;align-items:center;gap:.75rem;width:100%;min-height:3.25rem;margin-bottom:.75rem;padding:.625rem .875rem;border:var(--b) solid var(--deb-l);border-radius:.875rem;background:var(--deb-s);color:var(--ink);text-align:left;cursor:pointer}
+.cal-an>svg{flex:none;color:var(--deb)}
+.cal-an>span{flex:1;min-width:0;line-height:1.4}
+.cal-an b{font-weight:600}
+.cal-an small{font-size:var(--t1);color:var(--ink2)}
 .cal-av{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;padding:.75rem .875rem;border:var(--b) solid var(--deb-l);border-radius:.875rem;background:var(--deb-s)}
 .cal-av>svg{color:var(--deb)}
 .cal-av>div{flex:1;min-width:0}
@@ -2331,103 +2339,70 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
 .cal-av.mal>svg{color:var(--sal)}
 .cal-mas{margin:0 0 1rem}
 .cal-mas summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;font-weight:600;cursor:pointer}
-.cal-mas summary .c,.sem-h .c{padding:0 .5rem;border-radius:var(--rp);background:var(--verde-s);font-size:var(--t1);font-weight:600;line-height:1.375rem}
-/* El día: una columna por persona. Se mueve dentro de su marco, con los nombres y las horas siempre a la vista */
-.cal-w{position:relative;max-height:max(26.25rem,calc(100dvh - 16.25rem));overflow:auto;border:var(--b) solid var(--line);border-radius:1rem;background:#fff;-webkit-overflow-scrolling:touch}
-.cal-g{display:grid;grid-template-columns:3.75rem repeat(var(--n),minmax(9.25rem,1fr));min-width:max-content}
-.cal-e{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:0 .375rem;min-height:3.5rem;padding:.5rem .625rem;border-bottom:var(--b) solid var(--line2);border-left:var(--b) solid var(--line);background:#fff}
-.cal-e b{min-width:0;overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
-.cal-e small{flex-basis:100%;color:var(--muted);font-size:var(--t1);line-height:1.3}
-.cal-e.esq{left:0;z-index:5;border-left:0}
-.cal-h{position:sticky;left:0;z-index:3;background:#fff}
-.cal-h span{position:absolute;right:.5rem;color:var(--ink2);font-size:.8125rem;line-height:1;transform:translateY(-50%);white-space:nowrap}
-.cal-h span:first-child{transform:translateY(.25rem)}
-.cal-c{position:relative;border-left:var(--b) solid var(--line);background:repeating-linear-gradient(#fff 0 calc(6rem - 1px),var(--line) calc(6rem - 1px) 6rem)}
-.cal-no{position:absolute;right:0;left:0;background:repeating-linear-gradient(135deg,#ededed 0 .375rem,#f6f6f6 .375rem .75rem)}
-.cal-s{position:absolute;right:0;left:0;display:flex;align-items:center;justify-content:center;height:3rem;border:0;border-bottom:var(--b) dashed transparent;background:none;color:var(--ink)}
-.cal-s:nth-of-type(odd){border-bottom-color:var(--line)}
-.cal-s span{opacity:0}
-.cal-s:active{background:rgba(17,17,17,.08)}
-.cal-s:active span{opacity:1}
-@media (hover:hover){.cal-s:hover{background:rgba(17,17,17,.05)}.cal-s:hover span{opacity:1}}
-.cal-b,.sem-c{border:0;border-left:.25rem solid var(--c);border-radius:.5rem;background:var(--cs);color:var(--ink);text-align:left;cursor:pointer}
-.cal-b{position:absolute;z-index:1;display:flex;flex-direction:column;gap:1px;margin-left:2px;padding:.25rem .5rem;overflow:hidden;box-shadow:0 0 0 var(--b) #fff}
-.cal-b b{overflow:hidden;font-size:.875rem;font-weight:600;line-height:1.125rem;text-overflow:ellipsis;white-space:nowrap}
-.cal-b small{overflow:hidden;font-size:.8125rem;line-height:1.0625rem;text-overflow:ellipsis;white-space:nowrap}
-.cal-b em{display:inline-flex;align-items:center;gap:.25rem;color:var(--c);font-size:.7812rem;font-style:normal;font-weight:600;line-height:1rem}
-.cal-b .num{color:var(--c)}
-.cal-b.corta em{position:absolute;top:.3125rem;right:.375rem;font-size:0;gap:0}
-.e-pendiente{border-left-style:dashed}
-.e-completada{opacity:.72}
-@media (hover:hover){.cal-b:hover,.sem-c:hover{box-shadow:0 0 0 var(--b) var(--c)}}
-.cal-b:focus-visible,.sem-c:focus-visible{outline-offset:-2px}
-.cal-ya{position:absolute;right:0;left:0;z-index:0;height:2px;background:#111;pointer-events:none}
-.cal-ya::before{content:"";position:absolute;top:-.25rem;left:-.3125rem;width:.625rem;height:.625rem;border-radius:50%;background:#111}
-/* La semana: siete columnas en la computadora, un día debajo del otro en el teléfono */
-.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5rem;margin-bottom:1.25rem}
-.sem-d{display:flex;flex-direction:column;gap:.375rem;min-width:0;min-height:13.75rem;padding:.5rem;border:var(--b) solid var(--line);border-radius:.875rem;background:#fff}
-.sem-d.hoy{border-color:#111;box-shadow:0 0 0 var(--b) #111}
-.sem-d.cer{background:#f6f6f6}
-.sem-h{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
-.sem-h>button:first-child{flex:1;display:flex;align-items:baseline;gap:.375rem;min-width:0;min-height:2.5rem;padding:.25rem;border:0;background:none;color:var(--ink);text-align:left}
-.sem-h>button b{font-weight:600}
-.sem-h>button span{font-size:var(--t4);font-weight:700}
-.sem-h small{order:3;flex-basis:100%;padding:0 .25rem;color:var(--muted);font-size:var(--t1)}
-.sem-m{display:grid;place-items:center;width:2.5rem;height:2.5rem;border:var(--b) solid var(--line2);border-radius:.625rem;background:#fff;color:var(--ink)}
-.sem-m:active{background:var(--suave)}
-.sem-c{position:relative;display:block;width:100%;min-height:2.75rem;padding:.375rem .5rem}
-.sem-c>b,.sem-c>span,.sem-c>small{display:block;line-height:1.35;overflow-wrap:anywhere}
-.sem-c>b{color:var(--c);font-size:.8125rem;font-weight:600}
-.sem-c>span{font-weight:600}
-.sem-c>small{font-size:.8125rem;color:var(--ink2)}
-.sem-c em{position:absolute;top:.375rem;right:.375rem;color:var(--c)}
-/* Calendario desplegable para elegir la fecha */
-.fp-w{position:relative}
-.fp-b{gap:.5rem;min-width:11rem;white-space:nowrap}
-.fp-fondo{position:fixed;inset:0;z-index:30;background:rgba(17,17,17,.25)}
-.fp{position:absolute;top:calc(100% + .375rem);left:0;z-index:31;width:min(20rem,calc(100vw - 2rem));padding:.75rem;border:var(--b) solid var(--line);border-radius:1rem;background:#fff;box-shadow:0 .75rem 2rem rgba(17,17,17,.2)}
-.fp-t{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
-.fp-t b{font-size:var(--t4);font-weight:700}
-.fp-s,.fp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
-.fp-s span{padding:.25rem 0;color:var(--muted);font-size:.75rem;font-weight:700}
-.fp-g button{display:grid;place-items:center;aspect-ratio:1;min-height:2.5rem;border:0;border-radius:50%;background:none;color:var(--ink);font-size:1rem;font-weight:600;cursor:pointer}
-.fp-g button.fin{color:var(--muted)}
-.fp-g button.hoy{background:#e5484d;color:#fff}
-.fp-g button.on:not(.hoy){background:#111;color:#fff}
-.fp-g button.on.hoy{box-shadow:0 0 0 2px #fff,0 0 0 4px #111}
-@media (hover:hover){.fp-g button:not(.hoy):not(.on):hover{background:var(--suave)}}
-.fp-ho{width:100%;margin-top:.5rem}
-@media (max-width:30rem){.fp-w{flex:1}.fp-b{width:100%}}
+.cal-mas summary .c{padding:0 .5rem;border-radius:var(--rp);background:var(--verde-s);font-size:var(--t1);font-weight:600;line-height:1.375rem}
 /* El mes, como el calendario del teléfono */
-.cal-v{grid-template-columns:repeat(4,1fr);width:min(100%,25rem)}
-.mes-t{margin-bottom:.5rem}
-.mes-dia{margin-top:1.25rem}
-.mes-t h3{font-size:var(--t6);font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.mes-t .mes-a{color:var(--muted);font-weight:600}
-.mes{overflow:hidden;border:var(--b) solid var(--line);border-radius:1rem;background:#fff}
+.mes{overflow:hidden;margin-bottom:1rem;border:var(--b) solid var(--line);border-radius:1rem;background:#fff}
 .mes-s,.mes-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.mes-s span{padding:.5rem 0;border-bottom:var(--b) solid var(--line);color:var(--muted);font-size:.75rem;font-weight:700;text-align:center}
-.mes-d{position:relative;display:flex;flex-direction:column;align-items:center;gap:.25rem;min-height:5rem;padding:.625rem .125rem .375rem;border:0;border-bottom:var(--b) solid var(--line);background:none;color:var(--ink);font:inherit;text-align:center;cursor:pointer;min-width:0}
-.mes-d.vacio{cursor:default}
-.mes-g>:nth-last-child(-n+7){border-bottom:0}
-.mes-d b{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;font-size:1.125rem;font-weight:600;line-height:1}
-.mes-d.fin b{color:var(--muted)}
-.mes-d.hoy b{background:#e5484d;color:#fff;font-weight:700}
-.mes-d.sel b,.mes-d.hoy.sel b{box-shadow:inset 0 0 0 2px #111}
-.mes-d.hoy.sel b{box-shadow:0 0 0 2px #fff,0 0 0 4px #111}
-.mes-d:active:not(.vacio){background:rgba(17,17,17,.06)}
-@media (hover:hover){.mes-d:not(.vacio):hover{background:rgba(17,17,17,.04)}}
+.mes-s span{padding:.5rem 0;color:var(--muted);font-size:.8125rem;font-weight:600;text-align:center}
+.mes-d{display:flex;flex-direction:column;align-items:center;gap:.1875rem;min-width:0;min-height:4rem;padding:.375rem .125rem;border:0;border-top:var(--b) solid var(--line);background:none;color:var(--ink);font:inherit;text-align:center;transition:background-color .15s}
+.mes-d>b{display:grid;flex:none;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;font-size:1.125rem;font-weight:600;line-height:1}
+.mes-d.fin>b{color:var(--muted)}
+.mes-d.con,.l-con{background:var(--azul-s)}
+.mes-d.cer,.l-cer{background:#ececec}
+.mes-d.cer>b{color:var(--muted)}
+.mes-d.hoy>b,.l-hoy{background:#d92d3a;color:#fff}
+.mes-l{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.125rem;padding:.625rem;border-top:var(--b) solid var(--line);color:var(--ink2);font-size:.8125rem}
+.mes-l span{display:inline-flex;align-items:center;gap:.375rem}
+.mes-l i{width:.875rem;height:.875rem;border:var(--b) solid var(--line2);border-radius:.25rem}
+.mes-l .l-hoy{border:0;border-radius:50%}
+button.mes-d{cursor:pointer}
+button.mes-d:active{background:#dcdcdc}
+@media (hover:hover){button.mes-d:hover,button.mes-d.con:not(.cer):hover{background:var(--suave)}}
 .mes-d:focus-visible{outline-offset:-2px}
-.mes-p{display:flex;align-items:center;justify-content:center;gap:.1875rem;min-height:.625rem}
-.mes-p em,.mes-n em{color:var(--muted);font-size:.6875rem;font-style:normal;font-weight:600}
-.mes-n{display:none;flex-direction:column;gap:.125rem;width:100%;padding:0 .25rem}
-.mes-c{display:block;overflow:hidden;padding:.0625rem .375rem;border-left:.1875rem solid var(--c);border-radius:.25rem;background:var(--cs);font-size:.75rem;line-height:1.25;text-align:left;text-overflow:ellipsis;white-space:nowrap}
-@media (min-width:48rem){
-  .mes-d{align-items:stretch;min-height:7.5rem;padding:.5rem .375rem}
-  .mes-d b{align-self:flex-start;width:2rem;height:2rem;font-size:1rem}
+.mes-p{display:flex;align-items:center;justify-content:center;gap:.1875rem;height:.875rem}
+.mes-p .pto{width:.4375rem;height:.4375rem;margin:0}
+.mes-p em,.mes-n em{color:var(--ink2);font-size:.75rem;font-style:normal;font-weight:600;line-height:1}
+.mes-n{display:none}
+@media (min-width:761px){
+  .mes-s span{padding:.625rem .75rem;text-align:left}
+  .mes-d{align-items:stretch;min-height:7.25rem;padding:.375rem}
+  .mes-d>b{width:2rem;height:2rem;font-size:1rem}
   .mes-p{display:none}
-  .mes-n{display:flex;padding:0}
+  .mes-d.con:not(.cer){background:none}
+  .mes-l span:has(.l-con){display:none}
+  .mes-n{display:flex;flex-direction:column;gap:.1875rem;min-width:0}
+  .mes-n em{padding:.125rem .375rem;text-align:left}
 }
+.mes-c{display:block;overflow:hidden;padding:.125rem .375rem;border-radius:.3125rem;background:var(--cs);font-size:.8125rem;line-height:1.3;text-align:left;text-overflow:ellipsis;white-space:nowrap}
+.mes-c b{color:var(--c);font-weight:600}
+.mes-c.ya{opacity:.6}
+/* El panel de un día. Las filas van como en el teléfono: el panel es angosto también en la computadora */
+.dia-p .dlg-h{gap:.375rem}
+.dia-p .dlg-h h3{text-align:center;line-height:1.25}
+.dia-p>.dlg-h:has(>h3:first-child) h3{text-align:left}
+.dia-p .dlg-h h3 small{display:block;color:var(--muted);font-size:var(--t1);font-weight:500;letter-spacing:0}
+.dia-p .dlg-h .x{flex:none;margin:0}
+.dia-p .dlg-b{padding-top:1rem}
+.dia-p .cal-r{margin-bottom:.5rem}
+.cfg-l{padding:0;overflow:hidden}
+.cfg-l>button{display:flex;align-items:center;gap:.875rem;width:100%;min-height:4.25rem;padding:.625rem 1rem;border:0;border-bottom:var(--b) solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer}
+.cfg-l>button:last-child{border-bottom:0}
+.cfg-l .cfg-fl svg{transform:none!important}
+.cfg-l .cfg-fl{transform:none!important}
+.cfg-l>button:active{background:var(--suave)}
+.dia-n{display:flex;flex-wrap:wrap;gap:.375rem;margin-bottom:1rem}
+.dia-p .cal-q{flex-wrap:nowrap;margin:0 -1.25rem .75rem;padding:0 1.25rem .25rem;overflow-x:auto;scrollbar-width:none}
+.dia-p .cal-q button{flex:none}
+.dia-p .tabla{margin-bottom:1rem}
+.dia-p .ag-f{grid-template-columns:5.125rem minmax(0,1fr) auto;gap:.375rem .625rem;padding:.875rem 1rem}
+.dia-p .ag-h{grid-row:1/4;align-self:start}
+.dia-p .ag-c{grid-row:1;align-self:start}
+.dia-p .ag-c b{white-space:normal}
+.dia-p .ag-t{grid-column:3;grid-row:1;align-self:start}
+.dia-p .ag-e{grid-column:2/-1;grid-row:2;justify-self:start}
+.dia-p .ag-b{grid-column:2/-1;grid-row:3;justify-self:stretch;margin-top:.25rem}
+.dia-p .ag-b .btn:first-child:not(.ag-wa){flex:1}
+dialog.vuelve[open],dialog.vuelve::backdrop{animation:none}
 /* Anotar: cliente, servicio, persona, día y hora, todo a un toque */
 #ciSug:empty,#ciPr:empty,#ciAviso:empty{display:none}
 #ciSug{max-height:none;margin-top:.5rem}
@@ -2474,27 +2449,23 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
 .ho-f.no label b{color:var(--muted);font-weight:500}
 .ho-h{display:flex;align-items:center;gap:.375rem}
 .ho-h .in{width:8.375rem;padding:0 .5rem}
+.ho-b{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ho-b .in{flex:1;min-width:0;padding:0 .5rem}
+.ho-b .btn{flex:none;width:2.875rem;padding:0}
 .cols-e{display:flex;flex-wrap:wrap;gap:.5rem}
 .cols-e button{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:var(--c);color:transparent}
 .cols-e .on{color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 .25rem var(--c)}
 @media (max-width:899px){
-  .sem{grid-template-columns:1fr}
-  .sem-d{min-height:0;padding:.625rem}
-  .sem-h{flex-wrap:nowrap}
-  .sem-h small{order:0;flex-basis:auto}
-  .sem-m{width:2.75rem;height:2.75rem}
-  .sem-c{display:grid;grid-template-columns:5.75rem minmax(0,1fr) auto;gap:0 .625rem;align-items:start;padding:.625rem .75rem}
-  .sem-c>b{grid-row:1/3;font-size:var(--t2)}
-  .sem-c>small{grid-column:2}
-  .sem-c em{position:static;grid-column:3;grid-row:1}
 }
 @media (max-width:640px){
-  .cal-t{gap:.5rem}
-  .cal-v{flex:1 0 100%;width:auto}
-  .cal-t .pfecha{flex:1;min-width:0}
-  .cal-t .pfecha input[type=date]{width:100%;padding:0 .5rem}
-  .cal-t .pfecha .btn{padding:0 .625rem}
-  .cal-ho{flex:none;height:2.875rem;padding:0 .75rem}
+  .cal-t{gap:.375rem}
+  .cal-t h2{font-size:var(--t5)}
+  .cal-t.otro{flex-wrap:wrap}
+  .cal-t.otro h2{flex:1 0 100%}
+  .cal-t.otro .cal-f{margin-left:auto}
+  .cal-t .btn{padding:0 .75rem}
+  .cal-t .cal-f .btn,.cal-t .cal-ho{width:2.75rem;padding:0}
+  .cal-ho span{display:none}
   .cal-q{flex-wrap:nowrap;margin:0 -1rem .75rem;padding:0 1rem .25rem;overflow-x:auto;scrollbar-width:none}
   .cal-q button{flex:none}
   .cal-w{max-height:max(23.75rem,calc(100dvh - 24rem))}
@@ -7269,7 +7240,7 @@ function vInicio() {
     : vacio('stats', 'Aquí verás tus ventas de los últimos 7 días.', ...(hayVentas ? [['Nueva venta', 'nuevaVenta()', 'plus', 'suave']] : []));
   const pasos = hayVentas ? '' : conCitas() ? (citas().length ? '' : primerosPasos('Deja tu negocio listo', 'Tres pasos y ya puedes recibir citas.', [
       { ok: servicios().length > 0 && !!UI.vioServ, t: 'Revisa tus servicios', x: 'Ponles tu precio y lo que duran.', b: 'Ver servicios', fn: "UI.vioServ=1;irServ('cat')" },
-      { ok: S.trabajadores.length > 0, t: 'Agrega a tu gente', x: 'Cada quien con su columna en el calendario. Si trabajas solo, sáltalo.', b: 'Agregar', fn: 'abrirTrabajador()' },
+      { ok: S.trabajadores.length > 0, t: 'Agrega a tu gente', x: 'Cada quien con su color en el calendario. Si trabajas solo, sáltalo.', b: 'Agregar', fn: 'abrirTrabajador()' },
       { ok: false, t: 'Anota tu primera cita', x: 'Cliente, servicio y hora. Lo demás se llena solo.', b: 'Nueva cita', fn: 'abrirCita()' },
     ])) : primerosPasos('Deja tu negocio listo', 'Tres pasos y empiezas a vender con todo anotado.', [
       { ok: S.productos.length > 0, t: 'Agrega lo que vendes', x: 'Con su precio y lo que te cuesta.', b: servOn() ? 'Agregar servicios' : 'Agregar productos', fn: servOn() ? "irServ('cat')" : "ir('inventario')" },
@@ -7298,8 +7269,8 @@ function vInicio() {
     gastos: x => gastosIni(x, hoy().slice(0, 7)),
     citas: x => {
       const l = citas().filter(c => c.fecha === hoy() && c.estado !== 'cancelado').sort(ordenCita), faltan = l.filter(c => c.estado !== 'terminado');
-      if (x.t === 'chico') return miniIni(x, l.length, faltan.length ? `<span>${faltan.length} por atender</span>` : l.length ? 'Todas atendidas' : 'No hay citas para hoy.', "UI.servDia='';irServ('ag')");
-      return tarIni(x, '', l.length ? `<div class="ini-l">${[...faltan, ...l.filter(c => c.estado === 'terminado')].slice(0, cuantos(x)).map(c => `<div class="ini-fila toca" role="button" tabindex="0" onclick="verCita(${ja(c.id)})" onkeydown="if(event.key==='Enter')this.click()"><span class="pn"><b class="num ini-h">${horaCita(c)}</b><span class="nm">${c.cliente ? sinTrad(c.cliente) : 'Sin nombre'}</span></span>${badgeCita(c)}</div>`).join('')}</div><button class="btn line sm ini-ver" onclick="UI.servDia='';irServ('ag')">Ver la agenda</button>` : vacio('calendario', 'Aquí salen las citas de hoy, por hora.', ['Nueva cita', 'abrirCita()', 'plus', 'suave']));
+      if (x.t === 'chico') return miniIni(x, l.length, faltan.length ? `<span>${faltan.length} por atender</span>` : l.length ? 'Todas atendidas' : 'No hay citas para hoy.', "UI.calMes='';irServ('ag')");
+      return tarIni(x, '', l.length ? `<div class="ini-l">${[...faltan, ...l.filter(c => c.estado === 'terminado')].slice(0, cuantos(x)).map(c => `<div class="ini-fila toca" role="button" tabindex="0" onclick="verCita(${ja(c.id)})" onkeydown="if(event.key==='Enter')this.click()"><span class="pn"><b class="num ini-h">${horaCita(c)}</b><span class="nm">${c.cliente ? sinTrad(c.cliente) : 'Sin nombre'}</span></span>${badgeCita(c)}</div>`).join('')}</div><button class="btn line sm ini-ver" onclick="UI.calMes='';irServ('ag')">Ver la agenda</button>` : vacio('calendario', 'Aquí salen las citas de hoy, por hora.', ['Nueva cita', 'abrirCita()', 'plus', 'suave']));
     },
   };
   const siempre = k => tarjeta[k](piezas('inicio').find(x => x.k === k));
@@ -9260,7 +9231,7 @@ function vTrabajadores() {
     pagadoMes += mesT;
     const inactivo = t.activo === false;
     return `<div class="trow" onclick="abrirTrabajador('${t.id}')" style="${inactivo ? 'opacity:.6' : ''}">
-      <div class="c-con">${avatar(t.nombre, 't-' + t.id)}<div><div class="t">${esc(t.nombre)}${inactivo ? ' <span class="badge n">Inactivo</span>' : ''}</div><div class="s">${esc(t.rol || 'Sin oficio asignado')}</div><div class="s m-only num">${t.sueldo ? `${money(t.sueldo)} ${FREC[t.frecuencia][0].toLowerCase()}` : 'Solo comisión'}</div>${ult ? `<div class="s m-only">Último pago ${fechaCorta(ult.fecha.slice(0, 10))}</div>` : ''}</div></div>
+      <div class="c-con">${avatar(t.nombre, 't-' + t.id)}<div><div class="t">${esc(t.nombre)}${inactivo ? ' <span class="badge n">Inactivo</span>' : ''}</div><div class="s"><span>${esc(t.rol || 'Sin oficio asignado')}</span>${servOn() && !inactivo ? ` · <span>${(n => n === 1 ? '1 cita hoy' : n + ' citas hoy')(citas().filter(c => c.empId === t.id && c.fecha === hoy() && c.estado !== 'cancelado').length)}</span>` : ''}</div><div class="s m-only num">${t.sueldo ? `${money(t.sueldo)} ${FREC[t.frecuencia][0].toLowerCase()}` : 'Solo comisión'}</div>${ult ? `<div class="s m-only">Último pago ${fechaCorta(ult.fecha.slice(0, 10))}</div>` : ''}</div></div>
       <div class="d-only num r">${t.sueldo ? `<b>${money(t.sueldo)}</b><span class="small muted bajo">por ${FREC[t.frecuencia][2]}</span>` : '<span class="muted">Solo comisión</span>'}</div>
       <div class="d-only num r ${mesT ? 'd-sal' : ''}" style="font-weight:600">${mesT ? '−' + money(mesT) : '<span class="muted">—</span>'}</div>
       <div class="d-only muted col-f">${ult ? fechaCorta(ult.fecha.slice(0, 10)) : 'Nunca'}</div>
@@ -9276,7 +9247,7 @@ function vTrabajadores() {
       <div class="kpi d-sal"><div><div class="lbl"><span class="fle">${ic('sale', 14)}</span>Pagado este mes</div><div class="val num d-sal">${money(pagadoMes)}</div></div></div>
     </div>
     <div class="tabla">${filas ? `<div class="thead"><div>${mayus(gente()[1])}</div><div class="r">Sueldo</div><div class="r">Pagado este mes</div><div class="col-f">Último pago</div><div class="c-r"></div></div>${filas}`
-      : vacio('trabajadores', plant() && plant().gente ? 'Agrega a quienes trabajan contigo: cada quien tendrá su columna en el calendario.' : 'Todavía no tienes trabajadores. Anota su nombre, a qué se dedica y cuánto gana.', ['Agregar ' + gente()[1], 'abrirTrabajador()'])}</div>
+      : vacio('trabajadores', plant() && plant().gente ? 'Agrega a quienes trabajan contigo: cada quien tendrá su color en el calendario.' : 'Todavía no tienes trabajadores. Anota su nombre, a qué se dedica y cuánto gana.', ['Agregar ' + gente()[1], 'abrirTrabajador()'])}</div>
     <p class="small muted">Al tocar <b>Pagar</b>, el sueldo se registra como un gasto de la categoría <b>Sueldos</b>, así aparece en tu Balance y en las Estadísticas. La nómina mensual es un cálculo aproximado (un sueldo por día cuenta 26 días al mes).</p>`,
   };
 }
@@ -9532,19 +9503,24 @@ function horDe(f, t) {
   const d = Math.max(n ? aMinH(n.d) : s ? 0 : 480, s ? aMinH(s.d) : 0), h = Math.min(n ? aMinH(n.h) : s ? 1440 : 1140, s ? aMinH(s.h) : 1440);
   return d < h ? { d, h } : null;
 }
+/* Horas en que nunca se atiende, como el almuerzo: las del negocio (agenda.bloq) y las de cada quien (t.bloq). [[desde, hasta]] en minutos */
+const bloqDe = t => [...(agCfg().bloq || []), ...((t && t.bloq) || [])].filter(b => b && b.d && b.h).map(b => [aMinH(b.d), aMinH(b.h)]);
 const trabDe = id => S.trabajadores.find(t => t.id === id) || null;
 /* Aviso (no prohíbe) cuando la cita cae fuera del horario que puso el dueño */
 function fueraHor(c, dur) {
-  const t = trabDe(c.empId), a = agCfg(); if (!Array.isArray(a.dias) && !(a.libres || []).length && !(t && (t.dias || (t.libres || []).length))) return '';
+  const t = trabDe(c.empId), a = agCfg(), ci = aMinH(c.hora || '00:00'), bl = !c.sinHora && c.hora && bloqDe(t).find(([d, h]) => ci < h && ci + Math.max(dur, 1) > d);
+  if (bl) return `<span>A esa hora no se atiende:</span> <b class="num">${horaTxt(minAH(bl[0]))} – ${horaTxt(minAH(bl[1]))}</b>`;
+  if (!Array.isArray(a.dias) && !(a.libres || []).length && !(t && (t.dias || (t.libres || []).length))) return '';
   if (!horDe(c.fecha, null)) return 'Ese día está marcado como cerrado.';
   const h = horDe(c.fecha, t); if (!h) return `${sinTrad(t.nombre)} <span>tiene libre ese día.</span>`;
   const i = aMinH(c.hora); return !c.sinHora && c.hora && (i < h.d || i + dur > h.h) ? `<span>Está fuera del horario:</span> <b class="num">${horaTxt(minAH(h.d))} – ${horaTxt(minAH(h.h))}</b>` : '';
 }
 let HO = null;
-function abrirHorario(id = '') {
+function abrirHorario(id = '', sec = '') {
   if (!esDueno()) return;
   const t = id ? trabDe(id) : null, a = t || agCfg(), base = a.dias || agCfg().dias || DIAS7.map(() => ({ on: true, d: '08:00', h: '19:00' }));
-  HO = { id: t ? id : '', suyo: !t || Array.isArray(t.dias), dias: base.map(x => ({ on: !!x.on, d: x.d, h: x.h })), libres: (a.libres || []).filter(f => f >= hoy()).sort() }; horPinta();
+  HO = { id: t ? id : '', suyo: !t || Array.isArray(t.dias), dias: base.map(x => ({ on: !!x.on, d: x.d, h: x.h })), libres: (a.libres || []).filter(f => f >= hoy()).sort(), bloq: (a.bloq || []).map(b => ({ d: b.d, h: b.h })) }; horPinta();
+  if (sec) setTimeout(() => $('#' + sec)?.scrollIntoView({ block: 'start' }), 60);
 }
 function horPinta() {
   const t = HO.id ? trabDe(HO.id) : null, alto = $('#dlg .dlg-b')?.scrollTop || 0, otros = HO.id ? [] : S.trabajadores.filter(x => x.activo !== false);
@@ -9552,7 +9528,10 @@ function horPinta() {
       ${t ? `<label class="encargo-c"><input type="checkbox" id="hoN" ${HO.suyo ? '' : 'checked'} onchange="HO.suyo=!this.checked;horPinta()"><span><b>Trabaja en el horario del negocio</b><small>Quita la marca para ponerle el suyo</small></span></label>` : '<p class="small muted" style="margin:.5rem 0 .75rem">Las horas libres que ofrece Grow al crear una cita salen de aquí.</p>'}
       ${HO.suyo ? `<div class="ho">${[1, 2, 3, 4, 5, 6, 0].map(i => { const x = HO.dias[i]; return `<div class="ho-f${x.on ? '' : ' no'}"><label><input type="checkbox" ${x.on ? 'checked' : ''} onchange="HO.dias[${i}].on=this.checked;horPinta()"><b>${DIAS7[i]}</b></label>${x.on ? `<span class="ho-h"><input class="in num" type="time" value="${x.d}" aria-label="Abre" onchange="HO.dias[${i}].d=this.value||HO.dias[${i}].d"><span class="muted">a</span><input class="in num" type="time" value="${x.h}" aria-label="Cierra" onchange="HO.dias[${i}].h=this.value||HO.dias[${i}].h"></span>` : `<span class="muted">${t ? 'Libre' : 'Cerrado'}</span>`}</div>`; }).join('')}</div>
         <button type="button" class="btn line sm" style="margin-top:.75rem" onclick="HO.dias.forEach((x,i)=>{if(i!==1&&x.on){x.d=HO.dias[1].d;x.h=HO.dias[1].h}});horPinta();toast('Copiado a todos los días')">${ic('copiar', 16)}Poner las horas del lunes en todos</button>` : ''}
-      <label class="f" for="hoL">Días libres</label><p class="small muted" style="margin:0 0 .5rem">${t ? 'Vacaciones, permisos o descanso.' : 'Feriados o días que no abres.'}</p>
+      <label class="f" id="hoB">Horas en que nunca atiendes</label><p class="small muted" style="margin:0 0 .5rem">${t ? 'Su almuerzo o su descanso, todos los días.' : 'El almuerzo o un descanso, todos los días.'}</p>
+      ${HO.bloq.map((b, i) => `<div class="ho-b"><input class="in num" type="time" value="${b.d}" aria-label="Desde" onchange="HO.bloq[${i}].d=this.value||HO.bloq[${i}].d"><span class="muted">a</span><input class="in num" type="time" value="${b.h}" aria-label="Hasta" onchange="HO.bloq[${i}].h=this.value||HO.bloq[${i}].h"><button type="button" class="btn line" onclick="HO.bloq.splice(${i},1);horPinta()" aria-label="Quitar" title="Quitar">${ic('x', 18)}</button></div>`).join('')}
+      <button type="button" class="btn line sm" onclick="HO.bloq.push({d:'12:00',h:'13:00'});horPinta()">${ic('plus', 16)}Agregar descanso</button>
+      <label class="f" for="hoL" id="hoD">Días libres</label><p class="small muted" style="margin:0 0 .5rem">${t ? 'Vacaciones, permisos o descanso.' : 'Feriados o días que no abres.'}</p>
       <div class="row" style="gap:.5rem;flex-wrap:nowrap"><input class="in" type="date" id="hoL" min="${hoy()}"><button type="button" class="btn line" onclick="horLibre()">${ic('plus', 18)}Agregar</button></div>
       ${HO.libres.length ? `<div class="chips" style="margin-top:.625rem">${HO.libres.map((f, i) => `<button type="button" onclick="HO.libres.splice(${i},1);horPinta()" aria-label="Quitar ${fechaCorta(f)}">${fechaCorta(f)}${ic('x', 14)}</button>`).join('')}</div>` : ''}
       ${otros.length ? `<label class="f">Horario de cada quien</label><p class="small muted" style="margin:0 0 .5rem">Si alguien no trabaja los mismos días, ponle el suyo. Se guarda lo de arriba.</p><div class="chips">${otros.map(x => `<button type="button" onclick="guardarHorario(${ja(x.id)})"><i class="pto cx-${colEmp(x.id)}"></i>${sinTrad(x.nombre)}</button>`).join('')}</div>` : ''}
@@ -9562,154 +9541,107 @@ function horPinta() {
 function horLibre() { const f = $('#hoL').value; if (!f) return aviso('Elige la fecha.'); if (!HO.libres.includes(f)) HO.libres.push(f); HO.libres.sort(); horPinta(); }
 function guardarHorario(sigue) {
   const mal = HO.suyo && HO.dias.findIndex(x => x.on && aMinH(x.d) >= aMinH(x.h)); if (HO.suyo && mal >= 0) return aviso(`Revisa las horas del ${DIAS7[mal].toLowerCase()}: cierra antes de abrir.`);
-  if (HO.id) { const t = trabDe(HO.id); if (!t) return cerrar(); if (HO.suyo) t.dias = HO.dias; else delete t.dias; if (HO.libres.length) t.libres = HO.libres; else delete t.libres; }
-  else S.diseno = { ...(S.diseno || {}), agenda: { dias: HO.dias, libres: HO.libres } };
+  if (HO.bloq.some(b => aMinH(b.d) >= aMinH(b.h))) return aviso('Revisa los descansos: terminan antes de empezar.');
+  if (HO.id) { const t = trabDe(HO.id); if (!t) return cerrar(); if (HO.suyo) t.dias = HO.dias; else delete t.dias; if (HO.libres.length) t.libres = HO.libres; else delete t.libres; if (HO.bloq.length) t.bloq = HO.bloq; else delete t.bloq; }
+  else S.diseno = { ...(S.diseno || {}), agenda: { ...agCfg(), dias: HO.dias, libres: HO.libres, bloq: HO.bloq } };
   guardar(); render(); if (sigue) return abrirHorario(sigue); cerrar(); toast('Horario guardado');
 }
 
-/* ---------- Citas: Día, Semana y Lista ---------- */
-const CAL_V = { dia: 'Día', semana: 'Semana', mes: 'Mes', lista: 'Lista' };
-/* Cómo las ve este aparato. Quien ya usaba la agenda empieza en la lista de siempre */
-function calV() { let v = UI.calV; if (!v) try { v = localStorage.getItem(KEY + '_cal'); } catch (e) {} return CAL_V[v] ? v : 'mes'; }
-function verCal(v, dia) { UI.calV = v; UI.calTop = null; if (dia) UI.servDia = dia === hoy() ? '' : dia; else try { localStorage.setItem(KEY + '_cal', v); } catch (e) {} render(); window.scrollTo(0, 0); }
-function irDia(d) { UI.servDia = d === hoy() ? '' : d; UI.calTop = null; render(); }
-const lunesDe = f => sumaDias(f, -((parseYmd(f).getDay() + 6) % 7));
+/* ---------- Citas: el mes, y al tocar un día, quién está citado ----------
+   UI.calMes = el mes que se mira ('' = este). DIA = el día abierto en el panel; 'antes' son las de días pasados sin cerrar.
+   Lo que se abre desde el panel (una cita, cobrar, mover…) vuelve a él al cerrarse */
+let DIA = '';
+const enAgenda = () => UI.vista === 'citas' || UI.vista === 'servicios';
+const mesDe = f => f.slice(0, 7) + '-01';
 const sumaMesCal = (f, n) => { const d = parseYmd(f); d.setDate(1); d.setMonth(d.getMonth() + n); return ymd(d); };
+function irMes(n) { const m = n ? sumaMesCal(UI.calMes || hoy(), n) : ''; UI.calMes = m === mesDe(hoy()) ? '' : m; render(); }
+/* Después de guardar o mover una cita: el calendario en su mes y su día abierto, para verla ahí */
+function verEnDia(f) { if (!enAgenda()) return; UI.servTab = 'ag'; UI.calMes = mesDe(f) === mesDe(hoy()) ? '' : mesDe(f); UI.servEmp = ''; DIA = f; }
+/* Su hora ya empezó y todavía no termina */
+function enCurso(c) { if (c.fecha !== hoy() || c.sinHora || !c.hora || !abiertaCita(c)) return false; const h = new Date(), m = h.getHours() * 60 + h.getMinutes(), i = aMinH(c.hora); return m >= i && m < i + (durCita(c) || 30); }
 function filaCita(c, conDia) {
   const v = ventaDeCita(c), e = estC(c), dur = durCita(c), emp = c.empId ? trabNom(c.empId, c.empNombre) : '';
   const bot = !abiertaCita(c) ? '' : c.fecha > hoy() && e === 'pendiente' ? `<button class="btn line sm" onclick="event.stopPropagation();estadoCita(${ja(c.id)},'confirmada')">Confirmar</button>` : c.fecha > hoy() ? '' : `<button class="btn ent-s sm" onclick="event.stopPropagation();completarCita(${ja(c.id)})">${ic(e === 'completada' ? 'billete' : 'check', 16)}${e === 'completada' ? 'Cobrar' : 'Completar'}</button>`;
+  const wa = abiertaCita(c) && e !== 'completada' && c.fecha >= hoy() && (c.tel || telCliente(c.cliente)) ? `<button class="btn line sm ag-wa" onclick="event.stopPropagation();recordarCita(${ja(c.id)})" aria-label="Recordar por WhatsApp" title="Recordar por WhatsApp">${ic('mensaje', 18)}</button>` : '';
   return `<div class="ag-f${c.estado === 'cancelado' ? ' off' : ''}" role="button" tabindex="0" onclick="verCita(${ja(c.id)})" onkeydown="if(event.key==='Enter'&&event.target===this)verCita(${ja(c.id)})">
-    <div class="ag-h num"><b>${horaCita(c)}</b>${conDia ? `<small>${fechaCorta(c.fecha)}</small>` : dur ? `<small>${durTxt(dur)}</small>` : ''}</div>
-    <div class="ag-c"><b>${c.cliente ? sinTrad(c.cliente) : 'Sin nombre'}</b><small>${c.servicios.map(s => sinTrad(s.n)).join(', ')}${emp ? ` · <i class="pto cx-${colEmp(c.empId)}"></i>${sinTrad(emp)}` : ''}</small></div>
-    <div class="ag-t num${v && !pendiente(v) ? ' d-ent' : ''}">${money(v ? v.total : totCita(c))}</div><div class="ag-e">${badgeCita(c)}</div><div class="ag-b">${bot}</div></div>`;
+    <div class="ag-h num"><b>${horaCita(c)}</b>${conDia ? `<small>${fechaCorta(c.fecha)}</small>` : dur ? `<small>${durTxt(dur)}</small>` : ''}${enCurso(c) ? '<span class="badge ag-ya">Ahora</span>' : ''}</div>
+    <div class="ag-c"><b>${c.cliente ? sinTrad(c.cliente) : 'Sin nombre'}</b><small>${c.servicios.map(s => sinTrad(s.n)).join(', ')}</small>${emp ? `<small><i class="pto cx-${colEmp(c.empId)}"></i>${sinTrad(emp)}</small>` : ''}</div>
+    <div class="ag-t num${v && !pendiente(v) ? ' d-ent' : ''}">${money(v ? v.total : totCita(c))}</div><div class="ag-e">${badgeCita(c)}</div><div class="ag-b">${bot}${wa}</div></div>`;
 }
 /* Lo que hay que saber antes de mirar el calendario: citas que solo están aquí y dos citas encima */
-function avisosCal() {
-  const l = choques();
-  return (syncOn() || SOLO_BOD ? '' : `<div class="cal-av">${ic('alerta', 20)}<div><b>Estas citas solo están en este aparato</b><small>Enciende la sincronización para verlas en los otros.</small></div><button class="btn line sm" onclick="${waListo() ? 'cambiarSync(true)' : "UI.cfgAb.add('conexion');ir('config')"}">Encender</button></div>`)
-    + l.map(([a, b]) => `<div class="cal-av mal">${ic('alerta', 20)}<div><b>Dos citas a la misma hora</b><small>${sinTrad(a.empId && a.empId === b.empId ? trabNom(a.empId, a.empNombre) : cabNom(a.cabId))} · <span>${fechaCorta(b.fecha)}</span> · <span class="num">${horaCita(b)}</span>: ${sinTrad(a.cliente || 'Sin nombre')} y ${sinTrad(b.cliente || 'Sin nombre')}</small></div><button class="btn line sm" onclick="moverCita(${ja(b.id)})">Mover</button></div>`).join('');
-}
+const avisoSync = () => syncOn() || SOLO_BOD ? '' : `<div class="cal-av">${ic('alerta', 20)}<div><b>Estas citas solo están en este aparato</b><small>Enciende la sincronización para verlas en los otros.</small></div><button class="btn line sm" onclick="${waListo() ? 'cambiarSync(true)' : "UI.cfgAb.add('conexion');ir('config')"}">Encender</button></div>`;
+const avisosChoque = () => choques().map(([a, b]) => `<div class="cal-av mal">${ic('alerta', 20)}<div><b>Dos citas a la misma hora</b><small>${sinTrad(a.empId && a.empId === b.empId ? trabNom(a.empId, a.empNombre) : cabNom(a.cabId))} · <span>${fechaCorta(b.fecha)}</span> · <span class="num">${horaCita(b)}</span>: ${sinTrad(a.cliente || 'Sin nombre')} y ${sinTrad(b.cliente || 'Sin nombre')}</small></div><button class="btn line sm" onclick="moverCita(${ja(b.id)})">Mover</button></div>`).join('');
 /* Pueden aparecer si dos personas anotaron a la vez sin internet */
 function choques() {
   const l = citas().filter(c => c.fecha >= hoy() && c.estado !== 'cancelado' && c.estado !== 'terminado' && !c.sinHora && c.hora && !ventaDeCita(c)).sort((a, b) => (a.creada || 0) - (b.creada || 0)), out = [];
   l.forEach((b, i) => { const a = l.slice(0, i).find(x => chocan(x, b)); if (a) out.push([a, b]); });
   return out.slice(0, 3);
 }
+const deEmp = c => !UI.servEmp || c.empId === UI.servEmp;
+/* Las de días pasados que nadie cobró, completó ni canceló */
+const deAntes = () => citas().filter(c => c.fecha < hoy() && deEmp(c) && abiertaCita(c)).sort((a, b) => ordenCita(b, a));
+/* Un botón por persona, para ver solo lo suyo */
+const chipsEmp = l => l.length > 1 ? `<div class="chips cal-q">${[{ id: '' }, ...l].map(t => `<button type="button" class="${(UI.servEmp || '') === t.id ? 'on' : ''}" aria-pressed="${(UI.servEmp || '') === t.id}" onclick="UI.servEmp=${ja(t.id)};render()">${t.id ? `<i class="pto cx-${colEmp(t.id)}"></i>${sinTrad(t.nombre)}` : 'Todos'}</button>`).join('')}</div>` : '';
 function vAgenda() {
-  const v = calV(), dia = UI.servDia || hoy(), sem = v === 'semana', mes = v === 'mes', act = S.trabajadores.filter(t => t.activo !== false || citas().some(c => c.empId === t.id && c.fecha === dia)), paso = sem ? 7 : 1;
-  if (UI.servEmp && !act.some(t => t.id === UI.servEmp)) UI.servEmp = '';
   if (!servicios().length && !citas().length) return `<div class="tabla">${vacio('calendario', 'Primero agrega tus servicios con su precio. Luego anotas las citas aquí.', ['Crear servicio', 'abrirServicio()'])}</div>`;
-  return `${avisosCal()}<div class="cal-t"><div class="seg2 cal-v" role="group" aria-label="Cómo ver las citas">${Object.entries(CAL_V).map(([k, n]) => `<button type="button" class="${k === v ? 'on' : ''}" aria-pressed="${k === v}" onclick="verCal('${k}')">${n}</button>`).join('')}</div>
-      <div class="pnav pfecha"><button class="btn line" onclick="irDia('${mes ? sumaMesCal(dia, -1) : sumaDias(dia, -paso)}')" aria-label="${mes ? 'Mes anterior' : sem ? 'Semana anterior' : 'Día anterior'}" title="${mes ? 'Mes anterior' : sem ? 'Semana anterior' : 'Día anterior'}">${ic('atras', 18)}</button>${selFecha(dia)}<button class="btn line" onclick="irDia('${mes ? sumaMesCal(dia, 1) : sumaDias(dia, paso)}')" aria-label="${mes ? 'Mes siguiente' : sem ? 'Semana siguiente' : 'Día siguiente'}" title="${mes ? 'Mes siguiente' : sem ? 'Semana siguiente' : 'Día siguiente'}">${ic('adelante', 18)}</button>${dia === hoy() ? '' : `<button class="btn line" onclick="irDia('')">Hoy</button>`}</div>
-      ${esDueno() ? `<button class="btn line cal-ho" onclick="abrirHorario()">${ic('reloj', 18)}Horario</button>` : ''}</div>
-    ${act.length > 1 ? `<div class="chips cal-q">${[{ id: '' }, ...act].map(t => `<button type="button" class="${(UI.servEmp || '') === t.id ? 'on' : ''}" aria-pressed="${(UI.servEmp || '') === t.id}" onclick="UI.servEmp=${ja(t.id)};render()">${t.id ? `<i class="pto cx-${colEmp(t.id)}"></i>${sinTrad(t.nombre)}` : 'Todos'}</button>`).join('')}</div>` : ''}
-    ${mes ? calMes(dia) : sem ? calSemana(dia) : v === 'dia' ? calDia(dia) : calLista(dia)}`;
-}
-function calLista(dia) {
-  const esHoy = dia === hoy(), tr = UI.servEmp || '', todas = citas().filter(c => !tr || c.empId === tr).sort(ordenCita);
-  const del = todas.filter(c => c.fecha === dia), prox = esHoy ? todas.filter(c => c.fecha > dia && c.estado !== 'cancelado').slice(0, 6) : [];
-  return `${sinCerrar(dia)}<section class="ag-s"><h3>${diaTxt(parseYmd(dia))}</h3><div class="tabla">${del.length ? del.map(c => filaCita(c)).join('')
-      : vacio('calendario', esHoy ? 'No hay citas para hoy. Anota una cita o el turno de quien va llegando.' : 'No hay citas ese día.', ['Nueva cita', 'abrirCita()'])}</div></section>
+  const mes = UI.calMes || mesDe(hoy()), act = S.trabajadores.filter(t => t.activo !== false || citas().some(c => c.empId === t.id && mesDe(c.fecha) === mes)), d = parseYmd(mes);
+  if (UI.servEmp && !act.some(t => t.id === UI.servEmp)) UI.servEmp = '';
+  const antes = deAntes().length, prox = citas().filter(c => c.fecha >= hoy() && deEmp(c) && abiertaCita(c)).sort(ordenCita).slice(0, 5);
+  return `${avisosChoque()}<div class="cal-t${UI.calMes ? ' otro' : ''}"><h2>${mayus(d.toLocaleDateString(LOC, { month: 'long' }))} <span class="num">${d.getFullYear()}</span></h2>
+      ${UI.calMes ? `<button type="button" class="btn line" onclick="irMes(0)">Hoy</button>` : ''}<div class="cal-f"><button type="button" class="btn line" onclick="irMes(-1)" aria-label="Mes anterior" title="Mes anterior">${ic('atras', 18)}</button><button type="button" class="btn line" onclick="irMes(1)" aria-label="Mes siguiente" title="Mes siguiente">${ic('adelante', 18)}</button></div>
+      ${esDueno() ? `<button type="button" class="btn line cal-ho" onclick="abrirHorario()" aria-label="Horario" title="Horario">${ic('reloj', 18)}<span>Horario</span></button>` : ''}</div>
+    ${chipsEmp(act)}${antes ? `<button type="button" class="cal-an" onclick="abrirDia('antes')">${ic('reloj', 18)}<span><b>${antes === 1 ? '1 cita sin cerrar' : antes + ' citas sin cerrar'}</b> <small>De días anteriores. Cóbralas o márcalas.</small></span>${ic('adelante', 18)}</button>` : ''}
+    ${calMes(mes)}${avisoSync()}
     ${prox.length ? `<section class="ag-s"><h3>Próximas citas</h3><div class="tabla">${prox.map(c => filaCita(c, true)).join('')}</div></section>` : ''}`;
 }
-/* Las de días pasados que nadie cerró: en la lista salen arriba; en Día y Semana, un botón que lleva allá */
-const deAntes = dia => { const tr = UI.servEmp || ''; return dia !== hoy() ? [] : citas().filter(c => c.fecha < dia && (!tr || c.empId === tr) && abiertaCita(c)).sort((a, b) => ordenCita(b, a)); };
-function sinCerrar(dia) { const l = deAntes(dia); return l.length ? `<section class="ag-s"><h3>Sin cerrar de días anteriores</h3><div class="tabla">${l.map(c => filaCita(c, true)).join('')}</div></section>` : ''; }
-const tituloCal = (t, dia) => { const n = deAntes(dia).length; return `<div class="cal-r"><h3>${t}</h3>${n ? `<button type="button" class="badge y" onclick="verCal('lista','${hoy()}')" title="Citas de días anteriores sin cerrar">${n} sin cerrar</button>` : ''}</div>`; };
-const CAL_H = 6; /* alto de una hora en el calendario del día, en rem: media hora se toca bien con el dedo */
-const finCal = c => Math.min(1440, aMinH(c.hora) + Math.max(durCita(c) || 30, 15));
-/* Citas encimadas (sin asignar, o de antes): cada una en su carril */
-function carriles(l) {
-  l = [...l].sort((a, b) => aMinH(a.hora) - aMinH(b.hora)); let grupo = [], fin = -1; const o = new Map(), cierra = () => { const n = Math.max(1, ...grupo.map(c => o.get(c)[0] + 1)); grupo.forEach(c => o.set(c, [o.get(c)[0], n])); grupo = []; };
-  for (const c of l) { const i = aMinH(c.hora); if (i >= fin) cierra(); let k = 0; while (grupo.some(x => o.get(x)[0] === k && finCal(x) > i)) k++; o.set(c, [k, 1]); grupo.push(c); fin = Math.max(fin, finCal(c)); }
-  cierra(); return l.map(c => [c, ...o.get(c)]);
-}
-function calDia(f) {
-  const tr = UI.servEmp || '', del = citas().filter(c => c.fecha === f && (!tr || c.empId === tr)).sort(ordenCita), vivas = del.filter(c => c.estado !== 'cancelado' && !c.sinHora && c.hora), turnos = del.filter(c => c.estado !== 'cancelado' && (c.sinHora || !c.hora)), no = del.filter(c => c.estado === 'cancelado');
-  const cols = S.trabajadores.filter(t => (t.activo !== false || vivas.some(c => c.empId === t.id)) && (!tr || t.id === tr)).map(t => ({ id: t.id, n: t.nombre, t })), suelta = c => !cols.some(x => x.id === c.empId);
-  if (!cols.length || vivas.some(suelta)) cols.push({ id: '', n: '', t: null });
-  const hs = cols.map(x => horDe(f, x.t)).filter(Boolean), a = Math.floor(Math.min(...(hs.length ? hs.map(x => x.d) : [480]), ...vivas.map(c => aMinH(c.hora))) / 60) * 60, b = Math.ceil(Math.max(...(hs.length ? hs.map(x => x.h) : [1140]), ...vivas.map(finCal)) / 60) * 60;
-  const y = m => +((m - a) / 60 * CAL_H).toFixed(3) + 'rem', dura = (p, q) => +((q - p) / 60 * CAL_H).toFixed(3), ya = new Date(), min = f === hoy() ? ya.getHours() * 60 + ya.getMinutes() : -1;
-  UI.calIni = ((min >= a && min <= b ? Math.max(a, min - 60) : vivas.length ? Math.max(a, aMinH(vivas[0].hora) - 30) : hs.length ? Math.min(...hs.map(x => x.d)) : a) - a) / 60 * CAL_H;
-  const col = x => {
-    const h = horDe(f, x.t), cer = h ? [[a, h.d], [h.h, b]].filter(([p, q]) => q > p) : [[a, b]], huecos = []; for (let m = a; m < b; m += 30) huecos.push(m);
-    return `<div class="cal-c" data-a="${a}" data-b="${b}" ondragover="event.preventDefault()" ondrop="soltarCita(event,'${f}',${ja(x.id)})" style="height:${dura(a, b)}rem">${cer.map(([p, q]) => `<i class="cal-no" style="top:${y(p)};height:${dura(p, q)}rem"></i>`).join('')}${huecos.map(m => `<button type="button" class="cal-s" tabindex="-1" style="top:${y(m)}" onclick="abrirCita('',{fecha:'${f}',hora:'${minAH(m)}',empId:${ja(x.id)}})" aria-label="Nueva cita ${horaTxt(minAH(m))}${x.n ? ', ' + esc(x.n) : ''}"><span>${ic('plus', 16)}</span></button>`).join('')}
-      ${carriles(vivas.filter(c => x.id ? c.empId === x.id : suelta(c))).map(([c, k, n]) => bloqueCita(c, `top:${y(aMinH(c.hora))};height:${Math.max(1.625, dura(aMinH(c.hora), finCal(c)) - .125)}rem;left:calc(${k}*100%/${n});width:calc(100%/${n} - .1875rem)`)).join('')}
-      ${min >= a && min <= b ? `<i class="cal-ya" style="top:${y(min)}"></i>` : ''}</div>`;
+/* El mes: empieza en domingo y hoy va en rojo. En el teléfono, un punto por cita con el color de quien atiende; en la computadora, hora y cliente */
+function calMes(ini) {
+  const d0 = parseYmd(ini), vacias = d0.getDay(), n = new Date(d0.getFullYear(), d0.getMonth() + 1, 0).getDate(), h = hoy(), por = {};
+  citas().filter(c => mesDe(c.fecha) === ini && c.estado !== 'cancelado' && deEmp(c)).sort(ordenCita).forEach(c => (por[c.fecha] ||= []).push(c));
+  const cab = [...Array(7)].map((_, i) => new Date(2023, 0, 1 + i).toLocaleDateString(LOC, { weekday: 'narrow' }).toUpperCase()); /* 1 ene 2023 fue domingo */
+  const celda = f => {
+    const de = por[f] || [], x = parseYmd(f), k = de.length, fin = x.getDay() % 6 === 0;
+    return `<button type="button" class="mes-d${fin ? ' fin' : ''}${f === h ? ' hoy' : ''}${horDe(f, null) ? '' : ' cer'}${k ? ' con' : ''}" onclick="abrirDia('${f}')" ${f === h ? 'aria-current="date" ' : ''}aria-label="${diaTxt(x)}${k ? `, ${k} ${enIngles() ? (k === 1 ? 'appointment' : 'appointments') : k === 1 ? 'cita' : 'citas'}` : ''}"><b class="num">${x.getDate()}</b>${k ? `<span class="mes-p">${de.slice(0, k > 4 ? 3 : 4).map(c => `<i class="pto cx-${colEmp(c.empId)}"></i>`).join('')}${k > 4 ? `<em>+${k - 3}</em>` : ''}</span><span class="mes-n">${de.slice(0, k > 3 ? 2 : 3).map(c => `<span class="mes-c cx-${colEmp(c.empId)}${abiertaCita(c) ? '' : ' ya'}"><b class="num">${horaCita(c).replace(':00', '').replace(/\./g, '').replace(/ ([ap]) m$/, ' $1m')}</b> ${c.cliente ? sinTrad(c.cliente) : 'Sin nombre'}</span>`).join('')}${k > 3 ? `<em>+${k - 2}</em>` : ''}</span>` : ''}</button>`;
   };
-  const horas = []; for (let m = a; m < b; m += 60) horas.push(m);
-  return `${tituloCal(diaTxt(parseYmd(f)), f)}
-    ${hs.length ? '' : `<p class="hint" style="margin:0 0 .75rem">${horDe(f, null) ? 'Ese día está libre.' : 'Ese día está marcado como cerrado.'}</p>`}
-    <div class="cal-w" id="calW" onscroll="UI.calTop=this.scrollTop;UI.calIzq=this.scrollLeft"><div class="cal-g" style="--n:${cols.length}">
-      <div class="cal-e esq"></div>${cols.map(x => { const n = vivas.filter(c => x.id ? c.empId === x.id : suelta(c)).length; return `<div class="cal-e">${x.id ? `<i class="pto cx-${colEmp(x.id)}"></i><b>${sinTrad(x.n)}</b>` : `<b>${cols.length > 1 ? 'Sin asignar' : 'Citas'}</b>`}<small>${!horDe(f, x.t) ? 'Libre' : n === 1 ? '1 cita' : `${n} citas`}</small></div>`; }).join('')}
-      <div class="cal-h" style="height:${dura(a, b)}rem">${horas.map(m => `<span class="num" style="top:${y(m)}">${horaTxt(minAH(m)).replace(':00', '')}</span>`).join('')}</div>${cols.map(col).join('')}</div></div>
-    <p class="small muted cal-ay">Toca una hora libre para anotar una cita, o una cita para completarla, moverla o cancelarla.</p>
-    ${turnos.length ? `<section class="ag-s"><h3>Por orden de llegada</h3><div class="tabla">${turnos.map(c => filaCita(c)).join('')}</div></section>` : ''}
-    ${no.length ? `<details class="cal-mas"${UI.calNo ? ' open' : ''} ontoggle="UI.calNo=this.open"><summary>Canceladas y no asistieron <span class="c">${no.length}</span></summary><div class="tabla">${no.map(c => filaCita(c)).join('')}</div></details>` : ''}`;
+  return `<div class="mes"><div class="mes-s" aria-hidden="true">${cab.map(l => `<span translate="no">${l}</span>`).join('')}</div><div class="mes-g">${'<i class="mes-d vacio"></i>'.repeat(vacias)}${Array.from({ length: n }, (_, i) => celda(sumaDias(ini, i))).join('')}${'<i class="mes-d vacio"></i>'.repeat((7 - (vacias + n) % 7) % 7)}</div>
+    <div class="mes-l"><span><i class="l-hoy"></i>Hoy</span><span><i class="l-con"></i>Con citas</span><span><i class="l-cer"></i>Cerrado</span></div></div>`;
 }
-const icoEst = { confirmada: 'check', completada: 'billete' };
-function bloqueCita(c, estilo) {
-  const v = ventaDeCita(c), e = v ? 'completada' : estC(c), serv = c.servicios.map(s => sinTrad(s.n)).join(', '), et = EST_C[e][0];
-  return `<button type="button" class="cal-b cx-${colEmp(c.empId)} e-${e}${(durCita(c) || 30) < 40 ? ' corta' : ''}" ${TACTIL || v ? '' : `draggable="true" ondragstart="CARR={id:${ja(c.id)},y:event.clientY-this.getBoundingClientRect().top};event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain','')"`} style="${estilo}" onclick="verCita(${ja(c.id)})" title="${esc(horaCita(c))} · ${esc(c.cliente || 'Sin nombre')}"><b><span class="num">${horaCita(c).replace(/ .*$/, '')}</span> ${c.cliente ? sinTrad(c.cliente) : 'Sin nombre'}</b><small>${serv}${!c.empId || trabDe(c.empId) ? '' : ' · ' + sinTrad(c.empNombre || '')}</small><em>${icoEst[e] ? ic(icoEst[e], 14) : ''}${et}</em></button>`;
+/* ---------- El panel de un día: las personas citadas, por hora ---------- */
+/* Medias horas en que todavía cabe alguien ese día (con quien se esté mirando, o con cualquiera) */
+function libresDe(f) {
+  if (f < hoy()) return 0; const l = S.trabajadores.filter(t => t.activo !== false && (!UI.servEmp || t.id === UI.servEmp)).map(t => t.id), s = new Set();
+  (l.length ? l : ['']).forEach(empId => horasLibres({ id: '', fecha: f, empId }, 30).forEach(h => { if (aMinH(h) % 30 === 0) s.add(h); })); return s.size;
 }
-/* Elegir la fecha: un calendario que se abre debajo del botón, con la cuadrícula del mes (en vez del selector del navegador) */
-function selFecha(dia) {
-  const x = parseYmd(dia), txt = mayus(x.toLocaleDateString(LOC, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace(/\./g, '')), abierto = !!UI.fPick;
-  let pop = '';
-  if (abierto) {
-    const ini = UI.fPick, d0 = parseYmd(ini), vac = d0.getDay(), n = new Date(d0.getFullYear(), d0.getMonth() + 1, 0).getDate(), h = hoy();
-    const cab = [...Array(7)].map((_, i) => parseYmd(sumaDias(sumaDias(ini, -vac), i)).toLocaleDateString(LOC, { weekday: 'narrow' }).toUpperCase());
-    const cel = [...Array(vac).fill(null), ...Array.from({ length: n }, (_, i) => sumaDias(ini, i))]; while (cel.length % 7) cel.push(null);
-    pop = `<div class="fp-fondo" onclick="UI.fPick='';render()"></div><div class="fp" role="dialog" aria-label="Elegir fecha">
-      <div class="fp-t"><button type="button" class="btn line" onclick="fpMes(-1)" aria-label="Mes anterior">${ic('atras', 18)}</button><b>${mayus(d0.toLocaleDateString(LOC, { month: 'long', year: 'numeric' }))}</b><button type="button" class="btn line" onclick="fpMes(1)" aria-label="Mes siguiente">${ic('adelante', 18)}</button></div>
-      <div class="fp-s" aria-hidden="true">${cab.map(l => `<span>${l}</span>`).join('')}</div>
-      <div class="fp-g">${cel.map(d => { if (!d) return '<i></i>'; const y = parseYmd(d), fin = y.getDay() === 0 || y.getDay() === 6; return `<button type="button" class="num${fin ? ' fin' : ''}${d === h ? ' hoy' : ''}${d === dia ? ' on' : ''}" onclick="fpElige('${d}')" aria-label="${diaTxt(y)}"${d === dia ? ' aria-current="date"' : ''}>${y.getDate()}</button>`; }).join('')}</div>
-      <button type="button" class="btn line fp-ho" onclick="fpElige('${h}')">Hoy</button></div>`;
-  }
-  return `<div class="fp-w"><button type="button" class="btn line fp-b" onclick="UI.fPick=UI.fPick?'':'${dia.slice(0, 7)}-01';render()" aria-haspopup="dialog" aria-expanded="${abierto}">${ic('calendario', 18)}<span>${txt}</span></button>${pop}</div>`;
+function resumenDia(vivas, total) {
+  const n = { completada: 0, confirmada: 0, pendiente: 0 }, lib = libresDe(DIA), una = (k, a, b) => k === 1 ? a : b; vivas.forEach(c => n[ventaDeCita(c) ? 'completada' : estC(c)]++);
+  return `<div class="cal-r"><h3>${vivas.length} ${una(vivas.length, 'cita', 'citas')}</h3>${vivas.length ? `<span><span class="small muted">Total del día</span> <b class="num">${money(total)}</b></span>` : ''}</div>
+    <div class="dia-n">${n.completada ? `<span class="badge">${n.completada} ${una(n.completada, 'completada', 'completadas')}</span>` : ''}${n.confirmada ? `<span class="badge az">${n.confirmada} ${una(n.confirmada, 'confirmada', 'confirmadas')}</span>` : ''}${n.pendiente ? `<span class="badge y">${n.pendiente} ${una(n.pendiente, 'pendiente', 'pendientes')}</span>` : ''}${lib ? `<span class="badge n">${lib} ${una(lib, 'espacio libre', 'espacios libres')}</span>` : ''}</div>`;
 }
-function fpMes(n) { UI.fPick = sumaMesCal(UI.fPick, n); render(); }
-function fpElige(d) { UI.fPick = ''; irDia(d); }
-/* El mes: una cuadrícula como la del calendario del teléfono. Empieza en domingo, hoy va en círculo rojo, y tocar un día lo abre */
-function calMes(f) {
-  const tr = UI.servEmp || '', ini = f.slice(0, 7) + '-01', d0 = parseYmd(ini), vacias = d0.getDay(), nDias = new Date(d0.getFullYear(), d0.getMonth() + 1, 0).getDate(), h = hoy();
-  const enM = citas().filter(c => c.fecha.slice(0, 7) === f.slice(0, 7) && c.estado !== 'cancelado' && (!tr || c.empId === tr)).sort(ordenCita);
-  const sem = [...Array(7)].map((_, i) => parseYmd(sumaDias(sumaDias(ini, -vacias), i)).toLocaleDateString(LOC, { weekday: 'narrow' }).toUpperCase()), nom = parseYmd(sumaDias(sumaDias(ini, -vacias), 0)).toLocaleDateString(LOC, { weekday: 'long' });
-  const del = citas().filter(c => c.fecha === f && (!tr || c.empId === tr)).sort(ordenCita);
-  const celdas = [...Array(vacias).fill(null), ...Array.from({ length: nDias }, (_, i) => sumaDias(ini, i))];
-  while (celdas.length % 7) celdas.push(null);
-  const anio = d0.getFullYear() !== new Date().getFullYear() ? ` <span class="mes-a">${d0.getFullYear()}</span>` : '';
-  const celda = d => {
-    if (!d) return '<i class="mes-d vacio" aria-hidden="true"></i>';
-    const de = enM.filter(c => c.fecha === d), x = parseYmd(d), fin = x.getDay() === 0 || x.getDay() === 6;
-    return `<button type="button" class="mes-d${fin ? ' fin' : ''}${d === h ? ' hoy' : ''}${d === f && f !== h ? ' sel' : ''}${de.length ? ' con' : ''}" onclick="irDia('${d}')" aria-label="${diaTxt(x)}${de.length ? ', ' + de.length + (de.length === 1 ? ' cita' : ' citas') : ''}"><b class="num">${x.getDate()}</b>`
-      + (de.length ? `<span class="mes-p">${de.slice(0, 3).map(c => `<i class="pto cx-${colEmp(c.empId)}"></i>`).join('')}${de.length > 3 ? `<em>+${de.length - 3}</em>` : ''}</span>` + `<span class="mes-n">${de.slice(0, 2).map(c => `<span class="mes-c cx-${colEmp(c.empId)}"><span class="num">${c.sinHora || !c.hora ? '' : horaTxt(c.hora).replace(':00', '')}</span> ${c.cliente ? sinTrad(c.cliente) : 'Cita'}</span>`).join('')}${de.length > 2 ? `<em>+${de.length - 2}</em>` : ''}</span>` : '') + '</button>';
-  };
-  return `<div class="cal-r mes-t"><h3>${mayus(d0.toLocaleDateString(LOC, { month: 'long' }))}${anio}</h3><span class="small muted">${enM.length ? enM.length + (enM.length === 1 ? ' cita' : ' citas') : 'Sin citas este mes'}</span></div>
-    <div class="mes" role="group" aria-label="${mayus(d0.toLocaleDateString(LOC, { month: 'long', year: 'numeric' }))}"><div class="mes-s" aria-hidden="true">${sem.map(l => `<span>${l}</span>`).join('')}</div><div class="mes-g">${celdas.map(celda).join('')}</div></div>
-    <section class="ag-s mes-dia"><h3>${diaTxt(parseYmd(f))}</h3><div class="tabla">${del.length ? del.map(c => filaCita(c)).join('') : vacio('calendario', f === h ? 'No hay citas para hoy.' : 'No hay citas ese día.', ['Nueva cita', `abrirCita('',{fecha:'${f}'})`])}</div></section>`;
+function abrirDia(f) { DIA = f; diaPinta(true); }
+function diaPinta(nuevo) {
+  const d = $('#dlg'), alto = nuevo ? 0 : d.querySelector('.dlg-b')?.scrollTop || 0, antes = DIA === 'antes', t = $('#toast');
+  const l = antes ? deAntes() : citas().filter(c => c.fecha === DIA && deEmp(c)).sort(ordenCita), vivas = l.filter(c => c.estado !== 'cancelado'), conHora = vivas.filter(c => antes || (!c.sinHora && c.hora)), turnos = vivas.filter(c => !conHora.includes(c)), no = l.filter(c => c.estado === 'cancelado');
+  const x = antes ? null : parseYmd(DIA), rel = antes ? '' : { [hoy()]: 'Hoy', [sumaDias(hoy(), 1)]: 'Mañana', [sumaDias(hoy(), -1)]: 'Ayer' }[DIA] || '';
+  const act = S.trabajadores.filter(p => p.activo !== false || citas().some(c => c.empId === p.id && c.fecha === DIA)), total = redondear(vivas.reduce((a, c) => { const v = ventaDeCita(c); return a + (v ? v.total : c.gratis ? 0 : totCita(c)); }, 0));
+  const b = (n, i, tx) => `<button type="button" class="x" onclick="abrirDia('${sumaDias(DIA, n)}')" aria-label="${tx}" title="${tx}">${ic(i, 18)}</button>`;
+  const cuerpo = !l.length ? `<div class="tabla">${antes ? vacio('check', 'Todas atendidas') : vacio('calendario', DIA === hoy() ? 'No hay citas para hoy.' : 'No hay citas ese día.')}</div>`
+    : (conHora.length ? `<div class="tabla">${conHora.map(c => filaCita(c, antes)).join('')}</div>` : '')
+    + (turnos.length ? `<section class="ag-s"><h3>Por orden de llegada</h3><div class="tabla">${turnos.map(c => filaCita(c)).join('')}</div></section>` : '')
+    + (no.length ? `<details class="cal-mas"${UI.calNo ? ' open' : ''} ontoggle="UI.calNo=this.open"><summary>Canceladas y no asistieron <span class="c">${no.length}</span></summary><div class="tabla">${no.map(c => filaCita(c)).join('')}</div></details>` : '');
+  d.innerHTML = `<div class="dlg dia-p">${antes ? cabeceraDlg('Citas sin cerrar') : `<div class="dlg-h">${b(-1, 'atras', 'Día anterior')}<h3><small><span>${mayus(x.toLocaleDateString(LOC, { weekday: 'long' }))}</span>${rel ? ` · <span>${rel}</span>` : ''}</small>${x.toLocaleDateString(LOC, { day: 'numeric', month: 'long' })}</h3>${b(1, 'adelante', 'Día siguiente')}<button class="x" onclick="cerrar()" aria-label="Cerrar">${ic('x', 18)}</button></div>`}
+    <div class="dlg-b">${antes ? '' : `${chipsEmp(act)}${resumenDia(vivas, total)}${horDe(DIA, null) ? '' : '<p class="hint" style="margin:0 0 .75rem">Ese día está marcado como cerrado.</p>'}`}${cuerpo}</div>
+    ${antes ? '' : `<div class="dlg-f"><button type="button" class="btn dark big" onclick="abrirCita('',{fecha:'${DIA}'})">${ic('plus')}Nueva cita</button></div>`}</div>`;
+  if (!d.open) d.showModal();
+  if (t && t.classList.contains('show')) d.appendChild(t); /* el aviso («Cita guardada») queda por encima del panel */
+  d.querySelector('.dlg-b').scrollTop = alto;
 }
-function calSemana(f) {
-  const l = lunesDe(f), tr = UI.servEmp || '', t = trabDe(tr), dias = [0, 1, 2, 3, 4, 5, 6].map(i => sumaDias(l, i)), corta = d => parseYmd(d).toLocaleDateString(LOC, { day: 'numeric', month: 'long' });
-  const enS = citas().filter(c => c.fecha >= l && c.fecha <= dias[6] && c.estado !== 'cancelado' && (!tr || c.empId === tr)).sort(ordenCita);
-  return `${tituloCal(`${corta(l)} – ${corta(dias[6])}`, f)}<div class="sem">${dias.map(d => {
-    const de = enS.filter(c => c.fecha === d), h = horDe(d, t), x = parseYmd(d);
-    return `<section class="sem-d${d === hoy() ? ' hoy' : ''}${h ? '' : ' cer'}" ondragover="event.preventDefault()" ondrop="soltarCita(event,'${d}')"><div class="sem-h"><button type="button" onclick="verCal('dia','${d}')" title="Ver el día"><b>${mayus(x.toLocaleDateString(LOC, { weekday: 'short' }).replace('.', ''))}</b><span class="num">${x.getDate()}</span></button><small>${de.length ? (de.length === 1 ? '1 cita' : `${de.length} citas`) : h ? '' : horDe(d, null) ? 'Libre' : 'Cerrado'}</small><button type="button" class="sem-m" onclick="abrirCita('',{fecha:'${d}'})" aria-label="Nueva cita ${fechaCorta(d)}" title="Nueva cita">${ic('plus', 18)}</button></div>
-      ${de.map(c => { const e = ventaDeCita(c) ? 'completada' : estC(c); return `<button type="button" class="sem-c cx-${colEmp(c.empId)} e-${e}" ${TACTIL || ventaDeCita(c) ? '' : `draggable="true" ondragstart="CARR={id:${ja(c.id)},y:0};event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain','')"`} onclick="verCita(${ja(c.id)})"><b class="num">${horaCita(c)}</b><span>${c.cliente ? sinTrad(c.cliente) : 'Sin nombre'}</span><small>${c.servicios.map(s => sinTrad(s.n)).join(', ')}${c.empId && !tr ? ' · ' + sinTrad(trabNom(c.empId, c.empNombre).split(' ')[0]) : ''}</small>${icoEst[e] ? `<em title="${EST_C[e][0]}">${ic(icoEst[e], 14)}</em>` : ''}</button>`; }).join('')}</section>`; }).join('')}</div>`;
-}
-/* Al pintar, el calendario del día vuelve a donde estaba (o a la hora que es) */
-function calPon() {
-  const w = $('#calW'); if (!w) return; const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, izq = UI.calIzq || 0;
-  w.scrollTop = UI.calTop ?? Math.max(0, UI.calIni - .75) * rem; w.scrollLeft = izq;
-}
-/* Arrastrar con el ratón: a otra hora, a otra persona o a otro día */
-let CARR = null;
-function soltarCita(ev, fecha, empId) {
-  ev.preventDefault(); const c = CARR && citaDe(CARR.id), caja = ev.currentTarget; if (!c) return; const n = { ...c, fecha };
-  if (empId !== undefined) { const r = caja.getBoundingClientRect(), a = +caja.dataset.a, b = +caja.dataset.b, m = Math.round((a + (ev.clientY - CARR.y - r.top) / r.height * (b - a)) / 15) * 15; n.hora = minAH(Math.min(b - 15, Math.max(a, m))); n.sinHora = false; n.empId = empId || (trabDe(c.empId) ? '' : c.empId); }
-  CARR = null; const x = choqueCita(n, durCita(n)); if (x) return aviso(txtChoque(n, x, true));
-  if (n.fecha === c.fecha && n.hora === c.hora && n.empId === c.empId) return; ponMovida(c, n);
-}
+/* Al cerrar lo que se abrió desde el panel (una cita, el cobro…) se vuelve al día; al cerrar el panel, al calendario */
+$('#dlg').addEventListener('close', () => {
+  const d = $('#dlg'); if (d.open || !DIA) return;
+  if (d.querySelector('.dia-p') || !enAgenda()) DIA = ''; else { d.classList.add('vuelve'); diaPinta(); setTimeout(() => d.classList.remove('vuelve'), 400); }
+});
+/* Si algo cambia con el panel abierto (deshacer, otro aparato), se pone al día */
+function calPon() { if (DIA && $('#dlg').open && $('#dlg .dia-p')) diaPinta(); }
 function ponMovida(c, n) {
   const avisar = conDeshacer('Cita movida');
   Object.assign(c, { fecha: n.fecha, hora: n.sinHora ? '' : n.hora, sinHora: !!n.sinHora, empId: n.empId || '', empNombre: n.empId ? trabNom(n.empId, n.empNombre) : '' }); delete c.rec;
@@ -9747,16 +9679,16 @@ const txtChoque = (c, x, plano) => {
 function horasLibres(c, dur) {
   const h = horDe(c.fecha, trabDe(c.empId)); if (!h) return [];
   const ya = new Date(), min = c.fecha === hoy() ? ya.getHours() * 60 + ya.getMinutes() : c.fecha < hoy() ? -1 : 0, solo = !S.trabajadores.some(t => t.activo !== false);
-  const de = citas().filter(x => x.id !== c.id && x.fecha === c.fecha && !x.sinHora && x.hora && x.estado !== 'cancelado' && (solo || (c.empId && x.empId === c.empId) || (c.cabId && x.cabId === c.cabId))), s = new Set(de.map(finReal));
+  const de = citas().filter(x => x.id !== c.id && x.fecha === c.fecha && !x.sinHora && x.hora && x.estado !== 'cancelado' && (solo || (c.empId && x.empId === c.empId) || (c.cabId && x.cabId === c.cabId))), s = new Set(de.map(finReal)), bl = bloqDe(trabDe(c.empId)); bl.forEach(b => s.add(b[1]));
   for (let m = Math.ceil(h.d / 30) * 30; m < h.h; m += 30) s.add(m); s.add(h.d);
-  return [...s].filter(m => m >= h.d && m + dur <= h.h && m >= min && !de.some(x => aMinH(x.hora) < m + dur && finReal(x) > m)).sort((a, b) => a - b).map(minAH);
+  return [...s].filter(m => m >= h.d && m + dur <= h.h && m >= min && !bl.some(([d, x]) => m < x && m + dur > d) && !de.some(x => aMinH(x.hora) < m + dur && finReal(x) > m)).sort((a, b) => a - b).map(minAH);
 }
 const durSel = () => durCita({ servicios: SEL }) || 30;
 function abrirCita(id, pre) {
   if (SOLO_BOD) return abrirAppCompleta('servicios');
   const c = id ? citaDe(id) : null, act = S.trabajadores.filter(t => t.activo !== false); if (c && ventaDeCita(c)) return verCita(id);
-  const dia = ['servicios', 'citas'].includes(UI.vista) && UI.servDia > hoy() ? UI.servDia : hoy(), quien = act.length === 1 ? act[0].id : !act.length ? '' : UI.servEmp || undefined;
-  CI = c ? { ...c, tel: c.tel || telCliente(c.cliente) } : { id: '', cliente: '', tel: '', empId: quien, fecha: dia, hora: '', sinHora: false, estado: 'pendiente', nota: '', ...pre };
+  const quien = act.length === 1 ? act[0].id : !act.length ? '' : UI.servEmp || undefined;
+  CI = c ? { ...c, tel: c.tel || telCliente(c.cliente) } : { id: '', cliente: '', tel: '', empId: quien, fecha: hoy(), hora: '', sinHora: false, estado: 'pendiente', nota: '', ...pre };
   if (!c && act.length && CI.empId === '' && !(pre && pre.empId === '')) CI.empId = undefined;
   SEL = c ? c.servicios.map(s => ({ ...s })) : (pre && pre.servicios) || [];
   $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(c ? 'Editar cita' : 'Nueva cita')}<div class="dlg-b">
@@ -9833,7 +9765,7 @@ function guardarCita() {
   /* Quien pide cita queda en Clientes, con su teléfono */
   if (cli) { const k = S.contactos.find(x => x.tipo === 'venta' && clave(x.nombre) === clave(cli)); if (!k) S.contactos.push({ id: uid(), tipo: 'venta', nombre: cli, telefono: tel, nota: '' }); else if (tel && tel !== k.telefono) k.telefono = tel; }
   guardar();
-  if (UI.vista === 'servicios' || UI.vista === 'citas') { UI.servTab = 'ag'; if (calV() !== 'semana' || lunesDe(reg.fecha) !== lunesDe(UI.servDia || hoy())) UI.servDia = reg.fecha === hoy() ? '' : reg.fecha; if (!c.id && reg.hora) UI.calTop = null; }
+  verEnDia(reg.fecha);
   cerrar(); render(); toast(c.id ? 'Cita actualizada' : 'Cita guardada', !c.id && tel ? { accion: { txt: 'Avisar por WhatsApp', fn: () => recordarCita(reg.id, 'nueva') } } : {});
 }
 
@@ -9868,7 +9800,7 @@ function moverCita(id) {
 }
 function guardarMover() {
   const c = citaDe(CI.id); if (!c) return cerrar(); const mal = errorCita(null); if (mal) return aviso(mal);
-  const tel = c.tel || telCliente(c.cliente), avisar = ponMovida(c, CI); cerrar(); if (UI.vista === 'servicios' || UI.vista === 'citas') { UI.servDia = c.fecha === hoy() ? '' : c.fecha; UI.calTop = null; render(); }
+  const tel = c.tel || telCliente(c.cliente), avisar = ponMovida(c, CI); verEnDia(c.fecha); cerrar(); render();
   if (tel) toast('Cita movida', { accion: { txt: 'Avisar por WhatsApp', fn: () => recordarCita(c.id, 'movida') } }); else avisar();
 }
 function estadoCita(id, e) {
@@ -10416,8 +10348,7 @@ function vConfig() {
     ...(esDueno() ? [grupoCfg('diseno', 'ajustes', 'Personalizar', 'Menú, botones y tarjetas a tu gusto', `<div class="card" style="max-width:45rem"><h3>Personalizar</h3>
       <p class="small muted" style="margin-top:0">Agrega, quita, renombra y ordena las casillas del menú y de Inicio. Lo ven todos los que usan esta cuenta. Quitar una casilla solo la oculta: sus datos se quedan.</p>
       <button class="btn dark" onclick="personalizar()">${ic('ajustes', 18)}Personalizar</button></div>`)] : []),
-    ...(esDueno() && servOn() ? [grupoCfg('horario', 'reloj', 'Horario de citas', 'Días y horas de trabajo, feriados y vacaciones', `<div class="card" style="max-width:45rem"><h3>Horario de citas</h3><p class="small muted" style="margin-top:0">Los días y las horas en que trabajas, tú y cada quien. Al crear una cita solo salen las horas libres.</p>
-      <button class="btn dark" onclick="abrirHorario()">${ic('reloj', 18)}Poner el horario</button></div>`)] : []),
+    ...(esDueno() && servOn() ? [grupoCfg('horario', 'calendario', 'Citas y servicios', 'Horario, días cerrados, descansos y precios', `<div class="card cfg-l" style="max-width:45rem">${[['reloj', 'Horario de atención', 'Los días y las horas en que trabajas', 'abrirHorario()'], ['calendario', 'Días cerrados', 'Feriados, vacaciones y días libres', "abrirHorario('','hoD')"], ['candado', 'Descansos fijos', 'Horas en que nunca atiendes, como el almuerzo', "abrirHorario('','hoB')"], [icoServ(), 'Servicios', 'Lo que haces, su precio y lo que dura', "irServ('cat')"], ['trabajadores', gente()[0], 'Su horario, su color y su comisión', "ir('trabajadores')"]].map(([k, n, d, fn]) => `<button type="button" onclick="${fn}"><span class="cfg-ico">${ic(k, 20)}</span><span class="cfg-t"><b>${n}</b><small>${d}</small></span><span class="cfg-fl">${ic('adelante', 18)}</span></button>`).join('')}</div>`)] : []),
     ...(plant() ? [grupoCfg('mas', 'menu', 'Más pantallas', 'Lo que no está en tu menú', `<div class="card" style="max-width:45rem"><h3>Más pantallas</h3><p class="small muted" style="margin-top:0">Siguen funcionando. Ábrelas aquí o agrégalas a tu menú en Personalizar.</p><div class="chips">${listaDis('menu').filter(x => x.o && !x.sep).map(x => `<button type="button" onclick="ir('${esc(x.k)}')">${ic(x.i, 16)}${nomCas(x)}</button>`).join('')}</div></div>`)] : []),
     grupoCfg('cuenta', 'escudo', 'Cuenta y seguridad', esPersonal() ? 'PIN y tu cuenta' : 'PIN, tu cuenta y usuarios', `<div class="card" style="max-width:45rem"><h3>Seguridad</h3>${tarjetaSeguridad()}</div>
     ${tarjetaCreador()}${tarjetaCuenta()}${esPersonal() ? '' : tarjetaConectados() + tarjetaUsuarios()}`),
@@ -12170,7 +12101,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.1', nombre: 'Citas y tipos de negocio' };
+const VERSION = { num: '3.2', nombre: 'Citas por mes' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -12623,8 +12554,34 @@ Agenda|Schedule
 Comisiones|Commissions
 Servicios cobrados hoy|Services paid today
 Comisiones por pagar|Commissions owed
-Sin cerrar de días anteriores|Still open from past days
 Próximas citas|Upcoming appointments
+Citas sin cerrar|Open appointments
+De días anteriores. Cóbralas o márcalas.|From previous days. Charge or update them.
+Total del día|Day total
+Con citas|Booked
+A esa hora no se atiende:|Closed at that time:
+Horas en que nunca atiendes|Times you never work
+Su almuerzo o su descanso, todos los días.|Their lunch or break, every day.
+El almuerzo o un descanso, todos los días.|Lunch or a break, every day.
+Agregar descanso|Add break
+Revisa los descansos: terminan antes de empezar.|Check the breaks: they end before they start.
+Citas y servicios|Appointments and services
+Horario, días cerrados, descansos y precios|Hours, closed days, breaks and prices
+Horario de atención|Opening hours
+Los días y las horas en que trabajas|The days and hours you work
+Días cerrados|Closed days
+Feriados, vacaciones y días libres|Holidays, vacation and days off
+Descansos fijos|Regular breaks
+Horas en que nunca atiendes, como el almuerzo|Times you never work, like lunch
+Lo que haces, su precio y lo que dura|What you do, its price and how long it takes
+Su horario, su color y su comisión|Their hours, color and commission
+Pon tus descansos fijos, como el almuerzo, y Grow no ofrece esas horas. Todo lo de las citas está junto en Configuraciones › Citas y servicios.|Set your regular breaks, like lunch, and Grow won't offer those times. Everything about appointments is together in Settings › Appointments and services.
+Citas por mes|Appointments by month
+En Citas ves el mes completo. Toca un día y se abre la lista de las personas citadas, con su hora, su servicio, quién las atiende y cuánto suma el día.|Appointments shows the whole month. Tap a day to open the list of people booked, with their time, service, who will attend them and the day's total.
+Al guardar o mover una cita se abre su día, para que la veas ahí mismo. Al cerrar una cita vuelves a su día.|When you save or move an appointment its day opens, so you can see it right there. Closing an appointment takes you back to its day.
+Un aviso te dice si quedaron citas sin cerrar de días anteriores, y debajo del calendario salen las próximas.|A notice tells you if appointments from previous days are still open, and upcoming ones are listed below the calendar.
+En tu equipo ves cuántas citas tiene hoy cada quien. Las vistas Día, Semana y Lista ya no están: todo sale del mes.|Your team list shows how many appointments each person has today. The Day, Week and List views are gone: everything starts from the month.
+Ahora|Now
 Registrar servicio|Record service
 No hay citas ese día.|No appointments that day.
 No hay citas para hoy. Anota una cita o el turno de quien va llegando.|No appointments today. Add an appointment or a walk-in.
@@ -14490,18 +14447,11 @@ Completar|Complete
 Confirmar|Confirm
 Dos citas a la misma hora|Two appointments at the same time
 Mover|Move
-Toca una hora libre para anotar una cita, o una cita para completarla, moverla o cancelarla.|Tap a free time to book, or tap an appointment to complete, move or cancel it.
 Por orden de llegada|Walk-ins
 Canceladas y no asistieron|Canceled and no-shows
-Cómo ver las citas|How to view appointments
-Semana anterior|Previous week
-Semana siguiente|Next week
-Ver el día|See the day
-Citas de días anteriores sin cerrar|Open appointments from previous days
 Cerrado|Closed
 Libre|Off
 Ese día está marcado como cerrado.|That day is marked as closed.
-Ese día está libre.|That day is off.
 Editar cita|Edit appointment
 ¿Con quién?|With whom?
 ¿En qué cabina?|Which room?
@@ -14589,7 +14539,7 @@ Horario de|Hours for
 Trabaja en el horario del negocio|Works the business hours
 Quita la marca para ponerle el suyo|Uncheck to set their own
 Trabajando ahora|Working now
-Agrega a quienes trabajan contigo: cada quien tendrá su columna en el calendario.|Add the people who work with you: each one gets a column in the calendar.
+Agrega a quienes trabajan contigo: cada quien tendrá su color en el calendario.|Add the people who work with you: each one gets a color in the calendar.
 Crear paquete|Create package
 Editar paquete|Edit package
 Paquete creado|Package created
@@ -14633,12 +14583,12 @@ Revisa tus servicios|Check your services
 Ponles tu precio y lo que duran.|Set your price and how long they take.
 Ver servicios|See services
 Agrega a tu gente|Add your people
-Cada quien con su columna en el calendario. Si trabajas solo, sáltalo.|Each one gets a calendar column. If you work alone, skip it.
+Cada quien con su color en el calendario. Si trabajas solo, sáltalo.|Each one gets a calendar color. If you work alone, skip it.
 Anota tu primera cita|Book your first appointment
 Cliente, servicio y hora. Lo demás se llena solo.|Client, service and time. The rest fills in by itself.`;
 const D = new Map(T.split('\n').map(l => l.split('|')));
 const mayusEn = s => s[0].toUpperCase() + s.slice(1);
-const R = [[/^(\d+) citas?$/, (m, a) => a + (a === '1' ? ' appointment' : ' appointments')], [/^(\d+) citas? hoy$/, (m, a) => a + (a === '1' ? ' appointment today' : ' appointments today')], [/^(\d+) sin cerrar$/, '$1 still open'], [/^(\d+) en inventario$/, '$1 in stock'], [/^Le recordaste esta cita el (.+)$/, 'You sent a reminder on $1'],
+const R = [[/^(\d+) (completada|confirmada|pendiente|espacio libre)s?$/, (m, a, b) => a + ' ' + ({ completada: 'completed', confirmada: 'confirmed', pendiente: 'pending' }[b] || (a === '1' ? 'free slot' : 'free slots'))], [/^(\d+) espacios libres$/, '$1 free slots'], [/^(\d+) citas?$/, (m, a) => a + (a === '1' ? ' appointment' : ' appointments')], [/^(\d+) citas? hoy$/, (m, a) => a + (a === '1' ? ' appointment today' : ' appointments today')], [/^(\d+) citas? sin cerrar$/, (m, a) => a + (a === '1' ? ' open appointment' : ' open appointments')], [/^(\d+) en inventario$/, '$1 in stock'], [/^Le recordaste esta cita el (.+)$/, 'You sent a reminder on $1'],
   [/^Se le enviará la factura por WhatsApp \((.+)\)$/, 'The receipt will be sent on WhatsApp ($1)'], [/^Nueva cita (.+)$/, 'New appointment $1'], [/^(.+) ya tiene una cita a las (.+?)(?: con (.+))?\. Elige otra hora\.$/, (m, a, b, c) => `${a} already has an appointment at ${b}${c ? ' with ' + c : ''}. Choose another time.`], [/^Revisa las horas del (.+): cierra antes de abrir\.$/, (m, a) => `Check ${D.get(mayusEn(a)) || a}'s hours: it closes before it opens.`],
   [/^con (\d+) registros\.$/, 'with $1 entries.'], [/^(\d+) movimientos · $/, '$1 transactions · '], [/^(\d+) movimientos ·$/, '$1 transactions ·'], [/^(\d+) hechos este mes$/, '$1 done this month'], [/^(\d+) vendidas este mes$/, '$1 sold this month'], [/^\((\d+) en total\)$/, '($1 in total)'], [/^(\d+) por atender$/, '$1 to go'], [/^(\d+) servicios?$/, (m, a) => a + (a === '1' ? ' service' : ' services')], [/^(\d+) servicios? · ver detalle$/, (m, a) => a + (a === '1' ? ' service' : ' services') + ' · see details'], [/^(Agregaste|Pasaste) (\d+) servicios$/, (m, a, b) => (a === 'Pasaste' ? 'You moved ' : 'You added ') + b + ' services'], [/^Comisión de (.+)$/, 'Commission for $1'], [/^(Pendiente|Confirmada|Completada|Cancelada|No asistió): (.+)$/, (m, a, b) => D.get(a) + ': ' + b], [/^Quitar (.+)$/, 'Remove $1'], [/^(\d+) gastos? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid expense' : ' unpaid expenses')], [/^(\d+) metas?$/, (m, a) => a + (a === '1' ? ' goal' : ' goals')], [/^Se declara y se paga hasta el (.+)$/, 'File and pay by $1'], [/^La fecha para pagar era el (.+)$/, 'Payment was due on $1'], [/^Pago anotado el (.+)$/, 'Payment recorded on $1'], [/^Ese NCF ya está registrado el (.+)\.$/, 'That NCF is already recorded on $1.'], [/^Factura guardada: rebaja (.+)$/, 'Invoice saved: deducts $1'], [/^Es una factura de (.+)\. Solo rebajan.+$/, (m, a) => 'This is a ' + (D.get(a[0].toUpperCase() + a.slice(1)) || a).toLowerCase() + ' invoice. Only tax credit invoices (B01 or E31) are deductible.'], [/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
   [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (\D{0,5}[\d,.]+)$/, 'Charge $1'], [/^(\d+) productos?$/, '$1 products'],
