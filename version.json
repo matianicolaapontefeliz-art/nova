@@ -1,15 +1,26 @@
 {
-  "version": "3.2",
-  "nombre": "Citas por mes",
+  "version": "3.3",
+  "nombre": "Calendario primero",
   "fecha": "2026-12-25",
   "novedades": [
-    "En Citas ves el mes completo. Toca un día y se abre la lista de las personas citadas, con su hora, su servicio, quién las atiende y cuánto suma el día.",
-    "Al guardar o mover una cita se abre su día, para que la veas ahí mismo. Al cerrar una cita vuelves a su día.",
-    "Pon tus descansos fijos, como el almuerzo, y Grow no ofrece esas horas. Todo lo de las citas está junto en Configuraciones › Citas y servicios.",
-    "Un aviso te dice si quedaron citas sin cerrar de días anteriores, y debajo del calendario salen las próximas.",
-    "En tu equipo ves cuántas citas tiene hoy cada quien. Las vistas Día, Semana y Lista ya no están: todo sale del mes."
+    "Si tu negocio trabaja con citas, abajo tienes Calendario, Próximas, Estadísticas y Clientes. Grow abre directo en el calendario. Inicio y Vender siguen en Más.",
+    "En el calendario, debajo del mes, están tus próximas citas y luego las estadísticas de ese mes.",
+    "En Próximas ves tus citas por día, con la hora y el nombre de cada cliente.",
+    "Estadísticas te dice cuántas citas se atendieron, se cancelaron o no llegaron, y cuánto hizo cada quien."
   ],
   "historial": [
+    {
+      "version": "3.2",
+      "nombre": "Citas por mes",
+      "fecha": "2026-12-25",
+      "novedades": [
+        "En Citas ves el mes completo. Toca un día y se abre la lista de las personas citadas, con su hora, su servicio, quién las atiende y cuánto suma el día.",
+        "Al guardar o mover una cita se abre su día, para que la veas ahí mismo. Al cerrar una cita vuelves a su día.",
+        "Pon tus descansos fijos, como el almuerzo, y Grow no ofrece esas horas. Todo lo de las citas está junto en Configuraciones › Citas y servicios.",
+        "Un aviso te dice si quedaron citas sin cerrar de días anteriores, y debajo del calendario salen las próximas.",
+        "En tu equipo ves cuántas citas tiene hoy cada quien. Las vistas Día, Semana y Lista ya no están: todo sale del mes."
+      ]
+    },
     {
       "version": "3.1",
       "nombre": "Citas y tipos de negocio",

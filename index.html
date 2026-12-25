@@ -2390,6 +2390,31 @@ button.mes-d:active{background:#dcdcdc}
 .cfg-l .cfg-fl svg{transform:none!important}
 .cfg-l .cfg-fl{transform:none!important}
 .cfg-l>button:active{background:var(--suave)}
+.est-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;text-align:center}
+.px-m{margin-bottom:.625rem;color:var(--muted);font-size:var(--t1);text-align:center}
+.est-c b{display:block;font-size:var(--t5);font-weight:700;line-height:1.3}
+.est-c span{color:var(--muted);font-size:.8125rem}
+/* Próximas citas: la hora y el nombre, grandes */
+.px{margin-bottom:.875rem}
+.px-d{padding:.625rem 1rem;border-bottom:var(--b) solid var(--line);background:var(--suave);font-size:var(--t1);font-weight:600}
+.px-f{display:flex;align-items:center;gap:.875rem;width:100%;min-height:4rem;padding:.625rem 1rem;border:0;border-bottom:var(--b) solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer}
+.px-f:last-child{border-bottom:0}
+.px-f:active{background:var(--suave)}
+@media (hover:hover){.px-f:hover{background:var(--suave)}}
+.px-f:focus-visible{outline-offset:-2px}
+.px-h{flex:none;width:5.375rem;font-weight:700;white-space:nowrap}
+.px-n{flex:1;min-width:0}
+.px-n b{display:block;overflow-wrap:anywhere;font-weight:600;line-height:1.35}
+.px-n small{display:block;overflow:hidden;color:var(--muted);font-size:var(--t1);line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.px-f .badge{flex:none;margin:0}
+.btn.btn-sc{display:flex;align-items:center;justify-content:center;width:100%;margin-top:.875rem}
+@media (min-width:761px){.btn.btn-sc.m-only{display:none}}
+@media (max-width:359px){
+  .px-f{flex-wrap:wrap;row-gap:.375rem}
+  .px-f .px-n{flex:1 0 calc(100% - 6.25rem);width:0}
+  .px-f .badge{margin-left:6.25rem}
+  body .tabbar .tl{font-size:.6875rem;letter-spacing:-.01em}
+}
 .dia-n{display:flex;flex-wrap:wrap;gap:.375rem;margin-bottom:1rem}
 .dia-p .cal-q{flex-wrap:nowrap;margin:0 -1.25rem .75rem;padding:0 1.25rem .25rem;overflow-x:auto;scrollbar-width:none}
 .dia-p .cal-q button{flex:none}
@@ -3450,10 +3475,10 @@ const tipoAct = () => TIPOS[S.config.tipo] || TIPOS.otro;
    Quien elige uno de estos al registrarse (o después, en Configuraciones) recibe el menú de su oficio: S.diseno.plantilla.
    Sin plantilla todo sale como siempre. Lo que no está en «menu» queda oculto, con sus datos, y se agrega en Personalizar. */
 const PLANT = {
-  barberia: { n: 'Barbería', d: 'Cortes, barba y cejas', ico: 'tijera', tipo: 'belleza', giro: 'barberia', gente: ['Barberos', 'barbero'], menu: ['citas', 'servicios', 'clientes', 'trabajadores', 'ventas', 'gastos', 'comisiones'] },
-  salon: { n: 'Peluquería / Salón', d: 'Cortes, color y peinados', ico: 'pincel', tipo: 'belleza', giro: 'salon', gente: ['Estilistas', 'estilista'], menu: ['citas', 'servicios', 'clientes', 'trabajadores', 'inventario', 'ventas', 'gastos', 'comisiones'] },
-  unas: { n: 'Salón de uñas', d: 'Manicure, pedicure, acrílicas', ico: 'flor', tipo: 'belleza', giro: 'unas', gente: ['Técnicas', 'técnica'], menu: ['citas', 'servicios', 'clientes', 'trabajadores', 'inventario', 'ventas', 'gastos'] },
-  spa: { n: 'Spa', d: 'Masajes, faciales, paquetes', ico: 'hoja', tipo: 'belleza', giro: 'spa', gente: ['Terapeutas', 'terapeuta'], menu: ['citas', 'servicios', 'paquetes', 'clientes', 'trabajadores', 'cabinas', 'ventas', 'gastos'] },
+  barberia: { n: 'Barbería', d: 'Cortes, barba y cejas', ico: 'tijera', tipo: 'belleza', giro: 'barberia', gente: ['Barberos', 'barbero'], menu: ['citas', 'servicios', 'clientes', 'trabajadores', 'vender', 'ventas', 'gastos', 'comisiones'] },
+  salon: { n: 'Peluquería / Salón', d: 'Cortes, color y peinados', ico: 'pincel', tipo: 'belleza', giro: 'salon', gente: ['Estilistas', 'estilista'], menu: ['citas', 'servicios', 'clientes', 'trabajadores', 'inventario', 'vender', 'ventas', 'gastos', 'comisiones'] },
+  unas: { n: 'Salón de uñas', d: 'Manicure, pedicure, acrílicas', ico: 'flor', tipo: 'belleza', giro: 'unas', gente: ['Técnicas', 'técnica'], menu: ['citas', 'servicios', 'clientes', 'trabajadores', 'inventario', 'vender', 'ventas', 'gastos'] },
+  spa: { n: 'Spa', d: 'Masajes, faciales, paquetes', ico: 'hoja', tipo: 'belleza', giro: 'spa', gente: ['Terapeutas', 'terapeuta'], menu: ['citas', 'servicios', 'paquetes', 'clientes', 'trabajadores', 'cabinas', 'vender', 'ventas', 'gastos'] },
   tienda: { n: 'Tienda', d: 'Colmado, minimarket, bazar', ico: 'tienda', tipo: 'tienda', menu: ['ventas', 'productos', 'inventario', 'clientes', 'gastos'] },
   otro: { n: 'Otro', d: 'Cualquier otro negocio', ico: 'carrito', tipo: 'otro', menu: ['ventas', 'clientes', 'gastos'] },
 };
@@ -3471,6 +3496,9 @@ const servOn = () => !esPersonal() && ['servicios', 'citas', 'comisiones', 'paqu
 /* Con Servicios aparte, el Inventario de esos negocios queda para lo que venden */
 const INV_PROD = { nav: 'Productos', plural: 'Productos', uno: 'producto', usaStock: true, costo: 'Costo de compra', campos: [], vacio: 'Agrega los productos que vendes (cremas, repuestos…) con su precio y lo que te costaron.', ayuda: 'El <b>costo</b> es lo que pagas por cada producto; con él se calcula tu ganancia. Tus servicios están en su propia casilla.' };
 const invT = () => { const i = tipoAct().inv; return i.nav === 'Servicios' && servOn() ? INV_PROD : i; };
+/* Vive de sus citas: abajo lleva Calendario, Próximas y Estadísticas en vez de Inicio y Vender, y la app abre en el calendario */
+const esServ = () => conCitas() || (!plant() && servOn() && ['belleza', 'servicios'].includes(S.config.tipo));
+const vistaCal = () => veCas('citas') ? 'citas' : 'servicios';
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 /* Datos propios de cada tipo de negocio (tallas, vencimiento, duración…) en una línea corta */
 function extrasTxt(p) {
@@ -3892,7 +3920,7 @@ async function cargarConectados() {
   try { CON = (await waApi('/app/conectados')).usuarios; } catch (e) { CON = { error: e.message }; }
   if (UI.vista === 'config') { const el = $('#conLista'); if (el) el.innerHTML = conHtml(); }
 }
-const VISTA_TXT = { citas: 'Citas', paquetes: 'Paquetes', cabinas: 'Cabinas', comisiones: 'Comisiones', ventas: 'Ventas', gastos: 'Gastos', productos: 'Productos', inicio: 'Inicio', vender: 'Vender', servicios: 'Servicios', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', supermercados: 'Supermercados', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones', ahorros: 'Ahorros', consejos: 'Consejos', personalizar: 'Personalizar' };
+const VISTA_TXT = { citas: 'Citas', proximas: 'Próximas citas', paquetes: 'Paquetes', cabinas: 'Cabinas', comisiones: 'Comisiones', ventas: 'Ventas', gastos: 'Gastos', productos: 'Productos', inicio: 'Inicio', vender: 'Vender', servicios: 'Servicios', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', supermercados: 'Supermercados', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones', ahorros: 'Ahorros', consejos: 'Consejos', personalizar: 'Personalizar' };
 function haceTxt(s) { return s == null ? 'Nunca ha entrado' : s < 60 ? 'hace ' + s + ' s' : s < 3600 ? 'hace ' + Math.round(s / 60) + ' min' : s < 86400 ? 'hace ' + Math.round(s / 3600) + ' h' : 'hace ' + Math.round(s / 86400) + ' d'; }
 function conHtml() {
   if (!CON) return '<p class="small muted">Cargando…</p>';
@@ -6170,7 +6198,7 @@ function botEntender(t) {
   const ir = n.match(/^(?:bo[td] )?(?:abre|abrir|abreme|ve a|vete a|ir a|llevame a|entra a|entrar a|pasame a|quiero ver|ensename|muestrame)\s+(?:la |el |los |las |a )?(?:seccion (?:de )?|pantalla (?:de )?|parte (?:de )?)?(.+)$/);
   if (ir) {
     const w = ir[1], v = /^ventas\b/.test(w) && veCas('ventas') && !esPersonal() ? 'ventas' : /vend/.test(w) ? 'vender' : /por cobrar|cobrar|deben/.test(w) ? 'porcobrar' : /linea|pedidos/.test(w) ? 'enlinea' : /super/.test(w) ? 'supermercados' : /balance/.test(w) ? 'balance'
-      : /impuesto|itbis/.test(w) ? 'impuestos' : /estadistic|grafic/.test(w) ? 'estadisticas' : /^gastos?\b/.test(w) && veCas('gastos') && !esPersonal() ? 'gastos' : /\bcitas?\b|agenda|turnos?\b/.test(w) && (veCas('citas') || !servOn()) && !esPersonal() ? 'citas' : /comision/.test(w) && (veCas('comisiones') || !servOn()) && !esPersonal() ? 'comisiones' : /paquete/.test(w) && !esPersonal() ? 'paquetes' : /cabina/.test(w) && !esPersonal() ? 'cabinas' : /barbero|estilista|tecnica|terapeuta/.test(w) ? 'trabajadores' : /servicio|\bcitas?\b|agenda|turnos?\b|comision/.test(w) && !esPersonal() && (servOn() || /servicio/.test(w)) ? (!servOn() && invT().nav === 'Servicios' ? 'inventario' : 'servicios') : /inventario|stock|productos/.test(w) ? 'inventario' : /cliente/.test(w) ? 'clientes' : /proveedor/.test(w) ? 'proveedores' : /trabajador|empleado/.test(w) ? 'trabajadores'
+      : /impuesto|itbis/.test(w) ? 'impuestos' : /estadistic|grafic/.test(w) ? 'estadisticas' : /^gastos?\b/.test(w) && veCas('gastos') && !esPersonal() ? 'gastos' : /^proxim/.test(w) && esServ() ? 'proximas' : /\bcitas?\b|agenda|turnos?\b/.test(w) && (veCas('citas') || !servOn()) && !esPersonal() ? 'citas' : /comision/.test(w) && (veCas('comisiones') || !servOn()) && !esPersonal() ? 'comisiones' : /paquete/.test(w) && !esPersonal() ? 'paquetes' : /cabina/.test(w) && !esPersonal() ? 'cabinas' : /barbero|estilista|tecnica|terapeuta/.test(w) ? 'trabajadores' : /servicio|\bcitas?\b|agenda|turnos?\b|comision/.test(w) && !esPersonal() && (servOn() || /servicio/.test(w)) ? (!servOn() && invT().nav === 'Servicios' ? 'inventario' : 'servicios') : /inventario|stock|productos/.test(w) ? 'inventario' : /cliente/.test(w) ? 'clientes' : /proveedor/.test(w) ? 'proveedores' : /trabajador|empleado/.test(w) ? 'trabajadores'
       : /historial/.test(w) ? 'historial' : /config|ajuste/.test(w) ? 'config' : /^planes?\b/.test(w) ? 'planes' : /^inicio\b/.test(w) ? 'inicio' : '';
     const mia = casillas().find(c => botNorm(c.nombre) === w.trim()); if (mia) return [{ tipo: 'ir', vista: 'x-' + mia.id }];
     if (v) return [{ tipo: 'ir', vista: v }];
@@ -6749,7 +6777,7 @@ document.fonts?.ready.then(() => { document.querySelectorAll('#main .gf').forEac
 /* ============ Estado de la interfaz ============ */
 const VISTAS = ['inicio', 'vender', 'servicios', ...CAS_NUEVAS, 'bot', 'porcobrar', 'enlinea', 'supermercados', 'balance', 'estadisticas', 'impuestos', 'inventario', 'clientes', 'proveedores', 'trabajadores', 'historial', 'config', 'ahorros', 'consejos', 'planes'];
 const UI = { vista: 'inicio', per: 'dia', ref: hoy(), desde: hoy(), hasta: hoy(), met: '', sub: 'trans', tab: 'ing', buscar: '', bprod: '', cat: 'Todos', cajaVer: false, cfgAb: new Set() };
-{ const v = new URLSearchParams(location.search).get('vista'); if (VISTAS.includes(v)) UI.vista = v; } /* accesos rápidos de la app instalada */
+{ const v = new URLSearchParams(location.search).get('vista'); if (VISTAS.includes(v)) { UI.vista = v; UI.movio = true; } } /* accesos rápidos de la app instalada */
 const SOLO_BOD = document.documentElement.classList.contains('solo-bod');
 if (SOLO_BOD) UI.vista = 'bot';
 /* En modo solo XIOM.IA, las otras secciones se abren en la app completa */
@@ -7074,7 +7102,7 @@ function ir(v) {
   if (PZ && UI.vista === 'personalizar' && v !== 'personalizar') { if (pzSucio()) return pzSalir(v); PZ = null; }
   const antes = document.querySelector('.side .nav.on')?.getBoundingClientRect();
   const cambia = UI.vista !== v;
-  UI.vista = v; UI.ordenar = false; try { localStorage.setItem(KEY + '_vista', v); } catch (e) {}
+  UI.vista = v; UI.movio = true; UI.ordenar = false; try { localStorage.setItem(KEY + '_vista', v); } catch (e) {}
   if (cambia) { GRAF_VISTO = {}; UI.bcas = ''; UI.casMas = 0; }
   menu(false); render(); window.scrollTo(0, 0);
   if (!cambia) return;
@@ -7118,6 +7146,9 @@ document.addEventListener('pointerdown', e => {
 })();
 
 function render() {
+  /* Hasta que toque otra pantalla: con citas anotadas se empieza en el calendario; sin ninguna, en Inicio, que enseña los primeros pasos */
+  if (!UI.movio && !SOLO_BOD && UI.vista === 'inicio' && esServ() && citas().length) { UI.vista = vistaCal(); UI.servTab = 'ag'; }
+  if (UI.vista === 'proximas' && !esServ()) UI.vista = 'inicio';
   if (esPersonal() && SOLO_NEGOCIO.includes(UI.vista)) UI.vista = 'inicio';
   if (UI.vista === 'personalizar' && !(PZ && PZ.modo === modoDis() && esDueno())) { PZ = null; UI.vista = 'inicio'; }
   if (UI.vista.startsWith('x-') && !casDe(UI.vista.slice(2))) UI.vista = 'inicio';
@@ -7143,7 +7174,7 @@ function render() {
   $('.side-nav').scrollTop = altoMenu;
   document.title = SOLO_BOD ? 'XIOM.IA · ' + S.config.negocio : S.config.negocio + (esPersonal() ? ' · Mis finanzas' : ' · Gestión de ventas');
   $('#fav').href = S.config.logo || 'iconos/favicon.svg';
-  const vista = UI.vista.startsWith('x-') ? vCasilla() : { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, servicios: vServicios, citas: vCitas, paquetes: () => vPaquetes(), cabinas: vCabinas, comisiones: vComis, ventas: () => vMovs('venta'), gastos: () => vMovs('gasto'), productos: () => vInventario(true), porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, impuestos: vImpuestos, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador, personalizar: vPersonalizar }[UI.vista]();
+  const vista = UI.vista.startsWith('x-') ? vCasilla() : { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, servicios: vServicios, citas: vCitas, proximas: vProximas, paquetes: () => vPaquetes(), cabinas: vCabinas, comisiones: vComis, ventas: () => vMovs('venta'), gastos: () => vMovs('gasto'), productos: () => vInventario(true), porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, impuestos: vImpuestos, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador, personalizar: vPersonalizar }[UI.vista]();
   $('#pageH').innerHTML = `<button class="hamb" onclick="menu(true)" aria-label="${NUEVA ? 'Abrir menú (hay una actualización)' : 'Abrir menú'}">${ic('menu', 24)}${NUEVA ? '<span class="burger-dot" aria-hidden="true"></span>' : ''}</button><img class="mlogo" src="${logoSrc()}" alt="" ${LOGO_ERR}><h1>${tituloCas(vista.titulo)}</h1><div class="acts">${vista.acciones || ''}${SOLO_BOD ? (UI.vista !== 'bot' ? `<button class="btn gray sm" onclick="UI.vista='bot';render()" title="Volver al chat" aria-label="Volver a XIOM.IA">${ic('bot', 16)}<span class="nc-t">XIOM.IA</span></button>` : '') + `<button class="btn gray sm" onclick="abrirAppCompleta()" title="Abrir la app completa" aria-label="Abrir la app completa">${ic('menu', 16)}<span class="nc-t">App</span></button>` : ''}</div>`;
   $('#pageH').classList.toggle('una', !SOLO_BOD && ((vista.acciones || '').match(/<button(?![^>]*hide-m)|<a /g) || []).length === 1);
   if (!(UI.vista === 'bot' && botParcial(vista.html))) $('#main').innerHTML = vista.html;
@@ -7197,17 +7228,17 @@ function pintarTabs() {
   if (!ver) return;
   let cosas = esPersonal()
     ? [['inicio', 'inicio', 'Inicio'], ['balance', 'balance', 'Movimientos'], ['ahorros', 'billete', 'Ahorros'], ['estadisticas', 'stats', 'Estadísticas']]
-    : conCitas() ? [['inicio', 'inicio', 'Inicio'], ['citas', 'calendario', 'Citas'], ['vender', 'vender', 'Vender'], ['clientes', 'clientes', 'Clientes']]
+    : esServ() ? [[vistaCal(), 'calendario', 'Calendario'], ['proximas', 'reloj', 'Próximas'], ['estadisticas', 'stats', 'Estadísticas'], ['clientes', 'clientes', 'Clientes']]
     : plant() ? [['inicio', 'inicio', 'Inicio'], ['ventas', 'entra', 'Ventas'], ['vender', 'vender', 'Vender'], ['clientes', 'clientes', 'Clientes']]
     : [['inicio', 'inicio', 'Inicio'], ['porcobrar', 'reloj', 'Por cobrar'], ['vender', 'vender', 'Vender'], ['balance', 'balance', 'Balance']];
   if (disenada('menu')) { /* la misma barra con los nombres del dueño; lo que quitó del menú deja su lugar a la primera casilla que no esté */
     const hay = piezasMenu().filter(x => !x.sep), base = cosas.map(c => c[0]), otras = hay.filter(x => !base.includes(x.k) && !['config', 'planes', 'bot'].includes(x.k));
-    cosas = cosas.map(c => { if (c[0] === 'vender' && plant()) return c; const x = hay.find(y => y.k === c[0]) || otras.shift(); return x && [x.k, x.i, x.n || x.k !== c[0] ? nomCas(x) : c[2], x]; }).filter(Boolean);
+    cosas = cosas.map(c => { if ((c[0] === 'vender' && plant()) || (esServ() && c[0] !== 'clientes')) return c; const x = hay.find(y => y.k === c[0]) || otras.shift(); return x && [x.k, x.i, x.n || x.k !== c[0] ? nomCas(x) : c[2], x]; }).filter(Boolean);
   }
   const nPed = S.movimientos.filter(m => m.tipo === 'venta' && pendiente(m)).length;
   const nWeb = esPersonal() ? 0 : (S.pedidosWeb || []).filter(w => w.estado === 'nuevo').length + (GASTOS_PEND || 0);
   const aqui = cosas.some(c => c[0] === UI.vista);
-  barra.innerHTML = cosas.map(([k, i, l, x]) => `<button type="button" class="tab${k === 'vender' ? ' principal' : ''}${UI.vista === k ? ' on' : ''}" data-k="${k}" onclick="ir('${k}')"${UI.vista === k ? ' aria-current="page"' : ''}><span class="ti${x ? claseCas(x) : ''}">${ic(i, 21)}</span><span class="tl">${l}</span>${k === 'porcobrar' && nPed ? `<span class="cnt">${nPed}</span>` : ''}</button>`).join('')
+  barra.innerHTML = cosas.map(([k, i, l, x]) => `<button type="button" class="tab${k === 'vender' ? ' principal' : ''}${UI.vista === k ? ' on' : ''}" data-k="${k}" onclick="${k === 'servicios' ? "irServ('ag')" : `ir('${k}')`}"${UI.vista === k ? ' aria-current="page"' : ''}><span class="ti${x ? claseCas(x) : ''}">${ic(i, 21)}</span><span class="tl">${l}</span>${k === 'porcobrar' && nPed ? `<span class="cnt">${nPed}</span>` : ''}</button>`).join('')
     + `<button type="button" class="tab${aqui ? '' : ' on'}" onclick="menu(true)" aria-label="Más opciones${nWeb ? ' (' + nWeb + ' pendientes en pedidos en línea)' : NUEVA ? ' (hay una actualización)' : ''}"><span class="ti">${ic('menu', 21)}</span><span class="tl">Más</span>${nWeb ? `<span class="cnt nuevo">${nWeb}</span>` : NUEVA ? '<span class="punto"></span>' : ''}</button>`;
 }
 /* Con el teclado del teléfono abierto la barra de abajo estorba: se esconde mientras escribes */
@@ -9586,13 +9617,33 @@ function vAgenda() {
   if (!servicios().length && !citas().length) return `<div class="tabla">${vacio('calendario', 'Primero agrega tus servicios con su precio. Luego anotas las citas aquí.', ['Crear servicio', 'abrirServicio()'])}</div>`;
   const mes = UI.calMes || mesDe(hoy()), act = S.trabajadores.filter(t => t.activo !== false || citas().some(c => c.empId === t.id && mesDe(c.fecha) === mes)), d = parseYmd(mes);
   if (UI.servEmp && !act.some(t => t.id === UI.servEmp)) UI.servEmp = '';
-  const antes = deAntes().length, prox = citas().filter(c => c.fecha >= hoy() && deEmp(c) && abiertaCita(c)).sort(ordenCita).slice(0, 5);
+  const antes = deAntes().length, prox = citasProx();
   return `${avisosChoque()}<div class="cal-t${UI.calMes ? ' otro' : ''}"><h2>${mayus(d.toLocaleDateString(LOC, { month: 'long' }))} <span class="num">${d.getFullYear()}</span></h2>
       ${UI.calMes ? `<button type="button" class="btn line" onclick="irMes(0)">Hoy</button>` : ''}<div class="cal-f"><button type="button" class="btn line" onclick="irMes(-1)" aria-label="Mes anterior" title="Mes anterior">${ic('atras', 18)}</button><button type="button" class="btn line" onclick="irMes(1)" aria-label="Mes siguiente" title="Mes siguiente">${ic('adelante', 18)}</button></div>
       ${esDueno() ? `<button type="button" class="btn line cal-ho" onclick="abrirHorario()" aria-label="Horario" title="Horario">${ic('reloj', 18)}<span>Horario</span></button>` : ''}</div>
     ${chipsEmp(act)}${antes ? `<button type="button" class="cal-an" onclick="abrirDia('antes')">${ic('reloj', 18)}<span><b>${antes === 1 ? '1 cita sin cerrar' : antes + ' citas sin cerrar'}</b> <small>De días anteriores. Cóbralas o márcalas.</small></span>${ic('adelante', 18)}</button>` : ''}
     ${calMes(mes)}${avisoSync()}
-    ${prox.length ? `<section class="ag-s"><h3>Próximas citas</h3><div class="tabla">${prox.map(c => filaCita(c, true)).join('')}</div></section>` : ''}`;
+    ${prox.length ? `<section class="ag-s"><div class="cal-r"><h3>Próximas citas</h3>${prox.length > 5 && esServ() ? `<button type="button" class="btn line sm" onclick="ir('proximas')">Ver todas</button>` : ''}</div>${listaProx(prox.slice(0, 5))}</section>` : ''}${esServ() ? `<section class="ag-s"><div class="cal-r"><h3>Estadísticas</h3><button type="button" class="btn line sm" onclick="verEstMes(${ja(mes)})">Ver más</button></div><div class="card"><div class="px-m">${mesTxt(mes.slice(0, 7))}</div>${cuentaCitas(citas().filter(c => mesDe(c.fecha) === mes && deEmp(c)))}</div></section>` : ''}${btnSinCita()}`;
+}
+/* Cuántas citas se anotaron y en qué terminaron */
+function cuentaCitas(l) {
+  const at = l.filter(c => ventaDeCita(c) || c.estado === 'terminado').length, falto = l.filter(c => c.falto).length, canc = l.filter(c => c.estado === 'cancelado' && !c.falto).length;
+  return `<div class="est-c">${[['Anotadas', l.length], ['Atendidas', at], ['Canceladas', canc], ['No asistieron', falto]].map(([t, n]) => `<div><b class="num">${n}</b><span>${t}</span></div>`).join('')}</div>`;
+}
+function verEstMes(mes) { UI.per = 'mes'; UI.ref = mes; ir('estadisticas'); }
+const citasProx = () => citas().filter(c => c.fecha >= hoy() && deEmp(c) && abiertaCita(c)).sort(ordenCita);
+/* En el teléfono, lo de quien llega sin cita queda a mano aquí */
+const btnSinCita = () => `<button type="button" class="btn line big m-only btn-sc" onclick="registrarServicio()">${ic('check', 18)}Registrar servicio sin cita</button>`;
+const diaRel = f => { const r = f === hoy() ? 'Hoy' : f === sumaDias(hoy(), 1) ? 'Mañana' : '', d = parseYmd(f).toLocaleDateString(LOC, { weekday: r ? undefined : 'long', day: 'numeric', month: 'long' }); return r ? `<span>${r}</span> · <span>${d}</span>` : mayus(d); };
+/* Las citas por día: primero la hora, luego el nombre */
+function listaProx(l) {
+  const por = new Map(); l.forEach(c => por.set(c.fecha, [...(por.get(c.fecha) || []), c]));
+  return [...por].map(([f, x]) => `<div class="tabla px"><div class="px-d">${diaRel(f)}</div>${x.map(c => `<button type="button" class="px-f" onclick="verCita(${ja(c.id)})"><b class="px-h num">${horaCita(c)}</b><span class="px-n"><b>${c.cliente ? sinTrad(c.cliente) : 'Sin nombre'}</b><small>${c.servicios.map(s => sinTrad(s.n)).join(', ')}${c.empId ? ` · ${sinTrad(trabNom(c.empId, c.empNombre))}` : ''}</small></span>${enCurso(c) ? '<span class="badge ag-ya">Ahora</span>' : badgeCita(c)}</button>`).join('')}</div>`).join('');
+}
+function vProximas() {
+  const l = citasProx(), act = S.trabajadores.filter(t => t.activo !== false), max = UI.proxMax || 50; if (UI.servEmp && !act.some(t => t.id === UI.servEmp)) UI.servEmp = '';
+  return { titulo: 'Próximas citas', acciones: btnCita(), html: `${chipsEmp(act)}${l.length ? listaProx(l.slice(0, max)) : `<div class="tabla">${vacio('calendario', 'No hay citas próximas. Anota una y sale aquí con su hora.', ['Nueva cita', 'abrirCita()'])}</div>`}
+    ${l.length > max ? `<button type="button" class="btn line big btn-sc" onclick="UI.proxMax=${max + 50};render()">Ver más</button>` : ''}${btnSinCita()}` };
 }
 /* El mes: empieza en domingo y hoy va en rojo. En el teléfono, un punto por cita con el color de quien atiende; en la computadora, hora y cliente */
 function calMes(ini) {
@@ -9733,7 +9784,7 @@ function ciCuando() {
   const parte = (t, x) => x.length ? `<div class="ci-pt">${t}</div><div class="ci-hs">${x.map(chip).join('')}</div>` : '';
   box.innerHTML = `<label class="f">¿Qué día?</label><div class="ci-ds" id="ciDias">${dias.map((d, i) => { const x = parseYmd(d); return `<button type="button" class="${CI.fecha === d ? 'on' : ''}${horDe(d, null) ? '' : ' cer'}" aria-pressed="${CI.fecha === d}" onclick="CI.fecha='${d}';ciQuien();ciCuando()"><small>${i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : mayus(x.toLocaleDateString(LOC, { weekday: 'short' }).replace('.', ''))}</small><b class="num">${x.getDate()}</b></button>`; }).join('')}</div>
     <label class="f">¿A qué hora?${fuera ? ` <span class="muted" style="font-weight:400">${fechaCorta(CI.fecha)}</span>` : ''}</label>
-    ${l.length ? parte('Mañana', l.filter(h => h < '12')) + parte('Tarde', l.filter(h => h >= '12')) : `<p class="hint" style="margin:0 0 .5rem">${cerrado ? 'Ese día está marcado como cerrado.' : 'No quedan horas libres ese día. Prueba con otro día o con otra persona.'}</p>`}
+    ${l.length ? parte('Por la mañana', l.filter(h => h < '12')) + parte('Por la tarde', l.filter(h => h >= '12')) : `<p class="hint" style="margin:0 0 .5rem">${cerrado ? 'Ese día está marcado como cerrado.' : 'No quedan horas libres ese día. Prueba con otro día o con otra persona.'}</p>`}
     <div class="chips ci-tu"><button type="button" class="${CI.sinHora ? 'on' : ''}" aria-pressed="${!!CI.sinHora}" onclick="CI.sinHora=!CI.sinHora;ciCuando()">${ic('clientes', 16)}Turno sin hora, por orden de llegada</button></div>
     <details class="gmas" id="ciOtra"${abre || fuera ? ' open' : ''}><summary>Escribir otra fecha u hora</summary><div class="grid2"><div><label class="f" for="ciFe">Fecha</label><input class="in" id="ciFe" type="date" value="${CI.fecha}" onchange="CI.fecha=this.value||CI.fecha;ciQuien();ciCuando()"></div><div><label class="f" for="ciHo">Hora</label><input class="in" id="ciHo" type="time" value="${CI.hora || ''}" onchange="CI.hora=this.value;if(CI.hora)CI.sinHora=false;ciCuando()"></div></div></details>`;
   const s = $('#ciDias'); s.scrollLeft = izq; const on = s.querySelector('.on'); if (on && (on.offsetLeft + on.offsetWidth > s.scrollLeft + s.clientWidth || on.offsetLeft < s.scrollLeft)) s.scrollLeft = on.offsetLeft - 60;
@@ -10238,6 +10289,16 @@ function borrarCas(quita) {
 }
 
 /* ---------- Estadísticas ---------- */
+/* Las citas del período y lo que hizo cada quien */
+function estadServ([a, b], ventas) {
+  if (!esServ()) return '';
+  const l = citas().filter(c => c.fecha >= a && c.fecha <= b), por = {};
+  const de = (id, n) => por[id || ''] ||= { id, n: id ? trabNom(id, n) : '', serv: 0, tot: 0 };
+  ventas.forEach(m => (m.items || []).filter(i => i.serv).forEach(i => { const x = de(i.empId, i.empNombre); x.serv += i.cant; x.tot += i.cant * i.precio; }));
+  const gen = Object.values(por).sort((x, y) => y.tot - x.tot);
+  return `<section class="card"><h3>Citas</h3>${cuentaCitas(l)}</section>
+    ${S.trabajadores.length && gen.length ? `<section class="card"><h3>Lo que hizo cada quien</h3><table class="tbl"><tr><th>${mayus(gente()[1])}</th><th class="r">Servicios</th><th class="r">Cobrado</th></tr>${gen.map(x => `<tr><td>${x.id ? `<i class="pto cx-${colEmp(x.id)}"></i> ${sinTrad(x.n)}` : 'Sin asignar'}</td><td class="r num">${x.serv}</td><td class="r num" style="font-weight:700">${money(redondear(x.tot))}</td></tr>`).join('')}</table></section>` : ''}`;
+}
 function vEstadisticas() {
   const yo = esPersonal(), r = rango(), movs = movsPeriodo(), t = totales(movs);
   const ventas = movs.filter(m => m.tipo === 'venta'), gastosM = movs.filter(m => m.tipo === 'gasto' && !pendiente(m));
@@ -10259,10 +10320,10 @@ function vEstadisticas() {
   return {
     titulo: 'Estadísticas',
     acciones: `<button class="btn gray" onclick="exportarCSV(movsPeriodo())">${ic('pdf', 18)}Ver reporte</button>`,
-    html: barraFiltros(false) + cifras + `
+    html: barraFiltros(false) + cifras + estadServ(r, ventas) + `
     <section class="card"><div class="gf-h"><h3>${yo ? 'Ingresos y gastos' : 'Ventas y gastos'}</h3>${ventas.length || gastosM.length ? leyenda(series) : ''}</div>
       ${ventas.length || gastosM.length ? grafica('periodo', { tit: yo ? 'Ingresos y gastos del período' : 'Ventas y gastos del período', alto: innerWidth < 640 ? 240 : 300, series, puntos: puntosPeriodo(r, movs) }) : vacio('stats', yo ? 'No hay nada anotado en este período.' : 'No hay ventas ni gastos en este período.', nueva, gasto)}</section>
-    ${yo || !ventas.length ? '' : `<section class="card"><h3>Productos más vendidos</h3>${top.length ? `<table class="tbl"><tr><th>Producto</th><th class="r d-only">Unid.</th><th class="r d-only">Vendido</th><th class="r">Ganancia est.</th></tr>
+    ${yo || !ventas.length ? '' : `<section class="card"><h3>${esServ() ? 'Lo que más se hizo' : 'Productos más vendidos'}</h3>${top.length ? `<table class="tbl"><tr><th>${esServ() ? 'Servicio o producto' : 'Producto'}</th><th class="r d-only">Unid.</th><th class="r d-only">Vendido</th><th class="r">Ganancia est.</th></tr>
       ${top.map(p => `<tr><td><span class="pn">${avatar(p.n, p.id)}<span><span>${esc(p.n)}</span><span class="m-only num">${p.u} unid. · ${money(p.ing)}</span></span></span></td><td class="r num d-only">${p.u}</td><td class="r num d-only"><span class="num ${p.ing ? 'd-ent' : ''}">${money(p.ing)}</span></td><td class="r num" style="font-weight:700"><span class="num ${tonoN(p.ing - p.cos)}">${cifra(p.ing - p.cos)}</span></td></tr>`).join('')}</table>`
       : vacio(tipoAct().ico, 'Sin ventas de productos en este período.')}</section>`}
     ${ventas.length || gastosM.length ? `<div class="cols">
@@ -12101,7 +12162,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.2', nombre: 'Citas por mes' };
+const VERSION = { num: '3.3', nombre: 'Calendario primero' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -12558,6 +12619,25 @@ Próximas citas|Upcoming appointments
 Citas sin cerrar|Open appointments
 De días anteriores. Cóbralas o márcalas.|From previous days. Charge or update them.
 Total del día|Day total
+En el calendario, debajo del mes, están tus próximas citas y luego las estadísticas de ese mes.|On the calendar, your upcoming appointments and that month's statistics are right below the month.
+Por la mañana|Morning
+Por la tarde|Afternoon
+Próximas|Upcoming
+Mañana|Tomorrow
+Ver todas|See all
+Registrar servicio sin cita|Record a walk-in service
+No hay citas próximas. Anota una y sale aquí con su hora.|No upcoming appointments. Add one and it shows here with its time.
+Anotadas|Booked
+Atendidas|Completed
+Canceladas|Canceled
+No asistieron|No-shows
+Lo que hizo cada quien|What each person did
+Lo que más se hizo|Most requested
+Servicio o producto|Service or product
+Calendario primero|Calendar first
+Si tu negocio trabaja con citas, abajo tienes Calendario, Próximas, Estadísticas y Clientes. Grow abre directo en el calendario. Inicio y Vender siguen en Más.|If your business takes appointments, the bottom bar now has Calendar, Upcoming, Statistics and Customers. Grow opens right on the calendar. Home and Sell are still under More.
+En Próximas ves tus citas por día, con la hora y el nombre de cada cliente.|Upcoming lists your appointments by day, with each client's time and name.
+Estadísticas te dice cuántas citas se atendieron, se cancelaron o no llegaron, y cuánto hizo cada quien.|Statistics shows how many appointments were completed, canceled or no-shows, and how much each person did.
 Con citas|Booked
 A esa hora no se atiende:|Closed at that time:
 Horas en que nunca atiendes|Times you never work
