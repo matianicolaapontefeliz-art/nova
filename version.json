@@ -1,14 +1,25 @@
 {
-  "version": "3.3",
-  "nombre": "Calendario primero",
+  "version": "3.4",
+  "nombre": "Estadísticas con gráficas",
   "fecha": "2026-12-25",
   "novedades": [
-    "Si tu negocio trabaja con citas, abajo tienes Calendario, Próximas, Estadísticas y Clientes. Grow abre directo en el calendario. Inicio y Vender siguen en Más.",
-    "En el calendario, debajo del mes, están tus próximas citas y luego las estadísticas de ese mes.",
-    "En Próximas ves tus citas por día, con la hora y el nombre de cada cliente.",
-    "Estadísticas te dice cuántas citas se atendieron, se cancelaron o no llegaron, y cuánto hizo cada quien."
+    "Estadísticas nuevas, con varios tipos de gráficas: columnas, líneas, barras y un mapa de tus días y horas más llenos.",
+    "Cada cifra te dice cuánto subió o bajó contra el período anterior.",
+    "Ves cómo terminaron tus citas, qué servicios se hacen más, cuánto hizo cada quien y cómo te pagaron.",
+    "Estadísticas abre en el mes y recuerda el período que elijas, sin cambiar el de Balance."
   ],
   "historial": [
+    {
+      "version": "3.3",
+      "nombre": "Calendario primero",
+      "fecha": "2026-12-25",
+      "novedades": [
+        "Si tu negocio trabaja con citas, abajo tienes Calendario, Próximas, Estadísticas y Clientes. Grow abre directo en el calendario. Inicio y Vender siguen en Más.",
+        "En el calendario, debajo del mes, están tus próximas citas y luego las estadísticas de ese mes.",
+        "En Próximas ves tus citas por día, con la hora y el nombre de cada cliente.",
+        "Estadísticas te dice cuántas citas se atendieron, se cancelaron o no llegaron, y cuánto hizo cada quien."
+      ]
+    },
     {
       "version": "3.2",
       "nombre": "Citas por mes",
