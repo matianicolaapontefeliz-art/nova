@@ -1450,8 +1450,15 @@ body:has(.botw) main{max-width:none;padding:0}
 .ct-qr{display:flex;flex-direction:column;align-items:center;text-align:center}
 .ct-qr canvas{width:13.75rem;height:13.75rem;border:var(--b) solid var(--line);border-radius:.875rem;image-rendering:pixelated}
 .ct-qr p{margin:.5rem 0 0}
-.rsv-f{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem 7.5rem;gap:.5rem;align-items:center;margin:.375rem 0}
+.rsv-f{display:grid;grid-template-columns:6.75rem minmax(0,1fr) minmax(0,1fr);gap:.375rem;align-items:center;margin:.5rem 0}
+.rsv-f>*{min-width:0;width:100%}
+.rsv-f .encargo-c{display:flex;align-items:center;gap:.375rem;margin:0;padding:0;border:0;white-space:nowrap}
+.rsv-f .encargo-c span{font-weight:600}
+.rsv-f .in{padding-inline:.375rem;font-size:.875rem}
+.rsv-desc{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
 .rsv-cer{grid-template-columns:minmax(0,1fr) auto}
+.rsv-cer .btn{width:auto;padding:.5rem .75rem}
+#rsv .btn.sm{margin-top:.5rem;padding:.5rem .875rem}
 .ct-qr .link{color:var(--ink2);font-size:var(--t1);word-break:break-all}
 .ct-b{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.875rem 0 .25rem}
 .ct-b .btn{padding-inline:.5rem}
