@@ -1,7 +1,7 @@
 // Marketplace: con internet siempre trae lo nuevo; sin internet abre la última página guardada.
 // Los negocios, los pedidos y las cuentas van directo al servidor: aquí no se guarda ningún dato de nadie.
-const CACHE = 'grow-market-2';
-const BASE = ['./', 'estilo.css', 'app.js', 'bienvenida.js', 'manifest.json', '../fuentes/inter-latin.woff2', '../fuentes/plus-jakarta-sans-latin.woff2', '../iconos/logo-ig-192.png'];
+const CACHE = 'grow-market-3';
+const BASE = ['./', 'estilo.css', 'app.js', 'bienvenida.js', 'manifest.json', '../fuentes/inter-latin.woff2', '../fuentes/plus-jakarta-sans-latin.woff2', 'iconos/marketplace-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(a => new Request(a, { cache: 'reload' })))).catch(() => {}).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('grow-market-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
@@ -13,7 +13,7 @@ self.addEventListener('push', e => {
   let m = {}; try { m = e.data ? e.data.json() : {}; } catch (x) {}
   e.waitUntil((async () => {
     (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).forEach(c => c.postMessage({ tipo: 'cambio' }));
-    await self.registration.showNotification(m.title || 'Tu pedido cambió', { body: m.body || '', tag: m.tag || 'mk', renotify: true, lang: 'es', icon: '../iconos/logo-ig-192.png', badge: '../iconos/insignia-96.png', data: { url: m.url || './#/pedidos' } });
+    await self.registration.showNotification(m.title || 'Tu pedido cambió', { body: m.body || '', tag: m.tag || 'mk', renotify: true, lang: 'es', icon: 'iconos/marketplace-192.png', badge: '../iconos/insignia-96.png', data: { url: m.url || './#/pedidos' } });
   })());
 });
 self.addEventListener('notificationclick', e => {
