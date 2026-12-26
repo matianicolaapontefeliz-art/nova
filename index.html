@@ -4380,10 +4380,76 @@ function fondoCine() {
     <div class="cf-sombra"></div>
   </div>`;
 }
-function verOlvido(b) {
-  const a = $('#cineOlvido'), abrir = a.hidden;
-  a.hidden = !abrir; b.setAttribute('aria-expanded', abrir);
-  if (abrir) a.scrollIntoView({ block: 'nearest', behavior: MOV_REDUCIDO ? 'auto' : 'smooth' });
+/* Contraseña olvidada: 1) el correo, 2) el código que llega y la contraseña nueva. Al terminar, ya está dentro */
+const REC = { correo: '', hasta: 0, tm: 0 };
+function abrirRecuperar(correo) {
+  if (correo === undefined) correo = $('#entU')?.value.trim() || '';
+  REC.correo = correo.includes('@') ? correo : '';
+  pintarRecuperar(`<h2>Recupera tu cuenta</h2>
+      <p class="sub">Escribe el correo de tu cuenta y te mandamos un código.</p>
+      <label class="campo"><span>Correo</span><span class="campo-w"><input id="recU" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="tucorreo@ejemplo.com" value="${esc(REC.correo)}" required></span></label>
+      <div class="msg" id="entMsg" role="status"></div>
+      <button class="ent" id="entOk" type="submit">Enviar código</button>
+      <div class="cine-ayuda"><p><b>¿Tu cuenta no tiene correo?</b> Pídele al dueño del negocio que te ponga una contraseña nueva en «Usuarios y contraseñas».</p></div>`, 'pedirCodigo()', '#recU');
+}
+function pintarRecuperar(html, alEnviar, foco) {
+  clearInterval(REC.tm);
+  const d = puerta('Recuperar cuenta', 'cine');
+  d.innerHTML = `${fondoCine()}
+  <div class="cine-col">
+    ${marcaGrow()}
+    <form class="cine-tarjeta" onsubmit="event.preventDefault();${alEnviar}" autocomplete="on">
+      ${html}
+      <button type="button" class="cine-lnk" onclick="cerrarRecuperar()">Volver a iniciar sesión</button>
+      <div class="cine-carga" aria-hidden="true"><svg viewBox="247 118 272 243">${barrasGrow()}</svg><span>Un momento…</span></div>
+    </form>
+  </div>`;
+  mostrarPuerta(d);
+  d.querySelectorAll('.campo input').forEach(i => i.addEventListener('input', pulsoCampo));
+  setTimeout(() => $(foco)?.focus({ preventScroll: true }), 50);
+}
+function cerrarRecuperar() { clearInterval(REC.tm); abrirEntrada(); if (REC.correo) $('#entU').value = REC.correo; }
+const errRecuperar = e => /fetch|network|Failed/i.test(e.message) ? 'Sin internet. Conéctate e intenta otra vez.' : e.message;
+async function pedirCodigo(otra) {
+  const m = $('#entMsg'), b = otra ? $('#recOtro') : $('#entOk');
+  if (!otra) REC.correo = $('#recU').value.trim();
+  b.disabled = true; m.className = 'msg'; m.textContent = 'Enviando el código…';
+  try {
+    const j = await apiPublica('/app/recuperar', { correo: REC.correo, idioma: enIngles() ? 'en' : 'es' });
+    REC.hasta = Date.now() + (j.espera || 60) * 1000;
+    if (!otra) pintarCodigo(); else { m.className = 'msg aviso'; m.textContent = 'Listo. Usa el último código que te llegó.'; esperaCodigo(); }
+  } catch (e) { m.className = 'msg mal'; m.textContent = errRecuperar(e); b.disabled = false; }
+}
+function pintarCodigo() {
+  pintarRecuperar(`<h2>Revisa tu correo</h2>
+      <p class="sub"><b translate="no" style="overflow-wrap:anywhere">${esc(REC.correo)}</b><br><span>Si ese correo tiene una cuenta, te llega un código de 6 números. Míralo también en «Spam».</span></p>
+      <input type="hidden" name="username" autocomplete="username" value="${esc(REC.correo)}">
+      <label class="campo"><span>Código</span><span class="campo-w"><input id="recK" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" required></span></label>
+      ${campoClave('recC', 'Contraseña nueva', 'new-password', 'new-password', 'Mínimo 6 caracteres.')}
+      <div class="msg" id="entMsg" role="status"></div>
+      <button class="ent" id="entOk" type="submit">Cambiar y entrar</button>
+      <button type="button" class="cine-lnk" id="recOtro" onclick="pedirCodigo(true)">Enviar otro código</button>`, 'usarCodigo()', '#recK');
+  esperaCodigo();
+}
+function esperaCodigo() {
+  clearInterval(REC.tm);
+  const ver = () => {
+    const b = $('#recOtro'), s = Math.ceil((REC.hasta - Date.now()) / 1000); if (!b) return clearInterval(REC.tm);
+    b.disabled = s > 0; b.textContent = s > 0 ? (enIngles() ? `Send another code in ${s} s` : `Enviar otro código en ${s} s`) : 'Enviar otro código'; if (s <= 0) clearInterval(REC.tm);
+  };
+  ver(); REC.tm = setInterval(ver, 1000);
+}
+async function usarCodigo() {
+  const codigo = $('#recK').value.replace(/\D/g, ''), clave = claveNormal($('#recC').value), b = $('#entOk'), m = $('#entMsg');
+  const mal = (t, i) => { m.className = 'msg mal'; m.textContent = t; $(i)?.focus(); };
+  if (codigo.length !== 6) return mal('El código tiene 6 números.', '#recK');
+  if (clave.length < 6) return mal('La contraseña debe tener 6 caracteres o más.', '#recC');
+  b.disabled = true; m.className = 'msg'; m.textContent = 'Un momento…';
+  try {
+    const j = await apiPublica('/app/recuperar', { correo: REC.correo, codigo, clave, aparato: nombreAparato() });
+    clearInterval(REC.tm); entrarCon(j, true);
+    toast('Contraseña cambiada. Ya estás dentro.');
+  } catch (e) { b.disabled = false; mal(errRecuperar(e), /contraseña/i.test(e.message) ? '#recC' : '#recK'); }
 }
 /* Al escribir, un destello recorre la base del campo */
 function pulsoCampo(e) {
@@ -4406,9 +4472,8 @@ function abrirEntrada(msg = '') {
       ${campoClave('entC', 'Contraseña', 'password', 'current-password')}
       <div class="cine-fila">
         <label class="cine-rec"><input type="checkbox" id="entRec" checked><span>Recordarme</span></label>
-        <button type="button" class="cine-lnk" aria-expanded="false" aria-controls="cineOlvido" onclick="verOlvido(this)">¿Olvidaste tu contraseña?</button>
+        <button type="button" class="cine-lnk" onclick="abrirRecuperar()">¿Olvidaste tu contraseña?</button>
       </div>
-      <div class="cine-ayuda" id="cineOlvido" hidden><p><b>Si trabajas en el negocio:</b> pídele al dueño que te ponga una contraseña nueva en «Usuarios y contraseñas».</p><p><b>Si eres el dueño:</b> todavía no se puede recuperar desde la app.</p></div>
       <div class="msg${msg ? ' aviso' : ''}" id="entMsg" role="status">${esc(msg)}</div>
       <button class="ent" id="entOk" type="submit">Entrar</button>
       <button type="button" class="cine-prueba" onclick="elegirPlan('gratis');abrirPasoPlan('negocio')">Prueba 1 mes gratis${ic('adelante', 20)}</button>
@@ -4422,6 +4487,17 @@ function abrirEntrada(msg = '') {
   d.querySelectorAll('.campo input').forEach(i => i.addEventListener('input', pulsoCampo));
   if (!TACTIL) setTimeout(() => $('#entU')?.focus({ preventScroll: true }), 50);
 }
+/* Ya hay sesión: la guarda, cambia al negocio de esa cuenta y abre la app */
+function entrarCon(j, recordar) {
+  guardarSesion({ token: j.token, yo: j.yo }, recordar);
+  localStorage.setItem(CUENTAS_KEY, '1');
+  if (cambiarNegocioLocal(j.yo.negocio)) { location.reload(); return false; }
+  if (!S.config.waUrl) S.config.waUrl = URL_SERVIDOR;
+  guardar();
+  const abrirApp = () => { const d = $('#entrada'); d.close(); d.innerHTML = ''; render(); };
+  if (document.startViewTransition && !MOV_REDUCIDO) document.startViewTransition(abrirApp); else abrirApp();
+  syncAhora(); return true;
+}
 async function entrar() {
   /* Los teclados de teléfono a veces ponen espacios al final o cambian el guion «-» por una raya «—» */
   const u = $('#entU').value.trim().replace(/^@/, ''), cruda = $('#entC').value, c = claveNormal(cruda), b = $('#entOk'), m = $('#entMsg');
@@ -4431,15 +4507,7 @@ async function entrar() {
   try {
     /* claveCruda: solo sirve a cuentas guardadas antes con espacios o rayas */
     const j = await apiPublica('/app/entrar', { usuario: u, clave: c, ...(cruda !== c ? { claveCruda: cruda } : {}), aparato: nombreAparato() });
-    guardarSesion({ token: j.token, yo: j.yo }, recordar);
-    localStorage.setItem(CUENTAS_KEY, '1');
-    if (cambiarNegocioLocal(j.yo.negocio)) { location.reload(); return; }
-    if (!S.config.waUrl) S.config.waUrl = URL_SERVIDOR;
-    guardar();
-    const abrirApp = () => { const d = $('#entrada'); d.close(); d.innerHTML = ''; render(); };
-    if (document.startViewTransition && !MOV_REDUCIDO) document.startViewTransition(abrirApp); else abrirApp();
-    syncAhora();
-    toast('Hola, ' + j.yo.nombre.split(' ')[0]);
+    if (entrarCon(j, recordar)) toast('Hola, ' + j.yo.nombre.split(' ')[0]);
   } catch (e) {
     m.className = 'msg mal'; m.textContent = /fetch|network|Failed/i.test(e.message) ? 'Sin internet. Para entrar necesitas conexión.' : e.message.replace('El usuario o la contraseña', 'El correo o la contraseña');
     b.disabled = false; $('#entC').select();
@@ -12832,7 +12900,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.12', nombre: 'Marketplace' };
+const VERSION = { num: '3.13', nombre: 'Recupera tu cuenta' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -14167,10 +14235,28 @@ Correo o usuario|Email or username
 Contraseña|Password
 Recordarme|Remember me
 ¿Olvidaste tu contraseña?|Forgot your password?
-Si trabajas en el negocio:|If you work at the business:
-pídele al dueño que te ponga una contraseña nueva en «Usuarios y contraseñas».|ask the owner to set a new password for you in “Users and passwords”.
-Si eres el dueño:|If you are the owner:
-todavía no se puede recuperar desde la app.|it can't be recovered from the app yet.
+Recupera tu cuenta|Recover your account
+Escribe el correo de tu cuenta y te mandamos un código.|Enter your account email and we'll send you a code.
+Enviar código|Send code
+Enviando el código…|Sending the code…
+¿Tu cuenta no tiene correo?|No email on your account?
+Pídele al dueño del negocio que te ponga una contraseña nueva en «Usuarios y contraseñas».|Ask the business owner to set a new password for you in “Users and passwords”.
+Volver a iniciar sesión|Back to sign in
+Un momento…|One moment…
+Revisa tu correo|Check your email
+Si ese correo tiene una cuenta, te llega un código de 6 números. Míralo también en «Spam».|If that email has an account, you'll get a 6-digit code. Check your spam folder too.
+Código|Code
+Contraseña nueva|New password
+Cambiar y entrar|Change and sign in
+Enviar otro código|Send another code
+Listo. Usa el último código que te llegó.|Done. Use the latest code you received.
+El código tiene 6 números.|The code has 6 digits.
+Contraseña cambiada. Ya estás dentro.|Password changed. You're in.
+Sin internet. Conéctate e intenta otra vez.|No internet. Connect and try again.
+Ese código no es correcto. Revísalo e intenta otra vez.|That code isn't right. Check it and try again.
+Ese código ya no sirve. Pide otro.|That code no longer works. Request another one.
+No pudimos mandar el correo ahora mismo. Intenta en un rato.|We couldn't send the email right now. Try again in a while.
+La recuperación por correo todavía no está lista. Pídele ayuda a quien te dio Grow.|Email recovery isn't ready yet. Ask whoever gave you Grow for help.
 Entrar|Sign in
 Prueba 1 mes gratis|Try 1 month free
 Grow sirve para tu negocio y para llevar tus cuentas personales.|Grow works for your business and for your personal finances.

@@ -1,13 +1,22 @@
 {
-  "version": "3.12",
-  "nombre": "Marketplace",
+  "version": "3.13",
+  "nombre": "Recupera tu cuenta",
   "fecha": "2026-12-26",
   "novedades": [
-    "Marketplace: pon tu negocio donde los clientes buscan. Ven tu catálogo y te hacen pedidos, encargos o citas.",
-    "Aceptas desde Grow: la venta queda en Por cobrar, el inventario baja y la cita entra en tu calendario.",
-    "Tus costos, tus ventas y tus clientes no se muestran a nadie. Lo enciendes y lo apagas cuando quieras."
+    "¿Olvidaste tu contraseña? Escribe tu correo al entrar, te llega un código y pones una nueva.",
+    "Si tu cuenta no tiene correo, pónselo en Configuraciones, en Cuenta y seguridad."
   ],
   "historial": [
+    {
+      "version": "3.12",
+      "nombre": "Marketplace",
+      "fecha": "2026-12-26",
+      "novedades": [
+        "Marketplace: pon tu negocio donde los clientes buscan. Ven tu catálogo y te hacen pedidos, encargos o citas.",
+        "Aceptas desde Grow: la venta queda en Por cobrar, el inventario baja y la cita entra en tu calendario.",
+        "Tus costos, tus ventas y tus clientes no se muestran a nadie. Lo enciendes y lo apagas cuando quieras."
+      ]
+    },
     {
       "version": "3.11",
       "nombre": "Editar casillas en el menú",
