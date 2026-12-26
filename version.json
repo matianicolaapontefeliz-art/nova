@@ -1,12 +1,23 @@
 {
-  "version": "3.13",
-  "nombre": "Recupera tu cuenta",
+  "version": "3.14",
+  "nombre": "Marketplace nuevo",
   "fecha": "2026-12-26",
   "novedades": [
-    "¿Olvidaste tu contraseña? Escribe tu correo al entrar, te llega un código y pones una nueva.",
-    "Si tu cuenta no tiene correo, pónselo en Configuraciones, en Cuenta y seguridad."
+    "El Marketplace se ve nuevo: más color, fotos grandes y búsqueda por precio, zona y abierto ahora.",
+    "Pon más fotos, tallas, colores y extras a tus productos. El cliente los elige al pedir.",
+    "Encargos a la medida: el cliente describe lo que quiere, tú le pones precio y decide si lo acepta.",
+    "En las citas, las horas ocupadas salen bloqueadas."
   ],
   "historial": [
+    {
+      "version": "3.13",
+      "nombre": "Recupera tu cuenta",
+      "fecha": "2026-12-26",
+      "novedades": [
+        "¿Olvidaste tu contraseña? Escribe tu correo al entrar, te llega un código y pones una nueva.",
+        "Si tu cuenta no tiene correo, pónselo en Configuraciones, en Cuenta y seguridad."
+      ]
+    },
     {
       "version": "3.12",
       "nombre": "Marketplace",
