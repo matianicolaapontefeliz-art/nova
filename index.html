@@ -12463,7 +12463,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.8', nombre: 'PIN más seguro' };
+const VERSION = { num: '3.9', nombre: 'Reservas en línea' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -12920,6 +12920,27 @@ Próximas citas|Upcoming appointments
 Citas sin cerrar|Open appointments
 De días anteriores. Cóbralas o márcalas.|From previous days. Charge or update them.
 Total del día|Day total
+Reservas en línea|Online bookings
+Reservas en línea: tus clientes reservan con un link o un código QR, sin crear cuenta.|Online bookings: your clients book with a link or a QR code, no account needed.
+Enviar link|Send link
+Copiar link|Copy link
+Abrir página|Open page
+Código QR|QR code
+Servicios que se pueden reservar|Services that can be booked
+Días y horas de trabajo|Working days and hours
+Descansos (cada semana)|Breaks (every week)
+Agregar día cerrado|Add closed day
+Encender reservas|Turn on bookings
+Apagar|Turn off
+Imprimir|Print
+Cancelar mi cita|Cancel my appointment
+Reservar cita|Book appointment
+Confirmar cita|Confirm appointment
+Para reservas en línea, primero conecta el servidor de tu negocio en Configuraciones.|For online bookings, first connect your business server in Settings.
+Reservas guardadas|Bookings saved
+Permite las ventanas emergentes para imprimir.|Allow pop-ups to print.
+Escanea para reservar tu cita|Scan to book your appointment
+Tus clientes reservan desde un enlace o un código QR, sin crear cuenta. Enciende las reservas para obtener tu enlace.|Your clients book from a link or a QR code, no account needed. Turn on bookings to get your link.
 PIN más seguro|Safer PIN
 El PIN nuevo ahora tiene 6 números. Si ya tienes uno de 4, sigue funcionando; cámbialo cuando quieras.|A new PIN now has 6 digits. If you already have one with 4, it keeps working; change it whenever you like.
 Copias más seguras|Safer backups
