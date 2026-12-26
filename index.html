@@ -3755,7 +3755,7 @@ function enviarRecibo(id) {
 const waListo = () => !!(S.config.waUrl && (S.config.waClave || (typeof SES !== 'undefined' && SES)));
 async function waApi(ruta, datos, opc = {}) {
   /* Una cuenta nueva solo usa lo suyo (datos, equipo, asistente y voz); WhatsApp, pedidos en línea y bóveda son del primer negocio */
-  if (SES && SES.yo.negocio && !/^\/(sync|bot|voz|app\/|historial|consejo|factura|catalogo)/.test(ruta)) { const e = new Error('Esa función todavía no está disponible en tu cuenta.'); e.status = 403; throw e; }
+  if (SES && SES.yo.negocio && !/^\/(sync|bot|voz|app\/|historial|consejo|factura|catalogo|reservas)/.test(ruta)) { const e = new Error('Esa función todavía no está disponible en tu cuenta.'); e.status = 403; throw e; }
   const r = await fetch(S.config.waUrl.replace(/\/+$/, '') + ruta, {
     method: datos ? 'POST' : 'GET', signal: opc.signal,
     headers: { Authorization: SES ? 'Usuario ' + SES.token : 'Bearer ' + S.config.waClave, ...(datos ? { 'Content-Type': 'application/json' } : {}) },
@@ -12463,7 +12463,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.9', nombre: 'Reservas en línea' };
+const VERSION = { num: '3.9.1', nombre: 'Reservas en línea' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }

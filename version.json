@@ -1,11 +1,19 @@
 {
-  "version": "3.9",
+  "version": "3.9.1",
   "nombre": "Reservas en línea",
   "fecha": "2026-12-26",
   "novedades": [
-    "Reservas en línea: tus clientes reservan con un link o un código QR, sin crear cuenta. Lo encuentras en Citas, con el botón Reservas en línea."
+    "Arreglo: el botón Reservas en línea ya funciona en todas las cuentas."
   ],
   "historial": [
+    {
+      "version": "3.9",
+      "nombre": "Reservas en línea",
+      "fecha": "2026-12-26",
+      "novedades": [
+        "Reservas en línea: tus clientes reservan con un link o un código QR, sin crear cuenta. Lo encuentras en Citas, con el botón Reservas en línea."
+      ]
+    },
     {
       "version": "3.8",
       "nombre": "PIN más seguro",
