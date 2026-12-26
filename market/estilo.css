@@ -327,6 +327,17 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1) brightness(
 .dlg[open]{animation:sube .22s var(--sal)}
 @keyframes sube{from{opacity:0;transform:scale(.97)}}
 
+/* Instalar como app */
+.ins{position:relative;display:grid;grid-template-columns:3.5rem minmax(0,1fr) auto;align-items:center;gap:.875rem;margin-top:1.5rem;padding:1rem 3.25rem 1rem 1rem;border:1px solid var(--line);border-radius:1.25rem}
+.ins img,.ins-p>img{border:1px solid var(--line);border-radius:22%}
+.ins b{display:block;font:700 1.0625rem/1.25 "Plus Jakarta Sans",sans-serif}.ins small{display:block;margin-top:.125rem;font-size:.8125rem;color:var(--ink2)}
+.ins-x{position:absolute;top:.25rem;right:.25rem;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;background:none;color:var(--ink2)}.ins-x svg{width:1.125rem;height:1.125rem}
+@media (max-width:30rem){.ins{grid-template-columns:3.5rem minmax(0,1fr);padding-right:1rem}.ins span{padding-right:2rem}.ins .btn{grid-column:1/-1}}
+.ins-p>img{display:block;margin-bottom:1.25rem}
+.pasos-i{display:grid;gap:.75rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.pasos-i li{display:grid;grid-template-columns:2.75rem 1fr;align-items:center;gap:.875rem}
+.pasos-i span{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:.875rem;background:#f4f4f4}.pasos-i svg,.ins-ok svg{width:1.375rem;height:1.375rem}
+.ins-ok{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.75rem;margin-top:1.5rem;padding:1rem;border-radius:1rem;background:#e6f5ec}
 /* Bienvenida */
 .con-bienv{overflow:hidden}
 .bienv{position:fixed;inset:0;z-index:50;background:#fff;transition:background-color .25s ease}
