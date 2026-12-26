@@ -1,12 +1,22 @@
 {
-  "version": "3.11",
-  "nombre": "Editar casillas en el menú",
+  "version": "3.12",
+  "nombre": "Marketplace",
   "fecha": "2026-12-26",
   "novedades": [
-    "Edita las casillas en el mismo menú: toca Más y luego Editar casillas para ordenarlas, quitarlas, agregarlas o cambiarles el nombre.",
-    "Reservas en línea ya es una casilla más: puedes moverla, quitarla o cambiarle el nombre."
+    "Marketplace: pon tu negocio donde los clientes buscan. Ven tu catálogo y te hacen pedidos, encargos o citas.",
+    "Aceptas desde Grow: la venta queda en Por cobrar, el inventario baja y la cita entra en tu calendario.",
+    "Tus costos, tus ventas y tus clientes no se muestran a nadie. Lo enciendes y lo apagas cuando quieras."
   ],
   "historial": [
+    {
+      "version": "3.11",
+      "nombre": "Editar casillas en el menú",
+      "fecha": "2026-12-26",
+      "novedades": [
+        "Edita las casillas en el mismo menú: toca Más y luego Editar casillas para ordenarlas, quitarlas, agregarlas o cambiarles el nombre.",
+        "Reservas en línea ya es una casilla más: puedes moverla, quitarla o cambiarle el nombre."
+      ]
+    },
     {
       "version": "3.10",
       "nombre": "Reservas en línea completas",

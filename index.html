@@ -1450,6 +1450,27 @@ body:has(.botw) main{max-width:none;padding:0}
 .ct-qr{display:flex;flex-direction:column;align-items:center;text-align:center}
 .ct-qr canvas{width:13.75rem;height:13.75rem;border:var(--b) solid var(--line);border-radius:.875rem;image-rendering:pixelated}
 .ct-qr p{margin:.5rem 0 0}
+/* Marketplace */
+.mk-e{margin-bottom:1rem}
+.mk-of{display:grid;gap:.5rem}
+.mk-of label{display:flex;align-items:center;gap:.875rem;min-height:3.75rem;padding:.625rem .875rem;border:var(--b) solid var(--line2);border-radius:.875rem;background:#fff;cursor:pointer}
+.mk-of label:has(:checked){border-color:var(--ink);background:var(--suave)}
+.mk-of label:has(:disabled){opacity:.55;cursor:default}
+.mk-of input{flex:none;width:1.375rem;height:1.375rem;margin:0;accent-color:var(--ink)}
+.mk-of span{flex:1;min-width:0;font-weight:600;line-height:1.35}
+.mk-of small{display:block;color:var(--muted);font-size:var(--t1);font-weight:400}
+.mk-c .ag-s>h3{margin-bottom:.25rem}
+.mk-c .ag-s>h3+p{margin:0 0 .75rem}
+.mk-v{display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:2rem 1.25rem;text-align:center}
+.mk-v>span{display:grid;place-items:center;width:4rem;height:4rem;border-radius:50%;background:var(--ink);color:#fff}
+.mk-v h3{margin:0;font-size:var(--t5)}
+.mk-v p{max-width:30rem;margin:0;color:var(--ink2)}
+.mk-v .btn{min-width:min(18rem,100%)}
+.mk-cat{max-height:26rem;overflow-y:auto}
+.mk-par{display:flex;align-items:center;gap:.5rem;margin-top:.75rem;padding:.625rem .75rem;border-radius:var(--r2);background:var(--suave);font-weight:600}
+.mk-par svg{flex:none}
+.mk-g{align-items:start}
+@media (max-width:620px){.mk-g{grid-template-columns:1fr;gap:0}}
 /* Reservas en línea */
 .rs-e{display:flex;align-items:center;gap:.875rem;padding:1rem}
 .rs-e>div{flex:1;min-width:0}
@@ -2733,6 +2754,7 @@ const IC = {
   llama: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/>',
   pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',
   ruta: '<path d="M12 2.5l8.5 8.5-8.5 8.5L3.5 11z"/><path d="M9 13v-2a1.5 1.5 0 0 1 1.5-1.5H15M13 7.5l2 2-2 2"/>',
+  mercado: '<path d="M12 21.5s-7.5-6.6-7.5-12a7.5 7.5 0 0 1 15 0c0 5.4-7.5 12-7.5 12z"/><path d="M8.5 8.2l.7-1.9h5.6l.7 1.9M8.5 8.2a1.17 1.17 0 0 0 2.330 0 1.17 1.17 0 0 0 2.340 0 1.17 1.17 0 0 0 2.330 0M9.2 9.8v2.7h5.6V9.8"/>',
   casa: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
   herramienta: '<path d="M15 4a5 5 0 0 0-4.6 6.9L4 17.3V20h2.7l6.4-6.4A5 5 0 0 0 20 9l-3 1-2-2 1-3z"/>',
   megafono: '<path d="M3 10v4h3l7 4V6L6 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
@@ -3809,7 +3831,7 @@ function enviarRecibo(id) {
 const waListo = () => !!(S.config.waUrl && (S.config.waClave || (typeof SES !== 'undefined' && SES)));
 async function waApi(ruta, datos, opc = {}) {
   /* Una cuenta nueva solo usa lo suyo (datos, equipo, asistente y voz); WhatsApp, pedidos en línea y bóveda son del primer negocio */
-  if (SES && SES.yo.negocio && !/^\/(sync|bot|voz|app\/|historial|consejo|factura|catalogo|reservas)/.test(ruta)) { const e = new Error('Esa función todavía no está disponible en tu cuenta.'); e.status = 403; throw e; }
+  if (SES && SES.yo.negocio && !/^\/(sync|bot|voz|app\/|historial|consejo|factura|catalogo|reservas|market)/.test(ruta)) { const e = new Error('Esa función todavía no está disponible en tu cuenta.'); e.status = 403; throw e; }
   const r = await fetch(S.config.waUrl.replace(/\/+$/, '') + ruta, {
     method: datos ? 'POST' : 'GET', signal: opc.signal,
     headers: { Authorization: SES ? 'Usuario ' + SES.token : 'Bearer ' + S.config.waClave, ...(datos ? { 'Content-Type': 'application/json' } : {}) },
@@ -4028,7 +4050,7 @@ async function cargarConectados() {
   try { CON = (await waApi('/app/conectados')).usuarios; } catch (e) { CON = { error: e.message }; }
   if (UI.vista === 'config') { const el = $('#conLista'); if (el) el.innerHTML = conHtml(); }
 }
-const VISTA_TXT = { citas: 'Citas', proximas: 'Próximas citas', reservas: 'Reservas en línea', paquetes: 'Paquetes', cabinas: 'Cabinas', comisiones: 'Comisiones', ventas: 'Ventas', gastos: 'Gastos', productos: 'Productos', inicio: 'Inicio', vender: 'Vender', servicios: 'Servicios', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', supermercados: 'Supermercados', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones', ahorros: 'Ahorros', consejos: 'Consejos', personalizar: 'Personalizar' };
+const VISTA_TXT = { citas: 'Citas', proximas: 'Próximas citas', reservas: 'Reservas en línea', market: 'Marketplace', paquetes: 'Paquetes', cabinas: 'Cabinas', comisiones: 'Comisiones', ventas: 'Ventas', gastos: 'Gastos', productos: 'Productos', inicio: 'Inicio', vender: 'Vender', servicios: 'Servicios', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', supermercados: 'Supermercados', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones', ahorros: 'Ahorros', consejos: 'Consejos', personalizar: 'Personalizar' };
 function haceTxt(s) { return s == null ? 'Nunca ha entrado' : s < 60 ? 'hace ' + s + ' s' : s < 3600 ? 'hace ' + Math.round(s / 60) + ' min' : s < 86400 ? 'hace ' + Math.round(s / 3600) + ' h' : 'hace ' + Math.round(s / 86400) + ' d'; }
 function conHtml() {
   if (!CON) return '<p class="small muted">Cargando…</p>';
@@ -5977,7 +5999,7 @@ function botRango(periodo) {
   const desde = { hoy: hoyS, ayer: ymd(new Date(d.getTime() - 86400000)), semana: ymd(new Date(d.getTime() - ((d.getDay() + 6) % 7) * 86400000)), mes: hoyS.slice(0, 8) + '01', anio: hoyS.slice(0, 5) + '01-01', todo: '0000' }[periodo] || hoyS;
   return { desde, hasta: periodo === 'ayer' ? desde : '9999', nom: BOT_PERIODOS[periodo] || 'hoy' };
 }
-const BOT_VISTAS = { inicio: 'Inicio', servicios: 'Servicios', impuestos: 'Impuestos', planes: 'Planes', vender: 'Vender', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', supermercados: 'Supermercados', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones' };
+const BOT_VISTAS = { inicio: 'Inicio', servicios: 'Servicios', impuestos: 'Impuestos', planes: 'Planes', vender: 'Vender', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', market: 'Marketplace', supermercados: 'Supermercados', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones' };
 const plural_ = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
 function botConsulta(que, periodo, producto) {
   const { desde, hasta, nom } = botRango(periodo);
@@ -6903,7 +6925,7 @@ document.addEventListener('pointerdown', e => document.querySelectorAll('#main .
 document.fonts?.ready.then(() => { document.querySelectorAll('#main .gf').forEach(el => { el._w = 0; }); pintarGraficas(); });
 
 /* ============ Estado de la interfaz ============ */
-const VISTAS = ['inicio', 'vender', 'servicios', ...CAS_NUEVAS, 'bot', 'porcobrar', 'enlinea', 'supermercados', 'balance', 'estadisticas', 'impuestos', 'inventario', 'clientes', 'proveedores', 'trabajadores', 'historial', 'config', 'ahorros', 'consejos', 'planes'];
+const VISTAS = ['inicio', 'vender', 'market', 'servicios', ...CAS_NUEVAS, 'bot', 'porcobrar', 'enlinea', 'supermercados', 'balance', 'estadisticas', 'impuestos', 'inventario', 'clientes', 'proveedores', 'trabajadores', 'historial', 'config', 'ahorros', 'consejos', 'planes'];
 const UI = { vista: 'inicio', per: 'dia', ref: hoy(), desde: hoy(), hasta: hoy(), met: '', sub: 'trans', tab: 'ing', buscar: '', bprod: '', cat: 'Todos', cajaVer: false, cfgAb: new Set() };
 { const v = new URLSearchParams(location.search).get('vista'); if (VISTAS.includes(v)) { UI.vista = v; UI.movio = true; } } /* accesos rápidos de la app instalada */
 const SOLO_BOD = document.documentElement.classList.contains('solo-bod');
@@ -7003,12 +7025,12 @@ function piezas(z) {
     for (const n of p ? NAV_PERSONAL : NAV) {
       if (typeof n === 'string') { l.push(n === '—' ? { k: 'sep-linea', sep: 1, l: 'Línea' } : { k: 'sep-gente', sep: 1, l: n.slice(1) }); continue; }
       const [k, i, t] = n;
-      if ((k === 'reservas' && !puedeRsv()) || (k === 'historial' && !esDueno()) || (k === 'supermercados' && !tipoAct().comida) || (k === 'productos' && ['Productos', 'Servicios'].includes(invT().nav))) continue;
-      l.push({ k, i: k === 'servicios' ? icoServ() : i, l: k === 'inventario' ? invT().nav : k === 'trabajadores' ? gente()[0] : t, fija: k === 'config', ...((k === 'reservas' ? esServ() : defVe(k)) ? {} : { o: true }) });
+      if ((k === 'reservas' && !puedeRsv()) || (k === 'market' && !puedeMk()) || (k === 'historial' && !esDueno()) || (k === 'supermercados' && !tipoAct().comida) || (k === 'productos' && ['Productos', 'Servicios'].includes(invT().nav))) continue;
+      l.push({ k, i: k === 'servicios' ? icoServ() : i, l: k === 'inventario' ? invT().nav : k === 'trabajadores' ? gente()[0] : t, fija: k === 'config', ...((k === 'reservas' ? esServ() : k === 'market' || defVe(k)) ? {} : { o: true }) });
     }
     /* Con plantilla: primero las de su oficio en su orden, después las ocultas y al final Configuraciones */
     if (plant()) {
-      const cal = plant().menu.includes('citas') ? 'citas' : 'servicios', va = ['inicio', ...plant().menu.flatMap(k => k === cal ? [k, 'reservas'] : [k])], fin = ['sep-linea', 'config'], de = ks => ks.map(k => l.find(x => x.k === k)).filter(Boolean);
+      const cal = plant().menu.includes('citas') ? 'citas' : 'servicios', va = ['inicio', ...plant().menu.flatMap(k => k === cal ? [k, 'reservas'] : [k]), 'market'], fin = ['sep-linea', 'config'], de = ks => ks.map(k => l.find(x => x.k === k)).filter(Boolean);
       l.forEach(x => { if (x.k === 'sep-gente') x.o = true; });
       l.splice(0, l.length, ...de(va), ...l.filter(x => !va.includes(x.k) && !fin.includes(x.k)), ...de(fin));
     }
@@ -7245,7 +7267,7 @@ for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, e =
 
 /* ============ Render principal ============ */
 const NAV = [
-  ['inicio', 'inicio', 'Inicio'], ['vender', 'vender', 'Vender'], ['citas', 'calendario', 'Citas'], ['reservas', 'web', 'Reservas en línea'], ['servicios', 'tijera', 'Servicios'], ['paquetes', 'regalo', 'Paquetes'], ['cabinas', 'puerta', 'Cabinas'], ['comisiones', 'billete', 'Comisiones'], ['ventas', 'entra', 'Ventas'], ['gastos', 'gasto', 'Gastos'], ['productos', 'bolsa', 'Productos'], ['bot', 'bot', 'XIOM.IA'], ['porcobrar', 'reloj', 'Por cobrar'], ['enlinea', 'web', 'Pedidos en línea'], ['balance', 'balance', 'Balance'], ['estadisticas', 'stats', 'Estadísticas'], ['impuestos', 'banco', 'Impuestos'], ['inventario', 'caja', 'Inventario'], ['supermercados', 'tienda', 'Supermercados'],
+  ['inicio', 'inicio', 'Inicio'], ['vender', 'vender', 'Vender'], ['citas', 'calendario', 'Citas'], ['reservas', 'web', 'Reservas en línea'], ['market', 'mercado', 'Marketplace'], ['servicios', 'tijera', 'Servicios'], ['paquetes', 'regalo', 'Paquetes'], ['cabinas', 'puerta', 'Cabinas'], ['comisiones', 'billete', 'Comisiones'], ['ventas', 'entra', 'Ventas'], ['gastos', 'gasto', 'Gastos'], ['productos', 'bolsa', 'Productos'], ['bot', 'bot', 'XIOM.IA'], ['porcobrar', 'reloj', 'Por cobrar'], ['enlinea', 'web', 'Pedidos en línea'], ['balance', 'balance', 'Balance'], ['estadisticas', 'stats', 'Estadísticas'], ['impuestos', 'banco', 'Impuestos'], ['inventario', 'caja', 'Inventario'], ['supermercados', 'tienda', 'Supermercados'],
   '§Tu gente', ['clientes', 'clientes', 'Clientes'], ['proveedores', 'proveedores', 'Proveedores'], ['trabajadores', 'trabajadores', 'Trabajadores'], '—', ['historial', 'escudo', 'Historial'], ['planes', 'billete', 'Planes'], ['config', 'config', 'Configuraciones'],
 ];
 function menu(on) {
@@ -7310,6 +7332,7 @@ function render() {
   if (!UI.movio && !SOLO_BOD && UI.vista === 'inicio' && esServ() && citas().length) { UI.vista = vistaCal(); UI.servTab = 'ag'; }
   if (UI.vista === 'proximas' && !esServ()) UI.vista = 'inicio';
   if (UI.vista === 'reservas' && !puedeRsv()) UI.vista = 'inicio';
+  if (UI.vista === 'market' && !puedeMk()) UI.vista = 'inicio';
   if (esPersonal() && SOLO_NEGOCIO.includes(UI.vista)) UI.vista = 'inicio';
   if (PZ && PZ.menu && !(PZ.modo === modoDis() && esDueno())) PZ = null;
   if (UI.vista === 'personalizar' && !(PZ && PZ.modo === modoDis() && esDueno())) { PZ = null; UI.vista = 'inicio'; }
@@ -7331,13 +7354,14 @@ function render() {
     const nPed = k === 'porcobrar' ? S.movimientos.filter(m => m.tipo === 'venta' && pendiente(m)).length : 0;
     const nCit = k === 'citas' || (k === 'servicios' && !veCas('citas')) ? citas().filter(c => c.fecha === hoy() && (c.estado === 'pendiente' || c.estado === 'proceso')).length : 0;
     const nSup = k === 'supermercados' ? (S.facturasSuper || []).filter(f => f.estado === 'pendiente').length : 0;
-    const extra = nWeb ? `<span class="cnt nuevo" title="Pedidos nuevos">${nWeb}</span>` : nCit ? `<span class="cnt" title="Citas por atender hoy">${nCit}</span>` : nSup ? `<span class="cnt" title="Pedidos de supermercados por cobrar">${nSup}</span>` : nPed ? `<span class="cnt" title="Pedidos por cobrar">${nPed}</span>` : k === 'clientes' && nCob ? `<span class="cnt" title="Clientes que te deben">${nCob}</span>` : k === 'proveedores' && nPag ? `<span class="cnt bad" title="Gastos por pagar">${nPag}</span>` : '';
+    const nMk = k === 'market' ? mkNuevos().length + MK.espera : 0;
+    const extra = nMk ? `<span class="cnt nuevo" title="Por responder">${nMk}</span>` : nWeb ? `<span class="cnt nuevo" title="Pedidos nuevos">${nWeb}</span>` : nCit ? `<span class="cnt" title="Citas por atender hoy">${nCit}</span>` : nSup ? `<span class="cnt" title="Pedidos de supermercados por cobrar">${nSup}</span>` : nPed ? `<span class="cnt" title="Pedidos por cobrar">${nPed}</span>` : k === 'clientes' && nCob ? `<span class="cnt" title="Clientes que te deben">${nCob}</span>` : k === 'proveedores' && nPag ? `<span class="cnt bad" title="Gastos por pagar">${nPag}</span>` : '';
     return `<button class="nav ${UI.vista === k ? 'on' : ''}" data-k="${k}" onclick="ir('${k}')" ${UI.vista === k ? 'aria-current="page"' : ''}><span class="ti${claseCas(n)}">${ic(i, 19)}</span>${l}${extra}</button>`;
   }).join('') + (esDueno() && UI.vista !== 'personalizar' ? `<button type="button" class="nav ed-m" onclick="editarMenu()"><span class="ti">${ic('lapiz', 19)}</span>Editar casillas</button>` : '') + (puedeInstalar() && TACTIL ? `<button class="nav" onclick="menu(false);instalarYa()"><span class="ti">${ic('descargar', 19)}</span>Instalar en el teléfono</button>` : '') + `<div class="side-ver"><button class="ver" onclick="menu(false);abrirNovedades()" title="Ver lo nuevo de esta versión">Versión ${VERSION.num}</button></div></div><div class="side-pie">` + (NUEVA ? `<button class="actualizar" onclick="menu(false);abrirAvisoNueva()"><span class="ai">${ic('descargar', 18)}</span><span>Actualización lista<small>Versión ${esc(NUEVA.version)} · ${esc(NUEVA.nombre || '')}</small></span></button>` : '') + (puedeInstalar() ? `<button class="instalar" onclick="menu(false);${TACTIL ? 'abrirInstalar' : 'instalarYa'}()"><img src="logo-grow.svg" alt=""><span>${TACTIL ? 'Instalar la app<small>Tenla en tu pantalla de inicio</small>' : 'Descargar app de escritorio<small>Tenla en tu laptop, a un clic</small>'}</span></button>` : '') + (pinActivo() ? `<button class="bloq" onclick="menu(false);bloquear()">${ic('candado', 16)}Bloquear</button>` : '') + (typeof cajaUsuario === 'function' ? cajaUsuario() : '') + '</div>';
   $('.side-nav').scrollTop = altoMenu;
   document.title = SOLO_BOD ? 'XIOM.IA · ' + S.config.negocio : S.config.negocio + (esPersonal() ? ' · Mis finanzas' : ' · Gestión de ventas');
   $('#fav').href = S.config.logo || 'iconos/favicon.svg';
-  const vista = UI.vista.startsWith('x-') ? vCasilla() : { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, servicios: vServicios, citas: vCitas, proximas: vProximas, reservas: vReservas, paquetes: () => vPaquetes(), cabinas: vCabinas, comisiones: vComis, ventas: () => vMovs('venta'), gastos: () => vMovs('gasto'), productos: () => vInventario(true), porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, impuestos: vImpuestos, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador, personalizar: vPersonalizar }[UI.vista]();
+  const vista = UI.vista.startsWith('x-') ? vCasilla() : { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, servicios: vServicios, citas: vCitas, proximas: vProximas, reservas: vReservas, market: vMarket, paquetes: () => vPaquetes(), cabinas: vCabinas, comisiones: vComis, ventas: () => vMovs('venta'), gastos: () => vMovs('gasto'), productos: () => vInventario(true), porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, impuestos: vImpuestos, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador, personalizar: vPersonalizar }[UI.vista]();
   $('#pageH').innerHTML = `<button class="hamb" onclick="menu(true)" aria-label="${NUEVA ? 'Abrir menú (hay una actualización)' : 'Abrir menú'}">${ic('menu', 24)}${NUEVA ? '<span class="burger-dot" aria-hidden="true"></span>' : ''}</button><img class="mlogo" src="${logoSrc()}" alt="" ${LOGO_ERR}><h1>${tituloCas(vista.titulo)}</h1><div class="acts">${vista.acciones || ''}${SOLO_BOD ? (UI.vista !== 'bot' ? `<button class="btn gray sm" onclick="UI.vista='bot';render()" title="Volver al chat" aria-label="Volver a XIOM.IA">${ic('bot', 16)}<span class="nc-t">XIOM.IA</span></button>` : '') + `<button class="btn gray sm" onclick="abrirAppCompleta()" title="Abrir la app completa" aria-label="Abrir la app completa">${ic('menu', 16)}<span class="nc-t">App</span></button>` : ''}</div>`;
   $('#pageH').classList.toggle('una', !SOLO_BOD && ((vista.acciones || '').match(/<button(?![^>]*hide-m)|<a /g) || []).length === 1);
   if (!(UI.vista === 'bot' && botParcial(vista.html))) $('#main').innerHTML = vista.html;
@@ -9999,7 +10023,7 @@ function verCita(id) {
         ${fila('puerta', cabNom(c.cabId) ? `<b>${sinTrad(cabNom(c.cabId))}</b>` : '')}
         ${fila('corazon', pref ? `<small>Lo que prefiere</small><b>${sinTrad(pref)}</b>` : '')}
         ${fila('telefono', c.telefono && c.telefono !== c.tel ? `<small>Teléfono</small><b class="num">${esc(telBonito(telWa(c.telefono)))}</b>` : '')}
-        ${fila('web', c.reserva ? '<span>Reservada en línea</span>' : '')}
+        ${c.mk ? fila('mercado', `<span>Pedida en el Marketplace</span>${c.porAceptar && viva && e === 'pendiente' ? '<small>Falta que la aceptes. La hora ya está apartada.</small>' : ''}`) : fila('web', c.reserva ? '<span>Reservada en línea</span>' : '')}
         ${fila('nota', c.nota ? sinTrad(c.nota) : '')}
         ${fila('mensaje', c.rec ? `<small>Le recordaste esta cita el ${fechaCorta(ymd(new Date(c.rec)))}</small>` : '')}
         ${fila('billete', v ? `<small>${pendiente(v) ? 'Fiado' : esc(v.metodo)} · ${fechaCorta(v.fecha.slice(0, 10))}</small><b class="num ${pendiente(v) ? 'd-deb' : 'd-ent'}">${money(v.total)}</b>` : c.gratis ? '<span class="muted">Completada sin cobrar</span>' : '')}</div>
@@ -10024,6 +10048,7 @@ function guardarMover() {
 }
 function estadoCita(id, e) {
   const c = citaDe(id); if (!c) return;
+  if (c.mk && syncOn() && (e === 'cancelada' || (e === 'confirmada' && c.porAceptar))) return e === 'confirmada' ? mkEstado(c.mk, 'aceptado') : mkMotivo(c.mk, c.porAceptar ? 'rechazado' : 'cancelado');
   const avisar = conDeshacer(`${EST_C[e][0]}${c.cliente ? ': ' + c.cliente : ''}`); ponEst(c, e); guardar(); if ($('#dlg').open) cerrar(); render(); avisar();
 }
 function borrarCita(id) {
@@ -11504,6 +11529,221 @@ function pintarQr(c, texto, punto = 10) {
   M.forEach((f, y) => f.forEach((x, i) => { if (x) g.fillRect((i + 4) * punto, (y + 4) * punto, punto, punto); }));
 }
 
+/* ============ Marketplace: los clientes encuentran el negocio y piden o agendan ============
+   El servidor manda: precios, quién puede ver qué, la venta y el inventario al aceptar. Aquí solo se muestra y se responde.
+   Lo que llega de cada cliente es lo justo para atenderlo, y nunca sale de este negocio. */
+const MK = { l: [], ult: 0, espera: 0, mio: null, sol: null, error: '', t: 0, tm: 0 };
+const mkCfg = () => (S.diseno && S.diseno.market) || {};
+const puedeMk = () => !esPersonal() && !SOLO_BOD;
+const urlMarket = c => new URL('market/' + (c ? '#/n/' + encodeURIComponent(c) : ''), URL_APP).href;
+const MK_CAT = { comida: 'Comida', colmado: 'Colmado y minimarket', ferreteria: 'Ferretería', barberia: 'Barbería', salon: 'Salón y uñas', spa: 'Spa y masajes', salud: 'Farmacia y salud', tienda: 'Tienda y ropa', tecnologia: 'Celulares y computadoras', taller: 'Taller y autos', hogar: 'Servicios para el hogar', otro: 'Otro' };
+const MK_PROV = ['Distrito Nacional', 'Santo Domingo', 'Santiago', 'Azua', 'Bahoruco', 'Barahona', 'Dajabón', 'Duarte', 'El Seibo', 'Elías Piña', 'Espaillat', 'Hato Mayor', 'Hermanas Mirabal', 'Independencia', 'La Altagracia', 'La Romana', 'La Vega', 'María Trinidad Sánchez', 'Monseñor Nouel', 'Monte Cristi', 'Monte Plata', 'Pedernales', 'Peravia', 'Puerto Plata', 'Samaná', 'San Cristóbal', 'San José de Ocoa', 'San Juan', 'San Pedro de Macorís', 'Sánchez Ramírez', 'Santiago Rodríguez', 'Valverde'];
+const MK_EST = { nuevo: 'Por responder', aceptado: 'Aceptado', preparando: 'Preparando', listo: 'Listo', entregado: 'Entregado', rechazado: 'Rechazado', cancelado: 'Cancelado' };
+/* En una cita manda el calendario: si aquí la mueven, la confirman o la cancelan, eso vale */
+function mkEst(p) {
+  if (p.tipo !== 'cita' || ['rechazado', 'cancelado'].includes(p.estado)) return p.estado;
+  const c = citaDe(p.cita); if (!c) return p.estado;
+  return c.estado === 'cancelado' ? 'cancelado' : c.estado === 'terminado' ? 'entregado' : p.estado === 'nuevo' && !c.conf && c.estado !== 'proceso' ? 'nuevo' : 'aceptado';
+}
+const mkNuevos = () => MK.l.filter(p => mkEst(p) === 'nuevo');
+const mkVenta = p => p.venta && S.movimientos.find(m => m.id === p.venta);
+const mkPorCobrar = p => { const m = mkEst(p) === 'entregado' && mkVenta(p); return !!m && pendiente(m); };
+function mkGuarda(l) {
+  const v = new Map(MK.l.map(p => [p.id, p])), llegaron = [];
+  for (const p of l) { if (MK.t && p.estado === 'nuevo' && !v.has(p.id)) llegaron.push(p); v.set(p.id, p); MK.ult = Math.max(MK.ult, p.actualizado || 0); }
+  MK.l = [...v.values()].sort((a, b) => b.creado - a.creado).slice(0, 400);
+  return llegaron;
+}
+async function mkRevisar(ya) {
+  if (!puedeMk() || !waListo() || mkRevisar.ocupado || (document.hidden && !ya)) return;
+  mkQuien();
+  /* Quien no lo usa no gasta internet: se pregunta una vez y luego solo si está encendido */
+  const viva = mkCfg().on || UI.vista === 'market', cada = viva ? 15000 : MK.mio && MK.mio.creador ? 300000 : MK.t ? Infinity : 0;
+  if (!ya && Date.now() - MK.t < cada) return;
+  mkRevisar.ocupado = true; const neg = SES ? SES.yo.negocio : '';
+  try {
+    if (!MK.mio) await mkCargar();
+    const j = await waApi('/market/recibidos?desde=' + MK.ult); if ((SES ? SES.yo.negocio : '') !== neg) return;
+    /* Lo aprobaron, lo suspendieron o lo cambiaron desde otro aparato */
+    const m = MK.mio, cambio = (m.codigo ? m.estado + (m.activo ? 1 : 0) + m.codigo : '') !== (j.negocio || ''); if (cambio) await mkCargar();
+    const habia = cambio || MK.espera !== (j.espera || 0) || MK.error || j.pedidos.length || !MK.t, llegaron = mkGuarda(j.pedidos); MK.espera = j.espera || 0; MK.error = ''; MK.t = Date.now();
+    if (j.pedidos.length) await syncAhora();
+    if (llegaron.length) {
+      sonarPedido(); const p = llegaron[0];
+      toast(llegaron.length > 1 ? `${llegaron.length} ${enIngles() ? 'new requests in Marketplace' : 'solicitudes nuevas en Marketplace'}` : `${p.nombre}: ${{ pedido: 'pedido nuevo', encargo: 'encargo nuevo', cita: 'cita nueva' }[p.tipo]} · ${money(p.total)}`, { accion: { txt: 'Ver', fn: () => { UI.mkt = 'nuevos'; UI.mkv = ''; ir('market'); } } });
+    }
+    if (habia) syncRepintar();
+  } catch (e) { const antes = MK.error; MK.error = e.status ? e.message : 'No hay conexión. Lo que ves es lo último que llegó.'; if (!antes && UI.vista === 'market') syncRepintar(); }
+  finally { mkRevisar.ocupado = false; }
+}
+async function mkCargar() {
+  const j = await waApi('/market/mi-negocio'); mkPonMio(j); return j;
+}
+function mkPonMio(j) {
+  MK.mio = j; MK.espera = j.espera || 0; const on = !!j.activo && j.estado === 'aprobado';
+  if (esDueno() && (!!mkCfg().on !== !!j.activo || (mkCfg().codigo || '') !== (j.codigo || '') || !!mkCfg().ok !== on)) { S.diseno = { ...(S.diseno || {}), market: { on: !!j.activo, codigo: j.codigo || '', ok: on } }; guardar(); }
+}
+/* Otra cuenta en el mismo aparato empieza de cero */
+function mkOlvida() { Object.assign(MK, { l: [], ult: 0, espera: 0, mio: null, sol: null, error: '', t: 0 }); MC = null; UI.mkv = ''; }
+function mkQuien() { const de = SES ? SES.yo.negocio + '|' + SES.yo.usuario : ''; if (MK.de !== undefined && MK.de !== de) mkOlvida(); MK.de = de; }
+
+/* ---------- Pantalla ---------- */
+function vMarket() {
+  mkQuien();
+  if (!waListo()) return { titulo: 'Marketplace', acciones: '', html: `<div class="card"><h3>Falta conectar tu cuenta</h3><p>Entra a tu cuenta para que los clientes te encuentren y puedas recibir sus pedidos.</p><button class="btn dark" onclick="UI.cfgAb.add('conexion');ir('config')">Ir a Configuraciones</button></div>` };
+  if (!MK.t && !MK.error) setTimeout(() => mkRevisar(true), 0);
+  const volver = `<button class="btn line" onclick="UI.mkv='';MC=null;render();scrollTo(0,0)">${ic('atras', 18)}Volver</button>`;
+  if (UI.mkv === 'aprobar' && MK.mio?.creador) return { titulo: 'Aprobar negocios', acciones: volver, html: mkVistaAprobar() };
+  if (UI.mkv === 'config' && esDueno() && MK.mio) return { titulo: 'Mi negocio', acciones: volver, html: mkVistaConfig() };
+  const m = MK.mio; if (!m) return { titulo: 'Marketplace', acciones: '', html: MK.error ? `<div class="card"><p style="margin-top:0">${esc(MK.error)}</p><button class="btn dark" onclick="MK.error='';render()">Intentar otra vez</button></div>` : '<div class="card" role="status">Cargando…</div>' };
+  const av = (t, s, b = '') => `<div class="cal-av mk-e">${ic('alerta', 20)}<div><b>${t}</b><small>${s}</small></div>${b}</div>`, cfgB = t => `<button class="btn line sm" onclick="mkAbrirConfig()">${t}</button>`;
+  const aprobar = m.creador && MK.espera ? av(MK.espera === 1 ? 'Un negocio espera tu aprobación' : `${MK.espera} ${enIngles() ? 'businesses are waiting for your approval' : 'negocios esperan tu aprobación'}`, 'No sale en el marketplace hasta que lo apruebes.', `<button class="btn dark sm" onclick="mkAbrirAprobar()">Revisar</button>`) : '';
+  const acciones = `${m.creador ? `<button class="btn line" onclick="mkAbrirAprobar()">${ic('escudo', 18)}Negocios</button>` : ''}${esDueno() && m.codigo ? `<button class="btn line" onclick="mkAbrirConfig()">${ic('config', 18)}Mi negocio</button>` : ''}`;
+  if (!m.codigo && !MK.l.length) return { titulo: 'Marketplace', acciones, html: `${aprobar}<div class="card mk-v"><span>${ic('mercado', 30)}</span><h3>Tu negocio, donde te buscan</h3><p>Los clientes de tu zona te encuentran, ven tu catálogo y te piden o agendan. Tú aceptas aquí y la venta queda en Grow.</p>
+    ${esDueno() ? `<button class="btn dark big" onclick="mkAbrirConfig()">Poner mi negocio</button><p class="small muted">Nadie ve tus costos, tus ventas ni tus clientes. Lo apagas cuando quieras.</p>` : '<p class="small muted">Solo el dueño puede encenderlo.</p>'}</div>` };
+  const est = m.estado === 'suspendido' ? av('Tu negocio está suspendido', esc(m.motivo || 'Escríbenos para saber por qué.'))
+    : !m.activo ? av('Tu negocio está apagado', 'Los clientes no te ven ni pueden pedirte.', esDueno() ? cfgB('Encender') : '')
+    : m.estado === 'revision' ? av('Esperando aprobación', 'Tu negocio sale en cuanto lo aprueben. Te avisamos.')
+    : m.estado === 'rechazado' ? av('No aprobaron tu negocio', esc(m.motivo || 'Revisa tus datos y guárdalos otra vez.'), esDueno() ? cfgB('Revisar') : '')
+    : `<div class="card rs-e mk-e"><span class="rs-p on">${ic('check', 22)}</span><div><b>Tu negocio está a la vista</b><small>Los clientes pueden encontrarte y pedirte.</small></div><button class="btn line" onclick="mkCompartir()">Compartir</button></div>`;
+  const con = MK.l.map(p => [p, mkEst(p)]), nu = con.filter(x => x[1] === 'nuevo'), cu = con.filter(([p, e]) => ['aceptado', 'preparando', 'listo'].includes(e) || mkPorCobrar(p)), fi = con.filter(([p, e]) => ['entregado', 'rechazado', 'cancelado'].includes(e) && !mkPorCobrar(p));
+  const tab = UI.mkt || 'nuevos', l = (tab === 'nuevos' ? nu : tab === 'curso' ? cu : fi).slice(), cuando = p => p.para ? p.para.fecha + (p.para.hora || '') : '0';
+  if (tab === 'nuevos') l.reverse(); else if (tab === 'curso') l.sort((a, b) => cuando(a[0]).localeCompare(cuando(b[0])) || a[0].creado - b[0].creado); else l.sort((a, b) => b[0].actualizado - a[0].actualizado);
+  return {
+    titulo: 'Marketplace', acciones,
+    html: `${MK.error ? av('Sin conexión', esc(MK.error)) : ''}${aprobar}${syncOn() ? '' : av('Falta encender la sincronización', 'Sin ella, tu catálogo no se actualiza y las ventas no llegan a este aparato.', '<button class="btn line sm" onclick="cambiarSync(true)">Encender</button>')}${est}${mkBannerAvisos()}
+      <div class="utabs">${[['nuevos', 'Nuevos', nu.length], ['curso', 'En curso', cu.length], ['fin', 'Terminados', 0]].map(([k, t, n]) => `<button class="${tab === k ? 'on' : ''}" onclick="UI.mkt='${k}';render()">${t}${n ? ` <span class="c">${n}</span>` : ''}</button>`).join('')}</div><div style="height:.75rem"></div>
+      ${l.length ? l.slice(0, 60).map(x => mkTarjeta(...x)).join('') : `<div class="empty"><div class="art">${ic('mercado', 28)}</div><b>${{ nuevos: 'Nada por responder', curso: 'No tienes pedidos en curso', fin: 'Todavía no hay terminados' }[tab]}</b>${tab === 'nuevos' ? '<p class="small">Cuando un cliente te pida algo, suena y aparece aquí.</p>' : ''}</div>`}`,
+  };
+}
+const mkCuando = x => x && x.fecha ? `${diaTxt(parseYmd(x.fecha))}${x.hora ? ', ' + horaTxt(x.hora) : ''}` : '';
+function mkTarjeta(p, e) {
+  const cita = p.tipo === 'cita', dom = p.entrega === 'domicilio', h = new Date(p.creado), j = ja(p.id), cobrar = mkPorCobrar(p), c = cita && citaDe(p.cita), para = c ? { fecha: c.fecha, hora: c.sinHora ? '' : c.hora } : p.para, con = c ? c.empId && trabNom(c.empId, c.empNombre) : p.para && p.para.con;
+  const sig = cita ? null : { aceptado: ['preparando', 'Empezar a preparar'], preparando: ['listo', dom ? 'Salió para entregar' : 'Listo para recoger'], listo: ['entregado', 'Entregado'] }[e];
+  const estT = cobrar ? 'Entregado · por cobrar' : cita && e === 'entregado' ? 'Completada' : cita ? { aceptado: 'Confirmada', rechazado: 'Rechazada', cancelado: 'Cancelada' }[e] || MK_EST[e] : e === 'listo' && dom ? 'En camino' : MK_EST[e];
+  return `<div class="wped${e === 'nuevo' ? ' nuevo' : ''}" id="mk-${esc(p.id)}">
+    <div class="wh"><div><div class="wc"><span translate="no">${esc(p.codigo)}</span><span class="tagev">${{ pedido: 'PEDIDO', encargo: 'ENCARGO', cita: 'CITA' }[p.tipo]}</span> · ${ymd(h) === hoy() ? '' : fechaCorta(ymd(h)) + ', '}${horaTxt(pad(h.getHours()) + ':' + pad(h.getMinutes()))}</div><div class="wn">${sinTrad(p.nombre)}</div>
+      ${p.tel ? `<a class="small" style="color:var(--ink2);font-weight:600" href="${esc(linkWa(p.tel, `Hola ${p.nombre.split(' ')[0]}, es sobre tu ${p.tipo} ${p.codigo} de ${S.config.negocio}.`))}" target="_blank" rel="noopener">${esc(telBonito(telWa(p.tel)))}</a>` : ''}</div>
+      <div class="wt"><span class="west ${cobrar ? 'nuevo' : e}">${estT}</span><br><b class="num">${money(p.total)}</b></div></div>
+    ${para ? `<div class="mk-par">${ic('calendario', 18)}<span>${mkCuando(para)}${con ? ` · ${sinTrad(con)}` : ''}</span></div>` : ''}
+    <div class="wi">${p.items.map(i => `<div><span>${cita ? '' : `<b>${i.cant}</b> × `}${sinTrad(i.n)}</span><span class="num">${money(i.cant * i.precio)}</span></div>`).join('')}${p.envio ? `<div><span>Envío</span><span class="num">${money(p.envio)}</span></div>` : ''}</div>
+    ${cita ? '' : `<div class="wd"><span>${ic(dom ? 'proveedores' : 'tienda', 16)}${dom ? 'A domicilio' : 'Para recoger'}</span><span>${ic('billete', 16)}${dom ? 'Paga al recibir' : 'Paga en el negocio'}</span></div>`}
+    ${dom ? `<div class="wd" style="margin-top:.25rem"><span>${ic('casa', 16)}${sinTrad(p.direccion)}${p.referencia ? ' · ' + sinTrad(p.referencia) : ''}</span></div>${p.ubicacion ? `<div class="wmap"><a class="btn line sm" href="${esc(rutaMapa(p.ubicacion))}" target="_blank" rel="noopener">${ic('ruta', 16)}Cómo llegar</a></div>` : ''}` : ''}
+    ${p.nota ? `<div class="wnota">${sinTrad(p.nota)}</div>` : ''}
+    ${['rechazado', 'cancelado'].includes(e) && p.motivo ? `<div class="small" style="margin-top:.5rem;color:var(--bad)">${esc(p.motivo)}</div>` : ''}
+    <div class="wb">${e === 'nuevo' ? `<button class="btn line" onclick="mkMotivo(${j},'rechazado')">Rechazar</button><button class="btn ok" onclick="mkEstado(${j},'aceptado',this)">${ic('check', 18)}Aceptar</button>`
+      : cobrar ? `<button class="btn ok" onclick="abrirPago([${ja(p.venta)}])">${ic('billete', 18)}Confirmar pago</button>`
+      : ['aceptado', 'preparando', 'listo'].includes(e) ? `<button class="btn line" onclick="mkMotivo(${j},'cancelado')">Cancelar</button>${cita ? (c ? `<button class="btn dark" onclick="verCita(${ja(p.cita)})">Ver la cita</button>` : '') : `<button class="btn dark" onclick="mkEstado(${j},'${sig[0]}',this)">${sig[1]}</button>`}` : ''}</div></div>`;
+}
+async function mkEstado(id, estado, b, motivo) {
+  if (b) b.disabled = true;
+  try {
+    const j = await waApi('/market/estado', { id, estado, motivo }); mkGuarda([j.pedido]); await syncAhora(); if ($('#dlg').open) cerrar(); const p = j.pedido;
+    if (UI.vista === 'market' && ['aceptado', 'entregado'].includes(estado)) UI.mkt = 'curso'; render();
+    toast(estado === 'aceptado' ? (p.tipo === 'cita' ? 'Cita confirmada. Ya le avisamos al cliente.' : 'Aceptado. Quedó en Por cobrar y ya le avisamos al cliente.') : { preparando: 'En preparación', listo: p.entrega === 'domicilio' ? 'En camino' : 'Listo para recoger', entregado: 'Entregado', rechazado: 'Rechazado. Ya le avisamos al cliente.', cancelado: 'Cancelado. Ya le avisamos al cliente.' }[estado]);
+    const v = estado === 'entregado' && mkVenta(p); if (v && pendiente(v)) abrirPago([v.id]);
+    return true;
+  } catch (e) { if (b) b.disabled = false; aviso(e.status ? e.message : 'No hay conexión. Intenta otra vez.'); if (e.status === 409) { MK.ult = 0; mkRevisar(true); } return false; }
+}
+function mkMotivo(id, estado) {
+  const p = MK.l.find(x => x.id === id), cita = !p || p.tipo === 'cita', no = estado === 'rechazado';
+  const raz = cita ? ['No podemos atenderte a esa hora', 'Ese día no abrimos', 'La persona que atiende no estará'] : ['Se nos acabó un producto', 'Ya cerramos por hoy', 'No llegamos a esa zona', 'Tenemos demasiados pedidos'];
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(p ? `${no ? 'Rechazar' : 'Cancelar'} ${esc(p.codigo)}` : no ? 'Rechazar cita' : 'Cancelar cita')}<div class="dlg-b"><p style="margin-top:0">${p ? sinTrad(p.nombre) + ' ' : ''}<span>${p ? 'verá el motivo.' : 'El cliente verá el motivo.'}</span>${!no && !cita ? ' <span>Se borra la venta sin cobrar y los productos vuelven al inventario.</span>' : ''}</p>
+    <label class="f" for="mkMot">Motivo</label><input class="in" id="mkMot" maxlength="200" placeholder="Escribe el motivo"><div class="razones">${raz.map(r => `<button type="button" class="btn line sm" onclick="$('#mkMot').value=this.textContent">${r}</button>`).join('')}</div></div>
+    <div class="dlg-f"><button class="btn line big" onclick="cerrar()">Volver</button><button class="btn bad big" onclick="mkEstado(${ja(id)},'${estado}',this,$('#mkMot').value.trim())">${no ? 'Rechazar' : cita ? 'Cancelar cita' : 'Cancelar pedido'}</button></div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal();
+}
+
+/* ---------- Mi negocio: qué se ve y qué se ofrece. Nada sale hasta tocar Guardar ---------- */
+let MC = null;
+function mkBase() {
+  const c = S.config, g = plant() ? S.diseno.plantilla : c.giro, a = agCfg().dias, serv = servicios().length > 0, prod = S.productos.some(p => !p.servicio);
+  const cat = { barberia: 'barberia', salon: 'salon', unas: 'salon', spa: 'spa', tatuajes: 'salon', taller: 'taller', lavado: 'taller', aire: 'hogar', celulares: 'tecnologia', computadoras: 'tecnologia' }[g] || { comida: 'comida', tienda: 'colmado', ropa: 'tienda', belleza: 'salon', farmacia: 'salud', ferreteria: 'ferreteria', servicios: 'hogar' }[c.tipo] || 'otro';
+  return { nombre: c.negocio || '', desc: '', cat, provincia: '', sector: '', direccion: '', wa: rsv().wa || catalogo().whatsapp || '', pedidos: prod, encargos: false, citas: serv, recoger: true, domicilio: false, envio: 0, minimo: 0, cubre: '', anticipo: 24, horario: Array.isArray(a) ? a.map(x => ({ on: !!x.on, d: x.d, h: x.h })) : DIAS7.map((_, i) => ({ on: i > 0, d: '08:00', h: '19:00' })), ocultos: [] };
+}
+function mkAbrirConfig() { if (!esDueno() || !MK.mio) return; MC = MK.mio.datos ? JSON.parse(JSON.stringify(MK.mio.datos)) : mkBase(); UI.mkv = 'config'; render(); scrollTo(0, 0); }
+function mkPon(k, v) { MC[k] = v; const y = scrollY; render(); scrollTo(0, y); }
+function mkVistaConfig() {
+  if (!MC) MC = MK.mio.datos ? JSON.parse(JSON.stringify(MK.mio.datos)) : mkBase();
+  const m = MK.mio, d = MC, oc = new Set(d.ocultos), serv = servicios().length > 0, vende = d.pedidos || d.encargos;
+  const op = (k, t, s, no) => `<label><input type="checkbox" id="mk-${k}" ${d[k] && !no ? 'checked' : ''} ${no ? 'disabled' : ''} onchange="mkPon('${k}',this.checked)"><span>${t}<small>${s}</small></span></label>`;
+  const campo = (k, t, x = '', o = '') => `<label class="f" for="mk-${k}">${t}${o ? ` <span class="muted" style="font-weight:400">(${o})</span>` : ''}</label><input class="in" id="mk-${k}" value="${esc(d[k] || '')}" oninput="MC['${k}']=this.value" ${x}>`;
+  const cifra = (k, t, n = '') => `<div><label class="f" for="mk-${k}">${t}</label><input class="in num" id="mk-${k}" type="number" min="0" step="any" inputmode="decimal" value="${d[k] || ''}" placeholder="0" oninput="MC['${k}']=num(this.value)">${n ? `<p class="small muted" style="margin:.375rem 0 0">${n}</p>` : ''}</div>`;
+  const cat = S.productos.filter(p => p.activo !== false && (p.servicio ? d.citas : vende && p.precio > 0));
+  return `<div class="mk-c">
+    <section class="ag-s"><h3>Tu negocio</h3><p class="small muted">Esto es lo que ven los clientes.</p>
+      ${campo('nombre', 'Nombre', 'maxlength="60"')}${m.estado === 'aprobado' && !m.creador ? '<p class="small muted" style="margin:.375rem 0 0">Si lo cambias, hay que aprobarlo otra vez.</p>' : ''}
+      <div class="grid2 mk-g"><div><label class="f" for="mk-cat">Categoría</label><select class="in" id="mk-cat" onchange="MC.cat=this.value">${Object.entries(MK_CAT).map(([k, t]) => `<option value="${k}" ${d.cat === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+        <div><label class="f" for="mk-provincia">Provincia</label><select class="in" id="mk-provincia" onchange="MC.provincia=this.value" translate="no"><option value="">${enIngles() ? 'Choose' : 'Elige'}</option>${MK_PROV.map(p => `<option ${d.provincia === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div></div>
+      ${campo('sector', 'Sector', 'maxlength="60" placeholder="Ej: Villa Mella"')}${campo('direccion', 'Dirección del local', 'maxlength="160"', 'opcional')}${campo('wa', 'WhatsApp para tus clientes', 'type="tel" inputmode="tel" maxlength="20" placeholder="809 555 1234"', 'opcional')}
+      <label class="f" for="mk-desc">Descripción corta <span class="muted" style="font-weight:400">(opcional)</span></label><textarea class="in" id="mk-desc" rows="2" maxlength="160" oninput="MC.desc=this.value">${esc(d.desc || '')}</textarea></section>
+    <section class="ag-s"><h3>Qué ofreces</h3><div class="mk-of" id="mk-ofrece">${op('pedidos', 'Pedidos', 'Para hoy, mientras estés abierto')}${op('encargos', 'Encargos', 'Para otro día, con anticipación')}${op('citas', 'Citas', serv ? 'El cliente ve tus horas libres y aparta una' : 'Primero agrega un servicio en Servicios', !serv)}</div>
+      ${d.citas && serv ? `<button type="button" class="btn line" style="margin-top:.75rem" onclick="abrirHorario()">${ic('reloj', 18)}Horario de tus citas</button>` : ''}</section>
+    ${vende ? `<section class="ag-s"><h3>Cómo entregas</h3><div class="mk-of" id="mk-entrega">${op('recoger', 'Para recoger', 'El cliente pasa por tu negocio')}${op('domicilio', 'A domicilio', 'Tú se lo llevas')}</div>
+      <div class="grid2 mk-g">${d.domicilio ? cifra('envio', 'Costo del envío') : ''}${cifra('minimo', 'Pedido mínimo')}${d.encargos ? cifra('anticipo', 'Horas de anticipación', 'Para los encargos.') : ''}</div>${d.domicilio ? campo('cubre', 'Hasta dónde llevas', 'maxlength="120" placeholder="Ej: Villa Mella y Guaricanos"', 'opcional') : ''}
+      <p class="small muted">El cliente paga al recibir o en tu negocio. No hay pagos en línea.</p></section>
+    <section class="ag-s"><h3>Horario para pedidos</h3><p class="small muted">Fuera de estas horas no entran pedidos.</p><div class="ho" id="mk-horario">${[1, 2, 3, 4, 5, 6, 0].map(i => { const x = d.horario[i]; return `<div class="ho-f${x.on ? '' : ' no'}"><label><input type="checkbox" ${x.on ? 'checked' : ''} onchange="MC.horario[${i}].on=this.checked;mkPon('cat',MC.cat)"><b>${DIAS7[i]}</b></label>${x.on ? `<span class="ho-h"><input class="in num" type="time" value="${x.d}" aria-label="Abre" onchange="MC.horario[${i}].d=this.value||MC.horario[${i}].d"><span class="muted">a</span><input class="in num" type="time" value="${x.h}" aria-label="Cierra" onchange="MC.horario[${i}].h=this.value||MC.horario[${i}].h"></span>` : '<span class="muted">Cerrado</span>'}</div>`; }).join('')}</div>
+      <button type="button" class="btn line sm" style="margin-top:.75rem" onclick="MC.horario.forEach((x,i)=>{if(i!==1&&x.on){x.d=MC.horario[1].d;x.h=MC.horario[1].h}});mkPon('cat',MC.cat);toast('Copiado a todos los días')">${ic('copiar', 16)}Poner las horas del lunes en todos</button></section>` : ''}
+    <section class="ag-s"><h3>Catálogo</h3><p class="small muted">Quita la marca a lo que no quieras mostrar. Los precios y las fotos salen de tu inventario.</p>
+      ${cat.length ? `<div class="ct-l mk-cat">${cat.map(p => `<label><input type="checkbox" ${oc.has(String(p.id)) ? '' : 'checked'} data-id="${esc(p.id)}" onchange="mkOculta(this.dataset.id,!this.checked)"><span translate="no">${esc(p.nombre)}</span><b class="num">${money(p.precio)}</b></label>`).join('')}</div>` : '<p class="muted">Elige qué ofreces y aquí salen tus productos y servicios.</p>'}</section>
+    <div class="pz-bar">${m.activo ? `<button type="button" class="btn line big" onclick="mkGuardar(false,this)">Apagar</button><button type="button" class="btn dark big" onclick="mkGuardar(true,this)">Guardar</button>` : `<button type="button" class="btn dark big" onclick="mkGuardar(true,this)">Encender mi negocio</button>`}</div></div>`;
+}
+function mkOculta(id, no) { const s = new Set(MC.ocultos); if (no) s.add(id); else s.delete(id); MC.ocultos = [...s]; }
+async function mkGuardar(on, b) {
+  if (on && !syncOn()) return aviso('Primero enciende la sincronización de este aparato en Configuraciones.');
+  if (!on && !confirm('¿Apagar tu negocio en el marketplace?\nLos clientes dejan de verte. Los pedidos y citas que ya tienes se quedan.')) return;
+  b.disabled = true;
+  try {
+    const ant = MK.mio.estado, prendia = !MK.mio.activo; if (on) await syncAhora(); const j = await waApi('/market/mi-negocio', { datos: { ...MC, citas: MC.citas && servicios().length > 0 }, activo: on }); mkPonMio(j); MC = null; UI.mkv = ''; render(); scrollTo(0, 0); syncAhora();
+    toast(!on ? 'Tu negocio ya no sale en el marketplace' : j.estado === 'aprobado' ? (prendia || ant !== 'aprobado' ? 'Tu negocio ya sale en el marketplace' : 'Guardado') : 'Guardado. Te avisamos cuando lo aprueben.');
+  } catch (e) {
+    b.disabled = false; if (!e.status) return aviso('No hay conexión. Intenta otra vez.'); aviso(e.message);
+    const c = { 'Escribe el nombre de tu negocio.': 'nombre', 'Elige tu provincia.': 'provincia', 'Marca al menos un día en tu horario.': 'horario' }[e.message] || (/ofreces/.test(e.message) ? 'ofrece' : /entregas/.test(e.message) ? 'entrega' : ''); const el = c && $('#mk-' + c); if (el) { el.scrollIntoView({ block: 'center' }); el.focus?.({ preventScroll: true }); }
+  }
+}
+function mkCompartir() {
+  const u = urlMarket(MK.mio.codigo), wa = 'https://wa.me/?text=' + encodeURIComponent(`Pide en ${S.config.negocio} aquí: ${u}`);
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Compartir mi negocio')}<div class="dlg-b"><div class="ct-qr rs-q"><canvas id="mkQr" role="img" aria-label="Código QR de tu negocio"></canvas><p class="small muted">Tus clientes apuntan la cámara a este código, o abren el enlace.</p></div><p class="rs-l" translate="no">${esc(u)}</p>
+    <div class="rs-op"><a class="btn dark big" href="${esc(wa)}" target="_blank" rel="noopener">${ic('mensaje', 20)}Enviar por WhatsApp</a><button type="button" class="btn line big" onclick="copiarTexto(urlMarket(MK.mio.codigo),'Enlace copiado')">${ic('copiar', 20)}Copiar enlace</button><button type="button" class="btn line big" onclick="bajarQr(urlMarket(MK.mio.codigo),'qr-marketplace.png','Escanea y pide aquí')">${ic('descargar', 20)}Descargar QR</button><a class="btn line big" href="${esc(u)}" target="_blank" rel="noopener">${ic('ojo', 20)}Ver como cliente</a></div></div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal(); pintarQr($('#mkQr'), u);
+}
+
+/* ---------- Avisos en este aparato ---------- */
+function mkBannerAvisos() {
+  if (!mkCfg().on || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window) || !MK.mio?.publica || UI.mkSinAv) return '';
+  if (Notification.permission === 'granted') { if (!MK.sub) { MK.sub = 1; subAvisos().then(s => { if (s) return waApi('/market/avisos', s.toJSON()); MK.sub = 2; if (UI.vista === 'market') syncRepintar(); }).catch(() => {}); } if (MK.sub !== 2) return ''; }
+  if (Notification.permission === 'denied') return '';
+  return `<div class="whor">${ic('campana', 18)}<span><b>Recibe un aviso por cada pedido o cita</b>, <span>aunque la app esté cerrada.</span></span><button class="btn ok sm" onclick="mkActivarAvisos(this)">Activar avisos</button><button class="btn line sm" onclick="UI.mkSinAv=1;render()">Ahora no</button></div>`;
+}
+async function mkActivarAvisos(b) {
+  b.disabled = true;
+  try {
+    if (await Notification.requestPermission() !== 'granted') { UI.mkSinAv = 1; render(); return aviso('No diste permiso para los avisos. Puedes activarlo en los permisos del navegador.'); }
+    const reg = await navigator.serviceWorker.ready, s = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: deB64u(MK.mio.publica) });
+    await waApi('/market/avisos', s.toJSON()); MK.sub = 1; UI.mkSinAv = 1; render(); toast('Avisos activados en este aparato');
+  } catch (e) { b.disabled = false; aviso('No se pudieron activar los avisos en este aparato.'); }
+}
+
+/* ---------- Aprobar negocios (solo la cuenta que creó Grow) ---------- */
+async function mkAbrirAprobar() { UI.mkv = 'aprobar'; render(); scrollTo(0, 0); try { MK.sol = (await waApi('/market/solicitudes')).negocios; if (UI.mkv === 'aprobar') render(); } catch (e) { aviso(e.status ? e.message : 'No hay conexión. Intenta otra vez.'); } }
+function mkVistaAprobar() {
+  if (!MK.sol) return '<div class="card" role="status">Cargando…</div>';
+  if (!MK.sol.length) return `<div class="empty"><div class="art">${ic('tienda', 28)}</div><b>Ningún negocio ha pedido entrar</b><p class="small">Cuando uno lo encienda en su Grow, aparece aquí para que lo revises.</p></div>`;
+  const T = { revision: ['Por aprobar', ' y'], aprobado: ['Aprobado', ''], rechazado: ['Rechazado', ' n'], suspendido: ['Suspendido', ' r'] };
+  return `<p class="small muted" style="margin-top:0">Ves solo lo que saldría publicado. Las ventas y los clientes de cada negocio son suyos y no se muestran.</p>` + MK.sol.map(n => { const c = ja(n.codigo), of = [n.pedidos && 'Pedidos', n.encargos && 'Encargos', n.citas && 'Citas'].filter(Boolean); return `<div class="wped"><div class="wh"><div><div class="wn">${sinTrad(n.nombre)}</div><div class="wc"><span>${MK_CAT[n.cat] || ''}</span> · ${sinTrad([n.sector, n.provincia].filter(Boolean).join(', '))}</div></div><div class="wt"><span class="badge${T[n.estado][1]}">${T[n.estado][0]}</span>${n.activo ? '' : ' <span class="badge n">Apagado</span>'}</div></div>
+    ${n.desc ? `<div class="wi">${sinTrad(n.desc)}</div>` : ''}<div class="wd">${of.map(x => `<span>${ic('check', 16)}${x}</span>`).join('')}${n.direccion ? `<span>${ic('casa', 16)}${sinTrad(n.direccion)}</span>` : ''}${n.wa ? `<span>${ic('telefono', 16)}${esc(telBonito(telWa(n.wa)))}</span>` : ''}</div>
+    <div class="wb">${n.estado === 'aprobado' ? `<button class="btn line" onclick="mkAprobar(${c},'suspendido',this)">Suspender</button>` : `${n.estado === 'revision' ? `<button class="btn line" onclick="mkAprobar(${c},'rechazado',this)">Rechazar</button>` : ''}<button class="btn ok" onclick="mkAprobar(${c},'aprobado',this)">${ic('check', 18)}Aprobar</button>`}</div></div>`; }).join('');
+}
+async function mkAprobar(codigo, estado, b) {
+  let motivo = ''; if (estado !== 'aprobado') { motivo = prompt('¿Por qué? El negocio lo verá.', ''); if (motivo === null) return; }
+  b.disabled = true;
+  try { MK.sol = (await waApi('/market/aprobar', { codigo, estado, motivo })).negocios; MK.espera = MK.sol.filter(n => n.estado === 'revision').length; render(); toast({ aprobado: 'Aprobado: ya sale en el marketplace', rechazado: 'Rechazado', suspendido: 'Suspendido: ya no sale' }[estado]); }
+  catch (e) { b.disabled = false; aviso(e.status ? e.message : 'No hay conexión. Intenta otra vez.'); }
+}
+setInterval(mkRevisar, 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) mkRevisar(); });
+setTimeout(mkRevisar, 4000);
+
 /* ============ Pedidos en línea (página para clientes) ============ */
 const URL_PEDIR = 'https://matianicolaapontefeliz-art.github.io/nova/pedir/';
 const W_EST = { nuevo: 'Nuevo', aceptado: 'Aceptado', preparando: 'Preparando', listo: 'Listo', entregado: 'Entregado', rechazado: 'Rechazado' };
@@ -11579,7 +11819,7 @@ setInterval(() => {
 }, 30000);
 function vEnLinea() {
   const enDesarrollo = true; /* poner false para volver a mostrar los pedidos */
-  if (enDesarrollo) return { titulo: 'Pedidos en línea', acciones: '', html: `<div class="card"><div class="empty"><div class="art">${ic('web', 28)}</div><b>Estamos desarrollando este apartado</b></div></div>` };
+  if (enDesarrollo) return { titulo: 'Pedidos en línea', acciones: '', html: `<div class="card"><div class="empty"><div class="art">${ic('web', 28)}</div><b>Estamos desarrollando este apartado</b><p class="small">Para recibir pedidos usa el Marketplace.</p><button class="btn dark" onclick="ir('market')">Abrir Marketplace</button></div></div>` };
   const t = tienda(), lista = S.pedidosWeb || [], tab = UI.wtab || 'nuevos';
   setTimeout(revisarAvisosDueno, 0);
   const nuevos = lista.filter(w => w.estado === 'nuevo'), curso = lista.filter(w => ['aceptado', 'preparando', 'listo'].includes(w.estado) || faltaPagoWeb(w)), fin = lista.filter(w => ['entregado', 'rechazado'].includes(w.estado) && !faltaPagoWeb(w));
@@ -11995,7 +12235,8 @@ function tarjetaAvisosDueno() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
   const m = e.data || {};
-  if (m.tipo === 'pedido-nuevo') revisarWeb();
+  if (m.tipo === 'pedido-nuevo') { revisarWeb(); mkRevisar(); }
+  if (m.tipo === 'abrir-market') { ir('market'); mkRevisar(); }
   if (m.tipo === 'abrir-enlinea') { UI.wtab = 'nuevos'; ir('enlinea'); revisarWeb(); }
   if (m.tipo === 'abrir-version') buscarVersion(true).then(() => { if (NUEVA && !$('#dlg').open) abrirAvisoNueva(); });
 });
@@ -12591,7 +12832,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.11', nombre: 'Editar casillas en el menú' };
+const VERSION = { num: '3.12', nombre: 'Marketplace' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -13048,6 +13289,141 @@ Próximas citas|Upcoming appointments
 Citas sin cerrar|Open appointments
 De días anteriores. Cóbralas o márcalas.|From previous days. Charge or update them.
 Total del día|Day total
+Marketplace: pon tu negocio donde los clientes buscan. Ven tu catálogo y te hacen pedidos, encargos o citas.|Marketplace: put your business where customers look. They see your catalog and place orders, pre-orders or appointments.
+Aceptas desde Grow: la venta queda en Por cobrar, el inventario baja y la cita entra en tu calendario.|You accept from Grow: the sale goes to Unpaid, stock goes down and the appointment enters your calendar.
+Tus costos, tus ventas y tus clientes no se muestran a nadie. Lo enciendes y lo apagas cuando quieras.|Your costs, sales and customers aren't shown to anyone. Turn it on and off whenever you want.
+Para recibir pedidos usa el Marketplace.|To receive orders, use the Marketplace.
+Abrir Marketplace|Open Marketplace
+Pedida en el Marketplace|Requested on the Marketplace
+Falta que la aceptes. La hora ya está apartada.|You still need to accept it. The time is already held.
+Por responder|To answer
+Falta conectar tu cuenta|Your account isn't connected
+Entra a tu cuenta para que los clientes te encuentren y puedas recibir sus pedidos.|Sign in so customers can find you and you can receive their orders.
+Aprobar negocios|Approve businesses
+Un negocio espera tu aprobación|One business is waiting for your approval
+No sale en el marketplace hasta que lo apruebes.|It won't appear on the marketplace until you approve it.
+Revisar|Review
+Tu negocio, donde te buscan|Your business, where people look
+Los clientes de tu zona te encuentran, ven tu catálogo y te piden o agendan. Tú aceptas aquí y la venta queda en Grow.|Customers in your area find you, see your catalog and order or book. You accept here and the sale is saved in Grow.
+Lo canceló el cliente|Canceled by the customer
+Poner mi negocio|Add my business
+Nadie ve tus costos, tus ventas ni tus clientes. Lo apagas cuando quieras.|Nobody sees your costs, sales or customers. Turn it off whenever you want.
+Solo el dueño puede encenderlo.|Only the owner can turn it on.
+Tu negocio está suspendido|Your business is suspended
+Escríbenos para saber por qué.|Contact us to find out why.
+Tu negocio está apagado|Your business is off
+Los clientes no te ven ni pueden pedirte.|Customers can't see you or order from you.
+Esperando aprobación|Waiting for approval
+Tu negocio sale en cuanto lo aprueben. Te avisamos.|Your business will appear once it's approved. We'll let you know.
+No aprobaron tu negocio|Your business wasn't approved
+Revisa tus datos y guárdalos otra vez.|Check your details and save them again.
+Tu negocio está a la vista|Your business is visible
+Los clientes pueden encontrarte y pedirte.|Customers can find you and order from you.
+Sin conexión|No connection
+No hay conexión. Lo que ves es lo último que llegó.|No connection. You're seeing the latest we received.
+No hay conexión. Intenta otra vez.|No connection. Try again.
+Sin ella, tu catálogo no se actualiza y las ventas no llegan a este aparato.|Without it, your catalog won't update and sales won't reach this device.
+En curso|In progress
+Terminados|Finished
+Nada por responder|Nothing to answer
+No tienes pedidos en curso|No orders in progress
+Todavía no hay terminados|Nothing finished yet
+Cuando un cliente te pida algo, suena y aparece aquí.|When a customer orders something, it rings and shows up here.
+PEDIDO|ORDER
+ENCARGO|PRE-ORDER
+CITA|APPOINTMENT
+Entregado · por cobrar|Delivered · unpaid
+Rechazada|Rejected
+Aceptado|Accepted
+Preparando|Preparing
+Entregado|Delivered
+Rechazado|Rejected
+En camino|On the way
+Envío|Delivery
+A domicilio|Delivery
+Para recoger|Pickup
+Paga al recibir|Pays on delivery
+Paga en el negocio|Pays at the store
+Cómo llegar|Directions
+Rechazar|Reject
+Aceptar|Accept
+Ver la cita|See appointment
+Empezar a preparar|Start preparing
+Salió para entregar|Out for delivery
+Listo para recoger|Ready for pickup
+Cita confirmada. Ya le avisamos al cliente.|Appointment confirmed. The customer has been notified.
+Aceptado. Quedó en Por cobrar y ya le avisamos al cliente.|Accepted. It's in Unpaid and the customer has been notified.
+En preparación|Being prepared
+Rechazado. Ya le avisamos al cliente.|Rejected. The customer has been notified.
+Cancelado. Ya le avisamos al cliente.|Canceled. The customer has been notified.
+Rechazar cita|Reject appointment
+Cancelar pedido|Cancel order
+verá el motivo.|will see the reason.
+El cliente verá el motivo.|The customer will see the reason.
+Se borra la venta sin cobrar y los productos vuelven al inventario.|The unpaid sale is removed and the products go back to inventory.
+Motivo|Reason
+Escribe el motivo|Write the reason
+No podemos atenderte a esa hora|We can't see you at that time
+Ese día no abrimos|We're closed that day
+La persona que atiende no estará|The person who serves you will be away
+Se nos acabó un producto|We ran out of a product
+Ya cerramos por hoy|We're closed for today
+No llegamos a esa zona|We don't deliver to that area
+Tenemos demasiados pedidos|We have too many orders
+Esto es lo que ven los clientes.|This is what customers see.
+Si lo cambias, hay que aprobarlo otra vez.|If you change it, it must be approved again.
+Provincia|Province
+Sector|Neighborhood
+Dirección del local|Store address
+WhatsApp para tus clientes|WhatsApp for your customers
+Descripción corta|Short description
+Qué ofreces|What you offer
+Para hoy, mientras estés abierto|For today, while you're open
+Encargos|Pre-orders
+Para otro día, con anticipación|For another day, in advance
+El cliente ve tus horas libres y aparta una|The customer sees your free times and holds one
+Primero agrega un servicio en Servicios|First add a service in Services
+Horario de tus citas|Appointment hours
+Cómo entregas|How you deliver
+El cliente pasa por tu negocio|The customer comes to your store
+Tú se lo llevas|You take it to them
+Costo del envío|Delivery fee
+Pedido mínimo|Minimum order
+Horas de anticipación|Hours in advance
+Para los encargos.|For pre-orders.
+Hasta dónde llevas|Where you deliver
+El cliente paga al recibir o en tu negocio. No hay pagos en línea.|The customer pays on delivery or at your store. There are no online payments.
+Horario para pedidos|Order hours
+Fuera de estas horas no entran pedidos.|Orders don't come in outside these hours.
+Quita la marca a lo que no quieras mostrar. Los precios y las fotos salen de tu inventario.|Uncheck what you don't want to show. Prices and photos come from your inventory.
+Elige qué ofreces y aquí salen tus productos y servicios.|Choose what you offer and your products and services show here.
+Encender mi negocio|Turn on my business
+Tu negocio ya no sale en el marketplace|Your business no longer appears on the marketplace
+Tu negocio ya sale en el marketplace|Your business is now on the marketplace
+Guardado|Saved
+Guardado. Te avisamos cuando lo aprueben.|Saved. We'll let you know when it's approved.
+Compartir mi negocio|Share my business
+Recibe un aviso por cada pedido o cita|Get a notification for every order or appointment
+aunque la app esté cerrada.|even when the app is closed.
+Activar avisos|Turn on notifications
+Ahora no|Not now
+Avisos activados en este aparato|Notifications are on for this device
+Ningún negocio ha pedido entrar|No business has asked to join
+Cuando uno lo encienda en su Grow, aparece aquí para que lo revises.|When one turns it on in their Grow, it shows here for you to review.
+Ves solo lo que saldría publicado. Las ventas y los clientes de cada negocio son suyos y no se muestran.|You only see what would be published. Each business's sales and customers are theirs and aren't shown.
+Por aprobar|To approve
+Aprobado|Approved
+Suspendido|Suspended
+Suspender|Suspend
+Aprobar|Approve
+Aprobado: ya sale en el marketplace|Approved: now on the marketplace
+Suspendido: ya no sale|Suspended: no longer shown
+Ferretería|Hardware store
+Salón y uñas|Salon and nails
+Tienda y ropa|Shop and clothing
+Celulares y computadoras|Phones and computers
+Taller y autos|Auto shop
+Servicios para el hogar|Home services
 Editar casillas en el menú|Edit sections in the menu
 Edita las casillas en el mismo menú: toca Más y luego Editar casillas para ordenarlas, quitarlas, agregarlas o cambiarles el nombre.|Edit your sections right in the menu: tap More, then Edit sections to reorder, remove, add or rename them.
 Reservas en línea ya es una casilla más: puedes moverla, quitarla o cambiarle el nombre.|Online bookings is now a section like the others: you can move it, remove it or rename it.
@@ -15222,7 +15598,7 @@ Anota tu primera cita|Book your first appointment
 Cliente, servicio y hora. Lo demás se llena solo.|Client, service and time. The rest fills in by itself.`;
 const D = new Map(T.split('\n').map(l => l.split('|')));
 const mayusEn = s => s[0].toUpperCase() + s.slice(1);
-const R = [[/^(\d+) (completada|confirmada|pendiente|espacio libre)s?$/, (m, a, b) => a + ' ' + ({ completada: 'completed', confirmada: 'confirmed', pendiente: 'pending' }[b] || (a === '1' ? 'free slot' : 'free slots'))], [/^(\d+) espacios libres$/, '$1 free slots'], [/^(\d+) citas?$/, (m, a) => a + (a === '1' ? ' appointment' : ' appointments')], [/^(\d+) citas? hoy$/, (m, a) => a + (a === '1' ? ' appointment today' : ' appointments today')], [/^(\d+) citas? sin cerrar$/, (m, a) => a + (a === '1' ? ' open appointment' : ' open appointments')], [/^(\d+) en inventario$/, '$1 in stock'], [/^Le recordaste esta cita el (.+)$/, 'You sent a reminder on $1'],
+const R = [[/^Aprobar negocios \((\d+)\)$/, 'Approve businesses ($1)'], [/^Encargo para el (.+)$/, 'Pre-order for $1'], [/^Rechazar ([A-Z0-9]{5})$/, 'Reject $1'], [/^Cancelar ([A-Z0-9]{5})$/, 'Cancel $1'], [/^Pedido ([A-Z0-9]{5}) aceptado$/, 'Order $1 accepted'], [/^(\d+) (completada|confirmada|pendiente|espacio libre)s?$/, (m, a, b) => a + ' ' + ({ completada: 'completed', confirmada: 'confirmed', pendiente: 'pending' }[b] || (a === '1' ? 'free slot' : 'free slots'))], [/^(\d+) espacios libres$/, '$1 free slots'], [/^(\d+) citas?$/, (m, a) => a + (a === '1' ? ' appointment' : ' appointments')], [/^(\d+) citas? hoy$/, (m, a) => a + (a === '1' ? ' appointment today' : ' appointments today')], [/^(\d+) citas? sin cerrar$/, (m, a) => a + (a === '1' ? ' open appointment' : ' open appointments')], [/^(\d+) en inventario$/, '$1 in stock'], [/^Le recordaste esta cita el (.+)$/, 'You sent a reminder on $1'],
   [/^Se le enviará la factura por WhatsApp \((.+)\)$/, 'The receipt will be sent on WhatsApp ($1)'], [/^Nueva cita (.+)$/, 'New appointment $1'], [/^Ya tienes una cita a las (.+?)(?: con (.+))?\. Elige otra hora\.$/, (m, a, b) => `You already have an appointment at ${a}${b ? ' with ' + b : ''}. Choose another time.`], [/^(Subir|Bajar|Editar) (.+)$/, (m, a, b) => ({ Subir: 'Move up', Bajar: 'Move down', Editar: 'Edit' })[a] + ' ' + b], [/^Mostrar (.+) en la página$/, 'Show $1 on the page'], [/^(.+) ya tiene una cita a las (.+?)(?: con (.+))?\. Elige otra hora\.$/, (m, a, b, c) => `${a} already has an appointment at ${b}${c ? ' with ' + c : ''}. Choose another time.`], [/^Revisa las horas del (.+): cierra antes de abrir\.$/, (m, a) => `Check ${D.get(mayusEn(a)) || a}'s hours: it closes before it opens.`],
   [/^con (\d+) registros\.$/, 'with $1 entries.'], [/^(\d+) movimientos · $/, '$1 transactions · '], [/^(\d+) movimientos ·$/, '$1 transactions ·'], [/^(\d+) hechos este mes$/, '$1 done this month'], [/^(\d+) vendidas este mes$/, '$1 sold this month'], [/^\((\d+) en total\)$/, '($1 in total)'], [/^(\d+) por atender$/, '$1 to go'], [/^(\d+) servicios?$/, (m, a) => a + (a === '1' ? ' service' : ' services')], [/^(\d+) servicios? · ver detalle$/, (m, a) => a + (a === '1' ? ' service' : ' services') + ' · see details'], [/^(Agregaste|Pasaste) (\d+) servicios$/, (m, a, b) => (a === 'Pasaste' ? 'You moved ' : 'You added ') + b + ' services'], [/^Comisión de (.+)$/, 'Commission for $1'], [/^(Pendiente|Confirmada|Completada|Cancelada|No asistió): (.+)$/, (m, a, b) => D.get(a) + ': ' + b], [/^Quitar (.+)$/, 'Remove $1'], [/^(\d+) gastos? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid expense' : ' unpaid expenses')], [/^(\d+) metas?$/, (m, a) => a + (a === '1' ? ' goal' : ' goals')], [/^Se declara y se paga hasta el (.+)$/, 'File and pay by $1'], [/^La fecha para pagar era el (.+)$/, 'Payment was due on $1'], [/^Pago anotado el (.+)$/, 'Payment recorded on $1'], [/^Ese NCF ya está registrado el (.+)\.$/, 'That NCF is already recorded on $1.'], [/^Factura guardada: rebaja (.+)$/, 'Invoice saved: deducts $1'], [/^Es una factura de (.+)\. Solo rebajan.+$/, (m, a) => 'This is a ' + (D.get(a[0].toUpperCase() + a.slice(1)) || a).toLowerCase() + ' invoice. Only tax credit invoices (B01 or E31) are deductible.'], [/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
   [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (\D{0,5}[\d,.]+)$/, 'Charge $1'], [/^(\d+) productos?$/, '$1 products'],
