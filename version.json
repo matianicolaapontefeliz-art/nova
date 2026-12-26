@@ -1,11 +1,22 @@
 {
-  "version": "3.9.2",
-  "nombre": "Reservas en línea",
+  "version": "3.10",
+  "nombre": "Reservas en línea completas",
   "fecha": "2026-12-26",
   "novedades": [
-    "Reservas en línea: el panel de horarios se ve ordenado en el teléfono."
+    "Reservas en línea tiene su propio apartado: enciéndelas, envía tu link, muestra tu QR y mira tu página como la ve tu cliente.",
+    "Tu cliente reserva en 4 pasos: servicios, fecha y hora, sus datos y confirmar. Las horas ocupadas salen tachadas.",
+    "Pon los botones y los servicios a tu manera: agrégalos, quítalos, ordénalos o cámbiales el nombre.",
+    "Una reserva ya no puede caer encima de una cita anotada a mano, y Grow te avisa cuando llega una nueva."
   ],
   "historial": [
+    {
+      "version": "3.9.2",
+      "nombre": "Reservas en línea",
+      "fecha": "2026-12-26",
+      "novedades": [
+        "Reservas en línea: el panel de horarios se ve ordenado en el teléfono."
+      ]
+    },
     {
       "version": "3.9.1",
       "nombre": "Reservas en línea",
