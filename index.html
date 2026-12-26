@@ -1450,15 +1450,39 @@ body:has(.botw) main{max-width:none;padding:0}
 .ct-qr{display:flex;flex-direction:column;align-items:center;text-align:center}
 .ct-qr canvas{width:13.75rem;height:13.75rem;border:var(--b) solid var(--line);border-radius:.875rem;image-rendering:pixelated}
 .ct-qr p{margin:.5rem 0 0}
-.rsv-f{display:grid;grid-template-columns:6.75rem minmax(0,1fr) minmax(0,1fr);gap:.375rem;align-items:center;margin:.5rem 0}
-.rsv-f>*{min-width:0;width:100%}
-.rsv-f .encargo-c{display:flex;align-items:center;gap:.375rem;margin:0;padding:0;border:0;white-space:nowrap}
-.rsv-f .encargo-c span{font-weight:600}
-.rsv-f .in{padding-inline:.375rem;font-size:.875rem}
-.rsv-desc{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
-.rsv-cer{grid-template-columns:minmax(0,1fr) auto}
-.rsv-cer .btn{width:auto;padding:.5rem .75rem}
-#rsv .btn.sm{margin-top:.5rem;padding:.5rem .875rem}
+/* Reservas en línea */
+.rs-e{display:flex;align-items:center;gap:.875rem;padding:1rem}
+.rs-e>div{flex:1;min-width:0}
+.rs-e b{display:block;line-height:1.35}
+.rs-e small{display:block;color:var(--muted);font-size:var(--t1);line-height:1.45}
+.rs-p{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--suave);color:var(--ink2)}
+.rs-p.on{background:var(--ink);color:#fff}
+.rs-b{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.75rem}
+.rs-b button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:.75rem;min-height:6.75rem;padding:1rem;border:var(--b) solid var(--line2);border-radius:var(--r3);background:#fff;color:var(--ink);font-size:var(--t3);font-weight:600;line-height:1.25;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.rs-b button:active{background:var(--suave)}
+@media (hover:hover){.rs-b button:hover{border-color:var(--ink)}}
+.rs-ed{width:100%;margin:.75rem 0 1.75rem}
+.rs-f{display:flex;align-items:center;gap:.125rem;padding:.375rem .5rem .375rem .25rem}
+.rs-f+.rs-f{border-top:var(--b) solid var(--line)}
+.rs-m{flex:none;display:flex}
+.rs-n{flex:1;min-width:0;min-height:2.75rem;padding:.25rem .5rem;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer}
+.rs-n b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.rs-n small{display:block;color:var(--muted);font-size:var(--t1)}
+.rs-f.no .rs-n b{color:var(--muted);text-decoration:line-through}
+.rs-l{margin:0 0 1rem;padding:.875rem;border-radius:.75rem;background:var(--suave);font-size:var(--t1);word-break:break-all}
+.rs-op{display:grid;gap:.625rem}
+.rs-q{margin-bottom:1rem}
+.rs-xl{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;padding:1rem;border:0;background:#fff;color:var(--ink);cursor:pointer}
+.rs-xl b{font:800 var(--t6)/1.2 var(--titulo);text-align:center;overflow-wrap:anywhere}
+.rs-xl canvas{width:min(92vw,70vh);height:min(92vw,70vh);image-rendering:pixelated}
+.rs-xl>span{color:var(--muted)}
+.rs-imp{position:fixed;width:0;height:0;border:0;visibility:hidden}
+.rs-be{display:grid;gap:.5rem}
+.rs-be>div{display:flex;align-items:center;gap:.125rem}
+.rs-be>div>span{flex:none;display:grid;place-items:center;width:2rem}
+.rs-be .in{flex:1;min-width:0}
+.rs-be .in::placeholder{color:var(--ink);opacity:1}
+.rs-be .pz-b{width:2.375rem}
 .ct-qr .link{color:var(--ink2);font-size:var(--t1);word-break:break-all}
 .ct-b{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.875rem 0 .25rem}
 .ct-b .btn{padding-inline:.5rem}
@@ -2716,6 +2740,7 @@ const IC = {
   tienda: '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7M10 20v-4h4v4"/>',
   carrito: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6"/>',
   ojo: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  qr: '<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.500v2.500H14zM20.500 14v3M14 20.500h3M20.500 20.500h-.010"/>',
   ojono: '<path d="M10 5.7A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.7 3.5M6.3 7.5A16.5 16.5 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.2-1M9.9 10.1a2.8 2.8 0 0 0 4 4M4 4l16 16"/>',
   agarre: '<path stroke-width="2.6" d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>',
   lapiz: '<path d="M4.5 19.5l1-4.2L16 4.8a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.7 18.5z"/><path d="M14 6.8l3.2 3.2"/>',
@@ -3874,7 +3899,7 @@ function syncAplicar(filas) {
       if (r.v == null && !S[r.c]) { delete SY.base[k]; continue; }
       const arr = S[r.c] || (S[r.c] = []), i = arr.findIndex(x => String(x.id) === r.id);
       if (r.v == null) { if (i >= 0) { arr.splice(i, 1); cambio = true; } }
-      else if (i < 0) { arr.push(r.v); cambio = true; }
+      else if (i < 0) { arr.push(r.v); cambio = true; if (r.c === 'citas' && r.v.reserva && r.v.estado === 'pendiente' && Date.now() - (r.v.creada || 0) < 300000) avisarReserva(r.v); }
       else if (hActual !== h) { arr[i] = r.v; cambio = true; }
     }
     if (h == null) delete SY.base[k]; else SY.base[k] = h;
@@ -3981,7 +4006,7 @@ async function cargarConectados() {
   try { CON = (await waApi('/app/conectados')).usuarios; } catch (e) { CON = { error: e.message }; }
   if (UI.vista === 'config') { const el = $('#conLista'); if (el) el.innerHTML = conHtml(); }
 }
-const VISTA_TXT = { citas: 'Citas', proximas: 'Próximas citas', paquetes: 'Paquetes', cabinas: 'Cabinas', comisiones: 'Comisiones', ventas: 'Ventas', gastos: 'Gastos', productos: 'Productos', inicio: 'Inicio', vender: 'Vender', servicios: 'Servicios', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', supermercados: 'Supermercados', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones', ahorros: 'Ahorros', consejos: 'Consejos', personalizar: 'Personalizar' };
+const VISTA_TXT = { citas: 'Citas', proximas: 'Próximas citas', reservas: 'Reservas en línea', paquetes: 'Paquetes', cabinas: 'Cabinas', comisiones: 'Comisiones', ventas: 'Ventas', gastos: 'Gastos', productos: 'Productos', inicio: 'Inicio', vender: 'Vender', servicios: 'Servicios', bot: 'XIOM.IA', porcobrar: 'Por cobrar', enlinea: 'Pedidos en línea', balance: 'Balance', estadisticas: 'Estadísticas', inventario: 'Inventario', supermercados: 'Supermercados', clientes: 'Clientes', proveedores: 'Proveedores', trabajadores: 'Trabajadores', historial: 'Historial', config: 'Configuraciones', ahorros: 'Ahorros', consejos: 'Consejos', personalizar: 'Personalizar' };
 function haceTxt(s) { return s == null ? 'Nunca ha entrado' : s < 60 ? 'hace ' + s + ' s' : s < 3600 ? 'hace ' + Math.round(s / 60) + ' min' : s < 86400 ? 'hace ' + Math.round(s / 3600) + ' h' : 'hace ' + Math.round(s / 86400) + ' d'; }
 function conHtml() {
   if (!CON) return '<p class="small muted">Cargando…</p>';
@@ -7235,6 +7260,7 @@ function render() {
   /* Hasta que toque otra pantalla: con citas anotadas se empieza en el calendario; sin ninguna, en Inicio, que enseña los primeros pasos */
   if (!UI.movio && !SOLO_BOD && UI.vista === 'inicio' && esServ() && citas().length) { UI.vista = vistaCal(); UI.servTab = 'ag'; }
   if (UI.vista === 'proximas' && !esServ()) UI.vista = 'inicio';
+  if (UI.vista === 'reservas' && !puedeRsv()) UI.vista = 'inicio';
   if (esPersonal() && SOLO_NEGOCIO.includes(UI.vista)) UI.vista = 'inicio';
   if (UI.vista === 'personalizar' && !(PZ && PZ.modo === modoDis() && esDueno())) { PZ = null; UI.vista = 'inicio'; }
   if (UI.vista.startsWith('x-') && !casDe(UI.vista.slice(2))) UI.vista = 'inicio';
@@ -7246,7 +7272,7 @@ function render() {
   const altoMenu = $('.side-nav')?.scrollTop || 0;
   $('#side').innerHTML = `<button class="brand" onclick="introGrow(true)" title="Ver la animación del logo">
     <span class="bl"><img class="logo" src="${logoSrc()}" alt="" ${LOGO_ERR}></span>
-    <span class="bt"><span class="bn">${esc(S.config.negocio)}</span><span class="b3">${esPersonal() ? 'Mis finanzas' : 'Gestión de ventas'}</span></span></button><div class="side-nav">` + piezasMenu().flatMap(n => creador && n.k === 'config' ? [n, { k: 'creador', i: 'escudo', l: 'Panel del creador' }] : [n]).map(n => {
+    <span class="bt"><span class="bn">${esc(S.config.negocio)}</span><span class="b3">${esPersonal() ? 'Mis finanzas' : 'Gestión de ventas'}</span></span></button><div class="side-nav">` + piezasMenu().flatMap(n => creador && n.k === 'config' ? [n, { k: 'creador', i: 'escudo', l: 'Panel del creador' }] : n.k === vistaCal() && puedeRsv() ? [n, { k: 'reservas', i: 'web', l: 'Reservas en línea' }] : [n]).map(n => {
     if (n.k === 'sep-linea') return '<hr>';
     if (n.sep) return `<div class="sec">${nomCas(n)}</div>`;
     const { k, i } = n, l = nomCas(n);
@@ -7260,7 +7286,7 @@ function render() {
   $('.side-nav').scrollTop = altoMenu;
   document.title = SOLO_BOD ? 'XIOM.IA · ' + S.config.negocio : S.config.negocio + (esPersonal() ? ' · Mis finanzas' : ' · Gestión de ventas');
   $('#fav').href = S.config.logo || 'iconos/favicon.svg';
-  const vista = UI.vista.startsWith('x-') ? vCasilla() : { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, servicios: vServicios, citas: vCitas, proximas: vProximas, paquetes: () => vPaquetes(), cabinas: vCabinas, comisiones: vComis, ventas: () => vMovs('venta'), gastos: () => vMovs('gasto'), productos: () => vInventario(true), porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, impuestos: vImpuestos, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador, personalizar: vPersonalizar }[UI.vista]();
+  const vista = UI.vista.startsWith('x-') ? vCasilla() : { ahorros: vAhorros, consejos: vConsejos, inicio: vInicio, vender: vVender, servicios: vServicios, citas: vCitas, proximas: vProximas, reservas: vReservas, paquetes: () => vPaquetes(), cabinas: vCabinas, comisiones: vComis, ventas: () => vMovs('venta'), gastos: () => vMovs('gasto'), productos: () => vInventario(true), porcobrar: vPorCobrar, balance: vBalance, estadisticas: vEstadisticas, impuestos: vImpuestos, inventario: vInventario, supermercados: vSupermercados, enlinea: vEnLinea, clientes: vClientes, proveedores: vProveedores, trabajadores: vTrabajadores, historial: vHistorial, bot: vBot, planes: vPlanes, config: vConfig, creador: vCreador, personalizar: vPersonalizar }[UI.vista]();
   $('#pageH').innerHTML = `<button class="hamb" onclick="menu(true)" aria-label="${NUEVA ? 'Abrir menú (hay una actualización)' : 'Abrir menú'}">${ic('menu', 24)}${NUEVA ? '<span class="burger-dot" aria-hidden="true"></span>' : ''}</button><img class="mlogo" src="${logoSrc()}" alt="" ${LOGO_ERR}><h1>${tituloCas(vista.titulo)}</h1><div class="acts">${vista.acciones || ''}${SOLO_BOD ? (UI.vista !== 'bot' ? `<button class="btn gray sm" onclick="UI.vista='bot';render()" title="Volver al chat" aria-label="Volver a XIOM.IA">${ic('bot', 16)}<span class="nc-t">XIOM.IA</span></button>` : '') + `<button class="btn gray sm" onclick="abrirAppCompleta()" title="Abrir la app completa" aria-label="Abrir la app completa">${ic('menu', 16)}<span class="nc-t">App</span></button>` : ''}</div>`;
   $('#pageH').classList.toggle('una', !SOLO_BOD && ((vista.acciones || '').match(/<button(?![^>]*hide-m)|<a /g) || []).length === 1);
   if (!(UI.vista === 'bot' && botParcial(vista.html))) $('#main').innerHTML = vista.html;
@@ -9557,7 +9583,7 @@ function vServicios() {
   };
 }
 function vCitas() {
-  return { titulo: 'Citas', acciones: `<button class="btn line hide-m" onclick="registrarServicio()">${ic('check', 18)}Registrar servicio</button>${esDueno() ? `<button class="btn line" onclick="abrirReservas()">${ic('web', 18)}Reservas en línea</button>` : ''}${btnCita()}`, html: vAgenda() };
+  return { titulo: 'Citas', acciones: `<button class="btn line hide-m" onclick="registrarServicio()">${ic('check', 18)}Registrar servicio</button>${puedeRsv() ? `<button class="btn line" onclick="ir('reservas')">${ic('web', 18)}Reservas en línea</button>` : ''}${btnCita()}`, html: vAgenda() };
 }
 function vComis() {
   const deben = debeCom(), mes = mesServ(), cobr = cobradoServ(mes), gano = redondear(S.movimientos.filter(m => m.tipo === 'venta' && !pendiente(m) && (m.fecha || '').slice(0, 7) === mes).reduce((a, m) => a + (m.items || []).reduce((b, i) => b + (i.com || 0), 0), 0));
@@ -9687,7 +9713,7 @@ function filaCita(c, conDia) {
 }
 /* Lo que hay que saber antes de mirar el calendario: citas que solo están aquí y dos citas encima */
 const avisoSync = () => syncOn() || SOLO_BOD ? '' : `<div class="cal-av">${ic('alerta', 20)}<div><b>Estas citas solo están en este aparato</b><small>Enciende la sincronización para verlas en los otros.</small></div><button class="btn line sm" onclick="${waListo() ? 'cambiarSync(true)' : "UI.cfgAb.add('conexion');ir('config')"}">Encender</button></div>`;
-const avisosChoque = () => choques().map(([a, b]) => `<div class="cal-av mal">${ic('alerta', 20)}<div><b>Dos citas a la misma hora</b><small>${sinTrad(a.empId && a.empId === b.empId ? trabNom(a.empId, a.empNombre) : cabNom(a.cabId))} · <span>${fechaCorta(b.fecha)}</span> · <span class="num">${horaCita(b)}</span>: ${sinTrad(a.cliente || 'Sin nombre')} y ${sinTrad(b.cliente || 'Sin nombre')}</small></div><button class="btn line sm" onclick="moverCita(${ja(b.id)})">Mover</button></div>`).join('');
+const avisosChoque = () => choques().map(([a, b]) => `<div class="cal-av mal">${ic('alerta', 20)}<div><b>Dos citas a la misma hora</b><small>${uno() ? '' : sinTrad(a.empId && a.empId === b.empId ? trabNom(a.empId, a.empNombre) : cabNom(a.cabId)) + ' · '}<span>${fechaCorta(b.fecha)}</span> · <span class="num">${horaCita(b)}</span>: ${sinTrad(a.cliente || 'Sin nombre')} y ${sinTrad(b.cliente || 'Sin nombre')}</small></div><button class="btn line sm" onclick="moverCita(${ja(b.id)})">Mover</button></div>`).join('');
 /* Pueden aparecer si dos personas anotaron a la vez sin internet */
 function choques() {
   const l = citas().filter(c => c.fecha >= hoy() && c.estado !== 'cancelado' && c.estado !== 'terminado' && !c.sinHora && c.hora && !ventaDeCita(c)).sort((a, b) => (a.creada || 0) - (b.creada || 0)), out = [];
@@ -9806,9 +9832,12 @@ const citasDe = n => n ? citas().filter(c => c.cliente && clave(c.cliente) === c
 const prefCliente = n => n ? (S.contactos.find(c => c.tipo === 'venta' && clave(c.nombre) === clave(n)) || {}).pref || '' : '';
 /* Dos citas se pisan si comparten persona o cabina y sus horas se cruzan. Una ya completada termina cuando se cobró */
 function finReal(c) { const i = aMinH(c.hora), f = i + Math.max(durCita(c), 1), v = c.estado === 'terminado' && ventaDeCita(c); return v && v.fecha.slice(0, 10) === c.fecha ? Math.min(f, Math.max(i + 1, aMinH(v.fecha.slice(11, 16)))) : f; }
-function chocan(x, c, dur = durCita(c)) { const a = aMinH(c.hora); return x.fecha === c.fecha && ((c.empId && x.empId === c.empId) || (c.cabId && x.cabId === c.cabId)) && aMinH(x.hora) < a + Math.max(dur, 1) && finReal(x) > a; }
-function choqueCita(c, dur) { return c.sinHora || !c.hora || (!c.empId && !c.cabId) ? null : citas().find(x => x.id !== c.id && !x.sinHora && x.hora && x.estado !== 'cancelado' && chocan(x, c, dur)) || null; }
+/* Con reservas en línea y sin empleados, una sola persona atiende: a la misma hora no caben dos */
+const uno = () => !!rsv().on && !hayGente();
+function chocan(x, c, dur = durCita(c)) { const a = aMinH(c.hora); return x.fecha === c.fecha && ((c.empId && x.empId === c.empId) || (c.cabId && x.cabId === c.cabId) || uno()) && aMinH(x.hora) < a + Math.max(dur, 1) && finReal(x) > a; }
+function choqueCita(c, dur) { return c.sinHora || !c.hora || (!c.empId && !c.cabId && !uno()) ? null : citas().find(x => x.id !== c.id && !x.sinHora && x.hora && x.estado !== 'cancelado' && chocan(x, c, dur)) || null; }
 const txtChoque = (c, x, plano) => {
+  if (uno()) return plano ? `Ya tienes una cita a las ${horaCita(x)}${x.cliente ? ' con ' + x.cliente : ''}. Elige otra hora.` : `<span>Ya tienes una cita a las</span> <b class="num">${horaCita(x)}</b>${x.cliente ? ` <span>con</span> ${sinTrad(x.cliente)}` : ''}. <span>Elige otra hora.</span>`;
   const q = c.empId && x.empId === c.empId ? trabNom(x.empId, x.empNombre) : cabNom(x.cabId), n = plano ? t => t : sinTrad;
   return plano ? `${q} ya tiene una cita a las ${horaCita(x)}${x.cliente ? ' con ' + x.cliente : ''}. Elige otra hora.` : `<b>${n(q)}</b> <span>ya tiene una cita a las</span> <b class="num">${horaCita(x)}</b>${x.cliente ? ` <span>con</span> ${n(x.cliente)}` : ''}. <span>Elige otra hora.</span>`;
 };
@@ -9918,6 +9947,8 @@ function verCita(id) {
         ${fila('trabajadores', c.empId ? `<b><i class="pto cx-${colEmp(c.empId)}"></i>${sinTrad(trabNom(c.empId, c.empNombre))}</b>` : S.trabajadores.length ? '<span class="muted">Sin asignar</span>' : '')}
         ${fila('puerta', cabNom(c.cabId) ? `<b>${sinTrad(cabNom(c.cabId))}</b>` : '')}
         ${fila('corazon', pref ? `<small>Lo que prefiere</small><b>${sinTrad(pref)}</b>` : '')}
+        ${fila('telefono', c.telefono && c.telefono !== c.tel ? `<small>Teléfono</small><b class="num">${esc(telBonito(telWa(c.telefono)))}</b>` : '')}
+        ${fila('web', c.reserva ? '<span>Reservada en línea</span>' : '')}
         ${fila('nota', c.nota ? sinTrad(c.nota) : '')}
         ${fila('mensaje', c.rec ? `<small>Le recordaste esta cita el ${fechaCorta(ymd(new Date(c.rec)))}</small>` : '')}
         ${fila('billete', v ? `<small>${pendiente(v) ? 'Fiado' : esc(v.metodo)} · ${fechaCorta(v.fecha.slice(0, 10))}</small><b class="num ${pendiente(v) ? 'd-deb' : 'd-ent'}">${money(v.total)}</b>` : c.gratis ? '<span class="muted">Completada sin cobrar</span>' : '')}</div>
@@ -11253,99 +11284,138 @@ async function encenderCatalogo(on, b) {
   try { const j = await waApi('/catalogo', { on }); ponerCatalogo({ on: !!j.activo, codigo: j.codigo || '' }); if (on) await syncAhora(); if ($('#dlg').open) abrirCatalogo(); toast(on ? 'Catálogo encendido' : 'Catálogo apagado'); }
   catch (e) { if (b) b.disabled = false; aviso(e.status ? e.message : 'No hay conexión. Intenta otra vez.'); }
 }
-/* ---------- Reservas en línea: el panel del negocio ---------- */
-let RSV = null;
-const urlReserva = () => new URL('reservar/?c=' + encodeURIComponent((RSV && RSV.codigo) || ''), URL_APP).href;
-const DIAS_RSV = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-function configRsv() {
-  const c = (RSV && RSV.config) || {}, viejos = new Map((c.servicios || []).map(s => [s.id, s]));
+/* ---------- Reservas en línea: lo que el dueño ve y mueve ----------
+   Vive con el diseño: S.diseno.reservas = { on, codigo, wa, ocultos: [id], orden: [id], botones: [{ k, n }] }.
+   Los servicios, el horario y las citas son los de siempre: la página del cliente los lee del servidor, sin copia aparte. */
+const rsv = () => (S.diseno && S.diseno.reservas) || {};
+const ponRsv = x => { S.diseno = { ...(S.diseno || {}), reservas: { ...rsv(), ...x } }; guardar(); };
+const urlReserva = () => new URL('reservar/?c=' + encodeURIComponent(rsv().codigo || ''), URL_APP).href;
+const puedeRsv = () => esDueno() && !esPersonal() && !SOLO_BOD && (esServ() || servicios().length > 0);
+const hayGente = () => S.trabajadores.some(t => t.activo !== false);
+/* Los botones: [nombre, icono, qué hace]. Los seis primeros son los de siempre; los demás se pueden agregar */
+const BOT_RSV = {
+  enviar: ['Enviar link', 'mensaje', 'enviarReserva()'], qr: ['Ver QR', 'qr', 'verQrReserva()'], ver: ['Ver como cliente', 'ojo', 'verComoCliente()'],
+  servicio: ['Agregar servicio', 'plus', 'abrirServicio()'], horario: ['Horario de trabajo', 'reloj', 'abrirHorario()'], cita: ['Nueva cita', 'calendario', 'abrirCita()'],
+  libres: ['Días libres', 'puerta', "abrirHorario('','hoD')"], proximas: ['Próximas citas', 'nota', "ir('proximas')"], clientes: ['Clientes', 'clientes', "ir('clientes')"],
+  empleados: ['Empleados', 'trabajadores', "ir('trabajadores')"], estadisticas: ['Estadísticas', 'stats', "ir('estadisticas')"],
+};
+const BOT_BASE = ['enviar', 'qr', 'ver', 'servicio', 'horario', 'cita'];
+const botRsv = () => (Array.isArray(rsv().botones) ? rsv().botones : BOT_BASE.map(k => ({ k }))).filter(b => b && Object.hasOwn(BOT_RSV, b.k));
+const servRsv = () => { const o = (rsv().orden || []).map(String), pos = p => { const i = o.indexOf(String(p.id)); return i < 0 ? 1e6 : i; }; return servAct().map((p, i) => [p, i]).sort((a, b) => pos(a[0]) - pos(b[0]) || a[1] - b[1]).map(x => x[0]); };
+const seVeRsv = p => !(rsv().ocultos || []).includes(p.id);
+function vReservas() {
+  setTimeout(cargarRsv, 0);
+  const on = !!rsv().on, l = servRsv(), ven = l.filter(seVeRsv).length;
+  const av = (t, s, b) => `<div class="cal-av">${ic('alerta', 20)}<div><b>${t}</b><small>${s}</small></div>${b}</div>`;
   return {
-    servicios: S.productos.filter(p => p.servicio).map(p => ({ id: p.id, n: p.nombre, precio: p.precio, dur: p.duracion || 30, activo: viejos.has(p.id) ? !!viejos.get(p.id).activo : false })),
-    empleados: S.trabajadores.filter(t => t.activo !== false).map(t => ({ id: t.id, nombre: t.nombre })),
-    horario: c.horario || {}, descansos: c.descansos || [], diasCerrados: c.diasCerrados || []
+    titulo: 'Reservas en línea', acciones: `<button class="btn line" onclick="ir(vistaCal())">${ic('calendario', 18)}Calendario</button>`,
+    html: `${syncOn() ? '' : av('Falta encender la sincronización', 'Sin ella, tus clientes no ven tus servicios ni tus horas libres.', `<button class="btn line sm" onclick="${waListo() ? 'cambiarSync(true)' : "UI.cfgAb.add('conexion');ir('config')"}">Encender</button>`)}
+    ${on && !ven ? av('Tu página no tiene servicios', 'Agrega uno o enciende los que ya tienes, para que puedan reservar.', '<button class="btn line sm" onclick="abrirServicio()">Agregar</button>') : ''}
+    <div class="card rs-e"><span class="rs-p${on ? ' on' : ''}">${ic(on ? 'check' : 'web', 22)}</span><div><b>${on ? 'Reservas encendidas' : 'Reservas apagadas'}</b><small>${on ? 'Tus clientes pueden reservar a cualquier hora.' : 'Enciéndelas para tener tu link y tu código QR.'}</small></div>
+      <button class="btn ${on ? 'line' : 'dark'}" onclick="encenderReservas(${!on},this)">${on ? 'Apagar' : 'Encender'}</button></div>
+    <div class="rs-b">${botRsv().map(b => { const [n, i, f] = BOT_RSV[b.k]; return `<button type="button" onclick="${f}">${ic(i, 28)}<span>${b.n ? sinTrad(b.n) : n}</span></button>`; }).join('')}</div>
+    <button type="button" class="btn line big rs-ed" onclick="editarBotRsv()">${ic('lapiz', 18)}Cambiar botones</button>
+    <section class="ag-s"><div class="cal-r"><h3>Servicios de tu página</h3><button type="button" class="btn line sm" onclick="restaurarServRsv()">${ic('girar', 16)}Restaurar</button></div>
+      <div class="tabla rs-s">${l.length ? l.map((p, i) => { const id = ja(p.id), ve = seVeRsv(p), nm = esc(p.nombre); return `<div class="rs-f${ve ? '' : ' no'}"><div class="rs-m"><button type="button" class="pz-b" ${i ? '' : 'disabled'} onclick="moverServRsv(${id},-1)" aria-label="Subir ${nm}">${ic('arriba', 18)}</button><button type="button" class="pz-b" ${i < l.length - 1 ? '' : 'disabled'} onclick="moverServRsv(${id},1)" aria-label="Bajar ${nm}">${ic('abajo', 18)}</button></div>
+        <button type="button" class="rs-n" onclick="abrirServicio(${id})"><b>${sinTrad(p.nombre)}</b><small class="num">${durTxt(+p.duracion || 30)} · ${money(p.precio)}</small></button>
+        <button type="button" class="pz-b" onclick="abrirServicio(${id})" aria-label="Editar ${nm}" title="Editar">${ic('lapiz', 18)}</button><button type="button" class="pz-b" onclick="verServRsv(${id},${!ve})" aria-pressed="${ve}" aria-label="Mostrar ${nm} en la página" title="${ve ? 'Quitar de la página' : 'Poner en la página'}">${ic(ve ? 'ojo' : 'ojono', 20)}</button></div>`; }).join('') : vacio(icoServ(), 'Agrega tus servicios con su precio y su duración, o pon los de tu tipo de negocio.', ['Agregar servicio', 'abrirServicio()'])}</div>
+      <p class="small muted" style="margin:.625rem 0 0">Toca el ojo para quitar un servicio de la página. En Grow lo sigues teniendo.</p></section>
+    <section class="ag-s"><h3><label for="rsWa">WhatsApp de tu página</label></h3><input class="in" id="rsWa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="809 555 1234" value="${esc(rsv().wa || catalogo().whatsapp || '')}" onchange="ponWaRsv(this)">
+      <p class="small muted" style="margin:.5rem 0 0">Es el botón «Escribir por WhatsApp» que ve tu cliente.</p></section>`,
   };
 }
-function abrirReservas() {
-  if (!waListo()) return aviso('Para reservas en línea, primero conecta el servidor de tu negocio en Configuraciones.');
-  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Reservas en línea')}<div class="dlg-b"><p class="small muted">Cargando…</p></div></div>`;
+function ponWaRsv(e) {
+  const d = e.value.replace(/\D/g, ''); if (d && (d.length < 8 || d.length > 15)) return aviso('Revisa el número: le faltan o le sobran cifras.');
+  ponRsv({ wa: d }); toast(d ? 'WhatsApp guardado' : 'WhatsApp quitado');
+}
+/* El servidor manda en si están encendidas y en el código del link, que no cambia nunca */
+async function cargarRsv() {
+  if (!waListo() || Date.now() - (cargarRsv.t || 0) < 30000) return; cargarRsv.t = Date.now();
+  let j; try { j = await waApi('/reservas/config'); } catch (e) { return; }
+  let cambio = false; if (!!rsv().on !== !!j.activo || (rsv().codigo || '') !== (j.codigo || '')) { ponRsv({ on: !!j.activo, codigo: j.codigo || '' }); cambio = true; }
+  /* Las horas que se pusieron en el primer panel pasan a Horario, que ahora es el único */
+  const h = (j.config && j.config.horario) || {};
+  if (!Array.isArray(agCfg().dias) && Object.values(h).some(x => Array.isArray(x) && x.length)) {
+    S.diseno = { ...(S.diseno || {}), agenda: { ...agCfg(), dias: DIAS7.map((_, i) => { const x = h[i] || []; return x.length ? { on: true, d: x[0][0], h: x[x.length - 1][1] } : { on: false, d: '08:00', h: '19:00' }; }) } }; guardar(); cambio = true;
+  }
+  if (cambio && UI.vista === 'reservas') syncRepintar();
+}
+async function encenderReservas(on, b) {
+  if (on && !syncOn()) return aviso('Primero enciende la sincronización de este aparato en Configuraciones.');
+  if (!on && !confirm('¿Apagar las reservas en línea?\nTu link y tu código QR dejan de funcionar hasta que las enciendas. Las citas que ya tienes se quedan.')) return;
+  if (b) b.disabled = true;
+  try { const j = await waApi('/reservas/activar', { on }); ponRsv({ on: !!j.activo, codigo: j.codigo || '' }); await syncAhora(); render(); toast(on ? 'Reservas encendidas' : 'Reservas apagadas'); }
+  catch (e) { if (b) b.disabled = false; aviso(e.status ? e.message : 'No hay conexión. Intenta otra vez.'); }
+}
+const listaRsv = () => (rsv().on && rsv().codigo) || (aviso('Primero enciende las reservas en línea.'), false);
+function verComoCliente() { if (listaRsv()) window.open(urlReserva(), '_blank', 'noopener'); }
+function enviarReserva() {
+  if (!listaRsv()) return; const wa = 'https://wa.me/?text=' + encodeURIComponent('Reserva tu cita en ' + S.config.negocio + ': ' + urlReserva());
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Enviar link')}<div class="dlg-b"><p class="small muted" style="margin:0 0 .75rem">Quien lo abra puede reservar sin crear cuenta. Este link es tuyo y no cambia.</p><p class="rs-l" translate="no">${esc(urlReserva())}</p>
+    <div class="rs-op"><a class="btn dark big" href="${esc(wa)}" target="_blank" rel="noopener">${ic('mensaje', 20)}Enviar por WhatsApp</a><button type="button" class="btn line big" onclick="copiarTexto(urlReserva(),'Link copiado')">${ic('copiar', 20)}Copiar link</button></div></div></div>`;
   if (!$('#dlg').open) $('#dlg').showModal();
-  waApi('/reservas/config').then(j => { RSV = j; pintarReservas(); }).catch(e => aviso('No se pudo cargar: ' + e.message));
-}
-function pintarReservas() {
-  const cfg = configRsv(), hoyS = hoy();
-  const horario = DIAS_RSV.map((d, i) => { const w = (cfg.horario[String(i)] || [])[0];
-    return `<div class="rsv-f"><label class="encargo-c"><input type="checkbox" data-d="${i}" data-k="on" ${w ? 'checked' : ''}><span>${d}</span></label><input class="in" type="time" data-d="${i}" data-k="de" value="${w ? w[0] : '09:00'}"><input class="in" type="time" data-d="${i}" data-k="a" value="${w ? w[1] : '18:00'}"></div>`; }).join('');
-  const descanso = (x = {}) => `<div class="rsv-f rsv-desc"><select class="in" data-k="dia">${DIAS_RSV.map((d, i) => `<option value="${i}" ${x.dia === i ? 'selected' : ''}>${d}</option>`).join('')}</select><input class="in" type="time" data-k="de" value="${x.de || '13:00'}"><input class="in" type="time" data-k="a" value="${x.a || '14:00'}"></div>`;
-  const cerrado = (f = hoyS) => `<div class="rsv-f rsv-cer"><input class="in" type="date" min="${hoyS}" value="${f}"><button class="btn line sm" onclick="this.parentNode.remove()">Quitar</button></div>`;
-  const link = RSV.activo ? `<div class="ct-qr"><p class="link">${esc(urlReserva())}</p></div>
-    <div class="ct-b"><button class="btn dark" onclick="compartirReserva()">${ic('mensaje', 18)}Enviar link</button><button class="btn line" onclick="copiarTexto(urlReserva(),'Enlace copiado')">${ic('copiar', 18)}Copiar link</button><button class="btn line" onclick="window.open(urlReserva(),'_blank','noopener')">Abrir página</button><button class="btn line" onclick="verQrReserva()">Código QR</button></div>` : '';
-  $('#dlg').innerHTML = `<div class="dlg" id="rsv">${cabeceraDlg('Reservas en línea')}<div class="dlg-b">
-    ${RSV.activo ? link : '<p style="margin-top:0">Tus clientes reservan desde un enlace o un código QR, sin crear cuenta. Enciende las reservas para obtener tu enlace.</p>'}
-    <h3 style="margin:1.25rem 0 .5rem">Servicios que se pueden reservar</h3>
-    ${cfg.servicios.map(s => `<label class="encargo-c"><input type="checkbox" data-sv="${esc(s.id)}" ${s.activo ? 'checked' : ''}><span><b>${esc(s.n)}</b><small>${s.dur} min · ${money(s.precio)}</small></span></label>`).join('') || '<p class="small muted">Primero crea tus servicios en Servicios.</p>'}
-    <h3 style="margin:1.25rem 0 .5rem">Días y horas de trabajo</h3>${horario}
-    <h3 style="margin:1.25rem 0 .5rem">Descansos (cada semana)</h3><div id="rsvDesc">${cfg.descansos.map(x => descanso(x)).join('')}</div>
-    <button class="btn line sm" onclick="$('#rsvDesc').insertAdjacentHTML('beforeend', ${esc(JSON.stringify(descanso()))})">Agregar descanso</button>
-    <h3 style="margin:1.25rem 0 .5rem">Días cerrados</h3><div id="rsvCer">${cfg.diasCerrados.map(f => cerrado(f)).join('')}</div>
-    <button class="btn line sm" onclick="$('#rsvCer').insertAdjacentHTML('beforeend', ${esc(JSON.stringify(cerrado()))})">Agregar día cerrado</button>
-  </div><div class="dlg-f"><button class="btn line big" onclick="cerrar()">Cerrar</button>${RSV.activo ? '<button class="btn del big" onclick="encenderReservas(false)">Apagar</button>' : '<button class="btn dark big" onclick="encenderReservas(true)">Encender reservas</button>'}<button class="btn dark big" onclick="guardarReservas()">Guardar</button></div></div>`;
-}
-function leerReservas() {
-  const cfg = configRsv(), horario = {};
-  for (let i = 0; i < 7; i++) { const on = $(`#rsv [data-d="${i}"][data-k="on"]`).checked; horario[String(i)] = on ? [[$(`#rsv [data-d="${i}"][data-k="de"]`).value, $(`#rsv [data-d="${i}"][data-k="a"]`).value]] : []; }
-  return {
-    nombre: S.config.negocio, whatsapp: String(catalogo().whatsapp || '').replace(/\D/g, ''),
-    servicios: cfg.servicios.map(s => ({ ...s, activo: [...document.querySelectorAll('[data-sv]')].some(e => e.dataset.sv === s.id && e.checked) })),
-    empleados: cfg.empleados, horario,
-    descansos: [...document.querySelectorAll('.rsv-desc')].map(r => ({ dia: +r.querySelector('select').value, de: r.querySelector('[data-k="de"]').value, a: r.querySelector('[data-k="a"]').value })).filter(x => x.de && x.a),
-    diasCerrados: [...document.querySelectorAll('.rsv-cer input')].map(i => i.value).filter(Boolean)
-  };
-}
-async function guardarReservas() {
-  const datos = leerReservas();
-  try { await waApi('/reservas/config', { datos }); RSV.config = datos; toast('Reservas guardadas'); pintarReservas(); }
-  catch (e) { aviso('No se guardó: ' + e.message); }
-}
-async function encenderReservas(on) {
-  try { await guardarReservas(); const j = await waApi('/reservas/activar', { on }); RSV.activo = j.activo; RSV.codigo = j.codigo; pintarReservas(); }
-  catch (e) { aviso('No se pudo cambiar: ' + e.message); }
-}
-function compartirReserva() {
-  const t = 'Reserva tu cita en ' + S.config.negocio + ':', u = urlReserva();
-  if (navigator.share && TACTIL) navigator.share({ title: S.config.negocio, text: t, url: u }).catch(() => {});
-  else window.open('https://wa.me/?text=' + encodeURIComponent(t + ' ' + u), '_blank', 'noopener');
 }
 function verQrReserva() {
-  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Código QR')}<div class="dlg-b"><div class="ct-qr"><canvas id="rsvQr" role="img" aria-label="Código QR para reservar"></canvas><p class="small muted">Tus clientes apuntan la cámara a este código para reservar.</p><p class="link">${esc(urlReserva())}</p></div></div>
-    <div class="dlg-f"><button class="btn line big" onclick="abrirReservas()">Volver</button><button class="btn line big" onclick="imprimirQrReserva()">Imprimir</button><button class="btn dark big" onclick="bajarQrReserva()">Descargar</button></div></div>`;
-  pintarQr($('#rsvQr'), urlReserva(), 20);
+  if (!listaRsv()) return;
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Código QR')}<div class="dlg-b"><div class="ct-qr rs-q"><canvas id="rsvQr" role="img" aria-label="Código QR para reservar"></canvas><p class="small muted">Tus clientes apuntan la cámara a este código para reservar.</p></div>
+    <div class="rs-op"><button type="button" class="btn dark big" onclick="ampliarQr()">${ic('buscar', 20)}Ampliar</button><button type="button" class="btn line big" onclick="bajarQr(urlReserva(),'qr-reservas.png','Escanea y reserva tu cita')">${ic('descargar', 20)}Descargar</button><button type="button" class="btn line big" onclick="imprimirQrReserva()">${ic('pdf', 20)}Imprimir</button></div></div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal(); pintarQr($('#rsvQr'), urlReserva(), 20);
 }
-function bajarQrReserva() {
-  const c = document.createElement('canvas'), g = c.getContext('2d'), q = document.createElement('canvas'); c.width = 900; c.height = 1120; pintarQr(q, urlReserva(), 20);
-  g.fillStyle = '#fff'; g.fillRect(0, 0, 900, 1120); g.fillStyle = '#111'; g.textAlign = 'center';
-  g.font = '800 48px "Plus Jakarta Sans",system-ui,sans-serif'; g.fillText(S.config.negocio, 450, 120, 820);
-  g.imageSmoothingEnabled = false; g.drawImage(q, 90, 180, 720, 720);
-  g.font = '600 40px "Inter",system-ui,sans-serif'; g.fillText('Escanea para reservar tu cita', 450, 1000, 820);
-  c.toBlob(b => { descargar('qr-reservas.png', b, ''); toast('QR descargado'); });
+/* A pantalla completa, para que el cliente lo escanee desde tu teléfono */
+function ampliarQr() {
+  const d = document.createElement('button'); d.type = 'button'; d.className = 'rs-xl'; d.setAttribute('aria-label', 'Cerrar el código QR'); d.innerHTML = `<b>${sinTrad(S.config.negocio)}</b><canvas></canvas><span>Toca para cerrar</span>`;
+  d.onclick = () => { d.remove(); $('#dlg button.x')?.focus(); }; $('#dlg').appendChild(d); pintarQr(d.querySelector('canvas'), urlReserva(), 20); d.focus();
 }
+/* Se imprime desde un marco escondido: en el teléfono, con Grow instalado, las ventanas nuevas no abren */
 function imprimirQrReserva() {
-  const q = document.createElement('canvas'); pintarQr(q, urlReserva(), 20);
-  const w = window.open('', '_blank');
-  if (!w) return aviso('Permite las ventanas emergentes para imprimir.');
-  w.document.write(`<!doctype html><title>Código QR</title><body style="margin:0;text-align:center;font-family:sans-serif"><h2>${esc(S.config.negocio)}</h2><img src="${q.toDataURL('image/png')}" style="width:80vmin;height:80vmin;image-rendering:pixelated"><p>Escanea para reservar tu cita</p><script>onload=()=>print()<\/script></body>`);
-  w.document.close();
+  $('#rsImp')?.remove(); const f = document.createElement('iframe'); f.id = 'rsImp'; f.className = 'rs-imp'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; document.body.appendChild(f);
+  const d = f.contentDocument, q = d.createElement('canvas'), t = (n, x, s) => { const e = d.createElement(n); e.textContent = x; e.style.cssText = s; return e; };
+  d.title = 'QR ' + S.config.negocio; d.body.style.cssText = 'margin:2cm 1cm;text-align:center;font-family:system-ui,sans-serif;color:#111'; pintarQr(q, urlReserva(), 20); q.style.cssText = 'width:12cm;height:12cm;image-rendering:pixelated';
+  d.body.append(t('h1', S.config.negocio, 'margin:0 0 .5cm;font-size:32pt'), q, t('p', 'Escanea y reserva tu cita', 'margin:.5cm 0 0;font-size:20pt')); f.contentWindow.focus(); f.contentWindow.print();
 }
+function moverServRsv(id, n) { const l = servRsv().map(p => p.id), i = l.indexOf(id), j = i + n; if (i < 0 || j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; ponRsv({ orden: l }); render(); }
+function verServRsv(id, si) { const s = new Set((rsv().ocultos || []).filter(x => S.productos.some(p => p.id === x))); if (si) s.delete(id); else s.add(id); ponRsv({ ocultos: [...s] }); render(); toast(si ? 'Ya sale en tu página' : 'Quitado de tu página'); }
+/* Los servicios de fábrica de su oficio: solo agrega los que faltan y vuelve al orden de siempre. No borra nada */
+function restaurarServRsv(g) {
+  const mio = Object.hasOwn(GIROS, S.config.giro || '') ? S.config.giro : 'barberia', act = g || mio, hay = new Set(servAct().map(p => clave(p.nombre))), faltan = GIROS[act].ej.filter(e => !hay.has(clave(e[0]))).length;
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Restaurar servicios')}<div class="dlg-b"><p class="small muted" style="margin:0 0 .75rem">Pone los servicios de tu tipo de negocio que falten y los muestra todos. Los tuyos, tus citas y tus ventas se quedan.</p>
+      <div class="chips">${[...new Set([mio, 'barberia', 'salon', 'spa', 'unas'])].map(k => `<button type="button" class="${k === act ? 'on' : ''}" aria-pressed="${k === act}" onclick="restaurarServRsv('${k}')">${ic(GIROS[k].i, 16)}${GIROS[k].n}</button>`).join('')}</div>
+      <div class="ej-l">${GIROS[act].ej.map(([n, pr, d]) => `<div class="ct-f"><span class="nm">${n}<small>${durTxt(d)}${hay.has(clave(n)) ? ' · <span>Ya lo tienes</span>' : ''}</small></span><b class="num">${money(pr)}</b></div>`).join('')}</div>
+    </div><div class="dlg-f"><button type="button" class="btn dark big" onclick="hacerRestRsv('${act}')">${faltan ? 'Restaurar' : 'Volver a mostrarlos todos'}</button></div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal();
+}
+function hacerRestRsv(g) {
+  const avisar = conDeshacer('Servicios restaurados');
+  for (const p of ejServ(g)) { const ya = servicios().find(x => clave(x.nombre) === clave(p.nombre)); if (ya) delete ya.activo; else S.productos.push(p); }
+  ponRsv({ ocultos: [], orden: [] }); cerrar(); render(); avisar();
+}
+/* Cambiar los botones: nombre, orden, quitar y agregar. No se guarda hasta tocar Guardar */
+let RB = null;
+function editarBotRsv(seguir) {
+  if (!seguir) RB = botRsv().map(b => ({ ...b })); const alto = $('#dlg .dlg-b')?.scrollTop || 0, faltan = Object.keys(BOT_RSV).filter(k => !RB.some(b => b.k === k));
+  const b = (i, d, ico, t, no) => `<button type="button" class="pz-b" ${no ? 'disabled' : ''} onclick="moverBotRsv(${i},${d})" aria-label="${t}" title="${t}">${ic(ico, 18)}</button>`;
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Cambiar botones')}<div class="dlg-b"><p class="small muted" style="margin:0 0 .75rem">Escribe para cambiarles el nombre; vacío, vuelve el de siempre. Quitar un botón no borra nada.</p>
+      <div class="rs-be">${RB.map((x, i) => `<div><span>${ic(BOT_RSV[x.k][1], 20)}</span><input class="in" maxlength="30" value="${esc(x.n || '')}" placeholder="${BOT_RSV[x.k][0]}" aria-label="Nombre del botón" oninput="nomBotRsv(${i},this.value)">${b(i, -1, 'arriba', 'Subir', !i)}${b(i, 1, 'abajo', 'Bajar', i === RB.length - 1)}${b(i, 0, 'x', 'Quitar')}</div>`).join('')}</div>
+      ${faltan.length ? `<label class="f">Agregar</label><div class="chips">${faltan.map(k => `<button type="button" onclick="RB.push({k:'${k}'});editarBotRsv(true)">${ic('plus', 14)}${BOT_RSV[k][0]}</button>`).join('')}</div>` : ''}
+    </div><div class="dlg-f"><button type="button" class="btn line big" onclick="RB=BOT_BASE.map(k=>({k}));editarBotRsv(true)">${ic('girar', 18)}Restaurar</button><button type="button" class="btn dark big" onclick="guardarBotRsv()">Guardar</button></div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal(); $('#dlg .dlg-b').scrollTop = alto;
+}
+function nomBotRsv(i, v) { v = v.trim(); if (!v || v === BOT_RSV[RB[i].k][0]) delete RB[i].n; else RB[i].n = v; }
+function moverBotRsv(i, d) { if (!d) RB.splice(i, 1); else [RB[i], RB[i + d]] = [RB[i + d], RB[i]]; editarBotRsv(true); }
+function guardarBotRsv() { const base = RB.length === BOT_BASE.length && RB.every((b, i) => b.k === BOT_BASE[i] && !b.n), r = { ...rsv() }; if (base) delete r.botones; else r.botones = RB; S.diseno = { ...(S.diseno || {}), reservas: r }; guardar(); cerrar(); render(); toast('Botones guardados'); }
+/* Llegó una reserva mientras Grow estaba abierto */
+function avisarReserva(c) { setTimeout(() => toast(`${enIngles() ? 'New booking' : 'Nueva reserva'}: ${c.cliente} · ${fechaCorta(c.fecha)} · ${horaCita(c)}`), 400); }
 function compartirCatalogo() {
   const t = 'Mira los productos de ' + S.config.negocio + ':', u = urlCatalogo();
   if (navigator.share && TACTIL) navigator.share({ title: S.config.negocio, text: t, url: u }).catch(() => {}); else window.open('https://wa.me/?text=' + encodeURIComponent(t + ' ' + u), '_blank', 'noopener');
 }
-function bajarQr() {
-  const c = document.createElement('canvas'), g = c.getContext('2d'), q = document.createElement('canvas'); c.width = 900; c.height = 1120; pintarQr(q, urlCatalogo(), 20);
+function bajarQr(url = urlCatalogo(), nombre = 'qr-catalogo.png', frase = 'Escanea y mira nuestros productos') {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), q = document.createElement('canvas'); c.width = 900; c.height = 1120; pintarQr(q, url, 20);
   g.fillStyle = '#fff'; g.fillRect(0, 0, 900, 1120); g.fillStyle = '#111'; g.textAlign = 'center';
   let z = 58; const fuente = () => { g.font = '800 ' + z + 'px "Plus Jakarta Sans",system-ui,sans-serif'; }; fuente(); while (z > 26 && g.measureText(S.config.negocio).width > 800) { z -= 2; fuente(); }
   g.fillText(S.config.negocio, 450, 120, 820); g.imageSmoothingEnabled = false; g.drawImage(q, 90, 180, 720, 720);
-  g.font = '600 40px "Inter",system-ui,sans-serif'; g.fillText('Escanea y mira nuestros productos', 450, 1000, 820);
-  c.toBlob(b => { descargar('qr-catalogo.png', b, ''); toast('QR descargado'); });
+  g.font = '600 40px "Inter",system-ui,sans-serif'; g.fillText(frase, 450, 1000, 820);
+  c.toBlob(b => { descargar(nombre, b, ''); toast('QR descargado'); });
 }
 /* Código QR (bytes, corrección M, versiones 1 a 6: hasta 106 letras). Devuelve la cuadrícula de negros y blancos */
 function qrMatriz(texto) {
@@ -12470,7 +12540,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.9.2', nombre: 'Reservas en línea' };
+const VERSION = { num: '3.10', nombre: 'Reservas en línea completas' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -12927,27 +12997,64 @@ Próximas citas|Upcoming appointments
 Citas sin cerrar|Open appointments
 De días anteriores. Cóbralas o márcalas.|From previous days. Charge or update them.
 Total del día|Day total
+Reservas en línea completas|Full online bookings
+Reservas en línea tiene su propio apartado: enciéndelas, envía tu link, muestra tu QR y mira tu página como la ve tu cliente.|Online bookings has its own section: turn it on, send your link, show your QR code and see your page as your client does.
+Tu cliente reserva en 4 pasos: servicios, fecha y hora, sus datos y confirmar. Las horas ocupadas salen tachadas.|Your client books in 4 steps: services, date and time, their details and confirm. Taken times are crossed out.
+Pon los botones y los servicios a tu manera: agrégalos, quítalos, ordénalos o cámbiales el nombre.|Set up the buttons and services your way: add, remove, reorder or rename them.
+Una reserva ya no puede caer encima de una cita anotada a mano, y Grow te avisa cuando llega una nueva.|A booking can no longer land on top of an appointment you wrote down, and Grow tells you when a new one arrives.
+Ver QR|Show QR
+Horario de trabajo|Working hours
+Empleados|Staff
+Agregar servicio|Add service
+Falta encender la sincronización|Sync is turned off
+Sin ella, tus clientes no ven tus servicios ni tus horas libres.|Without it, your clients can't see your services or your free times.
+Tu página no tiene servicios|Your page has no services
+Agrega uno o enciende los que ya tienes, para que puedan reservar.|Add one or turn on the ones you have so clients can book.
+Reservas encendidas|Bookings are on
+Reservas apagadas|Bookings are off
+Tus clientes pueden reservar a cualquier hora.|Your clients can book at any time.
+Enciéndelas para tener tu link y tu código QR.|Turn them on to get your link and QR code.
+Cambiar botones|Edit buttons
+Servicios de tu página|Services on your page
+Quitar de la página|Remove from the page
+Poner en la página|Show on the page
+Agrega tus servicios con su precio y su duración, o pon los de tu tipo de negocio.|Add your services with their price and duration, or use the ones for your type of business.
+Toca el ojo para quitar un servicio de la página. En Grow lo sigues teniendo.|Tap the eye to remove a service from the page. You still have it in Grow.
+WhatsApp de tu página|WhatsApp on your page
+Es el botón «Escribir por WhatsApp» que ve tu cliente.|It's the “Message on WhatsApp” button your client sees.
+Revisa el número: le faltan o le sobran cifras.|Check the number: it has too few or too many digits.
+WhatsApp guardado|WhatsApp saved
+WhatsApp quitado|WhatsApp removed
+Primero enciende la sincronización de este aparato en Configuraciones.|First turn on sync for this device in Settings.
+¿Apagar las reservas en línea?|Turn off online bookings?
+Tu link y tu código QR dejan de funcionar hasta que las enciendas. Las citas que ya tienes se quedan.|Your link and QR code stop working until you turn them back on. Appointments you already have stay.
+Primero enciende las reservas en línea.|First turn on online bookings.
+Quien lo abra puede reservar sin crear cuenta. Este link es tuyo y no cambia.|Anyone who opens it can book without an account. This link is yours and doesn't change.
+Enviar por WhatsApp|Send on WhatsApp
+Link copiado|Link copied
+Código QR para reservar|QR code for bookings
+Tus clientes apuntan la cámara a este código para reservar.|Your clients point their camera at this code to book.
+Ampliar|Enlarge
+Cerrar el código QR|Close the QR code
+Toca para cerrar|Tap to close
+Ya sale en tu página|Now on your page
+Quitado de tu página|Removed from your page
+Restaurar servicios|Restore services
+Pone los servicios de tu tipo de negocio que falten y los muestra todos. Los tuyos, tus citas y tus ventas se quedan.|Adds the missing services for your type of business and shows them all. Your own services, appointments and sales stay.
+Volver a mostrarlos todos|Show them all again
+Servicios restaurados|Services restored
+Escribe para cambiarles el nombre; vacío, vuelve el de siempre. Quitar un botón no borra nada.|Type to rename them; leave it empty for the original name. Removing a button deletes nothing.
+Nombre del botón|Button name
+Botones guardados|Buttons saved
+Reservada en línea|Booked online
 Reservas en línea|Online bookings
 Reservas en línea: tus clientes reservan con un link o un código QR, sin crear cuenta.|Online bookings: your clients book with a link or a QR code, no account needed.
 Enviar link|Send link
 Copiar link|Copy link
-Abrir página|Open page
 Código QR|QR code
-Servicios que se pueden reservar|Services that can be booked
 Días y horas de trabajo|Working days and hours
-Descansos (cada semana)|Breaks (every week)
-Agregar día cerrado|Add closed day
-Encender reservas|Turn on bookings
 Apagar|Turn off
 Imprimir|Print
-Cancelar mi cita|Cancel my appointment
-Reservar cita|Book appointment
-Confirmar cita|Confirm appointment
-Para reservas en línea, primero conecta el servidor de tu negocio en Configuraciones.|For online bookings, first connect your business server in Settings.
-Reservas guardadas|Bookings saved
-Permite las ventanas emergentes para imprimir.|Allow pop-ups to print.
-Escanea para reservar tu cita|Scan to book your appointment
-Tus clientes reservan desde un enlace o un código QR, sin crear cuenta. Enciende las reservas para obtener tu enlace.|Your clients book from a link or a QR code, no account needed. Turn on bookings to get your link.
 PIN más seguro|Safer PIN
 El PIN nuevo ahora tiene 6 números. Si ya tienes uno de 4, sigue funcionando; cámbialo cuando quieras.|A new PIN now has 6 digits. If you already have one with 4, it keeps working; change it whenever you like.
 Copias más seguras|Safer backups
@@ -15058,7 +15165,7 @@ Cliente, servicio y hora. Lo demás se llena solo.|Client, service and time. The
 const D = new Map(T.split('\n').map(l => l.split('|')));
 const mayusEn = s => s[0].toUpperCase() + s.slice(1);
 const R = [[/^(\d+) (completada|confirmada|pendiente|espacio libre)s?$/, (m, a, b) => a + ' ' + ({ completada: 'completed', confirmada: 'confirmed', pendiente: 'pending' }[b] || (a === '1' ? 'free slot' : 'free slots'))], [/^(\d+) espacios libres$/, '$1 free slots'], [/^(\d+) citas?$/, (m, a) => a + (a === '1' ? ' appointment' : ' appointments')], [/^(\d+) citas? hoy$/, (m, a) => a + (a === '1' ? ' appointment today' : ' appointments today')], [/^(\d+) citas? sin cerrar$/, (m, a) => a + (a === '1' ? ' open appointment' : ' open appointments')], [/^(\d+) en inventario$/, '$1 in stock'], [/^Le recordaste esta cita el (.+)$/, 'You sent a reminder on $1'],
-  [/^Se le enviará la factura por WhatsApp \((.+)\)$/, 'The receipt will be sent on WhatsApp ($1)'], [/^Nueva cita (.+)$/, 'New appointment $1'], [/^(.+) ya tiene una cita a las (.+?)(?: con (.+))?\. Elige otra hora\.$/, (m, a, b, c) => `${a} already has an appointment at ${b}${c ? ' with ' + c : ''}. Choose another time.`], [/^Revisa las horas del (.+): cierra antes de abrir\.$/, (m, a) => `Check ${D.get(mayusEn(a)) || a}'s hours: it closes before it opens.`],
+  [/^Se le enviará la factura por WhatsApp \((.+)\)$/, 'The receipt will be sent on WhatsApp ($1)'], [/^Nueva cita (.+)$/, 'New appointment $1'], [/^Ya tienes una cita a las (.+?)(?: con (.+))?\. Elige otra hora\.$/, (m, a, b) => `You already have an appointment at ${a}${b ? ' with ' + b : ''}. Choose another time.`], [/^(Subir|Bajar|Editar) (.+)$/, (m, a, b) => ({ Subir: 'Move up', Bajar: 'Move down', Editar: 'Edit' })[a] + ' ' + b], [/^Mostrar (.+) en la página$/, 'Show $1 on the page'], [/^(.+) ya tiene una cita a las (.+?)(?: con (.+))?\. Elige otra hora\.$/, (m, a, b, c) => `${a} already has an appointment at ${b}${c ? ' with ' + c : ''}. Choose another time.`], [/^Revisa las horas del (.+): cierra antes de abrir\.$/, (m, a) => `Check ${D.get(mayusEn(a)) || a}'s hours: it closes before it opens.`],
   [/^con (\d+) registros\.$/, 'with $1 entries.'], [/^(\d+) movimientos · $/, '$1 transactions · '], [/^(\d+) movimientos ·$/, '$1 transactions ·'], [/^(\d+) hechos este mes$/, '$1 done this month'], [/^(\d+) vendidas este mes$/, '$1 sold this month'], [/^\((\d+) en total\)$/, '($1 in total)'], [/^(\d+) por atender$/, '$1 to go'], [/^(\d+) servicios?$/, (m, a) => a + (a === '1' ? ' service' : ' services')], [/^(\d+) servicios? · ver detalle$/, (m, a) => a + (a === '1' ? ' service' : ' services') + ' · see details'], [/^(Agregaste|Pasaste) (\d+) servicios$/, (m, a, b) => (a === 'Pasaste' ? 'You moved ' : 'You added ') + b + ' services'], [/^Comisión de (.+)$/, 'Commission for $1'], [/^(Pendiente|Confirmada|Completada|Cancelada|No asistió): (.+)$/, (m, a, b) => D.get(a) + ': ' + b], [/^Quitar (.+)$/, 'Remove $1'], [/^(\d+) gastos? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid expense' : ' unpaid expenses')], [/^(\d+) metas?$/, (m, a) => a + (a === '1' ? ' goal' : ' goals')], [/^Se declara y se paga hasta el (.+)$/, 'File and pay by $1'], [/^La fecha para pagar era el (.+)$/, 'Payment was due on $1'], [/^Pago anotado el (.+)$/, 'Payment recorded on $1'], [/^Ese NCF ya está registrado el (.+)\.$/, 'That NCF is already recorded on $1.'], [/^Factura guardada: rebaja (.+)$/, 'Invoice saved: deducts $1'], [/^Es una factura de (.+)\. Solo rebajan.+$/, (m, a) => 'This is a ' + (D.get(a[0].toUpperCase() + a.slice(1)) || a).toLowerCase() + ' invoice. Only tax credit invoices (B01 or E31) are deductible.'], [/^(Buenos días|Buenas tardes|Buenas noches), /, (m, a) => D.get(a) + ', '], [/^Hola, /, 'Hi, '], [/^Versión (\S+)(.*)/, 'Version $1$2'], 
   [/^Entra a (.+) con tu correo y tu contraseña\.$/, 'Sign in to $1 with your email and password.'], [/^Cobrar (\D{0,5}[\d,.]+)$/, 'Charge $1'], [/^(\d+) productos?$/, '$1 products'],
   [/^(\d+) ventas? sin pagar$/, (m, a) => a + (a === '1' ? ' unpaid sale' : ' unpaid sales')], [/^(\d+) ventas?$/, (m, a) => a + (a === '1' ? ' sale' : ' sales')], [/^(\d+) unid\.$/, '$1 units'], [/^(\d+) quedan?$/, '$1 left'],

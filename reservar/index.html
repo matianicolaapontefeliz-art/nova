@@ -1,245 +1,291 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://empanadas-whatsapp.whatsapp-servidor.workers.dev http://127.0.0.1:8799; connect-src https://empanadas-whatsapp.whatsapp-servidor.workers.dev http://127.0.0.1:8799; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://empanadas-whatsapp.whatsapp-servidor.workers.dev; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
-<title>Reservar · Grow</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<meta name="description" content="Elige el servicio, el día y la hora, y reserva tu cita.">
+<title>Reserva en línea</title>
+<link rel="icon" href="../iconos/favicon.svg">
 <style>
-  :root { --ink:#111; --sub:#5f6368; --line:#e5e7eb; --verde:#0fa968; --rojo:#c8102e; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:#fff; color:var(--ink); font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  header { padding:16px 18px 12px; border-bottom:1px solid var(--line); }
-  .marca { display:flex; align-items:center; gap:10px; }
-  .marca img { width:40px; height:40px; border-radius:10px; object-fit:contain; background:#fff; }
-  .marca b { font-size:18px; }
-  .wa { display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; font-size:14px; }
-  main { max-width:480px; margin:0 auto; padding:18px 18px 40px; }
-  .barra { display:flex; gap:6px; margin:4px 0 18px; }
-  .barra i { flex:1; height:5px; border-radius:3px; background:var(--line); }
-  .barra i.on { background:var(--ink); }
-  h2 { font-size:20px; margin:0 0 4px; }
-  .sub { color:var(--sub); margin:0 0 16px; font-size:14px; }
-  .op { display:flex; align-items:center; gap:12px; padding:14px; border:1px solid var(--line); border-radius:14px; margin-bottom:10px; cursor:pointer; }
-  .op input { width:20px; height:20px; accent-color:var(--ink); flex:none; }
-  .op .n { flex:1; font-weight:600; }
-  .op .d { color:var(--sub); font-size:13px; }
-  .op .p { font-weight:700; white-space:nowrap; }
-  .op.sel { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
-  label { display:block; font-size:14px; font-weight:600; margin:14px 0 6px; }
-  input[type=text], input[type=tel], input[type=date], select, textarea { width:100%; padding:12px 14px; border:1px solid #cfd3d8; border-radius:12px; font:inherit; background:#fff; color:var(--ink); }
-  textarea { min-height:70px; resize:vertical; }
-  .horas { display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:8px; margin-top:6px; }
-  .hora { padding:11px 6px; border:1px solid var(--line); border-radius:12px; background:#fff; font:inherit; font-weight:600; cursor:pointer; }
-  .hora.sel { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .hora:disabled { color:#9aa0a6; text-decoration:line-through; background:#f3f4f6; cursor:not-allowed; }
-  .vacio { color:var(--sub); padding:14px; border:1px dashed #cfd3d8; border-radius:12px; font-size:14px; }
-  .resumen { border:1px solid var(--line); border-radius:14px; padding:14px; }
-  .resumen div { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--line); font-size:15px; }
-  .resumen div:last-child { border-bottom:0; }
-  .resumen b { text-align:right; }
-  .total { font-size:18px; font-weight:700; }
-  .acciones { display:flex; gap:10px; margin-top:20px; }
-  .btn { flex:1; padding:14px; border:0; border-radius:14px; background:var(--ink); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
-  .btn.line { background:#fff; color:var(--ink); border:1px solid #cfd3d8; }
-  .btn:disabled { background:#c4c7cc; cursor:not-allowed; }
-  .error { color:var(--rojo); font-size:14px; min-height:20px; margin:10px 0 0; }
-  .ok { border:1px solid var(--verde); background:#f2fbf7; border-radius:14px; padding:16px; }
-  .ok .cod { font-size:26px; font-weight:800; letter-spacing:3px; margin:6px 0; }
-  .aviso { color:var(--sub); font-size:13px; margin-top:12px; }
-  .oculto { display:none !important; }
-  details { margin-top:22px; border-top:1px solid var(--line); padding-top:14px; }
-  summary { cursor:pointer; font-weight:600; font-size:15px; }
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url("../fuentes/inter-latin.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url("../fuentes/plus-jakarta-sans-latin.woff2") format("woff2")}
+:root{--ink:#111;--ink2:#4a4a4a;--line:#e3e3e3;--campo:#8a8a8a;--suave:#f3f3f3;--mal:#b3261e;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:1rem/1.5 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.an{width:min(32rem,100% - 2rem);margin-inline:auto}
+svg{flex:none;width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{padding-block:calc(1.25rem + env(safe-area-inset-top)) 1.25rem}
+header .an{display:flex;align-items:center;gap:1rem}
+.logo{flex:none;display:grid;place-items:center;width:4.5rem;height:4.5rem;border:1px solid var(--line);border-radius:50%;background:#fff;overflow:hidden;font:800 1.75rem "Plus Jakarta Sans",sans-serif}
+.logo img{width:100%;height:100%;object-fit:cover}
+.eti{margin:0;font-size:.8125rem;font-weight:600;letter-spacing:.06em;color:var(--ink2)}
+h1{margin:0;font:800 1.5rem/1.2 "Plus Jakarta Sans","Inter",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.wa{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;margin-top:.5rem;padding:0 1rem;border:1px solid var(--ink);border-radius:99px;font-size:.9375rem;font-weight:600;color:var(--ink);text-decoration:none}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1.25rem}
+.pasos i{height:.3125rem;border-radius:99px;background:var(--line);transition:background .2s}
+.pasos i.on{background:var(--ink)}
+.card{padding:1.5rem 1.25rem;border:1px solid var(--line);border-radius:1.25rem;background:#fff}
+.tit{display:flex;align-items:center;gap:.25rem}
+.tit button{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin:0 0 0 -.75rem;border:0;border-radius:50%;background:none}
+h2{margin:0;font:800 1.5rem/1.25 "Plus Jakarta Sans","Inter",sans-serif;letter-spacing:-.02em}
+h2:focus{outline:none}
+.sub{margin:.5rem 0 1.25rem;color:var(--ink2);overflow-wrap:anywhere}
+.serv{display:grid;gap:.75rem;margin:0;padding:0;border:0}
+.serv label{display:flex;align-items:center;gap:.875rem;min-height:4.5rem;padding:.75rem 1rem;border:1.5px solid var(--line);border-radius:1rem;cursor:pointer}
+.serv input{position:absolute;opacity:0;pointer-events:none}
+.serv label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.serv label:has(:checked){border-color:var(--ink);background:var(--suave)}
+.marca{flex:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;border:1.5px solid var(--campo);border-radius:.4375rem;color:transparent}
+.marca svg{width:1rem;height:1rem;stroke-width:3}
+.serv :checked+.marca{border-color:var(--ink);background:var(--ink);color:#fff}
+.nm{flex:1;min-width:0;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.nm small{display:block;font-size:.875rem;font-weight:400;color:var(--ink2)}
+.pr{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.cta{width:100%;min-height:3.5rem;margin-top:1.25rem;border:0;border-radius:.875rem;background:var(--ink);color:#fff;font-size:1.0625rem;font-weight:600}
+.cta:disabled{background:#d6d6d6;color:#5c5c5c;cursor:not-allowed}
+.cta.line{border:1px solid var(--ink);background:#fff;color:var(--ink)}
+.cta+.cta{margin-top:.75rem}
+.quien{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.25rem;padding:0;border:0}
+.quien legend,.hs h3,.campo>label,.campo>span{padding:0;margin:0 0 .5rem;font-size:1rem;font-weight:600}
+.quien button{min-height:2.75rem;padding:0 1rem;border:1px solid var(--line);border-radius:99px;background:#fff;font-weight:500}
+.quien button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.mes b{font-size:1.0625rem}
+.mes button{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:.75rem;background:#fff}
+.mes button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.375rem;text-align:center}
+.cal span{padding-block:.25rem;font-size:.8125rem;font-weight:600;color:var(--ink2)}
+.cal button{display:grid;place-items:center;min-width:0;min-height:2.75rem;padding:0;border:0;border-radius:.75rem;background:var(--suave);font-weight:600;font-variant-numeric:tabular-nums}
+.cal button:disabled{background:none;color:#a6a6a6;font-weight:400;cursor:default}
+.cal button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hs{margin-top:1.5rem}
+.hs h3{margin-bottom:.75rem}
+.hg{display:grid;grid-template-columns:repeat(3,1fr);gap:.625rem}
+.hg button{min-height:3rem;padding:0 .25rem;border:1.5px solid var(--line);border-radius:.75rem;background:#fff;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hg button:disabled{border-color:var(--suave);background:var(--suave);color:#757575;font-weight:400;text-decoration:line-through;cursor:not-allowed}
+.hg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.vac{margin:0;padding:1rem;border-radius:.75rem;background:var(--suave);color:var(--ink2)}
+.campo{margin-top:1.125rem}
+.campo>label,.campo>span{display:block}
+.in{width:100%;height:3.25rem;padding:0 .875rem;border:1px solid var(--campo);border-radius:.75rem;background:#fff;font-size:1rem}
+.in[aria-invalid=true]{border-color:var(--mal)}
+.tel{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.625rem}
+.tel select{padding:0 .5rem}
+.err{margin:.375rem 0 0;font-size:.875rem;color:var(--mal)}
+.mismo{display:flex;align-items:center;gap:.75rem;min-height:2.75rem;margin-top:.5rem;cursor:pointer}
+.mismo input{width:1.375rem;height:1.375rem;margin:0;accent-color:var(--ink)}
+.av{margin:1.25rem 0 0;padding:.875rem 1rem;border:1px solid var(--mal);border-radius:.75rem;color:var(--mal);font-weight:500}
+dl{margin:1rem 0 0}
+dl div{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+dt{flex:none;color:var(--ink2)}
+dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere;min-width:0}
+dl .sv dt{flex:1;min-width:0;color:var(--ink);overflow-wrap:anywhere}
+dl .tot{border:0;font-size:1.1875rem}
+dl .tot dt{font-weight:700;color:var(--ink)}
+dl .tot dd{font-weight:800}
+.nota{margin:.75rem 0 0;font-size:.9375rem;color:var(--ink2)}
+.fin{text-align:center}
+.fin .ok{display:grid;place-items:center;width:4rem;height:4rem;margin:0 auto 1rem;border-radius:50%;background:var(--ink);color:#fff}
+.fin .ok svg{width:2rem;height:2rem;stroke-width:2.5}
+.cod{margin:1.25rem 0 0;padding:1rem;border-radius:1rem;background:var(--suave)}
+.cod b{display:block;font:800 1.875rem/1.3 "Plus Jakarta Sans",sans-serif;letter-spacing:.12em}
+.cta.a{display:grid;place-items:center;text-decoration:none}
+footer{padding-block:1.5rem calc(2rem + env(safe-area-inset-bottom));text-align:center;color:var(--ink2);font-size:.875rem}
+footer button{min-height:2.75rem;padding:0 .75rem;border:0;background:none;font-size:.9375rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+footer a{color:inherit}
+@media (max-width:22rem){.card{padding-inline:.875rem}.hg{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="marca"><img src="../logo-grow.svg" alt="" onerror="this.style.display='none'"><b id="nombre">Reservar cita</b></div>
-  <a id="wa" class="wa oculto" target="_blank" rel="noopener" href="#">WhatsApp</a>
-</header>
-<main id="app">
-  <div class="barra" id="barra"></div>
-  <section id="paso"><p class="sub">Cargando…</p></section>
-  <div class="acciones" id="acciones"></div>
-  <p class="error" id="err" role="alert"></p>
-  <details id="cancelar" class="oculto">
-    <summary>Cancelar mi cita</summary>
-    <p class="sub">Puedes cancelar hasta <span id="hasta">2</span> horas antes. Necesitas tu código y el WhatsApp con el que reservaste.</p>
-    <label for="cCod">Código de reserva</label>
-    <input type="text" id="cCod" autocomplete="off" maxlength="12">
-    <label for="cTel">Tu WhatsApp</label>
-    <input type="tel" id="cTel" inputmode="tel" autocomplete="tel" maxlength="20">
-    <div class="acciones"><button class="btn" id="cBtn">Cancelar cita</button></div>
-    <p class="error" id="cErr" role="alert"></p>
-  </details>
+<header id="cab" hidden><div class="an"><div class="logo" id="logo" aria-hidden="true"></div><div><p class="eti">RESERVA EN LÍNEA</p><h1 id="neg"></h1><a class="wa" id="wa" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/></svg>Escribir por WhatsApp</a></div></div></header>
+<main class="an">
+  <div class="pasos" id="pasos" role="img" hidden><i></i><i></i><i></i><i></i></div>
+  <section class="card" id="card"><p class="sub" style="margin:0" role="status">Cargando…</p></section>
 </main>
+<footer class="an"><div id="pieC" hidden><button type="button" id="irC">Cancelar una cita</button></div>Hecho con <a href="../">Grow</a></footer>
 <script>
-(() => {
-  const API = 'https://empanadas-whatsapp.whatsapp-servidor.workers.dev';
-  const COD = (new URLSearchParams(location.search).get('c') || '').toUpperCase().slice(0, 20);
-  const $ = s => document.querySelector(s);
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const dinero = n => 'RD$' + Number(n || 0).toLocaleString('es-DO');
-  const hoy = () => new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
-  const sumarDias = (f, d) => { const t = new Date(f + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 10); };
-  const digitos = s => String(s || '').replace(/\D/g, '');
-  let N = null, paso = 1, S = { servicios: [], fecha: '', hora: '', empleado: 'any', nombre: '', tel: '', nota: '' };
-  let horas = [], reserva = null;
+'use strict';
+/* Reserva en línea de un negocio de Grow. Aquí nunca llegan datos de otros clientes: el servidor solo dice qué horas están libres y cuáles no. */
+(function () {
+  const LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname), P = new URLSearchParams(location.search);
+  const SERVIDOR = (LOCAL && P.get('servidor')) || 'https://empanadas-whatsapp.whatsapp-servidor.workers.dev';
+  const COD = (P.get('c') || '').toUpperCase().slice(0, 20), GUARDA = 'grow_reserva_' + COD;
+  const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, OK = 'M5 12.5 10 17.5 19 7', IZQ = 'M19 12H5m6-6-6 6 6 6', ANT = 'm15 5-7 7 7 7', SIG = 'm9 5 7 7-7 7';
+  const PAISES = [['DO', '🇩🇴', '1'], ['US', '🇺🇸', '1'], ['PR', '🇵🇷', '1'], ['HT', '🇭🇹', '509'], ['ES', '🇪🇸', '34'], ['VE', '🇻🇪', '58'], ['CO', '🇨🇴', '57'], ['MX', '🇲🇽', '52'], ['CU', '🇨🇺', '53'], ['PA', '🇵🇦', '507'], ['PE', '🇵🇪', '51'], ['EC', '🇪🇨', '593'], ['CL', '🇨🇱', '56'], ['AR', '🇦🇷', '54'], ['IT', '🇮🇹', '39'], ['FR', '🇫🇷', '33'], ['DE', '🇩🇪', '49'], ['CH', '🇨🇭', '41'], ['BR', '🇧🇷', '55']];
+  let N = null, paso = 1, mes = '', H = null, pide = 0, recibo = null;
+  const E = { servicios: [], emp: 'any', fecha: '', hora: '', nombre: '', pw: 'DO', wa: '', mismo: false, pt: 'DO', tel: '', k: '' };
 
   async function api(ruta, datos) {
-    const r = await fetch(API + ruta, datos ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) } : {});
+    let r;
+    try { r = await fetch(SERVIDOR + ruta, datos ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) } : {}); }
+    catch (e) { throw Object.assign(new Error('No hay conexión. Revisa tu internet e intenta otra vez.'), { red: true }); }
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || 'No se pudo completar. Intenta de nuevo.');
+    if (!r.ok) throw Object.assign(new Error(j.error || 'Algo falló. Intenta otra vez.'), j, { s: r.status });
     return j;
   }
-  const seleccion = () => N.servicios.filter(s => S.servicios.includes(s.id));
-  const duracion = () => seleccion().reduce((a, s) => a + s.dur, 0);
-  const precio = () => seleccion().reduce((a, s) => a + s.precio, 0);
-  const texto = (t, c = '') => { $('#err').textContent = t || ''; };
+  const dinero = n => (/^RD\$?$/i.test(N.moneda) ? 'DOP' : N.moneda) + ' ' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const dura = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '');
+  const hora12 = h => { const [a, b] = h.split(':'); return (a % 12 || 12) + ':' + b + (a < 12 ? ' a.m.' : ' p.m.'); };
+  const fechaDe = f => new Date(f + 'T12:00:00Z'), may = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const fechaTxt = f => may(fechaDe(f).toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }));
+  const sel = () => N.servicios.filter(s => E.servicios.includes(s.id)), total = () => sel().reduce((a, s) => a + s.precio, 0), durT = () => sel().reduce((a, s) => a + s.dur, 0);
+  const pais = k => PAISES.find(p => p[0] === k), digitos = t => t.replace(/\D/g, '');
+  const local = (k, t) => { const d = digitos(t), c = pais(k)[2]; return c === '1' && d.length === 11 && d[0] === '1' ? d.slice(1) : d; };
+  const telOk = (k, t) => { const n = local(k, t).length; return pais(k)[2] === '1' ? n === 10 : n >= 7 && n <= 12; };
+  const telFull = (k, t) => pais(k)[2] + local(k, t), telVe = (k, t) => { const d = local(k, t); return '+' + pais(k)[2] + ' ' + (d.length === 10 ? d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6) : d); };
+  const datosOk = () => E.nombre.trim().length >= 2 && telOk(E.pw, E.wa) && (E.mismo || telOk(E.pt, E.tel));
+  const cerrado = f => f < N.hoy || f > N.hasta || (N.cerrados[E.emp] || []).includes(f);
 
-  function barra() {
-    $('#barra').innerHTML = [1, 2, 3, 4].map(i => `<i class="${i <= paso ? 'on' : ''}"></i>`).join('');
-  }
-  function botones(atras, siguiente, texto2 = 'Siguiente', off = false) {
-    $('#acciones').innerHTML = (atras ? '<button class="btn line" id="atras">Atrás</button>' : '') +
-      `<button class="btn" id="sig" ${off ? 'disabled' : ''}>${esc(texto2)}</button>`;
-    if (atras) $('#atras').onclick = () => { paso--; pintar(); };
-    $('#sig').onclick = siguiente;
-  }
+  /* Cada paso es una entrada del historial: el botón «atrás» del teléfono vuelve un paso sin perder nada */
+  function ir(n) { if (n === paso) return pinta(true); if (n > paso) { paso = n; history.pushState({ paso: n }, ''); pinta(true); } else history.go(n - paso); }
+  addEventListener('popstate', e => {
+    if (recibo) { recibo = null; limpia(); history.replaceState({ paso: 1 }, ''); paso = 1; return pinta(true); }
+    const n = (e.state && e.state.paso) || 1; paso = n === 5 || puede(n) ? n : 1; pinta(true);
+  });
+  const puede = n => n === 1 || (E.servicios.length && (n === 2 || (E.hora && (n === 3 || datosOk()))));
+  function limpia() { Object.assign(E, { servicios: [], fecha: '', hora: '', emp: 'any', k: '' }); H = null; mes = ''; }
+  const nuevaK = () => { E.k = [...crypto.getRandomValues(new Uint8Array(24))].map(x => (x % 36).toString(36)).join(''); };
 
-  function pintar() {
-    barra(); texto('');
-    if (reserva) return pintarOk();
-    if (paso === 1) return pasoServicios();
-    if (paso === 2) return pasoFechaHora();
-    if (paso === 3) return pasoDatos();
-    return pasoRevisar();
+  const titulo = (t, atras = true) => `<div class="tit">${atras ? `<button type="button" id="atras" aria-label="Volver">${ic(IZQ)}</button>` : ''}<h2 tabindex="-1">${t}</h2></div>`;
+  function pinta(arriba, aviso) {
+    const p = $('#pasos'); p.hidden = paso === 5; p.setAttribute('aria-label', `Paso ${recibo ? 4 : paso} de 4`);
+    p.querySelectorAll('i').forEach((x, i) => x.classList.toggle('on', recibo || i < paso)); $('#pieC').hidden = paso === 5;
+    if (recibo) exito(); else [servicios, cuando, datos, confirmar, cancelar][paso - 1](aviso);
+    const a = $('#atras'); if (a) a.onclick = () => history.back();
+    if (arriba) { scrollTo(0, 0); const h = $('#card h2'); if (h) h.focus({ preventScroll: true }); }
   }
+  const avisoH = t => t ? `<p class="av" role="alert">${esc(t)}</p>` : '';
 
-  function pasoServicios() {
-    $('#paso').innerHTML = `<h2>¿Qué te quieres hacer?</h2><p class="sub">Puedes elegir varios servicios.</p>` +
-      N.servicios.map(s => `<label class="op ${S.servicios.includes(s.id) ? 'sel' : ''}">
-        <input type="checkbox" data-id="${esc(s.id)}" ${S.servicios.includes(s.id) ? 'checked' : ''}>
-        <span class="n">${esc(s.n)}<div class="d">${s.dur} min</div></span><span class="p">${dinero(s.precio)}</span></label>`).join('') || '<p class="vacio">Este negocio aún no tiene servicios para reservar.</p>';
-    document.querySelectorAll('#paso input[type=checkbox]').forEach(c => c.onchange = () => {
-      const id = c.dataset.id;
-      S.servicios = c.checked ? [...S.servicios, id] : S.servicios.filter(x => x !== id);
-      S.hora = ''; pintar();
+  function servicios(aviso) {
+    $('#card').innerHTML = titulo('Elige los servicios', false) + `<p class="sub">Selecciona uno o más servicios para hacer en la misma cita.</p>${aviso ? avisoH(aviso) + '<br>' : ''}` + (N.servicios.length
+      ? `<fieldset class="serv" aria-label="Servicios">${N.servicios.map((s, i) => `<label><input type="checkbox" value="${i}" ${E.servicios.includes(s.id) ? 'checked' : ''}><span class="marca">${ic(OK)}</span><span class="nm">${esc(s.n)}<small>${dura(s.dur)}</small></span><span class="pr">${dinero(s.precio)}</span></label>`).join('')}</fieldset><button type="button" class="cta" id="sig">Continuar</button>`
+      : '<p class="vac">Este negocio todavía no tiene servicios para reservar en línea.</p>');
+    if (!N.servicios.length) return;
+    const b = $('#sig'), pon = () => { b.disabled = !E.servicios.length; }; pon();
+    $$('.serv input').forEach(x => x.onchange = () => {
+      const id = N.servicios[x.value].id; E.servicios = x.checked ? [...E.servicios, id].slice(0, 10) : E.servicios.filter(y => y !== id); H = null; pon();
     });
-    botones(false, () => { paso = 2; pintar(); }, 'Siguiente', !S.servicios.length);
+    b.onclick = () => ir(2);
   }
 
-  function pasoFechaHora() {
-    const min = hoy(), max = sumarDias(min, 30);
-    if (!S.fecha || S.fecha < min || S.fecha > max) S.fecha = min;
-    $('#paso').innerHTML = `<h2>¿Cuándo?</h2>
-      <p class="sub">${esc(seleccion().map(s => s.n).join(' + '))} · ${duracion()} min · ${dinero(precio())}</p>
-      <label for="fe">Fecha</label><input type="date" id="fe" min="${min}" max="${max}" value="${S.fecha}">
-      ${N.empleados.length ? `<label for="em">Con quién</label><select id="em">
-        <option value="any" ${S.empleado === 'any' ? 'selected' : ''}>Cualquiera disponible</option>
-        ${N.empleados.map(e => `<option value="${esc(e.id)}" ${S.empleado === e.id ? 'selected' : ''}>${esc(e.nombre)}</option>`).join('')}</select>` : ''}
-      <label>Hora</label><div id="horas" class="horas"><p class="vacio">Cargando horas…</p></div>`;
-    $('#fe').onchange = e => { S.fecha = e.target.value || min; S.hora = ''; cargarHoras(); };
-    if ($('#em')) $('#em').onchange = e => { S.empleado = e.target.value; S.hora = ''; cargarHoras(); };
-    botones(true, () => { paso = 3; pintar(); }, 'Siguiente', !S.hora);
-    cargarHoras();
+  function cuando(aviso) {
+    const variosEmp = N.empleados.length > 1;
+    if (!mes) mes = (E.fecha || N.hoy).slice(0, 7);
+    $('#card').innerHTML = titulo('Fecha y hora') + `<p class="sub">${esc(sel().map(s => s.n).join(' + '))} · ${dura(durT())} · ${dinero(total())}</p>`
+      + (variosEmp ? `<fieldset class="quien"><legend>¿Con quién?</legend>${[{ id: 'any', nombre: 'Cualquiera' }, ...N.empleados].map((e, i) => `<button type="button" data-e="${i}" aria-pressed="${E.emp === e.id}">${esc(e.nombre)}</button>`).join('')}</fieldset>` : '')
+      + `<div id="cal"></div>${avisoH(aviso)}<div class="hs" id="hs" aria-live="polite"></div><button type="button" class="cta" id="sig" disabled>Continuar</button>`;
+    $$('.quien button').forEach(b => b.onclick = () => {
+      E.emp = +b.dataset.e ? N.empleados[b.dataset.e - 1].id : 'any'; $$('.quien button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      if (E.fecha && cerrado(E.fecha)) { E.fecha = ''; E.hora = ''; } calendario(); horas();
+    });
+    $('#sig').onclick = () => ir(3); calendario(); horas();
+  }
+  function calendario() {
+    const [y, m] = mes.split('-').map(Number), n = new Date(Date.UTC(y, m, 0)).getUTCDate(), hueco = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+    const mueve = d => { const x = new Date(Date.UTC(y, m - 1 + d, 1)); mes = x.toISOString().slice(0, 7); calendario(); };
+    $('#cal').innerHTML = `<div class="mes"><button type="button" aria-label="Mes anterior" ${mes <= N.hoy.slice(0, 7) ? 'disabled' : ''}>${ic(ANT)}</button><b aria-live="polite">${may(new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('es-DO', { month: 'long', timeZone: 'UTC' }))} de ${y}</b><button type="button" aria-label="Mes siguiente" ${mes >= N.hasta.slice(0, 7) ? 'disabled' : ''}>${ic(SIG)}</button></div>
+      <div class="cal">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(d => `<span aria-hidden="true">${d}</span>`).join('')}${Array.from({ length: n }, (_, i) => { const f = mes + '-' + String(i + 1).padStart(2, '0'); return `<button type="button" data-f="${f}"${i ? '' : ` style="grid-column-start:${hueco + 1}"`} aria-label="${fechaTxt(f)}" aria-pressed="${f === E.fecha}" ${cerrado(f) ? 'disabled' : ''}>${i + 1}</button>`; }).join('')}</div>`;
+    const [a, b] = $$('.mes button'); a.onclick = () => mueve(-1); b.onclick = () => mueve(1);
+    $$('.cal button').forEach(x => x.onclick = () => { E.fecha = x.dataset.f; E.hora = ''; const av = $('.av'); if (av) av.remove(); $$('.cal button').forEach(z => z.setAttribute('aria-pressed', z === x)); horas(true); });
+  }
+  async function horas(baja) {
+    const c = $('#hs'), yo = ++pide, listo = () => { $('#sig').disabled = !E.hora; }; if (!E.fecha) { c.innerHTML = ''; return listo(); }
+    const ya = E.hora; $('#sig').disabled = true; c.innerHTML = '<h3>¿Qué horario te queda mejor?</h3><p class="vac">Buscando horas…</p>';
+    try { H = await api(`/reserva/horas?c=${encodeURIComponent(COD)}&fecha=${E.fecha}&servicios=${E.servicios.map(encodeURIComponent).join(',')}&empleado=${encodeURIComponent(E.emp)}`); }
+    catch (e) {
+      if (yo !== pide || paso !== 2) return;
+      if (e.elegir) return vuelveAElegir(e.message);
+      c.innerHTML = `<h3>¿Qué horario te queda mejor?</h3><p class="vac">${esc(e.message)}</p><button type="button" class="cta line" id="otra">Intentar otra vez</button>`; $('#otra').onclick = () => horas(); return;
+    }
+    if (yo !== pide || paso !== 2) return;
+    E.hora = H.horas.includes(ya) ? ya : '';
+    const todas = [...H.horas.map(h => [h, 1]), ...H.ocupadas.map(h => [h, 0])].sort((a, b) => a[0].localeCompare(b[0]));
+    c.innerHTML = '<h3>¿Qué horario te queda mejor?</h3>' + (todas.length ? `<div class="hg">${todas.map(([h, l]) => `<button type="button" data-h="${h}" ${l ? `aria-pressed="${h === E.hora}"` : `disabled aria-label="${hora12(h)}, ocupado"`}>${hora12(h)}</button>`).join('')}</div>${H.horas.length ? '' : '<p class="nota">Ese día ya está lleno. Prueba con otra fecha.</p>'}` : '<p class="vac">Ese día no quedan horas. Prueba con otra fecha.</p>');
+    $$('.hg button').forEach(b => b.onclick = () => { E.hora = b.dataset.h; $$('.hg button:not(:disabled)').forEach(x => x.setAttribute('aria-pressed', x === b)); listo(); });
+    listo(); if (baja) c.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  }
+  /* El negocio cambió sus servicios mientras el cliente elegía */
+  async function vuelveAElegir(msg) { try { N = await api('/reserva?c=' + encodeURIComponent(COD)); } catch (e) {} limpia(); history.replaceState({ paso: 1 }, ''); paso = 1; pinta(true, msg); }
+
+  const campoTel = (id, lbl, k, v) => `<div class="campo" id="c-${id}"><label for="${id}">${lbl} *</label><div class="tel"><select class="in" id="p-${id}" aria-label="País del ${lbl}">${PAISES.map(p => `<option value="${p[0]}" ${p[0] === k ? 'selected' : ''}>${p[1]} +${p[2]}</option>`).join('')}</select><input class="in" id="${id}" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="Número" value="${esc(v)}" aria-describedby="e-${id}"></div><p class="err" id="e-${id}" hidden>Revisa el número: le faltan o le sobran cifras.</p></div>`;
+  function datos() {
+    $('#card').innerHTML = titulo('Tus datos') + `<p class="sub" style="margin-bottom:0">El negocio usa estos datos para confirmar tu cita.</p>
+      <div class="campo"><label for="nom">Nombre *</label><input class="in" id="nom" autocomplete="name" maxlength="60" value="${esc(E.nombre)}" aria-describedby="e-nom"><p class="err" id="e-nom" hidden>Escribe tu nombre.</p></div>
+      ${campoTel('wsp', 'WhatsApp', E.pw, E.wa)}<label class="mismo"><input type="checkbox" id="mismo" ${E.mismo ? 'checked' : ''}>Mi teléfono es el mismo número</label>${campoTel('tel', 'Teléfono', E.pt, E.tel)}
+      <button type="button" class="cta" id="sig">Revisar</button>`;
+    const pon = () => { $('#c-tel').hidden = E.mismo; $('#sig').disabled = !datosOk(); };
+    const ata = (id, k, ok) => { const x = $('#' + id), mal = si => { x.setAttribute('aria-invalid', si); $('#e-' + id).hidden = !si; }; x.oninput = () => { E[k] = x.value; if (ok()) mal(false); pon(); }; x.onblur = () => mal(!!x.value.trim() && !ok()); return mal; };
+    ata('nom', 'nombre', () => E.nombre.trim().length >= 2); const mw = ata('wsp', 'wa', () => telOk(E.pw, E.wa)), mt = ata('tel', 'tel', () => telOk(E.pt, E.tel));
+    $('#p-wsp').onchange = e => { E.pw = e.target.value; mw(!!E.wa.trim() && !telOk(E.pw, E.wa)); pon(); }; $('#p-tel').onchange = e => { E.pt = e.target.value; mt(!!E.tel.trim() && !telOk(E.pt, E.tel)); pon(); };
+    $('#mismo').onchange = e => { E.mismo = e.target.checked; pon(); }; $('#sig').onclick = () => { nuevaK(); ir(4); }; pon();
   }
 
-  async function cargarHoras() {
-    const box = $('#horas'); if (!box) return;
-    box.innerHTML = '<p class="vacio">Cargando horas…</p>';
+  const quien = () => E.emp === 'any' ? (N.empleados.length === 1 ? N.empleados[0].nombre : N.empleados.length ? 'Cualquiera disponible' : '') : (N.empleados.find(e => e.id === E.emp) || {}).nombre || '';
+  const fila = (a, b, c = '') => b ? `<div${c ? ` class="${c}"` : ''}><dt>${a}</dt><dd>${esc(b)}</dd></div>` : '';
+  function confirmar(aviso) {
+    if (!E.k) nuevaK();
+    $('#card').innerHTML = titulo('Confirmar') + `<p class="sub" style="margin-bottom:0">Revisa que todo esté bien.</p><dl>${sel().map(s => `<div class="sv"><dt>${esc(s.n)} <small>· ${dura(s.dur)}</small></dt><dd>${dinero(s.precio)}</dd></div>`).join('')}
+      ${fila('Fecha', fechaTxt(E.fecha))}${fila('Hora', hora12(E.hora))}${fila('Con', quien())}${fila('Nombre', E.nombre.trim())}${fila('WhatsApp', telVe(E.pw, E.wa))}${fila('Teléfono', E.mismo ? telVe(E.pw, E.wa) : telVe(E.pt, E.tel))}${fila('Total', dinero(total()), 'tot')}</dl>
+      <p class="nota">Pagas en el local. Puedes cancelar hasta ${N.cancelarH} horas antes.</p>${avisoH(aviso)}<button type="button" class="cta" id="sig">Confirmar cita</button>`;
+    $('#sig').onclick = envia;
+  }
+  async function envia() {
+    const b = $('#sig'), wa = telFull(E.pw, E.wa); b.disabled = true; b.textContent = 'Reservando…'; $('#atras').disabled = true;
     try {
-      const q = `?c=${encodeURIComponent(COD)}&fecha=${S.fecha}&servicios=${encodeURIComponent(S.servicios.join(','))}&empleado=${encodeURIComponent(S.empleado)}`;
-      const j = await api('/reserva/horas' + q);
-      horas = j.horas || [];
-      box.innerHTML = horas.length ? horas.map(h => `<button class="hora ${h === S.hora ? 'sel' : ''}" data-h="${h}">${h}</button>`).join('')
-        : '<p class="vacio">No hay horas libres este día. Prueba otra fecha.</p>';
-      box.querySelectorAll('.hora').forEach(b => b.onclick = () => { S.hora = b.dataset.h; cargarHoras(); botones(true, () => { paso = 3; pintar(); }, 'Siguiente', false); });
-      botones(true, () => { paso = 3; pintar(); }, 'Siguiente', !S.hora);
-    } catch (e) { box.innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
-  }
-
-  function pasoDatos() {
-    $('#paso').innerHTML = `<h2>Tus datos</h2><p class="sub">Solo los usamos para confirmar tu cita.</p>
-      <label for="nom">Nombre</label><input type="text" id="nom" autocomplete="name" maxlength="60" value="${esc(S.nombre)}">
-      <label for="tel">Tu WhatsApp</label><input type="tel" id="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(S.tel)}" placeholder="809 000 0000">
-      <label for="not">Nota (opcional)</label><textarea id="not" maxlength="300">${esc(S.nota)}</textarea>`;
-    botones(true, () => {
-      S.nombre = $('#nom').value.trim(); S.tel = $('#tel').value.trim(); S.nota = $('#not').value.trim();
-      if (S.nombre.length < 2) return texto('Escribe tu nombre.');
-      if (!/^\d{7,15}$/.test(digitos(S.tel))) return texto('Escribe un número de WhatsApp válido.');
-      paso = 4; pintar();
-    }, 'Siguiente');
-  }
-
-  function pasoRevisar() {
-    const emp = S.empleado === 'any' ? 'Cualquiera disponible' : ((N.empleados.find(e => e.id === S.empleado) || {}).nombre || '');
-    $('#paso').innerHTML = `<h2>Revisa tu cita</h2>
-      <div class="resumen">
-        <div><span>Servicios</span><b>${seleccion().map(s => esc(s.n)).join('<br>')}</b></div>
-        <div><span>Fecha</span><b>${esc(fechaLarga(S.fecha))}</b></div>
-        <div><span>Hora</span><b>${S.hora}</b></div>
-        <div><span>Con</span><b>${esc(emp)}</b></div>
-        <div><span>Duración</span><b>${duracion()} min</b></div>
-        <div><span>Nombre</span><b>${esc(S.nombre)}</b></div>
-        <div><span>WhatsApp</span><b>${esc(S.tel)}</b></div>
-        <div class="total"><span>Total</span><b>${dinero(precio())}</b></div>
-      </div>
-      <p class="aviso">Pagas en el local. Puedes cancelar hasta ${N.cancelarH} horas antes.</p>`;
-    botones(true, confirmar, 'Confirmar cita');
-  }
-
-  async function confirmar() {
-    const btn = $('#sig'); btn.disabled = true; btn.textContent = 'Reservando…';
-    try {
-      reserva = await api('/reserva', { c: COD, servicios: S.servicios, fecha: S.fecha, hora: S.hora, empleado: S.empleado, nombre: S.nombre, tel: S.tel, nota: S.nota, web: '' });
-      pintar();
+      const r = await api('/reserva', { c: COD, k: E.k, servicios: E.servicios, fecha: E.fecha, hora: E.hora, empleado: E.emp, nombre: E.nombre.trim(), tel: wa, telefono: E.mismo ? wa : telFull(E.pt, E.tel) });
+      recibo = r; try { localStorage.setItem(GUARDA, JSON.stringify({ codigo: r.codigo, pais: E.pw, wa: E.wa })); } catch (e) {} pinta(true);
     } catch (e) {
-      if (/ya no está libre|acaba de ocuparse/.test(e.message)) { paso = 2; S.hora = ''; pintar(); texto(e.message); }
-      else { texto(e.message); btn.disabled = false; btn.textContent = 'Confirmar cita'; }
+      if (e.elegir) return vuelveAElegir(e.message);
+      if (e.ocupada) { E.hora = ''; E.k = ''; paso = 2; history.replaceState({ paso: 2 }, ''); return pinta(true, e.message); }
+      confirmar(e.message); $('#atras').onclick = () => history.back();
     }
   }
-
-  function pintarOk() {
-    $('#barra').innerHTML = ''; $('#acciones').innerHTML = '';
-    $('#paso').innerHTML = `<div class="ok"><b>¡Listo, tu cita está reservada!</b>
-      <div class="cod">${esc(reserva.codigo)}</div>
-      <div>${esc(fechaLarga(reserva.fecha))} a las <b>${esc(reserva.hora)}</b></div>
-      ${reserva.empleado ? `<div>Con ${esc(reserva.empleado)}</div>` : ''}
-      <div>Total: <b>${dinero(reserva.total)}</b> (pagas en el local)</div></div>
-      <p class="aviso">Guarda tu código. Para cancelar, usa "Cancelar mi cita" abajo.</p>`;
-    $('#cancelar').classList.remove('oculto');
-    $('#cCod').value = reserva.codigo;
+  function exito() {
+    const r = recibo, msg = `Hola, reservé en línea: ${r.servicios.join(' + ')}, ${fechaTxt(r.fecha)} a las ${hora12(r.hora)}. Soy ${E.nombre.trim()}. Código: ${r.codigo}`;
+    $('#card').innerHTML = `<div class="fin"><div class="ok">${ic(OK)}</div><h2 tabindex="-1">¡Tu cita está reservada!</h2><p class="sub" style="margin-bottom:0">Te esperamos en ${esc(r.nombre || 'el local')}.</p></div>
+      <dl>${fila('Servicios', r.servicios.join(' + '))}${fila('Fecha', fechaTxt(r.fecha))}${fila('Hora', hora12(r.hora))}${fila('Con', r.empleado)}${fila('Total', dinero(r.total), 'tot')}</dl>
+      <div class="cod fin">Tu código<b>${esc(r.codigo)}</b></div><p class="nota">Guárdalo: con ese código y tu WhatsApp puedes cancelar hasta ${N.cancelarH} horas antes.</p>
+      ${r.whatsapp ? `<a class="cta a" target="_blank" rel="noopener" href="https://wa.me/${encodeURIComponent(r.whatsapp)}?text=${encodeURIComponent(msg)}">Avisar por WhatsApp</a>` : ''}<button type="button" class="cta line" id="otra">Reservar otra cita</button>`;
+    $('#otra').onclick = () => { recibo = null; limpia(); paso = 1; history.pushState({ paso: 1 }, ''); pinta(true); };
   }
 
-  function fechaLarga(f) {
-    if (!f) return '';
-    const t = new Date(f + 'T12:00:00Z');
-    return t.toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  function cancelar() {
+    let g = {}; try { g = JSON.parse(localStorage.getItem(GUARDA)) || {}; } catch (e) {}
+    let k = pais(g.pais) ? g.pais : 'DO';
+    $('#card').innerHTML = titulo('Cancelar una cita') + `<p class="sub" style="margin-bottom:0">Se puede hasta ${N.cancelarH} horas antes. Después, escríbele al negocio.</p>
+      <div class="campo"><label for="cc">Código de la cita *</label><input class="in" id="cc" autocomplete="off" autocapitalize="characters" maxlength="12" value="${esc(g.codigo || '')}"></div>${campoTel('cw', 'WhatsApp', k, g.wa || '')}<div id="cAv"></div><button type="button" class="cta" id="sig">Cancelar mi cita</button>`;
+    const b = $('#sig'), pon = () => { b.disabled = $('#cc').value.trim().length < 4 || !telOk(k, $('#cw').value); }; $('#cc').oninput = $('#cw').oninput = pon; $('#p-cw').onchange = e => { k = e.target.value; pon(); }; pon();
+    b.onclick = async () => {
+      b.disabled = true; b.textContent = 'Cancelando…';
+      try {
+        await api('/reserva/cancelar', { c: COD, codigo: $('#cc').value.trim(), tel: telFull(k, $('#cw').value) }); try { localStorage.removeItem(GUARDA); } catch (e) {}
+        $('#card').innerHTML = `<div class="fin"><div class="ok">${ic(OK)}</div><h2 tabindex="-1">Cita cancelada</h2><p class="sub">La hora quedó libre para otra persona.</p></div><button type="button" class="cta" id="sig">Volver al inicio</button>`; $('#card h2').focus(); $('#sig').onclick = () => { limpia(); history.back(); };
+      } catch (e) { $('#cAv').innerHTML = avisoH(e.message); b.textContent = 'Cancelar mi cita'; pon(); }
+    };
   }
+  $('#irC').onclick = () => { const p = recibo; recibo = null; if (p) limpia(); paso = 5; history.pushState({ paso: 5 }, ''); pinta(true); };
 
-  async function cargar() {
-    if (!COD) { $('#paso').innerHTML = '<p class="vacio">Este enlace no tiene código. Pide el enlace correcto al negocio.</p>'; return; }
-    try {
-      N = await api('/reserva?c=' + encodeURIComponent(COD));
-      $('#nombre').textContent = N.nombre || 'Reservar cita';
-      if (N.whatsapp) { const w = $('#wa'); w.href = 'https://wa.me/' + N.whatsapp; w.classList.remove('oculto'); }
-      $('#hasta').textContent = N.cancelarH;
-      pintar();
-    } catch (e) { $('#paso').innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
+  async function carga() {
+    const mal = (t, otra) => { $('#card').innerHTML = `<h2>${otra ? 'No pudimos cargar la página' : 'Reserva no disponible'}</h2><p class="sub" style="margin-bottom:0">${esc(t)}</p>${otra ? '<button type="button" class="cta" id="otra">Intentar otra vez</button>' : ''}`; if (otra) $('#otra').onclick = carga; };
+    if (!COD) return mal('Este enlace está incompleto. Pídele al negocio que te lo envíe otra vez.');
+    try { N = await api('/reserva?c=' + encodeURIComponent(COD)); } catch (e) { return e.s === 404 ? mal('El negocio apagó sus reservas en línea o el enlace cambió. Escríbele para confirmar.') : mal(e.message, true); }
+    document.title = 'Reserva en línea · ' + (N.nombre || 'Grow'); $('#neg').textContent = N.nombre || 'Reserva tu cita'; $('#logo').textContent = (N.nombre || 'G').trim().charAt(0).toUpperCase();
+    if (N.logo) { const i = new Image(); i.alt = ''; i.onload = () => $('#logo').replaceChildren(i); i.src = `${SERVIDOR}/reserva/logo?c=${encodeURIComponent(COD)}&v=${encodeURIComponent(N.logo)}`; }
+    if (N.whatsapp) { const w = $('#wa'); w.href = 'https://wa.me/' + N.whatsapp; w.hidden = false; }
+    $('#cab').hidden = false; history.replaceState({ paso: 1 }, ''); pinta();
   }
-
-  $('#cBtn').onclick = async () => {
-    $('#cErr').textContent = '';
-    try {
-      await api('/reserva/cancelar', { c: COD, codigo: $('#cCod').value.trim(), tel: $('#cTel').value.trim() });
-      $('#cErr').textContent = 'Tu cita fue cancelada. La hora quedó libre.';
-    } catch (e) { $('#cErr').textContent = e.message; }
-  };
-
-  cargar();
+  carga();
 })();
 </script>
 </body>
