@@ -2178,6 +2178,28 @@ body[data-v=impuestos] .res .num.d-azul{margin-right:-.4375rem;padding:1px .4375
 .pz-bar{position:sticky;bottom:0;z-index:20;display:flex;justify-content:flex-end;gap:.75rem;margin:1.5rem calc(50% - 50vw) 0;margin-inline:0;padding:.875rem 0 calc(.875rem + env(safe-area-inset-bottom));border-top:var(--b) solid var(--line);background:#fff}
 .pz-bar .btn{min-width:10rem}
 .pz-ts{grid-template-columns:repeat(3,1fr)}
+/* Editar las casillas en el mismo menú */
+.ed-menu .side{width:min(26rem,96vw)}
+.ed-t{flex:none;padding:1.125rem 1.25rem .75rem}
+.ed-t h2{margin:0;font-size:var(--t5)}
+.ed-t h2:focus{outline:none}
+.ed-t p{margin:.25rem 0 0;color:var(--muted);font-size:var(--t1);line-height:1.45}
+body.menu .side-nav.ed>*{animation:none}
+.side-nav.ed{gap:.625rem}
+.side-nav.ed .pz-lista{gap:.375rem}
+.side-nav.ed .pz-f{gap:0;padding-right:.125rem}
+.side-nav.ed .pz-as{width:2.25rem}
+.side-nav.ed .pz-n{gap:.625rem;padding:0}
+.side-nav.ed .pz-n .ti{width:1.75rem;height:1.75rem;background:none}
+.side-nav.ed .pz-n .ti.cc{background:var(--cs)}
+.side-nav.ed .pz-lap{display:none}
+.side-nav.ed .pz-t b{overflow:visible;white-space:normal;line-height:1.25;overflow-wrap:anywhere}
+.side-nav.ed .pz-b{width:2.25rem}
+.side-nav.ed .pz-h{margin:.75rem 0 0;font-size:var(--t3)}
+.side-nav.ed .pz-crea{margin:.25rem 0 0}
+.side-pie.ed-p{flex-direction:row}
+.ed-p .btn{flex:1}
+@media (min-width:900px){.ed-menu .app{grid-template-columns:24rem minmax(0,1fr)}.ed-menu .side{width:auto}}
 .pz-cs{display:flex;flex-wrap:wrap;gap:.5rem}
 .pz-cs button{display:grid;place-items:center;width:2.5625rem;height:2.5625rem;padding:0;border:2px solid transparent;border-radius:50%;background:linear-gradient(135deg,var(--cf),var(--co));background-clip:content-box;color:#fff;cursor:pointer}
 .pz-cs button.orig{border:0;background:linear-gradient(135deg,#fff 46%,var(--line2) 47% 53%,#fff 54%);box-shadow:inset 0 0 0 var(--b) var(--line2);color:var(--ink)}
@@ -6966,7 +6988,9 @@ const ZONAS = { menu: 'Menú', accesos: 'Botones de Inicio', inicio: 'Tarjetas d
 const ICONOS = { inicio: 'Casa', vender: 'Etiqueta', carrito: 'Carrito', bolsa: 'Bolsa', tienda: 'Tienda', billete: 'Billete', banco: 'Banco', tarjeta: 'Tarjeta', stats: 'Gráfica', tendencia: 'Tendencia', balance: 'Recibo', nota: 'Lista', caja: 'Paquete', clientes: 'Personas', trabajadores: 'Trabajadores', puerta: 'Puerta', proveedores: 'Camión', calendario: 'Calendario', reloj: 'Reloj', campana: 'Campana', mensaje: 'Mensaje', telefono: 'Teléfono', compu: 'Computadora', herramienta: 'Herramienta', tijera: 'Tijeras', flor: 'Flor', gota: 'Gota', pincel: 'Pincel', auto: 'Carro', nieve: 'Frío', rayo: 'Rayo', llama: 'Fuego', corazon: 'Corazón', estrella: 'Estrella', regalo: 'Regalo', camisa: 'Ropa', taza: 'Taza', huella: 'Mascota', hoja: 'Hoja', pesa: 'Gimnasio', musica: 'Música', foto: 'Cámara', libro: 'Libro', maleta: 'Maleta', casa: 'Local', ruta: 'Ruta', megafono: 'Megáfono', fiesta: 'Fiesta', escudo: 'Escudo', foco: 'Idea', web: 'Mundo' };
 let PZ = null, PZE = null, PZA = null; /* borrador del diseño, pieza que se edita y pieza que se arrastra */
 const modoDis = () => esPersonal() ? 'personal' : 'negocio';
-const disAct = () => PZ && UI.vista === 'personalizar' ? PZ.d : (S.diseno && S.diseno[modoDis()]) || {};
+/* Se está acomodando: en la pantalla Personalizar o en el mismo menú */
+const pzOn = () => !!PZ && (PZ.menu || UI.vista === 'personalizar');
+const disAct = () => pzOn() ? PZ.d : (S.diseno && S.diseno[modoDis()]) || {};
 const disenada = z => Array.isArray(disAct()[z]);
 /* Lo que escribió la persona no se traduce ni se interpreta */
 const nomCas = x => x.n || x.lp ? `<span translate="no">${esc(x.n || x.l)}</span>` : x.l;
@@ -6979,12 +7003,12 @@ function piezas(z) {
     for (const n of p ? NAV_PERSONAL : NAV) {
       if (typeof n === 'string') { l.push(n === '—' ? { k: 'sep-linea', sep: 1, l: 'Línea' } : { k: 'sep-gente', sep: 1, l: n.slice(1) }); continue; }
       const [k, i, t] = n;
-      if ((k === 'historial' && !esDueno()) || (k === 'supermercados' && !tipoAct().comida) || (k === 'productos' && ['Productos', 'Servicios'].includes(invT().nav))) continue;
-      l.push({ k, i: k === 'servicios' ? icoServ() : i, l: k === 'inventario' ? invT().nav : k === 'trabajadores' ? gente()[0] : t, fija: k === 'config', ...(defVe(k) ? {} : { o: true }) });
+      if ((k === 'reservas' && !puedeRsv()) || (k === 'historial' && !esDueno()) || (k === 'supermercados' && !tipoAct().comida) || (k === 'productos' && ['Productos', 'Servicios'].includes(invT().nav))) continue;
+      l.push({ k, i: k === 'servicios' ? icoServ() : i, l: k === 'inventario' ? invT().nav : k === 'trabajadores' ? gente()[0] : t, fija: k === 'config', ...((k === 'reservas' ? esServ() : defVe(k)) ? {} : { o: true }) });
     }
     /* Con plantilla: primero las de su oficio en su orden, después las ocultas y al final Configuraciones */
     if (plant()) {
-      const va = ['inicio', ...plant().menu], fin = ['sep-linea', 'config'], de = ks => ks.map(k => l.find(x => x.k === k)).filter(Boolean);
+      const cal = plant().menu.includes('citas') ? 'citas' : 'servicios', va = ['inicio', ...plant().menu.flatMap(k => k === cal ? [k, 'reservas'] : [k])], fin = ['sep-linea', 'config'], de = ks => ks.map(k => l.find(x => x.k === k)).filter(Boolean);
       l.forEach(x => { if (x.k === 'sep-gente') x.o = true; });
       l.splice(0, l.length, ...de(va), ...l.filter(x => !va.includes(x.k) && !fin.includes(x.k)), ...de(fin));
     }
@@ -7083,18 +7107,38 @@ function tarjetasIni(tarjeta) {
 
 /* ---------- Personalizar: el modo edición ---------- */
 const pzSucio = () => !!PZ && JSON.stringify([PZ.d, PZ.cas]) !== PZ.ini;
-function personalizar(z = 'menu') {
-  if (!esDueno()) return aviso('Solo el dueño puede personalizar Grow.');
-  if (SOLO_BOD) return abrirAppCompleta('inicio');
+function pzAbre() {
+  if (!esDueno()) { aviso('Solo el dueño puede personalizar Grow.'); return false; }
+  if (SOLO_BOD) { abrirAppCompleta('inicio'); return false; }
   if (!PZ) { const d = {}; for (const q in ZONAS) d[q] = minDis(q, listaDis(q)); const cas = JSON.parse(JSON.stringify(casillas())); PZ = { d, cas, modo: modoDis(), ini: JSON.stringify([d, cas]) }; }
-  PZ.z = z; if ($('#dlg').open) cerrar(); ir('personalizar');
+  return true;
 }
+function personalizar(z = 'menu') {
+  if (!pzAbre()) return;
+  delete PZ.menu; PZ.z = z; if ($('#dlg').open) cerrar(); ir('personalizar');
+}
+/* Acomodar las casillas ahí mismo, en el menú */
+function editarMenu() {
+  if (!pzAbre()) return;
+  PZ.menu = 1; PZ.z = 'menu'; render(); $('.side-nav').scrollTop = 0; $('#side h2')?.focus({ preventScroll: true });
+}
+function sideEditar() {
+  const l = listaDis('menu'), si = l.filter(x => !x.o), no = l.filter(x => x.o);
+  return `<div class="ed-t"><h2 tabindex="-1">Editar casillas</h2><p>Arrastra para ordenar y toca el nombre para cambiarlo.</p></div>
+    <div class="side-nav ed"><ul class="pz-lista" id="pzLista">${si.map((x, j) => pzFila(x, j, si.length, 'menu')).join('')}</ul>
+      ${no.length ? `<h3 class="pz-h">Puedes agregar</h3>${pzAgrega(no)}` : ''}
+      <button type="button" class="pz-crea" onclick="abrirCas()">${ic('plus', 20)}<span><b>Crear mi propia casilla</b><small>Anota lo que quieras: propinas, préstamos, garantías…</small></span></button>
+      <button type="button" class="btn line" onclick="pzOriginal()">${ic('girar', 18)}Restaurar casillas</button>
+      <button type="button" class="btn line" onclick="personalizar('accesos')">${ic('ajustes', 18)}Cambiar botones de Inicio</button></div>
+    <div class="side-pie ed-p"><button type="button" class="btn line big" onclick="pzCancelar()">Cancelar</button><button type="button" class="btn dark big" onclick="pzGuardar()">${ic('check', 18)}Guardar</button></div>`;
+}
+const pzFila = (x, j, n, z) => `<li class="pz-f${x.sep ? ' sep' : ''}" data-k="${esc(x.k)}"><span class="pz-as" title="Arrastra para ordenar">${ic('agarre', 20)}</span>
+      <button type="button" class="pz-n" onclick="pzEditar(this)" title="Cambiar">${x.sep ? '' : `<span class="ti${claseCas(x)}">${ic(x.i, 20)}</span>`}<span class="pz-t"><b>${nomCas(x)}</b>${x.n ? `<small>${x.lp ? `<span translate="no">${esc(x.l)}</span>` : x.l}</small>` : x.sep ? `<small>${x.k === 'sep-linea' ? 'Separa el menú' : 'Título del menú'}</small>` : ''}</span>${z === 'inicio' ? `<span class="pz-tam">${TAMANOS[x.t]}</span>` : ''}<span class="pz-lap">${ic('lapiz', 16)}</span></button>
+      <button type="button" class="pz-b" data-d="-1" onclick="pzMover(this)" ${j ? '' : 'disabled'} title="Subir" aria-label="Subir">${ic('arriba', 18)}</button><button type="button" class="pz-b" data-d="1" onclick="pzMover(this)" ${j < n - 1 ? '' : 'disabled'} title="Bajar" aria-label="Bajar">${ic('abajo', 18)}</button>
+      ${x.fija ? `<span class="pz-b fija" title="Configuraciones siempre se ve">${ic('candado', 18)}</span>` : `<button type="button" class="pz-b" onclick="pzVer(this,false)" title="Quitar" aria-label="Quitar">${ic('ojo', 18)}</button>`}</li>`;
+const pzAgrega = no => `<div class="pz-no">${no.map(x => `<button type="button" data-k="${esc(x.k)}" onclick="pzVer(this,true)"><span class="ti${claseCas(x)}">${ic(x.sep ? 'nota' : x.i, 18)}</span><span class="nm">${nomCas(x)}</span>${ic('plus', 16)}</button>`).join('')}</div>`;
 function vPersonalizar() {
   const z = ZONAS[PZ.z] ? PZ.z : 'menu', l = listaDis(z), si = l.filter(x => !x.o), no = l.filter(x => x.o);
-  const fila = (x, j) => `<li class="pz-f${x.sep ? ' sep' : ''}" data-k="${esc(x.k)}"><span class="pz-as" title="Arrastra para ordenar">${ic('agarre', 20)}</span>
-      <button type="button" class="pz-n" onclick="pzEditar(this)" title="Cambiar">${x.sep ? '' : `<span class="ti${claseCas(x)}">${ic(x.i, 20)}</span>`}<span class="pz-t"><b>${nomCas(x)}</b>${x.n ? `<small>${x.lp ? `<span translate="no">${esc(x.l)}</span>` : x.l}</small>` : x.sep ? `<small>${x.k === 'sep-linea' ? 'Separa el menú' : 'Título del menú'}</small>` : ''}</span>${z === 'inicio' ? `<span class="pz-tam">${TAMANOS[x.t]}</span>` : ''}<span class="pz-lap">${ic('lapiz', 16)}</span></button>
-      <button type="button" class="pz-b" data-d="-1" onclick="pzMover(this)" ${j ? '' : 'disabled'} title="Subir" aria-label="Subir">${ic('arriba', 18)}</button><button type="button" class="pz-b" data-d="1" onclick="pzMover(this)" ${j < si.length - 1 ? '' : 'disabled'} title="Bajar" aria-label="Bajar">${ic('abajo', 18)}</button>
-      ${x.fija ? `<span class="pz-b fija" title="Configuraciones siempre se ve">${ic('candado', 18)}</span>` : `<button type="button" class="pz-b" onclick="pzVer(this,false)" title="Quitar" aria-label="Quitar">${ic('ojo', 18)}</button>`}</li>`;
   const ayuda = { menu: 'Son las casillas del menú. El menú cambia mientras editas.', accesos: 'Son los botones grandes de arriba en Inicio.', inicio: 'Son los cuadros de Inicio. Toca uno para cambiar su tamaño.' }[z];
   return {
     titulo: 'Personalizar',
@@ -7104,8 +7148,8 @@ function vPersonalizar() {
       <div class="pz-l"><p class="pz-ay">${ayuda} <span>Arrastra para ordenar y toca el nombre para cambiarlo. Quitar solo oculta: tus datos se quedan.</span></p>
         <button type="button" class="pz-crea" onclick="abrirCas()">${ic('plus', 20)}<span><b>Crear mi propia casilla</b><small>Anota lo que quieras: propinas, préstamos, garantías…</small></span></button>
         ${plant() || esPersonal() ? '' : `<button type="button" class="pz-tipo" onclick="elegirTipo()">${ic('tienda', 20)}<span><b>Usar las casillas de mi negocio</b><small>Barbería, salón, uñas, spa, tienda…</small></span></button>`}
-        <ul class="pz-lista" id="pzLista">${si.map(fila).join('')}</ul>${si.length ? '' : '<p class="small muted">No hay nada a la vista. Agrega algo de abajo.</p>'}
-        ${no.length ? `<h3 class="pz-h">Puedes agregar</h3><div class="pz-no">${no.map(x => `<button type="button" data-k="${esc(x.k)}" onclick="pzVer(this,true)"><span class="ti${claseCas(x)}">${ic(x.sep ? 'nota' : x.i, 18)}</span><span class="nm">${nomCas(x)}</span>${ic('plus', 16)}</button>`).join('')}</div>` : ''}</div></div>
+        <ul class="pz-lista" id="pzLista">${si.map((x, j) => pzFila(x, j, si.length, z)).join('')}</ul>${si.length ? '' : '<p class="small muted">No hay nada a la vista. Agrega algo de abajo.</p>'}
+        ${no.length ? `<h3 class="pz-h">Puedes agregar</h3>${pzAgrega(no)}` : ''}</div></div>
       <div class="pz-v"><h3>Así queda Inicio</h3><div class="pz-m" inert aria-hidden="true"><div>${vInicio().html}</div></div></div></div>
       <div class="pz-bar"><button type="button" class="btn line big" onclick="pzCancelar()">Cancelar</button><button type="button" class="btn dark big" onclick="pzGuardar()">${ic('check', 18)}Guardar</button></div>`,
   };
@@ -7150,7 +7194,7 @@ function pzListo() {
 }
 function pzQuitarDlg() { const x = PZ.d[PZ.z].find(y => y.k === PZE.k); if (x) x.o = 1; cerrar(); render(); toast('Quitada. Tus datos se quedan.'); }
 function pzOriginal() {
-  for (const q in ZONAS) PZ.d[q] = minDis(q, piezas(q));
+  for (const q of PZ.menu ? ['menu'] : Object.keys(ZONAS)) PZ.d[q] = minDis(q, piezas(q));
   render(); toast(plant() ? 'Volvieron las casillas de tu negocio. Toca Guardar para que se queden.' : 'Diseño original puesto. Toca Guardar para que se quede.');
 }
 function pzGuardar() {
@@ -7161,14 +7205,15 @@ function pzGuardar() {
   const g = {}; for (const q in ZONAS) if (JSON.stringify(PZ.d[q]) !== JSON.stringify(minDis(q, piezas(q)))) g[q] = PZ.d[q];
   const d = { ...(S.diseno || {}) }; if (Object.keys(g).length) d[PZ.modo] = g; else delete d[PZ.modo];
   if (Object.keys(d).length) S.diseno = d; else if (S.diseno) S.diseno = null;
-  PZ = null; guardar(); ir(vistaPrimera()); toast('Diseño guardado');
+  const enMenu = PZ.menu; PZ = null; guardar(); if (enMenu) { render(); $('.side-nav').scrollTop = 0; } else ir(vistaPrimera()); toast('Diseño guardado');
 }
-function pzCancelar(v) { const habia = pzSucio(); PZ = null; if ($('#dlg').open) cerrar(); ir(v || vistaPrimera()); if (habia) toast('No se cambió nada'); }
+function pzCancelar(v) { const habia = pzSucio(), enMenu = PZ && PZ.menu; PZ = null; if ($('#dlg').open) cerrar(); if (v || !enMenu) ir(v || vistaPrimera()); else { render(); $('.side-nav').scrollTop = 0; } if (habia) toast('No se cambió nada'); }
 /* Salir con cambios sin guardar: que decida la persona */
-function pzSalir(v) {
-  menu(false);
+function pzSalir(v) { /* sin v: solo se cierra el menú */
+  if (!PZ.menu) menu(false);
+  const va = v ? `ir(${ja(v)})` : 'menu(false)';
   $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Tienes cambios sin guardar')}<div class="dlg-b"><p style="margin:0">Guarda tu diseño o sigue como estaba antes.</p></div>
-    <div class="dlg-f"><button type="button" class="btn line" onclick="pzCancelar(${ja(v)})">No guardar</button><button type="button" class="btn dark big" onclick="cerrar();pzGuardar();ir(${ja(v)})">Guardar</button></div></div>`;
+    <div class="dlg-f"><button type="button" class="btn line" onclick="pzCancelar(${v ? ja(v) : ''});${v ? '' : va}">No guardar</button><button type="button" class="btn dark big" onclick="cerrar();pzGuardar();${va}">Guardar</button></div></div>`;
   $('#dlg').showModal();
 }
 addEventListener('beforeunload', e => { if (pzSucio()) e.preventDefault(); });
@@ -7177,10 +7222,11 @@ document.addEventListener('pointerdown', e => {
   const a = e.target.closest?.('.pz-as'); if (!a || e.button > 0 || PZA) return;
   e.preventDefault(); const f = a.closest('.pz-f'); PZA = { f, id: e.pointerId, y: e.clientY, dy: e.clientY - f.getBoundingClientRect().top, v: 0 };
   f.classList.add('va'); navigator.vibrate?.(15);
+  const caja = f.closest('.side-nav'), R = caja && caja.getBoundingClientRect(), arriba = R ? R.top : 0, abajo = R ? R.bottom : innerHeight;
   (function auto() {
     if (!PZA) return;
-    const b = 90, v = PZA.y < b ? -(b - PZA.y) / 6 : PZA.y > innerHeight - b ? (PZA.y - innerHeight + b) / 6 : 0;
-    if (v) { scrollBy(0, v); pzArrastra(); }
+    const b = caja ? 60 : 90, v = PZA.y < arriba + b ? -(arriba + b - PZA.y) / 6 : PZA.y > abajo - b ? (PZA.y - abajo + b) / 6 : 0;
+    if (v) { (caja || window).scrollBy(0, v); pzArrastra(); }
     requestAnimationFrame(auto);
   })();
 });
@@ -7199,13 +7245,16 @@ for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, e =
 
 /* ============ Render principal ============ */
 const NAV = [
-  ['inicio', 'inicio', 'Inicio'], ['vender', 'vender', 'Vender'], ['citas', 'calendario', 'Citas'], ['servicios', 'tijera', 'Servicios'], ['paquetes', 'regalo', 'Paquetes'], ['cabinas', 'puerta', 'Cabinas'], ['comisiones', 'billete', 'Comisiones'], ['ventas', 'entra', 'Ventas'], ['gastos', 'gasto', 'Gastos'], ['productos', 'bolsa', 'Productos'], ['bot', 'bot', 'XIOM.IA'], ['porcobrar', 'reloj', 'Por cobrar'], ['enlinea', 'web', 'Pedidos en línea'], ['balance', 'balance', 'Balance'], ['estadisticas', 'stats', 'Estadísticas'], ['impuestos', 'banco', 'Impuestos'], ['inventario', 'caja', 'Inventario'], ['supermercados', 'tienda', 'Supermercados'],
+  ['inicio', 'inicio', 'Inicio'], ['vender', 'vender', 'Vender'], ['citas', 'calendario', 'Citas'], ['reservas', 'web', 'Reservas en línea'], ['servicios', 'tijera', 'Servicios'], ['paquetes', 'regalo', 'Paquetes'], ['cabinas', 'puerta', 'Cabinas'], ['comisiones', 'billete', 'Comisiones'], ['ventas', 'entra', 'Ventas'], ['gastos', 'gasto', 'Gastos'], ['productos', 'bolsa', 'Productos'], ['bot', 'bot', 'XIOM.IA'], ['porcobrar', 'reloj', 'Por cobrar'], ['enlinea', 'web', 'Pedidos en línea'], ['balance', 'balance', 'Balance'], ['estadisticas', 'stats', 'Estadísticas'], ['impuestos', 'banco', 'Impuestos'], ['inventario', 'caja', 'Inventario'], ['supermercados', 'tienda', 'Supermercados'],
   '§Tu gente', ['clientes', 'clientes', 'Clientes'], ['proveedores', 'proveedores', 'Proveedores'], ['trabajadores', 'trabajadores', 'Trabajadores'], '—', ['historial', 'escudo', 'Historial'], ['planes', 'billete', 'Planes'], ['config', 'config', 'Configuraciones'],
 ];
-function menu(on) { document.body.classList.toggle('menu', on); if (on) document.querySelector('.side .nav.on')?.scrollIntoView({ block: 'nearest' }); }
+function menu(on) {
+  if (!on && PZ && PZ.menu) { if (pzSucio()) return pzSalir(''); PZ = null; render(); }
+  document.body.classList.toggle('menu', on); if (on) document.querySelector('.side .nav.on')?.scrollIntoView({ block: 'nearest' });
+}
 function ir(v) {
   if (SOLO_BOD && v !== 'bot') return abrirAppCompleta(v);
-  if (PZ && UI.vista === 'personalizar' && v !== 'personalizar') { if (pzSucio()) return pzSalir(v); PZ = null; }
+  if (pzOn() && v !== 'personalizar') { if (pzSucio()) return pzSalir(v); PZ = null; }
   const antes = document.querySelector('.side .nav.on')?.getBoundingClientRect();
   const cambia = UI.vista !== v;
   if (cambia && (v === 'estadisticas' || UI.vista === 'estadisticas')) { /* cada una recuerda su período; Estadísticas empieza en el mes */
@@ -7239,7 +7288,7 @@ document.addEventListener('pointerdown', e => {
 (function arrastrarMenu() {
   let x0 = null, y0 = 0, dx = 0, horizontal = null;
   const side = () => $('#side');
-  addEventListener('touchstart', e => { if (!document.body.classList.contains('menu') || !e.target.closest('#side')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; horizontal = null; }, { passive: true });
+  addEventListener('touchstart', e => { if (!document.body.classList.contains('menu') || !e.target.closest('#side') || (PZ && PZ.menu)) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; horizontal = null; }, { passive: true });
   addEventListener('touchmove', e => {
     if (x0 === null) return;
     const t = e.touches[0]; dx = Math.min(0, t.clientX - x0);
@@ -7262,6 +7311,7 @@ function render() {
   if (UI.vista === 'proximas' && !esServ()) UI.vista = 'inicio';
   if (UI.vista === 'reservas' && !puedeRsv()) UI.vista = 'inicio';
   if (esPersonal() && SOLO_NEGOCIO.includes(UI.vista)) UI.vista = 'inicio';
+  if (PZ && PZ.menu && !(PZ.modo === modoDis() && esDueno())) PZ = null;
   if (UI.vista === 'personalizar' && !(PZ && PZ.modo === modoDis() && esDueno())) { PZ = null; UI.vista = 'inicio'; }
   if (UI.vista.startsWith('x-') && !casDe(UI.vista.slice(2))) UI.vista = 'inicio';
   if (RESUMEN === null) pedirResumen();
@@ -7270,9 +7320,10 @@ function render() {
   const nCob = new Set(S.movimientos.filter(m => m.tipo === 'venta' && pendiente(m)).map(m => m.cliente)).size;
   const nPag = S.movimientos.filter(m => m.tipo === 'gasto' && pendiente(m)).length;
   const altoMenu = $('.side-nav')?.scrollTop || 0;
-  $('#side').innerHTML = `<button class="brand" onclick="introGrow(true)" title="Ver la animación del logo">
+  document.body.classList.toggle('ed-menu', !!(PZ && PZ.menu));
+  $('#side').innerHTML = PZ && PZ.menu ? sideEditar() : `<button class="brand" onclick="introGrow(true)" title="Ver la animación del logo">
     <span class="bl"><img class="logo" src="${logoSrc()}" alt="" ${LOGO_ERR}></span>
-    <span class="bt"><span class="bn">${esc(S.config.negocio)}</span><span class="b3">${esPersonal() ? 'Mis finanzas' : 'Gestión de ventas'}</span></span></button><div class="side-nav">` + piezasMenu().flatMap(n => creador && n.k === 'config' ? [n, { k: 'creador', i: 'escudo', l: 'Panel del creador' }] : n.k === vistaCal() && puedeRsv() ? [n, { k: 'reservas', i: 'web', l: 'Reservas en línea' }] : [n]).map(n => {
+    <span class="bt"><span class="bn">${esc(S.config.negocio)}</span><span class="b3">${esPersonal() ? 'Mis finanzas' : 'Gestión de ventas'}</span></span></button><div class="side-nav">` + piezasMenu().flatMap(n => creador && n.k === 'config' ? [n, { k: 'creador', i: 'escudo', l: 'Panel del creador' }] : [n]).map(n => {
     if (n.k === 'sep-linea') return '<hr>';
     if (n.sep) return `<div class="sec">${nomCas(n)}</div>`;
     const { k, i } = n, l = nomCas(n);
@@ -7282,7 +7333,7 @@ function render() {
     const nSup = k === 'supermercados' ? (S.facturasSuper || []).filter(f => f.estado === 'pendiente').length : 0;
     const extra = nWeb ? `<span class="cnt nuevo" title="Pedidos nuevos">${nWeb}</span>` : nCit ? `<span class="cnt" title="Citas por atender hoy">${nCit}</span>` : nSup ? `<span class="cnt" title="Pedidos de supermercados por cobrar">${nSup}</span>` : nPed ? `<span class="cnt" title="Pedidos por cobrar">${nPed}</span>` : k === 'clientes' && nCob ? `<span class="cnt" title="Clientes que te deben">${nCob}</span>` : k === 'proveedores' && nPag ? `<span class="cnt bad" title="Gastos por pagar">${nPag}</span>` : '';
     return `<button class="nav ${UI.vista === k ? 'on' : ''}" data-k="${k}" onclick="ir('${k}')" ${UI.vista === k ? 'aria-current="page"' : ''}><span class="ti${claseCas(n)}">${ic(i, 19)}</span>${l}${extra}</button>`;
-  }).join('') + (puedeInstalar() && TACTIL ? `<button class="nav" onclick="menu(false);instalarYa()"><span class="ti">${ic('descargar', 19)}</span>Instalar en el teléfono</button>` : '') + `<div class="side-ver"><button class="ver" onclick="menu(false);abrirNovedades()" title="Ver lo nuevo de esta versión">Versión ${VERSION.num}</button></div></div><div class="side-pie">` + (NUEVA ? `<button class="actualizar" onclick="menu(false);abrirAvisoNueva()"><span class="ai">${ic('descargar', 18)}</span><span>Actualización lista<small>Versión ${esc(NUEVA.version)} · ${esc(NUEVA.nombre || '')}</small></span></button>` : '') + (puedeInstalar() ? `<button class="instalar" onclick="menu(false);${TACTIL ? 'abrirInstalar' : 'instalarYa'}()"><img src="logo-grow.svg" alt=""><span>${TACTIL ? 'Instalar la app<small>Tenla en tu pantalla de inicio</small>' : 'Descargar app de escritorio<small>Tenla en tu laptop, a un clic</small>'}</span></button>` : '') + (pinActivo() ? `<button class="bloq" onclick="menu(false);bloquear()">${ic('candado', 16)}Bloquear</button>` : '') + (typeof cajaUsuario === 'function' ? cajaUsuario() : '') + '</div>';
+  }).join('') + (esDueno() && UI.vista !== 'personalizar' ? `<button type="button" class="nav ed-m" onclick="editarMenu()"><span class="ti">${ic('lapiz', 19)}</span>Editar casillas</button>` : '') + (puedeInstalar() && TACTIL ? `<button class="nav" onclick="menu(false);instalarYa()"><span class="ti">${ic('descargar', 19)}</span>Instalar en el teléfono</button>` : '') + `<div class="side-ver"><button class="ver" onclick="menu(false);abrirNovedades()" title="Ver lo nuevo de esta versión">Versión ${VERSION.num}</button></div></div><div class="side-pie">` + (NUEVA ? `<button class="actualizar" onclick="menu(false);abrirAvisoNueva()"><span class="ai">${ic('descargar', 18)}</span><span>Actualización lista<small>Versión ${esc(NUEVA.version)} · ${esc(NUEVA.nombre || '')}</small></span></button>` : '') + (puedeInstalar() ? `<button class="instalar" onclick="menu(false);${TACTIL ? 'abrirInstalar' : 'instalarYa'}()"><img src="logo-grow.svg" alt=""><span>${TACTIL ? 'Instalar la app<small>Tenla en tu pantalla de inicio</small>' : 'Descargar app de escritorio<small>Tenla en tu laptop, a un clic</small>'}</span></button>` : '') + (pinActivo() ? `<button class="bloq" onclick="menu(false);bloquear()">${ic('candado', 16)}Bloquear</button>` : '') + (typeof cajaUsuario === 'function' ? cajaUsuario() : '') + '</div>';
   $('.side-nav').scrollTop = altoMenu;
   document.title = SOLO_BOD ? 'XIOM.IA · ' + S.config.negocio : S.config.negocio + (esPersonal() ? ' · Mis finanzas' : ' · Gestión de ventas');
   $('#fav').href = S.config.logo || 'iconos/favicon.svg';
@@ -10235,7 +10286,7 @@ function botServicios(n) {
 const T_CAMPO = { texto: 'Texto', numero: 'Número', dinero: 'Dinero', fecha: 'Fecha', lista: 'Lista', si: 'Sí o no' };
 const SUMA = () => ({ nada: 'No afecta', venta: esPersonal() ? 'Como ingreso' : 'Como venta', gasto: 'Como gasto' });
 const casOk = c => c && /^[\w-]{1,60}$/.test(c.id) && Array.isArray(c.campos);
-const casillas = () => ((PZ && UI.vista === 'personalizar' ? PZ.cas : S.casillas) || []).filter(casOk);
+const casillas = () => ((pzOn() ? PZ.cas : S.casillas) || []).filter(casOk);
 const casDe = id => casillas().find(c => c.id === id);
 const icoCas = c => Object.hasOwn(ICONOS, c.icono) ? c.icono : 'nota';
 const piezaCas = c => ({ k: 'x-' + c.id, i: icoCas(c), l: c.nombre || 'Mi casilla', lp: 1, cas: 1, o: true, ...(Object.hasOwn(COLORES, c.color) ? { c: c.color } : {}) });
@@ -12540,7 +12591,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.10', nombre: 'Reservas en línea completas' };
+const VERSION = { num: '3.11', nombre: 'Editar casillas en el menú' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -12997,6 +13048,13 @@ Próximas citas|Upcoming appointments
 Citas sin cerrar|Open appointments
 De días anteriores. Cóbralas o márcalas.|From previous days. Charge or update them.
 Total del día|Day total
+Editar casillas en el menú|Edit sections in the menu
+Edita las casillas en el mismo menú: toca Más y luego Editar casillas para ordenarlas, quitarlas, agregarlas o cambiarles el nombre.|Edit your sections right in the menu: tap More, then Edit sections to reorder, remove, add or rename them.
+Reservas en línea ya es una casilla más: puedes moverla, quitarla o cambiarle el nombre.|Online bookings is now a section like the others: you can move it, remove it or rename it.
+Editar casillas|Edit sections
+Arrastra para ordenar y toca el nombre para cambiarlo.|Drag to reorder and tap the name to change it.
+Restaurar casillas|Restore sections
+Cambiar botones de Inicio|Change Home buttons
 Reservas en línea completas|Full online bookings
 Reservas en línea tiene su propio apartado: enciéndelas, envía tu link, muestra tu QR y mira tu página como la ve tu cliente.|Online bookings has its own section: turn it on, send your link, show your QR code and see your page as your client does.
 Tu cliente reserva en 4 pasos: servicios, fecha y hora, sus datos y confirmar. Las horas ocupadas salen tachadas.|Your client books in 4 steps: services, date and time, their details and confirm. Taken times are crossed out.
