@@ -1453,6 +1453,32 @@ body:has(.botw) main{max-width:none;padding:0}
 /* Marketplace */
 .mk-e{margin-bottom:1rem}
 .mk-of{display:grid;gap:.5rem}
+.mk-fs{display:flex;gap:.5rem}
+.mk-f{position:relative;display:grid;place-items:center;width:6rem;height:6rem;border:1.5px dashed var(--line);border-radius:.875rem;overflow:hidden;cursor:pointer}
+.mk-f:has(img){border-style:solid}.mk-f:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.mk-f img{width:100%;height:100%;object-fit:cover}.mk-f input{position:absolute;width:1px;height:1px;opacity:0}
+.mk-f button{position:absolute;top:0;right:0;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:0 0 0 .75rem;background:rgb(0 0 0/.72);color:#fff}
+.mk-mas{margin-top:1rem}.mk-mas summary{min-height:2.75rem;display:flex;align-items:center;font-weight:600;cursor:pointer}.mk-mas summary::before{content:"+";width:1.25rem;font-size:1.25rem}.mk-mas[open] summary::before{content:"−"}
+.mk-op{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:.5rem;margin-top:.5rem}
+.mk-txt{margin:.625rem 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.mk-ref{display:block;max-width:100%;max-height:65vh;margin:auto;border-radius:1rem}
+.mk-po{display:grid;aspect-ratio:3/1;border-radius:1rem;overflow:hidden;background:var(--soft,#f4f4f4)}.mk-po span{place-self:center}.mk-po img{width:100%;height:100%;object-fit:cover}
+a.nav{text-decoration:none}
+/* Banner del Marketplace: las barras de Grow, con fotos */
+.bmk{position:relative;margin:1rem 0;border-radius:1.5rem;overflow:hidden;background:#ffd84d;color:#111}
+.bmk-a{display:flex;align-items:stretch;justify-content:space-between;gap:1rem;min-height:12rem;padding:0 1.5rem;color:inherit;text-decoration:none}
+.bmk-t{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.5rem;max-width:31rem;padding:1.5rem 0}
+.bmk-t b{font-size:clamp(1.25rem,1rem + 1.2vw,1.75rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.bmk-t .btn{margin-top:.5rem}
+.bmk-f{flex:none;display:flex;align-items:flex-end;gap:.625rem;margin-right:2.5rem}
+.bmk-f i{width:4.75rem;height:62%;margin-bottom:-1rem;padding:.3125rem;border-radius:99px;background:#e01f3d;animation:bmk 5s ease-in-out infinite alternate}
+.bmk-f i:nth-child(2){height:88%;background:#f4511e;animation-delay:-1.6s}.bmk-f i:nth-child(3){height:72%;background:#00a59b;animation-delay:-3.1s}.bmk-f i:nth-child(4){height:98%;background:#1668f0;animation-delay:-4.3s}
+.bmk-f img{width:100%;height:100%;border-radius:99px;object-fit:cover}
+@keyframes bmk{from{transform:translateY(.625rem)}}
+.bmk-x{position:absolute;top:.25rem;right:.25rem;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.bmk-a:focus-visible{outline:3px solid #111;outline-offset:-5px;border-radius:1.5rem}
+@media (max-width:47.99rem){.bmk-a{padding:0 1.125rem}.bmk-t{padding:1.25rem 0;font-size:.9375rem}.bmk-f{gap:.375rem;margin-right:0}.bmk-f i{width:3rem;padding:.25rem}.bmk-f i:nth-child(n+3){display:none}.bmk-x{background:rgb(255 255 255/.85)}}
+@media (prefers-reduced-motion:reduce){.bmk-f i{animation:none}}
 .mk-of label{display:flex;align-items:center;gap:.875rem;min-height:3.75rem;padding:.625rem .875rem;border:var(--b) solid var(--line2);border-radius:.875rem;background:#fff;cursor:pointer}
 .mk-of label:has(:checked){border-color:var(--ink);background:var(--suave)}
 .mk-of label:has(:disabled){opacity:.55;cursor:default}
@@ -4086,7 +4112,7 @@ function textoSync() {
    Las cuentas viven en el servidor. Cuando el dueño crea la primera, todos los aparatos piden entrar.
    Lo que cada uno hace queda en el Historial (lo escribe el servidor al recibir los cambios). */
 const SES_KEY = KEY + '_sesion', CUENTAS_KEY = KEY + '_cuentas';
-const URL_SERVIDOR = 'https://empanadas-whatsapp.whatsapp-servidor.workers.dev';
+const URL_SERVIDOR = location.host === '127.0.0.1:8766' ? 'http://127.0.0.1:8799' : 'https://empanadas-whatsapp.whatsapp-servidor.workers.dev'; /* 8766: pruebas en esta computadora */
 let SES = null, SES_TEMPORAL = false; /* temporal = sin «Recordarme»: la sesión se olvida al cerrar la app */
 try { const t = sessionStorage.getItem(SES_KEY), g = JSON.parse(t || localStorage.getItem(SES_KEY)); if (g && g.token && g.yo) { SES = g; SES_TEMPORAL = !!t; } } catch (e) {}
 if (SES && !S.config.waUrl) S.config.waUrl = URL_SERVIDOR;
@@ -7425,7 +7451,7 @@ function render() {
     const nMk = k === 'market' ? mkNuevos().length + MK.espera : 0;
     const extra = nMk ? `<span class="cnt nuevo" title="Por responder">${nMk}</span>` : nWeb ? `<span class="cnt nuevo" title="Pedidos nuevos">${nWeb}</span>` : nCit ? `<span class="cnt" title="Citas por atender hoy">${nCit}</span>` : nSup ? `<span class="cnt" title="Pedidos de supermercados por cobrar">${nSup}</span>` : nPed ? `<span class="cnt" title="Pedidos por cobrar">${nPed}</span>` : k === 'clientes' && nCob ? `<span class="cnt" title="Clientes que te deben">${nCob}</span>` : k === 'proveedores' && nPag ? `<span class="cnt bad" title="Gastos por pagar">${nPag}</span>` : '';
     return `<button class="nav ${UI.vista === k ? 'on' : ''}" data-k="${k}" onclick="ir('${k}')" ${UI.vista === k ? 'aria-current="page"' : ''}><span class="ti${claseCas(n)}">${ic(i, 19)}</span>${l}${extra}</button>`;
-  }).join('') + (esDueno() && UI.vista !== 'personalizar' ? `<button type="button" class="nav ed-m" onclick="editarMenu()"><span class="ti">${ic('lapiz', 19)}</span>Editar casillas</button>` : '') + (puedeInstalar() && TACTIL ? `<button class="nav" onclick="menu(false);instalarYa()"><span class="ti">${ic('descargar', 19)}</span>Instalar en el teléfono</button>` : '') + `<div class="side-ver"><button class="ver" onclick="menu(false);abrirNovedades()" title="Ver lo nuevo de esta versión">Versión ${VERSION.num}</button></div></div><div class="side-pie">` + (NUEVA ? `<button class="actualizar" onclick="menu(false);abrirAvisoNueva()"><span class="ai">${ic('descargar', 18)}</span><span>Actualización lista<small>Versión ${esc(NUEVA.version)} · ${esc(NUEVA.nombre || '')}</small></span></button>` : '') + (puedeInstalar() ? `<button class="instalar" onclick="menu(false);${TACTIL ? 'abrirInstalar' : 'instalarYa'}()"><img src="logo-grow.svg" alt=""><span>${TACTIL ? 'Instalar la app<small>Tenla en tu pantalla de inicio</small>' : 'Descargar app de escritorio<small>Tenla en tu laptop, a un clic</small>'}</span></button>` : '') + (pinActivo() ? `<button class="bloq" onclick="menu(false);bloquear()">${ic('candado', 16)}Bloquear</button>` : '') + (typeof cajaUsuario === 'function' ? cajaUsuario() : '') + '</div>';
+  }).join('') + (esDueno() && UI.vista !== 'personalizar' ? `<button type="button" class="nav ed-m" onclick="editarMenu()"><span class="ti">${ic('lapiz', 19)}</span>Editar casillas</button>` : '') + (SOLO_BOD ? '' : `<a class="nav" href="market/"><span class="ti">${ic('mercado', 19)}</span>Ir al Marketplace</a>`) + (puedeInstalar() && TACTIL ? `<button class="nav" onclick="menu(false);instalarYa()"><span class="ti">${ic('descargar', 19)}</span>Instalar en el teléfono</button>` : '') + `<div class="side-ver"><button class="ver" onclick="menu(false);abrirNovedades()" title="Ver lo nuevo de esta versión">Versión ${VERSION.num}</button></div></div><div class="side-pie">` + (NUEVA ? `<button class="actualizar" onclick="menu(false);abrirAvisoNueva()"><span class="ai">${ic('descargar', 18)}</span><span>Actualización lista<small>Versión ${esc(NUEVA.version)} · ${esc(NUEVA.nombre || '')}</small></span></button>` : '') + (puedeInstalar() ? `<button class="instalar" onclick="menu(false);${TACTIL ? 'abrirInstalar' : 'instalarYa'}()"><img src="logo-grow.svg" alt=""><span>${TACTIL ? 'Instalar la app<small>Tenla en tu pantalla de inicio</small>' : 'Descargar app de escritorio<small>Tenla en tu laptop, a un clic</small>'}</span></button>` : '') + (pinActivo() ? `<button class="bloq" onclick="menu(false);bloquear()">${ic('candado', 16)}Bloquear</button>` : '') + (typeof cajaUsuario === 'function' ? cajaUsuario() : '') + '</div>';
   $('.side-nav').scrollTop = altoMenu;
   document.title = SOLO_BOD ? 'XIOM.IA · ' + S.config.negocio : S.config.negocio + (esPersonal() ? ' · Mis finanzas' : ' · Gestión de ventas');
   $('#fav').href = S.config.logo || 'iconos/favicon.svg';
@@ -7507,6 +7533,9 @@ const saludoIni = sub => {
   return `<div class="ini-saludo"><h2>${h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'}${nom ? ', ' + esc(nom) : ''}</h2><p><span>${esc(diaTxt(new Date()))}</span> · <span>${esc(sub)}</span></p></div>`;
 };
 const accesoIni = (ico, txt, fn, tono = '') => `<button type="button" class="${tono}" onclick="${fn}"><span class="ai">${ic(ico, 22)}</span><span>${txt}</span></button>`;
+/* Banner del Marketplace. Se puede cerrar: queda siempre «Ir al Marketplace» en el menú */
+const bannerMk = () => { let no; try { no = localStorage.getItem('grow_sin_banner_mk'); } catch (e) {} return no || SOLO_BOD ? '' : `<div class="bmk"><a class="bmk-a" href="market/"><span class="bmk-t"><b>Visita nuestra tienda Marketplace</b><span>Compra productos, pide comida, haz encargos y agenda citas en un solo lugar.</span><span class="btn ok">Ir al Marketplace</span></span><span class="bmk-f" aria-hidden="true"><i><img src="fotos/tenis.jpg" alt=""></i><i><img src="fotos/empanada-queso.jpg" alt=""></i><i><img src="fotos/corte.jpg" alt=""></i><i><img src="fotos/pintura.jpg" alt=""></i></span></a><button type="button" class="bmk-x" onclick="cierraBannerMk()" aria-label="Cerrar">${ic('x', 18)}</button></div>`; };
+function cierraBannerMk() { try { localStorage.setItem('grow_sin_banner_mk', '1'); } catch (e) {} $('.bmk')?.remove(); toast('Listo. El Marketplace queda en el menú.'); }
 function vInicio() {
   if (esPersonal()) return vInicioPersonal();
   const delDia = S.movimientos.filter(m => (m.fecha || '').slice(0, 10) === hoy()), t = totales(delDia), vendido = t.ventas + t.porCobrar;
@@ -7563,8 +7592,8 @@ function vInicio() {
   return {
     titulo: 'Inicio',
     acciones: esDueno() && !SOLO_BOD ? `<button class="btn line per" onclick="personalizar()">${ic('ajustes', 18)}Personalizar</button>` : '',
-    html: disenada('accesos') || disenada('inicio') || plant() || (S.config.servOn && servOn() && (hayVentas || S.productos.length)) ? `<div class="ini">${saludoIni(S.config.negocio)}${accesosIni()}${pasos}${tarjetasIni(tarjeta)}</div>` : `<div class="ini">${saludoIni(S.config.negocio)}
-    ${accesosIni()}
+    html: disenada('accesos') || disenada('inicio') || plant() || (S.config.servOn && servOn() && (hayVentas || S.productos.length)) ? `<div class="ini">${saludoIni(S.config.negocio)}${accesosIni()}${bannerMk()}${pasos}${tarjetasIni(tarjeta)}</div>` : `<div class="ini">${saludoIni(S.config.negocio)}
+    ${accesosIni()}${bannerMk()}
     ${pasos}
     ${siempre('vendido')}
     ${hayVentas || S.productos.length ? `<div class="ini-g">
@@ -7680,8 +7709,8 @@ function vInicioPersonal() {
   const siempre = k => tarjeta[k](piezas('inicio').find(x => x.k === k));
   return {
     titulo: 'Inicio', acciones: esDueno() && !SOLO_BOD ? `<button class="btn line per" onclick="personalizar()">${ic('ajustes', 18)}Personalizar</button>` : '',
-    html: disenada('accesos') || disenada('inicio') ? `<div class="ini">${saludoIni('Tus finanzas')}${accesosIni()}${pasos}${tarjetasIni(tarjeta)}</div>` : `<div class="ini">${saludoIni('Tus finanzas')}
-    ${accesosIni()}
+    html: disenada('accesos') || disenada('inicio') ? `<div class="ini">${saludoIni('Tus finanzas')}${accesosIni()}${bannerMk()}${pasos}${tarjetasIni(tarjeta)}</div>` : `<div class="ini">${saludoIni('Tus finanzas')}
+    ${accesosIni()}${bannerMk()}
     ${pasos}
     ${siempre('queda')}
     <div class="ini-g">
@@ -9230,6 +9259,7 @@ let P = null;
 function abrirProducto(id) {
   const p = id ? S.productos.find(x => x.id === id) : null;
   P = { id: p ? p.id : null, ext: Object.fromEntries(invT().campos.map(c => [c.k, p && p[c.k] != null ? p[c.k] : ''])), dibujo: p ? p.dibujo || '' : '', categoria: p ? catDe(p) : (CATS_PROD[0] || 'Otros'), foto: p ? p.foto || '' : '', nombre: p ? p.nombre : '', precio: p ? p.precio : 0, costo: p ? p.costo || 0 : 0, control: p ? p.stock != null : false, stock: p && p.stock != null ? p.stock : 0 };
+  mkFicha(p);
   $('#dlg').innerHTML = `<div class="dlg">
     ${cabeceraDlg((p ? 'Editar ' : 'Crear ') + invT().uno)}
     <div class="dlg-b">
@@ -9240,6 +9270,7 @@ function abrirProducto(id) {
       <datalist id="dlCatP">${[...new Set([...CATS_PROD, ...S.productos.map(catDe)])].map(c => `<option value="${esc(c)}">`).join('')}</datalist>
       <label class="f">Foto</label>
       <div class="fotobox" id="pFoto">${cajaFoto()}</div>
+      <div id="pMk">${mkFichaHtml()}</div>
       <label class="f" style="display:flex;align-items:center;gap:.5rem">Diseño <span class="muted" style="font-weight:400">(se ve cuando no tiene foto)</span>
         ${HAY3D && P.id && tipoAct().comida ? `<button type="button" class="btn line sm" style="margin-left:auto" onclick="ver3D('${P.id}')">${ic('cubo', 16)}Ver en 3D</button>` : ''}</label>
       <input class="in" id="pBuscaDib" type="search" placeholder="Buscar diseño (ej: tijera, pantalón, pastillas…)" style="margin:.375rem 0 .5rem" oninput="P.qd=this.value;$('#pDibs').innerHTML=dibPicker()">
@@ -9279,8 +9310,8 @@ function cajaFoto() {
     <div class="fotobtns">
       <label class="btn line sm">${ic('foto', 16)}${P.foto ? 'Cambiar foto' : 'Subir foto'}<input type="file" accept="image/*" hidden onchange="cargarFoto(this)"></label>
       ${TACTIL ? `<label class="btn line sm">${ic('foto', 16)}Tomar foto<input type="file" accept="image/*" capture="environment" hidden onchange="cargarFoto(this)"></label>` : ''}
-      ${P.foto ? `<button class="btn del sm" onclick="P.foto='';$('#pFoto').innerHTML=cajaFoto()">Quitar</button>` : ''}
-      <span class="small muted">Sube una foto de tu producto (galería${TACTIL ? ' o cámara' : ''}). Si no tiene, se usa un diseño.</span>
+      ${P.foto ? `<button class="btn del sm" onclick="P.foto=P.grande='';P.fq[0]='';$('#pFoto').innerHTML=cajaFoto()">Quitar</button>` : ''}
+      <span class="small muted">${P.serv ? `Sube una foto de tu trabajo (galería${TACTIL ? ' o cámara' : ''}).` : `Sube una foto de tu producto (galería${TACTIL ? ' o cámara' : ''}). Si no tiene, se usa un diseño.`}</span>
     </div>`;
 }
 function cargarFoto(input) {
@@ -9291,21 +9322,59 @@ function cargarFoto(input) {
     c.width = c.height = L;
     c.getContext('2d').drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, L, L);
     URL.revokeObjectURL(url);
-    P.foto = c.toDataURL('image/jpeg', 0.8);
+    P.foto = c.toDataURL('image/jpeg', 0.8); P.grande = P.con ? fotoGrande(img) : '';
     $('#pFoto').innerHTML = cajaFoto();
   };
   img.onerror = () => { URL.revokeObjectURL(url); aviso('No se pudo abrir esa imagen.'); };
   img.src = url;
 }
+/* ---------- Ficha para la tienda: descripción, opciones, extras y más fotos ----------
+   Los textos van con el producto. Las fotos grandes van solo al servidor, para no llenar este aparato. */
+const fotoGrande = (img, lado = 1000) => { for (let l = lado, q = .82; ; l *= .8, q -= .05) { const z = Math.min(1, l / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * z)); c.height = Math.max(1, Math.round(img.height * z)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); const d = c.toDataURL('image/jpeg', q); if (d.length < 42e4 || l < 300) return d; } };
+const abreFoto = f => new Promise((si, no) => { const i = new Image(), u = URL.createObjectURL(f); i.onload = () => { si(i); URL.revokeObjectURL(u); }; i.onerror = () => { URL.revokeObjectURL(u); no(); }; i.src = u; });
+function mkFicha(p, serv) {
+  Object.assign(P, { serv: !!serv, con: puedeMk() && waListo() && syncOn(), grande: '', desc: p && p.desc || '', ops: (p && p.ops || []).map(g => ({ n: g.n, v: g.v.join(', ') })), xt: (p && p.ext || []).map(e => ({ ...e })), fs: [null, null, null, null], fq: [], mkAb: !!(p && (p.desc || (p.ops || []).length || (p.ext || []).length)) });
+  const yo = P, id = p && p.id; if (!yo.con || !id) return;
+  /* Las otras fotos que ya tiene, para poder verlas y quitarlas */
+  waApi('/market/fotos').then(j => Promise.all(j.fotos.filter(f => f.id.startsWith(`p:${id}:`)).map(async f => { const n = +f.id.slice(-1); yo.fs[n] = n ? (await waApi('/market/fotos?id=' + encodeURIComponent(f.id))).foto : '1'; }))).then(() => { if (P === yo && $('#pFs')) $('#pFs').innerHTML = mkFotosHtml(); }).catch(() => {});
+}
+function mkFichaHtml() {
+  return `<label class="f" for="pDesc">Descripción <span class="muted" style="font-weight:400">(opcional)</span></label><textarea class="in" id="pDesc" rows="2" maxlength="600" placeholder="${P.serv ? 'Qué incluye y para quién es' : 'Qué trae, de qué está hecho, medidas…'}" oninput="P.desc=this.value">${esc(P.desc)}</textarea>
+    ${P.con ? `<label class="f">Más fotos <span class="muted" style="font-weight:400">(salen en el Marketplace)</span></label><div class="mk-fs" id="pFs">${mkFotosHtml()}</div>` : ''}
+    ${P.serv ? '' : `<details class="mk-mas" ${P.mkAb ? 'open' : ''}><summary>Tallas, colores y extras</summary><p class="small muted">El cliente elige una de cada opción y agrega los extras que quiera.</p><div id="pOps">${mkOpsHtml()}</div></details>`}`;
+}
+const mkFotosHtml = () => [1, 2, 3].map(n => P.fs[n] ? `<div class="mk-f"><img src="${P.fs[n]}" alt="Foto ${n + 1}"><button type="button" onclick="P.fs[${n}]=null;P.fq[${n}]='';$('#pFs').innerHTML=mkFotosHtml()" aria-label="Quitar foto ${n + 1}">${ic('x', 16)}</button></div>` : `<label class="mk-f">${ic('plus', 20)}<input type="file" accept="image/*" aria-label="Agregar foto ${n + 1}" onchange="mkOtraFoto(${n},this)"></label>`).join('');
+async function mkOtraFoto(n, e) { const f = e.files[0], yo = P; if (!f) return; try { yo.fs[n] = yo.fq[n] = fotoGrande(await abreFoto(f)); if (P === yo) $('#pFs').innerHTML = mkFotosHtml(); } catch (x) { aviso('No se pudo abrir esa imagen.'); } }
+function mkOpsHtml() {
+  const q = (l, i, t) => `<button type="button" class="btn line sm" onclick="P.${l}.splice(${i},1);$('#pOps').innerHTML=mkOpsHtml()" aria-label="Quitar ${t}">${ic('x', 16)}</button>`;
+  return `${P.ops.map((g, i) => `<div class="mk-op"><input class="in" maxlength="30" placeholder="Ej: Talla" aria-label="Nombre de la opción" value="${esc(g.n)}" oninput="P.ops[${i}].n=this.value"><input class="in" maxlength="300" placeholder="Ej: S, M, L" aria-label="Lo que puede elegir, separado por comas" value="${esc(g.v)}" oninput="P.ops[${i}].v=this.value">${q('ops', i, 'opción')}</div>`).join('')}
+    ${P.xt.map((e, i) => `<div class="mk-op"><input class="in" maxlength="40" placeholder="Ej: Extra queso" aria-label="Nombre del extra" value="${esc(e.n)}" oninput="P.xt[${i}].n=this.value"><input class="in num" type="number" min="0" step="any" inputmode="decimal" placeholder="Precio" aria-label="Precio del extra" value="${e.p || ''}" oninput="P.xt[${i}].p=num(this.value)">${q('xt', i, 'extra')}</div>`).join('')}
+    <div class="razones">${P.ops.length < 4 ? `<button type="button" class="btn line sm" onclick="P.ops.push({n:'',v:''});$('#pOps').innerHTML=mkOpsHtml()">${ic('plus', 16)}Agregar opción</button>` : ''}${P.xt.length < 15 ? `<button type="button" class="btn line sm" onclick="P.xt.push({n:'',p:0});$('#pOps').innerHTML=mkOpsHtml()">${ic('plus', 16)}Agregar extra</button>` : ''}</div>`;
+}
+/* Pone los textos en el producto que se va a guardar. Devuelve qué falta, si falta algo */
+function mkFichaPon(prod) {
+  const ops = P.ops.map(g => ({ n: g.n.trim(), v: [...new Set(g.v.split(',').map(x => x.trim()).filter(Boolean))].slice(0, 20) })).filter(g => g.n || g.v.length), ext = P.xt.map(e => ({ n: e.n.trim(), p: redondear(e.p || 0) })).filter(e => e.n);
+  if (ops.some(g => !g.n || !g.v.length)) return 'Completa la opción: ponle nombre y lo que se puede elegir, separado por comas.';
+  for (const [k, v] of [['desc', P.desc.trim()], ['ops', ops], ['ext', ext]]) if (v.length) prod[k] = v; else delete prod[k];
+  return '';
+}
+/* El producto se guarda primero; las fotos suben después */
+async function mkSubeFotos(id, yo) {
+  const l = []; if (yo.grande) l.push([0, yo.grande]); else if (yo.fq[0] === '') l.push([0, '']); yo.fq.forEach((f, n) => { if (n && f !== undefined) l.push([n, f]); });
+  if (!yo.con || !l.length) return;
+  try { /* si ya se estaba sincronizando, espera su turno */ for (let i = 0; i < 40; i++) { await syncAhora(); if (('productos|' + id) in SY.base) break; await new Promise(r => setTimeout(r, 500)); } for (const [n, foto] of l) await waApi('/market/fotos', { id: `p:${id}:${n}`, foto }); }
+  catch (e) { if (l.some(x => x[1])) aviso('El producto se guardó, pero las fotos grandes no subieron. ' + (e.status ? e.message : 'Revisa tu internet, abre el producto y ponlas otra vez.')); }
+}
 function guardarProducto(otro) {
   if (!P.nombre.trim()) return aviso('Escribe el nombre del ' + invT().uno + '.');
   const prod = { id: P.id || uid(), dibujo: P.dibujo || '', categoria: P.categoria.trim() || 'Otros', foto: P.foto || '', nombre: P.nombre.trim(), precio: redondear(P.precio), costo: redondear(P.costo), stock: P.control ? P.stock : null };
   invT().campos.forEach(c => { const v = P.ext[c.k]; if (v !== '' && v != null) prod[c.k] = c.num ? num(v) : String(v).trim(); });
+  const falta = mkFichaPon(prod), yo = P; if (falta) return aviso(falta);
   const i = S.productos.findIndex(x => x.id === prod.id);
   /* Lo que este formulario no muestra (la comisión de un servicio, la talla que puso con otro tipo de negocio) se queda como estaba */
-  if (i >= 0) for (const k in S.productos[i]) if (!(k in prod) && !invT().campos.some(c => c.k === k)) prod[k] = S.productos[i][k];
+  if (i >= 0) for (const k in S.productos[i]) if (!(k in prod) && !['desc', 'ops', 'ext'].includes(k) && !invT().campos.some(c => c.k === k)) prod[k] = S.productos[i][k];
   if (i >= 0) S.productos[i] = prod; else S.productos.push(prod);
-  guardar(); cerrar(); render(); toast(cap(invT().uno) + ' guardado');
+  guardar(); cerrar(); render(); toast(cap(invT().uno) + ' guardado'); mkSubeFotos(prod.id, yo);
   if (otro) setTimeout(() => abrirProducto(), 250);
 }
 function borrarProducto(id) {
@@ -10224,6 +10293,7 @@ let SV = null;
 function abrirServicio(id, nuevoPaq) {
   const p = id ? S.productos.find(x => x.id === id) : null, com = p && p.com, paq = nuevoPaq || !!(p && p.paquete);
   SV = { id: p ? p.id : '', paq: paq ? (p ? p.paquete : []).map(x => x.id).filter(x => S.productos.some(y => y.id === x)) : null, t: com && (com.v > 0 || com.t === 'n') ? com.t : '' };
+  P = { id: p ? p.id : null, foto: p ? p.foto || '' : '' }; mkFicha(p, true);
   $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(paq ? (p ? 'Editar paquete' : 'Crear paquete') : p ? 'Editar servicio' : 'Crear servicio')}<div class="dlg-b">
       <label class="f" for="svN">Nombre *</label><input class="in" id="svN" maxlength="80" autocomplete="off" placeholder="Ej: ${paq ? 'Paquete relajante' : esc(giroAct().ej[0][0])}" value="${esc(p ? p.nombre : '')}">
       ${paq ? `<label class="f">¿Qué incluye? *</label><div id="svPq"></div>` : ''}
@@ -10231,6 +10301,7 @@ function abrirServicio(id, nuevoPaq) {
         <div><label class="f" for="svD">Duración (minutos)</label><input class="in num" id="svD" type="number" min="0" step="5" inputmode="numeric" placeholder="30" value="${p && +p.duracion ? +p.duracion : ''}"></div></div>
       <div${paq ? ' hidden' : ''}><label class="f" for="svC">Categoría</label><input class="in" id="svC" list="svCs" maxlength="40" autocomplete="off" placeholder="Ej: ${esc(giroAct().ej[0][3])}" value="${esc(p ? catDe(p) : paq ? 'Paquetes' : '')}"></div>
       <datalist id="svCs">${[...new Set([...servicios().map(catDe), ...giroAct().ej.map(e => e[3])])].map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+      <label class="f">Foto <span class="muted" style="font-weight:400">(opcional)</span></label><div class="fotobox" id="pFoto">${cajaFoto()}</div><div id="pMk">${mkFichaHtml()}</div>
       <label class="f">Comisión de quien lo hace</label><div class="seg2 sv-ct">${[['', 'La del empleado'], ['p', 'Porcentaje'], ['f', 'Monto fijo'], ['n', 'No lleva']].map(([k, n]) => `<button type="button" class="${SV.t === k ? 'on' : ''}" onclick="SV.t='${k}';marcar(this);svCom()">${n}</button>`).join('')}</div>
       <p class="small muted" id="svComX" style="margin:.5rem 0 0"></p><div id="svComB"><label class="f" for="svV" id="svVl"></label><input class="in num" id="svV" type="number" min="0" step="any" inputmode="decimal" value="${com && com.v > 0 ? com.v : ''}"></div>
       <label class="f" for="svK">Costo de materiales <span class="muted" style="font-weight:400">(opcional)</span></label><input class="in num" id="svK" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="${p && p.costo ? p.costo : ''}">
@@ -10257,10 +10328,11 @@ function guardarServicio(otro) {
   if (SV.t === 'p' && v > 100) return aviso('El porcentaje no puede pasar de 100.');
   const p = { id: uid(), dibujo: '', foto: '', stock: null, ...(antes || {}), nombre, precio: redondear(num($('#svP').value)), costo: redondear(num($('#svK').value)), categoria: $('#svC').value.trim() || 'Servicios', servicio: true, ...(SV.paq ? { paquete: SV.paq.map(id => ({ id, n: (S.productos.find(x => x.id === id) || {}).nombre || '' })) } : {}) };
   const dur = Math.round(num($('#svD').value)); if (dur > 0) p.duracion = dur; else delete p.duracion;
+  p.foto = P.foto; mkFichaPon(p); const yo = P;
   if (SV.t) p.com = { t: SV.t, v: SV.t === 'n' ? 0 : redondear(v) }; else delete p.com;
   if ($('#svA') && !$('#svA').checked) p.activo = false; else delete p.activo;
   const i = S.productos.findIndex(x => x.id === p.id); if (i >= 0) S.productos[i] = p; else S.productos.push(p);
-  guardar(); cerrar(); render(); toast(antes ? 'Cambios guardados' : SV.paq ? 'Paquete creado' : 'Servicio creado');
+  guardar(); cerrar(); render(); toast(antes ? 'Cambios guardados' : SV.paq ? 'Paquete creado' : 'Servicio creado'); mkSubeFotos(p.id, yo);
   if (otro) { const paq = !!SV.paq; setTimeout(() => abrirServicio('', paq), 250); }
 }
 function activarServ(id) {
@@ -11606,7 +11678,7 @@ const puedeMk = () => !esPersonal() && !SOLO_BOD;
 const urlMarket = c => new URL('market/' + (c ? '#/n/' + encodeURIComponent(c) : ''), URL_APP).href;
 const MK_CAT = { comida: 'Comida', colmado: 'Colmado y minimarket', ferreteria: 'Ferretería', barberia: 'Barbería', salon: 'Salón y uñas', spa: 'Spa y masajes', salud: 'Farmacia y salud', tienda: 'Tienda y ropa', tecnologia: 'Celulares y computadoras', taller: 'Taller y autos', hogar: 'Servicios para el hogar', otro: 'Otro' };
 const MK_PROV = ['Distrito Nacional', 'Santo Domingo', 'Santiago', 'Azua', 'Bahoruco', 'Barahona', 'Dajabón', 'Duarte', 'El Seibo', 'Elías Piña', 'Espaillat', 'Hato Mayor', 'Hermanas Mirabal', 'Independencia', 'La Altagracia', 'La Romana', 'La Vega', 'María Trinidad Sánchez', 'Monseñor Nouel', 'Monte Cristi', 'Monte Plata', 'Pedernales', 'Peravia', 'Puerto Plata', 'Samaná', 'San Cristóbal', 'San José de Ocoa', 'San Juan', 'San Pedro de Macorís', 'Sánchez Ramírez', 'Santiago Rodríguez', 'Valverde'];
-const MK_EST = { nuevo: 'Por responder', aceptado: 'Aceptado', preparando: 'Preparando', listo: 'Listo', entregado: 'Entregado', rechazado: 'Rechazado', cancelado: 'Cancelado' };
+const MK_EST = { nuevo: 'Por responder', cotizado: 'Esperando al cliente', aceptado: 'Aceptado', preparando: 'Preparando', listo: 'Listo', entregado: 'Entregado', rechazado: 'Rechazado', cancelado: 'Cancelado' };
 /* En una cita manda el calendario: si aquí la mueven, la confirman o la cancelan, eso vale */
 function mkEst(p) {
   if (p.tipo !== 'cita' || ['rechazado', 'cancelado'].includes(p.estado)) return p.estado;
@@ -11622,6 +11694,8 @@ function mkGuarda(l) {
   MK.l = [...v.values()].sort((a, b) => b.creado - a.creado).slice(0, 400);
   return llegaron;
 }
+/* Un encargo a la medida viaja como un pedido más: sin artículos y con el precio que pone el negocio */
+const mkMed = e => ({ ...e, tipo: 'medida', total: e.precio || 0, items: [], para: { fecha: e.lista || e.fecha } });
 async function mkRevisar(ya) {
   if (!puedeMk() || !waListo() || mkRevisar.ocupado || (document.hidden && !ya)) return;
   mkQuien();
@@ -11631,14 +11705,14 @@ async function mkRevisar(ya) {
   mkRevisar.ocupado = true; const neg = SES ? SES.yo.negocio : '';
   try {
     if (!MK.mio) await mkCargar();
-    const j = await waApi('/market/recibidos?desde=' + MK.ult); if ((SES ? SES.yo.negocio : '') !== neg) return;
+    const j = await waApi('/market/recibidos?desde=' + MK.ult); j.pedidos.push(...(j.encargos || []).map(mkMed)); if ((SES ? SES.yo.negocio : '') !== neg) return;
     /* Lo aprobaron, lo suspendieron o lo cambiaron desde otro aparato */
     const m = MK.mio, cambio = (m.codigo ? m.estado + (m.activo ? 1 : 0) + m.codigo : '') !== (j.negocio || ''); if (cambio) await mkCargar();
     const habia = cambio || MK.espera !== (j.espera || 0) || MK.error || j.pedidos.length || !MK.t, llegaron = mkGuarda(j.pedidos); MK.espera = j.espera || 0; MK.error = ''; MK.t = Date.now();
     if (j.pedidos.length) await syncAhora();
     if (llegaron.length) {
       sonarPedido(); const p = llegaron[0];
-      toast(llegaron.length > 1 ? `${llegaron.length} ${enIngles() ? 'new requests in Marketplace' : 'solicitudes nuevas en Marketplace'}` : `${p.nombre}: ${{ pedido: 'pedido nuevo', encargo: 'encargo nuevo', cita: 'cita nueva' }[p.tipo]} · ${money(p.total)}`, { accion: { txt: 'Ver', fn: () => { UI.mkt = 'nuevos'; UI.mkv = ''; ir('market'); } } });
+      toast(llegaron.length > 1 ? `${llegaron.length} ${enIngles() ? 'new requests in Marketplace' : 'solicitudes nuevas en Marketplace'}` : `${p.nombre}: ${{ pedido: 'pedido nuevo', encargo: 'encargo nuevo', cita: 'cita nueva', medida: 'quiere un precio' }[p.tipo]}${p.tipo === 'medida' ? '' : ` · ${money(p.total)}`}`, { accion: { txt: 'Ver', fn: () => { UI.mkt = 'nuevos'; UI.mkv = ''; ir('market'); } } });
     }
     if (habia) syncRepintar();
   } catch (e) { const antes = MK.error; MK.error = e.status ? e.message : 'No hay conexión. Lo que ves es lo último que llegó.'; if (!antes && UI.vista === 'market') syncRepintar(); }
@@ -11674,7 +11748,7 @@ function vMarket() {
     : m.estado === 'revision' ? av('Esperando aprobación', 'Tu negocio sale en cuanto lo aprueben. Te avisamos.')
     : m.estado === 'rechazado' ? av('No aprobaron tu negocio', esc(m.motivo || 'Revisa tus datos y guárdalos otra vez.'), esDueno() ? cfgB('Revisar') : '')
     : `<div class="card rs-e mk-e"><span class="rs-p on">${ic('check', 22)}</span><div><b>Tu negocio está a la vista</b><small>Los clientes pueden encontrarte y pedirte.</small></div><button class="btn line" onclick="mkCompartir()">Compartir</button></div>`;
-  const con = MK.l.map(p => [p, mkEst(p)]), nu = con.filter(x => x[1] === 'nuevo'), cu = con.filter(([p, e]) => ['aceptado', 'preparando', 'listo'].includes(e) || mkPorCobrar(p)), fi = con.filter(([p, e]) => ['entregado', 'rechazado', 'cancelado'].includes(e) && !mkPorCobrar(p));
+  const con = MK.l.map(p => [p, mkEst(p)]), nu = con.filter(x => x[1] === 'nuevo'), cu = con.filter(([p, e]) => ['cotizado', 'aceptado', 'preparando', 'listo'].includes(e) || mkPorCobrar(p)), fi = con.filter(([p, e]) => ['entregado', 'rechazado', 'cancelado'].includes(e) && !mkPorCobrar(p));
   const tab = UI.mkt || 'nuevos', l = (tab === 'nuevos' ? nu : tab === 'curso' ? cu : fi).slice(), cuando = p => p.para ? p.para.fecha + (p.para.hora || '') : '0';
   if (tab === 'nuevos') l.reverse(); else if (tab === 'curso') l.sort((a, b) => cuando(a[0]).localeCompare(cuando(b[0])) || a[0].creado - b[0].creado); else l.sort((a, b) => b[0].actualizado - a[0].actualizado);
   return {
@@ -11685,7 +11759,38 @@ function vMarket() {
   };
 }
 const mkCuando = x => x && x.fecha ? `${diaTxt(parseYmd(x.fecha))}${x.hora ? ', ' + horaTxt(x.hora) : ''}` : '';
+function mkTarjetaMed(p, e) {
+  const j = ja(p.id), cobrar = mkPorCobrar(p), h = new Date(p.creado), sig = { aceptado: ['preparando', 'Empezar'], preparando: ['listo', 'Está listo'], listo: ['entregado', 'Entregado'] }[e];
+  return `<div class="wped${e === 'nuevo' ? ' nuevo' : ''}" id="mk-${esc(p.id)}">
+    <div class="wh"><div><div class="wc"><span translate="no">${esc(p.codigo)}</span><span class="tagev">A LA MEDIDA</span> · ${ymd(h) === hoy() ? '' : fechaCorta(ymd(h)) + ', '}${horaTxt(pad(h.getHours()) + ':' + pad(h.getMinutes()))}</div><div class="wn">${sinTrad(p.nombre)}</div>
+      ${p.tel ? `<a class="small" style="color:var(--ink2);font-weight:600" href="${esc(linkWa(p.tel, `Hola ${p.nombre.split(' ')[0]}, es sobre tu encargo ${p.codigo} de ${S.config.negocio}.`))}" target="_blank" rel="noopener">${esc(telBonito(telWa(p.tel)))}</a>` : ''}</div>
+      <div class="wt"><span class="west ${cobrar || e === 'cotizado' ? 'nuevo' : e}">${cobrar ? 'Entregado · por cobrar' : MK_EST[e]}</span>${p.precio ? `<br><b class="num">${money(p.precio)}</b>` : ''}</div></div>
+    <div class="mk-par">${ic('calendario', 18)}<span><span>Lo quiere para:</span> ${mkCuando({ fecha: p.fecha })}</span></div>
+    <p class="mk-txt">${sinTrad(p.desc)}</p>
+    ${p.presupuesto ? `<p class="small" style="margin:.375rem 0 0"><span>Su presupuesto:</span> <b class="num">${money(p.presupuesto)}</b></p>` : ''}
+    ${p.foto ? `<button type="button" class="btn line sm" style="margin-top:.625rem" onclick="mkVerFoto(${j},this)">${ic('foto', 16)}Ver la foto</button>` : ''}
+    ${['rechazado', 'cancelado'].includes(e) && p.motivo ? `<div class="small" style="margin-top:.5rem;color:var(--bad)">${esc(p.motivo)}</div>` : ''}
+    <div class="wb">${e === 'nuevo' ? `<button class="btn line" onclick="mkMotivo(${j},'rechazado')">Rechazar</button><button class="btn ok" onclick="mkCotizar(${j})">${ic('billete', 18)}Poner precio</button>`
+      : e === 'cotizado' ? `<button class="btn line" onclick="mkMotivo(${j},'cancelado')">Cancelar</button><button class="btn dark" onclick="mkCotizar(${j})">Cambiar precio</button>`
+      : cobrar ? `<button class="btn ok" onclick="abrirPago([${ja(p.venta)}])">${ic('billete', 18)}Confirmar pago</button>`
+      : sig ? `<button class="btn line" onclick="mkMotivo(${j},'cancelado')">Cancelar</button><button class="btn dark" onclick="mkEstado(${j},'${sig[0]}',this)">${sig[1]}</button>` : ''}</div></div>`;
+}
+async function mkVerFoto(id, b) {
+  b.disabled = true; try { const f = (await waApi('/market/encargo-foto?id=' + encodeURIComponent(id))).foto; $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Foto del encargo')}<div class="dlg-b"><img class="mk-ref" src="${esc(f)}" alt="Foto que mandó el cliente"></div></div>`; if (!$('#dlg').open) $('#dlg').showModal(); }
+  catch (e) { aviso(e.status ? e.message : 'No hay conexión. Intenta otra vez.'); } b.disabled = false;
+}
+function mkCotizar(id) {
+  const p = MK.l.find(x => x.id === id); if (!p) return;
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Poner precio')}<div class="dlg-b"><p class="mk-txt" style="margin-top:0">${sinTrad(p.desc)}</p>
+    <div class="grid2"><div><label class="f" for="mkPr">Precio total *</label><input class="in num" id="mkPr" type="number" min="1" step="any" inputmode="decimal" placeholder="0" value="${p.precio || ''}"></div><div><label class="f" for="mkLi">¿Cuándo estaría listo?</label><input class="in" id="mkLi" type="date" min="${hoy()}" value="${p.lista || (p.fecha >= hoy() ? p.fecha : hoy())}"></div></div>
+    <label class="f" for="mkMs">Mensaje <span class="muted" style="font-weight:400">(opcional)</span></label><textarea class="in" id="mkMs" rows="2" maxlength="300" placeholder="Ej: Incluye los materiales">${esc(p.mensaje || '')}</textarea>
+    <p class="small muted">El cliente decide si lo acepta. Cuando acepte, la venta queda en Por cobrar.</p></div>
+    <div class="dlg-f"><button class="btn line big" onclick="cerrar()">Volver</button><button class="btn dark big" onclick="mkMandaPrecio(${ja(id)},this)">Enviar precio</button></div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal(); setTimeout(() => $('#mkPr')?.focus(), 50);
+}
+function mkMandaPrecio(id, b) { const precio = num($('#mkPr').value); if (!(precio > 0)) { $('#mkPr').focus(); return aviso('Escribe el precio.'); } mkEstado(id, 'cotizado', b, '', { precio, lista: $('#mkLi').value, mensaje: $('#mkMs').value.trim() }); }
 function mkTarjeta(p, e) {
+  if (p.tipo === 'medida') return mkTarjetaMed(p, e);
   const cita = p.tipo === 'cita', dom = p.entrega === 'domicilio', h = new Date(p.creado), j = ja(p.id), cobrar = mkPorCobrar(p), c = cita && citaDe(p.cita), para = c ? { fecha: c.fecha, hora: c.sinHora ? '' : c.hora } : p.para, con = c ? c.empId && trabNom(c.empId, c.empNombre) : p.para && p.para.con;
   const sig = cita ? null : { aceptado: ['preparando', 'Empezar a preparar'], preparando: ['listo', dom ? 'Salió para entregar' : 'Listo para recoger'], listo: ['entregado', 'Entregado'] }[e];
   const estT = cobrar ? 'Entregado · por cobrar' : cita && e === 'entregado' ? 'Completada' : cita ? { aceptado: 'Confirmada', rechazado: 'Rechazada', cancelado: 'Cancelada' }[e] || MK_EST[e] : e === 'listo' && dom ? 'En camino' : MK_EST[e];
@@ -11703,22 +11808,22 @@ function mkTarjeta(p, e) {
       : cobrar ? `<button class="btn ok" onclick="abrirPago([${ja(p.venta)}])">${ic('billete', 18)}Confirmar pago</button>`
       : ['aceptado', 'preparando', 'listo'].includes(e) ? `<button class="btn line" onclick="mkMotivo(${j},'cancelado')">Cancelar</button>${cita ? (c ? `<button class="btn dark" onclick="verCita(${ja(p.cita)})">Ver la cita</button>` : '') : `<button class="btn dark" onclick="mkEstado(${j},'${sig[0]}',this)">${sig[1]}</button>`}` : ''}</div></div>`;
 }
-async function mkEstado(id, estado, b, motivo) {
+async function mkEstado(id, estado, b, motivo, mas) {
   if (b) b.disabled = true;
   try {
-    const j = await waApi('/market/estado', { id, estado, motivo }); mkGuarda([j.pedido]); await syncAhora(); if ($('#dlg').open) cerrar(); const p = j.pedido;
-    if (UI.vista === 'market' && ['aceptado', 'entregado'].includes(estado)) UI.mkt = 'curso'; render();
-    toast(estado === 'aceptado' ? (p.tipo === 'cita' ? 'Cita confirmada. Ya le avisamos al cliente.' : 'Aceptado. Quedó en Por cobrar y ya le avisamos al cliente.') : { preparando: 'En preparación', listo: p.entrega === 'domicilio' ? 'En camino' : 'Listo para recoger', entregado: 'Entregado', rechazado: 'Rechazado. Ya le avisamos al cliente.', cancelado: 'Cancelado. Ya le avisamos al cliente.' }[estado]);
+    const med = (MK.l.find(x => x.id === id) || {}).tipo === 'medida', j = await waApi(med ? '/market/encargo-estado' : '/market/estado', { id, estado, motivo, ...mas }); if (med) j.pedido = mkMed(j.encargo); mkGuarda([j.pedido]); await syncAhora(); if ($('#dlg').open) cerrar(); const p = j.pedido;
+    if (UI.vista === 'market' && ['cotizado', 'aceptado', 'entregado'].includes(estado)) UI.mkt = 'curso'; render();
+    toast(estado === 'aceptado' ? (p.tipo === 'cita' ? 'Cita confirmada. Ya le avisamos al cliente.' : 'Aceptado. Quedó en Por cobrar y ya le avisamos al cliente.') : { cotizado: 'Precio enviado. Ya le avisamos al cliente.', preparando: p.tipo === 'medida' ? 'En proceso' : 'En preparación', listo: p.tipo === 'medida' ? 'Listo' : p.entrega === 'domicilio' ? 'En camino' : 'Listo para recoger', entregado: 'Entregado', rechazado: 'Rechazado. Ya le avisamos al cliente.', cancelado: 'Cancelado. Ya le avisamos al cliente.' }[estado]);
     const v = estado === 'entregado' && mkVenta(p); if (v && pendiente(v)) abrirPago([v.id]);
     return true;
   } catch (e) { if (b) b.disabled = false; aviso(e.status ? e.message : 'No hay conexión. Intenta otra vez.'); if (e.status === 409) { MK.ult = 0; mkRevisar(true); } return false; }
 }
 function mkMotivo(id, estado) {
-  const p = MK.l.find(x => x.id === id), cita = !p || p.tipo === 'cita', no = estado === 'rechazado';
-  const raz = cita ? ['No podemos atenderte a esa hora', 'Ese día no abrimos', 'La persona que atiende no estará'] : ['Se nos acabó un producto', 'Ya cerramos por hoy', 'No llegamos a esa zona', 'Tenemos demasiados pedidos'];
-  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(p ? `${no ? 'Rechazar' : 'Cancelar'} ${esc(p.codigo)}` : no ? 'Rechazar cita' : 'Cancelar cita')}<div class="dlg-b"><p style="margin-top:0">${p ? sinTrad(p.nombre) + ' ' : ''}<span>${p ? 'verá el motivo.' : 'El cliente verá el motivo.'}</span>${!no && !cita ? ' <span>Se borra la venta sin cobrar y los productos vuelven al inventario.</span>' : ''}</p>
+  const p = MK.l.find(x => x.id === id), cita = !p || p.tipo === 'cita', med = !!p && p.tipo === 'medida', no = estado === 'rechazado';
+  const raz = cita ? ['No podemos atenderte a esa hora', 'Ese día no abrimos', 'La persona que atiende no estará'] : med ? ['No hacemos ese tipo de trabajo', 'No llegamos para esa fecha', 'No tenemos los materiales'] : ['Se nos acabó un producto', 'Ya cerramos por hoy', 'No llegamos a esa zona', 'Tenemos demasiados pedidos'];
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg(p ? `${no ? 'Rechazar' : 'Cancelar'} ${esc(p.codigo)}` : no ? 'Rechazar cita' : 'Cancelar cita')}<div class="dlg-b"><p style="margin-top:0">${p ? sinTrad(p.nombre) + ' ' : ''}<span>${p ? 'verá el motivo.' : 'El cliente verá el motivo.'}</span>${!no && med ? (p.estado === 'cotizado' ? '' : ' <span>Se borra la venta sin cobrar.</span>') : !no && !cita ? ' <span>Se borra la venta sin cobrar y los productos vuelven al inventario.</span>' : ''}</p>
     <label class="f" for="mkMot">Motivo</label><input class="in" id="mkMot" maxlength="200" placeholder="Escribe el motivo"><div class="razones">${raz.map(r => `<button type="button" class="btn line sm" onclick="$('#mkMot').value=this.textContent">${r}</button>`).join('')}</div></div>
-    <div class="dlg-f"><button class="btn line big" onclick="cerrar()">Volver</button><button class="btn bad big" onclick="mkEstado(${ja(id)},'${estado}',this,$('#mkMot').value.trim())">${no ? 'Rechazar' : cita ? 'Cancelar cita' : 'Cancelar pedido'}</button></div></div>`;
+    <div class="dlg-f"><button class="btn line big" onclick="cerrar()">Volver</button><button class="btn bad big" onclick="mkEstado(${ja(id)},'${estado}',this,$('#mkMot').value.trim())">${no ? 'Rechazar' : cita ? 'Cancelar cita' : med ? 'Cancelar encargo' : 'Cancelar pedido'}</button></div></div>`;
   if (!$('#dlg').open) $('#dlg').showModal();
 }
 
@@ -11727,9 +11832,13 @@ let MC = null;
 function mkBase() {
   const c = S.config, g = plant() ? S.diseno.plantilla : c.giro, a = agCfg().dias, serv = servicios().length > 0, prod = S.productos.some(p => !p.servicio);
   const cat = { barberia: 'barberia', salon: 'salon', unas: 'salon', spa: 'spa', tatuajes: 'salon', taller: 'taller', lavado: 'taller', aire: 'hogar', celulares: 'tecnologia', computadoras: 'tecnologia' }[g] || { comida: 'comida', tienda: 'colmado', ropa: 'tienda', belleza: 'salon', farmacia: 'salud', ferreteria: 'ferreteria', servicios: 'hogar' }[c.tipo] || 'otro';
-  return { nombre: c.negocio || '', desc: '', cat, provincia: '', sector: '', direccion: '', wa: rsv().wa || catalogo().whatsapp || '', pedidos: prod, encargos: false, citas: serv, recoger: true, domicilio: false, envio: 0, minimo: 0, cubre: '', anticipo: 24, horario: Array.isArray(a) ? a.map(x => ({ on: !!x.on, d: x.d, h: x.h })) : DIAS7.map((_, i) => ({ on: i > 0, d: '08:00', h: '19:00' })), ocultos: [] };
+  return { nombre: c.negocio || '', desc: '', cat, provincia: '', sector: '', direccion: '', wa: rsv().wa || catalogo().whatsapp || '', pedidos: prod, encargos: false, medida: false, citas: serv, recoger: true, domicilio: false, envio: 0, minimo: 0, cubre: '', anticipo: 24, horario: Array.isArray(a) ? a.map(x => ({ on: !!x.on, d: x.d, h: x.h })) : DIAS7.map((_, i) => ({ on: i > 0, d: '08:00', h: '19:00' })), ocultos: [] };
 }
-function mkAbrirConfig() { if (!esDueno() || !MK.mio) return; MC = MK.mio.datos ? JSON.parse(JSON.stringify(MK.mio.datos)) : mkBase(); UI.mkv = 'config'; render(); scrollTo(0, 0); }
+/* La portada también sube solo al tocar Guardar: MF.n es la nueva ('' = quitarla) */
+let MF = { v: '' };
+const mkPortadaHtml = () => { const f = MF.n ?? MF.v; return `<div class="mk-po">${f ? `<img src="${f}" alt="Portada de tu negocio">` : `<span>${ic('foto', 28)}</span>`}</div><div class="razones"><label class="btn line sm">${ic('foto', 16)}${f ? 'Cambiar portada' : 'Subir portada'}<input type="file" accept="image/*" hidden onchange="mkPortada(this)"></label>${f ? `<button type="button" class="btn del sm" onclick="MF.n='';$('#mkPo').innerHTML=mkPortadaHtml()">Quitar</button>` : ''}</div>`; };
+async function mkPortada(e) { const f = e.files[0]; if (!f) return; try { MF.n = fotoGrande(await abreFoto(f), 1400); if ($('#mkPo')) $('#mkPo').innerHTML = mkPortadaHtml(); } catch (x) { aviso('No se pudo abrir esa imagen.'); } }
+function mkAbrirConfig() { if (!esDueno() || !MK.mio) return; const mf = MF = { v: '' }; waApi('/market/fotos?id=portada').then(j => { mf.v = j.foto; if (MF === mf && $('#mkPo')) $('#mkPo').innerHTML = mkPortadaHtml(); }).catch(() => {}); MC = MK.mio.datos ? JSON.parse(JSON.stringify(MK.mio.datos)) : mkBase(); UI.mkv = 'config'; render(); scrollTo(0, 0); }
 function mkPon(k, v) { MC[k] = v; const y = scrollY; render(); scrollTo(0, y); }
 function mkVistaConfig() {
   if (!MC) MC = MK.mio.datos ? JSON.parse(JSON.stringify(MK.mio.datos)) : mkBase();
@@ -11740,15 +11849,16 @@ function mkVistaConfig() {
   const cat = S.productos.filter(p => p.activo !== false && (p.servicio ? d.citas : vende && p.precio > 0));
   return `<div class="mk-c">
     <section class="ag-s"><h3>Tu negocio</h3><p class="small muted">Esto es lo que ven los clientes.</p>
+      <label class="f">Portada <span class="muted" style="font-weight:400">(una foto de tu local o de lo que haces)</span></label><div id="mkPo">${mkPortadaHtml()}</div>
       ${campo('nombre', 'Nombre', 'maxlength="60"')}${m.estado === 'aprobado' && !m.creador ? '<p class="small muted" style="margin:.375rem 0 0">Si lo cambias, hay que aprobarlo otra vez.</p>' : ''}
       <div class="grid2 mk-g"><div><label class="f" for="mk-cat">Categoría</label><select class="in" id="mk-cat" onchange="MC.cat=this.value">${Object.entries(MK_CAT).map(([k, t]) => `<option value="${k}" ${d.cat === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
         <div><label class="f" for="mk-provincia">Provincia</label><select class="in" id="mk-provincia" onchange="MC.provincia=this.value" translate="no"><option value="">${enIngles() ? 'Choose' : 'Elige'}</option>${MK_PROV.map(p => `<option ${d.provincia === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div></div>
       ${campo('sector', 'Sector', 'maxlength="60" placeholder="Ej: Villa Mella"')}${campo('direccion', 'Dirección del local', 'maxlength="160"', 'opcional')}${campo('wa', 'WhatsApp para tus clientes', 'type="tel" inputmode="tel" maxlength="20" placeholder="809 555 1234"', 'opcional')}
       <label class="f" for="mk-desc">Descripción corta <span class="muted" style="font-weight:400">(opcional)</span></label><textarea class="in" id="mk-desc" rows="2" maxlength="160" oninput="MC.desc=this.value">${esc(d.desc || '')}</textarea></section>
-    <section class="ag-s"><h3>Qué ofreces</h3><div class="mk-of" id="mk-ofrece">${op('pedidos', 'Pedidos', 'Para hoy, mientras estés abierto')}${op('encargos', 'Encargos', 'Para otro día, con anticipación')}${op('citas', 'Citas', serv ? 'El cliente ve tus horas libres y aparta una' : 'Primero agrega un servicio en Servicios', !serv)}</div>
+    <section class="ag-s"><h3>Qué ofreces</h3><div class="mk-of" id="mk-ofrece">${op('pedidos', 'Pedidos', 'Para hoy, mientras estés abierto')}${op('encargos', 'Pedidos para otro día', 'De tu catálogo, con anticipación')}${op('medida', 'Encargos a la medida', 'El cliente describe lo que quiere y tú le das el precio')}${op('citas', 'Citas', serv ? 'El cliente ve tus horas libres y aparta una' : 'Primero agrega un servicio en Servicios', !serv)}</div>
       ${d.citas && serv ? `<button type="button" class="btn line" style="margin-top:.75rem" onclick="abrirHorario()">${ic('reloj', 18)}Horario de tus citas</button>` : ''}</section>
     ${vende ? `<section class="ag-s"><h3>Cómo entregas</h3><div class="mk-of" id="mk-entrega">${op('recoger', 'Para recoger', 'El cliente pasa por tu negocio')}${op('domicilio', 'A domicilio', 'Tú se lo llevas')}</div>
-      <div class="grid2 mk-g">${d.domicilio ? cifra('envio', 'Costo del envío') : ''}${cifra('minimo', 'Pedido mínimo')}${d.encargos ? cifra('anticipo', 'Horas de anticipación', 'Para los encargos.') : ''}</div>${d.domicilio ? campo('cubre', 'Hasta dónde llevas', 'maxlength="120" placeholder="Ej: Villa Mella y Guaricanos"', 'opcional') : ''}
+      <div class="grid2 mk-g">${d.domicilio ? cifra('envio', 'Costo del envío') : ''}${cifra('minimo', 'Pedido mínimo')}${d.encargos ? cifra('anticipo', 'Horas de anticipación', 'Para los pedidos de otro día.') : ''}</div>${d.domicilio ? campo('cubre', 'Hasta dónde llevas', 'maxlength="120" placeholder="Ej: Villa Mella y Guaricanos"', 'opcional') : ''}
       <p class="small muted">El cliente paga al recibir o en tu negocio. No hay pagos en línea.</p></section>
     <section class="ag-s"><h3>Horario para pedidos</h3><p class="small muted">Fuera de estas horas no entran pedidos.</p><div class="ho" id="mk-horario">${[1, 2, 3, 4, 5, 6, 0].map(i => { const x = d.horario[i]; return `<div class="ho-f${x.on ? '' : ' no'}"><label><input type="checkbox" ${x.on ? 'checked' : ''} onchange="MC.horario[${i}].on=this.checked;mkPon('cat',MC.cat)"><b>${DIAS7[i]}</b></label>${x.on ? `<span class="ho-h"><input class="in num" type="time" value="${x.d}" aria-label="Abre" onchange="MC.horario[${i}].d=this.value||MC.horario[${i}].d"><span class="muted">a</span><input class="in num" type="time" value="${x.h}" aria-label="Cierra" onchange="MC.horario[${i}].h=this.value||MC.horario[${i}].h"></span>` : '<span class="muted">Cerrado</span>'}</div>`; }).join('')}</div>
       <button type="button" class="btn line sm" style="margin-top:.75rem" onclick="MC.horario.forEach((x,i)=>{if(i!==1&&x.on){x.d=MC.horario[1].d;x.h=MC.horario[1].h}});mkPon('cat',MC.cat);toast('Copiado a todos los días')">${ic('copiar', 16)}Poner las horas del lunes en todos</button></section>` : ''}
@@ -11762,7 +11872,7 @@ async function mkGuardar(on, b) {
   if (!on && !confirm('¿Apagar tu negocio en el marketplace?\nLos clientes dejan de verte. Los pedidos y citas que ya tienes se quedan.')) return;
   b.disabled = true;
   try {
-    const ant = MK.mio.estado, prendia = !MK.mio.activo; if (on) await syncAhora(); const j = await waApi('/market/mi-negocio', { datos: { ...MC, citas: MC.citas && servicios().length > 0 }, activo: on }); mkPonMio(j); MC = null; UI.mkv = ''; render(); scrollTo(0, 0); syncAhora();
+    const ant = MK.mio.estado, prendia = !MK.mio.activo; if (on) await syncAhora(); const j = await waApi('/market/mi-negocio', { datos: { ...MC, citas: MC.citas && servicios().length > 0 }, activo: on }); if (on && MF.n !== undefined) try { await waApi('/market/fotos', { id: 'portada', foto: MF.n }); } catch (e) { aviso('Tus datos se guardaron, pero la portada no subió. ' + (e.status ? e.message : 'Intenta otra vez.')); } mkPonMio(j); MC = null; UI.mkv = ''; render(); scrollTo(0, 0); syncAhora();
     toast(!on ? 'Tu negocio ya no sale en el marketplace' : j.estado === 'aprobado' ? (prendia || ant !== 'aprobado' ? 'Tu negocio ya sale en el marketplace' : 'Guardado') : 'Guardado. Te avisamos cuando lo aprueben.');
   } catch (e) {
     b.disabled = false; if (!e.status) return aviso('No hay conexión. Intenta otra vez.'); aviso(e.message);
@@ -13011,7 +13121,7 @@ function usarTipo() {
 function ofrecerTipo() {
   if (S.config.tipo || SOLO_BOD || !esDueno()) return;
   const intento = n => {
-    if (BLOQ || introAbierta() || $('#entrada')?.open || $('#dlg').open) { if (n < 1200) setTimeout(() => intento(n + 1), 500); return; }
+    if (BLOQ || introAbierta() || $('#entrada')?.open || $('#dlg').open || (syncOn() && !SY.listo && n < 60 /* quizás ya lo eligió en otro aparato: primero bajan sus datos */)) { if (n < 1200) setTimeout(() => intento(n + 1), 500); return; }
     if (!S.config.tipo) elegirTipo(true);
   };
   intento(0);
@@ -13496,6 +13606,49 @@ Editar casillas en el menú|Edit sections in the menu
 Edita las casillas en el mismo menú: toca Más y luego Editar casillas para ordenarlas, quitarlas, agregarlas o cambiarles el nombre.|Edit your sections right in the menu: tap More, then Edit sections to reorder, remove, add or rename them.
 Reservas en línea ya es una casilla más: puedes moverla, quitarla o cambiarle el nombre.|Online bookings is now a section like the others: you can move it, remove it or rename it.
 Editar casillas|Edit sections
+Visita nuestra tienda Marketplace|Visit our Marketplace store
+Compra productos, pide comida, haz encargos y agenda citas en un solo lugar.|Buy products, order food, request custom work and book appointments in one place.
+Ir al Marketplace|Go to Marketplace
+Listo. El Marketplace queda en el menú.|Done. Marketplace stays in the menu.
+Más fotos|More photos
+(salen en el Marketplace)|(shown in Marketplace)
+Tallas, colores y extras|Sizes, colors and extras
+El cliente elige una de cada opción y agrega los extras que quiera.|The customer picks one of each option and adds any extras.
+Agregar opción|Add option
+Agregar extra|Add extra
+Qué trae, de qué está hecho, medidas…|What it includes, materials, sizes…
+Qué incluye y para quién es|What it includes and who it is for
+Ej: Talla|E.g. Size
+Ej: S, M, L|E.g. S, M, L
+Ej: Extra queso|E.g. Extra cheese
+Completa la opción: ponle nombre y lo que se puede elegir, separado por comas.|Finish the option: give it a name and the choices, separated by commas.
+Esperando al cliente|Waiting for the customer
+A LA MEDIDA|CUSTOM
+Lo quiere para:|Wanted by:
+Su presupuesto:|Budget:
+Ver la foto|View photo
+Foto del encargo|Request photo
+Poner precio|Set price
+Cambiar precio|Change price
+Enviar precio|Send price
+Precio total *|Total price *
+¿Cuándo estaría listo?|When would it be ready?
+Ej: Incluye los materiales|E.g. Materials included
+El cliente decide si lo acepta. Cuando acepte, la venta queda en Por cobrar.|The customer decides whether to accept. Once accepted, the sale goes to To collect.
+Escribe el precio.|Enter the price.
+Precio enviado. Ya le avisamos al cliente.|Price sent. We let the customer know.
+En proceso|In progress
+Está listo|It is ready
+Cancelar encargo|Cancel request
+Portada|Cover
+(una foto de tu local o de lo que haces)|(a photo of your place or your work)
+Subir portada|Upload cover
+Cambiar portada|Change cover
+Pedidos para otro día|Orders for another day
+De tu catálogo, con anticipación|From your catalog, in advance
+Encargos a la medida|Custom requests
+El cliente describe lo que quiere y tú le das el precio|The customer describes what they want and you set the price
+Para los pedidos de otro día.|For orders for another day.
 Arrastra para ordenar y toca el nombre para cambiarlo.|Drag to reorder and tap the name to change it.
 Restaurar casillas|Restore sections
 Cambiar botones de Inicio|Change Home buttons
