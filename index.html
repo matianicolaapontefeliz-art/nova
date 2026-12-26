@@ -3755,7 +3755,7 @@ function enviarRecibo(id) {
 const waListo = () => !!(S.config.waUrl && (S.config.waClave || (typeof SES !== 'undefined' && SES)));
 async function waApi(ruta, datos, opc = {}) {
   /* Una cuenta nueva solo usa lo suyo (datos, equipo, asistente y voz); WhatsApp, pedidos en línea y bóveda son del primer negocio */
-  if (SES && SES.yo.negocio && !/^\/(sync|bot|voz|app\/|historial|consejo|factura|catalogo)/.test(ruta)) { const e = new Error('Esa función todavía no está disponible en tu cuenta.'); e.status = 403; throw e; }
+  if (SES && SES.yo.negocio && !/^\/(sync|bot|voz|app\/|historial|consejo|factura|catalogo|reservas)/.test(ruta)) { const e = new Error('Esa función todavía no está disponible en tu cuenta.'); e.status = 403; throw e; }
   const r = await fetch(S.config.waUrl.replace(/\/+$/, '') + ruta, {
     method: datos ? 'POST' : 'GET', signal: opc.signal,
     headers: { Authorization: SES ? 'Usuario ' + SES.token : 'Bearer ' + S.config.waClave, ...(datos ? { 'Content-Type': 'application/json' } : {}) },
