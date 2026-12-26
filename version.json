@@ -1,14 +1,23 @@
 {
-  "version": "3.10",
-  "nombre": "Reservas en línea completas",
+  "version": "3.11",
+  "nombre": "Editar casillas en el menú",
   "fecha": "2026-12-26",
   "novedades": [
-    "Reservas en línea tiene su propio apartado: enciéndelas, envía tu link, muestra tu QR y mira tu página como la ve tu cliente.",
-    "Tu cliente reserva en 4 pasos: servicios, fecha y hora, sus datos y confirmar. Las horas ocupadas salen tachadas.",
-    "Pon los botones y los servicios a tu manera: agrégalos, quítalos, ordénalos o cámbiales el nombre.",
-    "Una reserva ya no puede caer encima de una cita anotada a mano, y Grow te avisa cuando llega una nueva."
+    "Edita las casillas en el mismo menú: toca Más y luego Editar casillas para ordenarlas, quitarlas, agregarlas o cambiarles el nombre.",
+    "Reservas en línea ya es una casilla más: puedes moverla, quitarla o cambiarle el nombre."
   ],
   "historial": [
+    {
+      "version": "3.10",
+      "nombre": "Reservas en línea completas",
+      "fecha": "2026-12-26",
+      "novedades": [
+        "Reservas en línea tiene su propio apartado: enciéndelas, envía tu link, muestra tu QR y mira tu página como la ve tu cliente.",
+        "Tu cliente reserva en 4 pasos: servicios, fecha y hora, sus datos y confirmar. Las horas ocupadas salen tachadas.",
+        "Pon los botones y los servicios a tu manera: agrégalos, quítalos, ordénalos o cámbiales el nombre.",
+        "Una reserva ya no puede caer encima de una cita anotada a mano, y Grow te avisa cuando llega una nueva."
+      ]
+    },
     {
       "version": "3.9.2",
       "nombre": "Reservas en línea",
