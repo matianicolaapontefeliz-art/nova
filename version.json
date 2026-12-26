@@ -1,11 +1,19 @@
 {
-  "version": "3.8",
-  "nombre": "PIN más seguro",
-  "fecha": "2026-12-25",
+  "version": "3.9",
+  "nombre": "Reservas en línea",
+  "fecha": "2026-12-26",
   "novedades": [
-    "El PIN nuevo ahora tiene 6 números. Si ya tienes uno de 4, sigue funcionando; cámbialo cuando quieras."
+    "Reservas en línea: tus clientes reservan con un link o un código QR, sin crear cuenta. Lo encuentras en Citas, con el botón Reservas en línea."
   ],
   "historial": [
+    {
+      "version": "3.8",
+      "nombre": "PIN más seguro",
+      "fecha": "2026-12-25",
+      "novedades": [
+        "El PIN nuevo ahora tiene 6 números. Si ya tienes uno de 4, sigue funcionando; cámbialo cuando quieras."
+      ]
+    },
     {
       "version": "3.7",
       "nombre": "Copias más seguras",

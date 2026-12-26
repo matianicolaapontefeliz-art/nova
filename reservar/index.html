@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://empanadas-whatsapp.whatsapp-servidor.workers.dev; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<title>Reservar · Grow</title>
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root { --ink:#111; --sub:#5f6368; --line:#e5e7eb; --verde:#0fa968; --rojo:#c8102e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { padding:16px 18px 12px; border-bottom:1px solid var(--line); }
+  .marca { display:flex; align-items:center; gap:10px; }
+  .marca img { width:40px; height:40px; border-radius:10px; object-fit:contain; background:#fff; }
+  .marca b { font-size:18px; }
+  .wa { display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:8px 12px; border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; font-size:14px; }
+  main { max-width:480px; margin:0 auto; padding:18px 18px 40px; }
+  .barra { display:flex; gap:6px; margin:4px 0 18px; }
+  .barra i { flex:1; height:5px; border-radius:3px; background:var(--line); }
+  .barra i.on { background:var(--ink); }
+  h2 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--sub); margin:0 0 16px; font-size:14px; }
+  .op { display:flex; align-items:center; gap:12px; padding:14px; border:1px solid var(--line); border-radius:14px; margin-bottom:10px; cursor:pointer; }
+  .op input { width:20px; height:20px; accent-color:var(--ink); flex:none; }
+  .op .n { flex:1; font-weight:600; }
+  .op .d { color:var(--sub); font-size:13px; }
+  .op .p { font-weight:700; white-space:nowrap; }
+  .op.sel { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+  label { display:block; font-size:14px; font-weight:600; margin:14px 0 6px; }
+  input[type=text], input[type=tel], input[type=date], select, textarea { width:100%; padding:12px 14px; border:1px solid #cfd3d8; border-radius:12px; font:inherit; background:#fff; color:var(--ink); }
+  textarea { min-height:70px; resize:vertical; }
+  .horas { display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:8px; margin-top:6px; }
+  .hora { padding:11px 6px; border:1px solid var(--line); border-radius:12px; background:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  .hora.sel { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .hora:disabled { color:#9aa0a6; text-decoration:line-through; background:#f3f4f6; cursor:not-allowed; }
+  .vacio { color:var(--sub); padding:14px; border:1px dashed #cfd3d8; border-radius:12px; font-size:14px; }
+  .resumen { border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .resumen div { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .resumen div:last-child { border-bottom:0; }
+  .resumen b { text-align:right; }
+  .total { font-size:18px; font-weight:700; }
+  .acciones { display:flex; gap:10px; margin-top:20px; }
+  .btn { flex:1; padding:14px; border:0; border-radius:14px; background:var(--ink); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+  .btn.line { background:#fff; color:var(--ink); border:1px solid #cfd3d8; }
+  .btn:disabled { background:#c4c7cc; cursor:not-allowed; }
+  .error { color:var(--rojo); font-size:14px; min-height:20px; margin:10px 0 0; }
+  .ok { border:1px solid var(--verde); background:#f2fbf7; border-radius:14px; padding:16px; }
+  .ok .cod { font-size:26px; font-weight:800; letter-spacing:3px; margin:6px 0; }
+  .aviso { color:var(--sub); font-size:13px; margin-top:12px; }
+  .oculto { display:none !important; }
+  details { margin-top:22px; border-top:1px solid var(--line); padding-top:14px; }
+  summary { cursor:pointer; font-weight:600; font-size:15px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca"><img src="../logo-grow.svg" alt="" onerror="this.style.display='none'"><b id="nombre">Reservar cita</b></div>
+  <a id="wa" class="wa oculto" target="_blank" rel="noopener" href="#">WhatsApp</a>
+</header>
+<main id="app">
+  <div class="barra" id="barra"></div>
+  <section id="paso"><p class="sub">Cargando…</p></section>
+  <div class="acciones" id="acciones"></div>
+  <p class="error" id="err" role="alert"></p>
+  <details id="cancelar" class="oculto">
+    <summary>Cancelar mi cita</summary>
+    <p class="sub">Puedes cancelar hasta <span id="hasta">2</span> horas antes. Necesitas tu código y el WhatsApp con el que reservaste.</p>
+    <label for="cCod">Código de reserva</label>
+    <input type="text" id="cCod" autocomplete="off" maxlength="12">
+    <label for="cTel">Tu WhatsApp</label>
+    <input type="tel" id="cTel" inputmode="tel" autocomplete="tel" maxlength="20">
+    <div class="acciones"><button class="btn" id="cBtn">Cancelar cita</button></div>
+    <p class="error" id="cErr" role="alert"></p>
+  </details>
+</main>
+<script>
+(() => {
+  const API = 'https://empanadas-whatsapp.whatsapp-servidor.workers.dev';
+  const COD = (new URLSearchParams(location.search).get('c') || '').toUpperCase().slice(0, 20);
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dinero = n => 'RD$' + Number(n || 0).toLocaleString('es-DO');
+  const hoy = () => new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+  const sumarDias = (f, d) => { const t = new Date(f + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 10); };
+  const digitos = s => String(s || '').replace(/\D/g, '');
+  let N = null, paso = 1, S = { servicios: [], fecha: '', hora: '', empleado: 'any', nombre: '', tel: '', nota: '' };
+  let horas = [], reserva = null;
+
+  async function api(ruta, datos) {
+    const r = await fetch(API + ruta, datos ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) } : {});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'No se pudo completar. Intenta de nuevo.');
+    return j;
+  }
+  const seleccion = () => N.servicios.filter(s => S.servicios.includes(s.id));
+  const duracion = () => seleccion().reduce((a, s) => a + s.dur, 0);
+  const precio = () => seleccion().reduce((a, s) => a + s.precio, 0);
+  const texto = (t, c = '') => { $('#err').textContent = t || ''; };
+
+  function barra() {
+    $('#barra').innerHTML = [1, 2, 3, 4].map(i => `<i class="${i <= paso ? 'on' : ''}"></i>`).join('');
+  }
+  function botones(atras, siguiente, texto2 = 'Siguiente', off = false) {
+    $('#acciones').innerHTML = (atras ? '<button class="btn line" id="atras">Atrás</button>' : '') +
+      `<button class="btn" id="sig" ${off ? 'disabled' : ''}>${esc(texto2)}</button>`;
+    if (atras) $('#atras').onclick = () => { paso--; pintar(); };
+    $('#sig').onclick = siguiente;
+  }
+
+  function pintar() {
+    barra(); texto('');
+    if (reserva) return pintarOk();
+    if (paso === 1) return pasoServicios();
+    if (paso === 2) return pasoFechaHora();
+    if (paso === 3) return pasoDatos();
+    return pasoRevisar();
+  }
+
+  function pasoServicios() {
+    $('#paso').innerHTML = `<h2>¿Qué te quieres hacer?</h2><p class="sub">Puedes elegir varios servicios.</p>` +
+      N.servicios.map(s => `<label class="op ${S.servicios.includes(s.id) ? 'sel' : ''}">
+        <input type="checkbox" data-id="${esc(s.id)}" ${S.servicios.includes(s.id) ? 'checked' : ''}>
+        <span class="n">${esc(s.n)}<div class="d">${s.dur} min</div></span><span class="p">${dinero(s.precio)}</span></label>`).join('') || '<p class="vacio">Este negocio aún no tiene servicios para reservar.</p>';
+    document.querySelectorAll('#paso input[type=checkbox]').forEach(c => c.onchange = () => {
+      const id = c.dataset.id;
+      S.servicios = c.checked ? [...S.servicios, id] : S.servicios.filter(x => x !== id);
+      S.hora = ''; pintar();
+    });
+    botones(false, () => { paso = 2; pintar(); }, 'Siguiente', !S.servicios.length);
+  }
+
+  function pasoFechaHora() {
+    const min = hoy(), max = sumarDias(min, 30);
+    if (!S.fecha || S.fecha < min || S.fecha > max) S.fecha = min;
+    $('#paso').innerHTML = `<h2>¿Cuándo?</h2>
+      <p class="sub">${esc(seleccion().map(s => s.n).join(' + '))} · ${duracion()} min · ${dinero(precio())}</p>
+      <label for="fe">Fecha</label><input type="date" id="fe" min="${min}" max="${max}" value="${S.fecha}">
+      ${N.empleados.length ? `<label for="em">Con quién</label><select id="em">
+        <option value="any" ${S.empleado === 'any' ? 'selected' : ''}>Cualquiera disponible</option>
+        ${N.empleados.map(e => `<option value="${esc(e.id)}" ${S.empleado === e.id ? 'selected' : ''}>${esc(e.nombre)}</option>`).join('')}</select>` : ''}
+      <label>Hora</label><div id="horas" class="horas"><p class="vacio">Cargando horas…</p></div>`;
+    $('#fe').onchange = e => { S.fecha = e.target.value || min; S.hora = ''; cargarHoras(); };
+    if ($('#em')) $('#em').onchange = e => { S.empleado = e.target.value; S.hora = ''; cargarHoras(); };
+    botones(true, () => { paso = 3; pintar(); }, 'Siguiente', !S.hora);
+    cargarHoras();
+  }
+
+  async function cargarHoras() {
+    const box = $('#horas'); if (!box) return;
+    box.innerHTML = '<p class="vacio">Cargando horas…</p>';
+    try {
+      const q = `?c=${encodeURIComponent(COD)}&fecha=${S.fecha}&servicios=${encodeURIComponent(S.servicios.join(','))}&empleado=${encodeURIComponent(S.empleado)}`;
+      const j = await api('/reserva/horas' + q);
+      horas = j.horas || [];
+      box.innerHTML = horas.length ? horas.map(h => `<button class="hora ${h === S.hora ? 'sel' : ''}" data-h="${h}">${h}</button>`).join('')
+        : '<p class="vacio">No hay horas libres este día. Prueba otra fecha.</p>';
+      box.querySelectorAll('.hora').forEach(b => b.onclick = () => { S.hora = b.dataset.h; cargarHoras(); botones(true, () => { paso = 3; pintar(); }, 'Siguiente', false); });
+      botones(true, () => { paso = 3; pintar(); }, 'Siguiente', !S.hora);
+    } catch (e) { box.innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
+  }
+
+  function pasoDatos() {
+    $('#paso').innerHTML = `<h2>Tus datos</h2><p class="sub">Solo los usamos para confirmar tu cita.</p>
+      <label for="nom">Nombre</label><input type="text" id="nom" autocomplete="name" maxlength="60" value="${esc(S.nombre)}">
+      <label for="tel">Tu WhatsApp</label><input type="tel" id="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(S.tel)}" placeholder="809 000 0000">
+      <label for="not">Nota (opcional)</label><textarea id="not" maxlength="300">${esc(S.nota)}</textarea>`;
+    botones(true, () => {
+      S.nombre = $('#nom').value.trim(); S.tel = $('#tel').value.trim(); S.nota = $('#not').value.trim();
+      if (S.nombre.length < 2) return texto('Escribe tu nombre.');
+      if (!/^\d{7,15}$/.test(digitos(S.tel))) return texto('Escribe un número de WhatsApp válido.');
+      paso = 4; pintar();
+    }, 'Siguiente');
+  }
+
+  function pasoRevisar() {
+    const emp = S.empleado === 'any' ? 'Cualquiera disponible' : ((N.empleados.find(e => e.id === S.empleado) || {}).nombre || '');
+    $('#paso').innerHTML = `<h2>Revisa tu cita</h2>
+      <div class="resumen">
+        <div><span>Servicios</span><b>${seleccion().map(s => esc(s.n)).join('<br>')}</b></div>
+        <div><span>Fecha</span><b>${esc(fechaLarga(S.fecha))}</b></div>
+        <div><span>Hora</span><b>${S.hora}</b></div>
+        <div><span>Con</span><b>${esc(emp)}</b></div>
+        <div><span>Duración</span><b>${duracion()} min</b></div>
+        <div><span>Nombre</span><b>${esc(S.nombre)}</b></div>
+        <div><span>WhatsApp</span><b>${esc(S.tel)}</b></div>
+        <div class="total"><span>Total</span><b>${dinero(precio())}</b></div>
+      </div>
+      <p class="aviso">Pagas en el local. Puedes cancelar hasta ${N.cancelarH} horas antes.</p>`;
+    botones(true, confirmar, 'Confirmar cita');
+  }
+
+  async function confirmar() {
+    const btn = $('#sig'); btn.disabled = true; btn.textContent = 'Reservando…';
+    try {
+      reserva = await api('/reserva', { c: COD, servicios: S.servicios, fecha: S.fecha, hora: S.hora, empleado: S.empleado, nombre: S.nombre, tel: S.tel, nota: S.nota, web: '' });
+      pintar();
+    } catch (e) {
+      if (/ya no está libre|acaba de ocuparse/.test(e.message)) { paso = 2; S.hora = ''; pintar(); texto(e.message); }
+      else { texto(e.message); btn.disabled = false; btn.textContent = 'Confirmar cita'; }
+    }
+  }
+
+  function pintarOk() {
+    $('#barra').innerHTML = ''; $('#acciones').innerHTML = '';
+    $('#paso').innerHTML = `<div class="ok"><b>¡Listo, tu cita está reservada!</b>
+      <div class="cod">${esc(reserva.codigo)}</div>
+      <div>${esc(fechaLarga(reserva.fecha))} a las <b>${esc(reserva.hora)}</b></div>
+      ${reserva.empleado ? `<div>Con ${esc(reserva.empleado)}</div>` : ''}
+      <div>Total: <b>${dinero(reserva.total)}</b> (pagas en el local)</div></div>
+      <p class="aviso">Guarda tu código. Para cancelar, usa "Cancelar mi cita" abajo.</p>`;
+    $('#cancelar').classList.remove('oculto');
+    $('#cCod').value = reserva.codigo;
+  }
+
+  function fechaLarga(f) {
+    if (!f) return '';
+    const t = new Date(f + 'T12:00:00Z');
+    return t.toLocaleDateString('es-DO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  }
+
+  async function cargar() {
+    if (!COD) { $('#paso').innerHTML = '<p class="vacio">Este enlace no tiene código. Pide el enlace correcto al negocio.</p>'; return; }
+    try {
+      N = await api('/reserva?c=' + encodeURIComponent(COD));
+      $('#nombre').textContent = N.nombre || 'Reservar cita';
+      if (N.whatsapp) { const w = $('#wa'); w.href = 'https://wa.me/' + N.whatsapp; w.classList.remove('oculto'); }
+      $('#hasta').textContent = N.cancelarH;
+      pintar();
+    } catch (e) { $('#paso').innerHTML = `<p class="vacio">${esc(e.message)}</p>`; }
+  }
+
+  $('#cBtn').onclick = async () => {
+    $('#cErr').textContent = '';
+    try {
+      await api('/reserva/cancelar', { c: COD, codigo: $('#cCod').value.trim(), tel: $('#cTel').value.trim() });
+      $('#cErr').textContent = 'Tu cita fue cancelada. La hora quedó libre.';
+    } catch (e) { $('#cErr').textContent = e.message; }
+  };
+
+  cargar();
+})();
+</script>
+</body>
+</html>
