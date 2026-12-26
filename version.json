@@ -1,11 +1,19 @@
 {
-  "version": "3.9.1",
+  "version": "3.9.2",
   "nombre": "Reservas en línea",
   "fecha": "2026-12-26",
   "novedades": [
-    "Arreglo: el botón Reservas en línea ya funciona en todas las cuentas."
+    "Reservas en línea: el panel de horarios se ve ordenado en el teléfono."
   ],
   "historial": [
+    {
+      "version": "3.9.1",
+      "nombre": "Reservas en línea",
+      "fecha": "2026-12-26",
+      "novedades": [
+        "Arreglo: el botón Reservas en línea ya funciona en todas las cuentas."
+      ]
+    },
     {
       "version": "3.9",
       "nombre": "Reservas en línea",
