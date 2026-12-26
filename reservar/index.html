@@ -197,9 +197,8 @@
       reserva = await api('/reserva', { c: COD, servicios: S.servicios, fecha: S.fecha, hora: S.hora, empleado: S.empleado, nombre: S.nombre, tel: S.tel, nota: S.nota, web: '' });
       pintar();
     } catch (e) {
-      texto(e.message);
-      if (/ya no está libre|acaba de ocuparse/.test(e.message)) { paso = 2; S.hora = ''; pintar(); }
-      else { btn.disabled = false; btn.textContent = 'Confirmar cita'; }
+      if (/ya no está libre|acaba de ocuparse/.test(e.message)) { paso = 2; S.hora = ''; pintar(); texto(e.message); }
+      else { texto(e.message); btn.disabled = false; btn.textContent = 'Confirmar cita'; }
     }
   }
 
