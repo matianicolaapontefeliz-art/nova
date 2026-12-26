@@ -1450,6 +1450,8 @@ body:has(.botw) main{max-width:none;padding:0}
 .ct-qr{display:flex;flex-direction:column;align-items:center;text-align:center}
 .ct-qr canvas{width:13.75rem;height:13.75rem;border:var(--b) solid var(--line);border-radius:.875rem;image-rendering:pixelated}
 .ct-qr p{margin:.5rem 0 0}
+.rsv-f{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem 7.5rem;gap:.5rem;align-items:center;margin:.375rem 0}
+.rsv-cer{grid-template-columns:minmax(0,1fr) auto}
 .ct-qr .link{color:var(--ink2);font-size:var(--t1);word-break:break-all}
 .ct-b{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.875rem 0 .25rem}
 .ct-b .btn{padding-inline:.5rem}
@@ -9548,7 +9550,7 @@ function vServicios() {
   };
 }
 function vCitas() {
-  return { titulo: 'Citas', acciones: `<button class="btn line hide-m" onclick="registrarServicio()">${ic('check', 18)}Registrar servicio</button>${btnCita()}`, html: vAgenda() };
+  return { titulo: 'Citas', acciones: `<button class="btn line hide-m" onclick="registrarServicio()">${ic('check', 18)}Registrar servicio</button>${esDueno() ? `<button class="btn line" onclick="abrirReservas()">${ic('web', 18)}Reservas en línea</button>` : ''}${btnCita()}`, html: vAgenda() };
 }
 function vComis() {
   const deben = debeCom(), mes = mesServ(), cobr = cobradoServ(mes), gano = redondear(S.movimientos.filter(m => m.tipo === 'venta' && !pendiente(m) && (m.fecha || '').slice(0, 7) === mes).reduce((a, m) => a + (m.items || []).reduce((b, i) => b + (i.com || 0), 0), 0));
@@ -11243,6 +11245,88 @@ async function encenderCatalogo(on, b) {
   if (b) b.disabled = true;
   try { const j = await waApi('/catalogo', { on }); ponerCatalogo({ on: !!j.activo, codigo: j.codigo || '' }); if (on) await syncAhora(); if ($('#dlg').open) abrirCatalogo(); toast(on ? 'Catálogo encendido' : 'Catálogo apagado'); }
   catch (e) { if (b) b.disabled = false; aviso(e.status ? e.message : 'No hay conexión. Intenta otra vez.'); }
+}
+/* ---------- Reservas en línea: el panel del negocio ---------- */
+let RSV = null;
+const urlReserva = () => new URL('reservar/?c=' + encodeURIComponent((RSV && RSV.codigo) || ''), URL_APP).href;
+const DIAS_RSV = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+function configRsv() {
+  const c = (RSV && RSV.config) || {}, viejos = new Map((c.servicios || []).map(s => [s.id, s]));
+  return {
+    servicios: S.productos.filter(p => p.servicio).map(p => ({ id: p.id, n: p.nombre, precio: p.precio, dur: p.duracion || 30, activo: viejos.has(p.id) ? !!viejos.get(p.id).activo : false })),
+    empleados: S.trabajadores.filter(t => t.activo !== false).map(t => ({ id: t.id, nombre: t.nombre })),
+    horario: c.horario || {}, descansos: c.descansos || [], diasCerrados: c.diasCerrados || []
+  };
+}
+function abrirReservas() {
+  if (!waListo()) return aviso('Para reservas en línea, primero conecta el servidor de tu negocio en Configuraciones.');
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Reservas en línea')}<div class="dlg-b"><p class="small muted">Cargando…</p></div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal();
+  waApi('/reservas/config').then(j => { RSV = j; pintarReservas(); }).catch(e => aviso('No se pudo cargar: ' + e.message));
+}
+function pintarReservas() {
+  const cfg = configRsv(), hoyS = hoy();
+  const horario = DIAS_RSV.map((d, i) => { const w = (cfg.horario[String(i)] || [])[0];
+    return `<div class="rsv-f"><label class="encargo-c"><input type="checkbox" data-d="${i}" data-k="on" ${w ? 'checked' : ''}><span>${d}</span></label><input class="in" type="time" data-d="${i}" data-k="de" value="${w ? w[0] : '09:00'}"><input class="in" type="time" data-d="${i}" data-k="a" value="${w ? w[1] : '18:00'}"></div>`; }).join('');
+  const descanso = (x = {}) => `<div class="rsv-f rsv-desc"><select class="in" data-k="dia">${DIAS_RSV.map((d, i) => `<option value="${i}" ${x.dia === i ? 'selected' : ''}>${d}</option>`).join('')}</select><input class="in" type="time" data-k="de" value="${x.de || '13:00'}"><input class="in" type="time" data-k="a" value="${x.a || '14:00'}"></div>`;
+  const cerrado = (f = hoyS) => `<div class="rsv-f rsv-cer"><input class="in" type="date" min="${hoyS}" value="${f}"><button class="btn line sm" onclick="this.parentNode.remove()">Quitar</button></div>`;
+  const link = RSV.activo ? `<div class="ct-qr"><p class="link">${esc(urlReserva())}</p></div>
+    <div class="ct-b"><button class="btn dark" onclick="compartirReserva()">${ic('mensaje', 18)}Enviar link</button><button class="btn line" onclick="copiarTexto(urlReserva(),'Enlace copiado')">${ic('copiar', 18)}Copiar link</button><button class="btn line" onclick="window.open(urlReserva(),'_blank','noopener')">Abrir página</button><button class="btn line" onclick="verQrReserva()">Código QR</button></div>` : '';
+  $('#dlg').innerHTML = `<div class="dlg" id="rsv">${cabeceraDlg('Reservas en línea')}<div class="dlg-b">
+    ${RSV.activo ? link : '<p style="margin-top:0">Tus clientes reservan desde un enlace o un código QR, sin crear cuenta. Enciende las reservas para obtener tu enlace.</p>'}
+    <h3 style="margin:1.25rem 0 .5rem">Servicios que se pueden reservar</h3>
+    ${cfg.servicios.map(s => `<label class="encargo-c"><input type="checkbox" data-sv="${esc(s.id)}" ${s.activo ? 'checked' : ''}><span><b>${esc(s.n)}</b><small>${s.dur} min · ${money(s.precio)}</small></span></label>`).join('') || '<p class="small muted">Primero crea tus servicios en Servicios.</p>'}
+    <h3 style="margin:1.25rem 0 .5rem">Días y horas de trabajo</h3>${horario}
+    <h3 style="margin:1.25rem 0 .5rem">Descansos (cada semana)</h3><div id="rsvDesc">${cfg.descansos.map(x => descanso(x)).join('')}</div>
+    <button class="btn line sm" onclick="$('#rsvDesc').insertAdjacentHTML('beforeend', ${esc(JSON.stringify(descanso()))})">Agregar descanso</button>
+    <h3 style="margin:1.25rem 0 .5rem">Días cerrados</h3><div id="rsvCer">${cfg.diasCerrados.map(f => cerrado(f)).join('')}</div>
+    <button class="btn line sm" onclick="$('#rsvCer').insertAdjacentHTML('beforeend', ${esc(JSON.stringify(cerrado()))})">Agregar día cerrado</button>
+  </div><div class="dlg-f"><button class="btn line big" onclick="cerrar()">Cerrar</button>${RSV.activo ? '<button class="btn del big" onclick="encenderReservas(false)">Apagar</button>' : '<button class="btn dark big" onclick="encenderReservas(true)">Encender reservas</button>'}<button class="btn dark big" onclick="guardarReservas()">Guardar</button></div></div>`;
+}
+function leerReservas() {
+  const cfg = configRsv(), horario = {};
+  for (let i = 0; i < 7; i++) { const on = $(`#rsv [data-d="${i}"][data-k="on"]`).checked; horario[String(i)] = on ? [[$(`#rsv [data-d="${i}"][data-k="de"]`).value, $(`#rsv [data-d="${i}"][data-k="a"]`).value]] : []; }
+  return {
+    nombre: S.config.negocio, whatsapp: String(catalogo().whatsapp || '').replace(/\D/g, ''),
+    servicios: cfg.servicios.map(s => ({ ...s, activo: [...document.querySelectorAll('[data-sv]')].some(e => e.dataset.sv === s.id && e.checked) })),
+    empleados: cfg.empleados, horario,
+    descansos: [...document.querySelectorAll('.rsv-desc')].map(r => ({ dia: +r.querySelector('select').value, de: r.querySelector('[data-k="de"]').value, a: r.querySelector('[data-k="a"]').value })).filter(x => x.de && x.a),
+    diasCerrados: [...document.querySelectorAll('.rsv-cer input')].map(i => i.value).filter(Boolean)
+  };
+}
+async function guardarReservas() {
+  const datos = leerReservas();
+  try { await waApi('/reservas/config', { datos }); RSV.config = datos; toast('Reservas guardadas'); pintarReservas(); }
+  catch (e) { aviso('No se guardó: ' + e.message); }
+}
+async function encenderReservas(on) {
+  try { await guardarReservas(); const j = await waApi('/reservas/activar', { on }); RSV.activo = j.activo; RSV.codigo = j.codigo; pintarReservas(); }
+  catch (e) { aviso('No se pudo cambiar: ' + e.message); }
+}
+function compartirReserva() {
+  const t = 'Reserva tu cita en ' + S.config.negocio + ':', u = urlReserva();
+  if (navigator.share && TACTIL) navigator.share({ title: S.config.negocio, text: t, url: u }).catch(() => {});
+  else window.open('https://wa.me/?text=' + encodeURIComponent(t + ' ' + u), '_blank', 'noopener');
+}
+function verQrReserva() {
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Código QR')}<div class="dlg-b"><div class="ct-qr"><canvas id="rsvQr" role="img" aria-label="Código QR para reservar"></canvas><p class="small muted">Tus clientes apuntan la cámara a este código para reservar.</p><p class="link">${esc(urlReserva())}</p></div></div>
+    <div class="dlg-f"><button class="btn line big" onclick="abrirReservas()">Volver</button><button class="btn line big" onclick="imprimirQrReserva()">Imprimir</button><button class="btn dark big" onclick="bajarQrReserva()">Descargar</button></div></div>`;
+  pintarQr($('#rsvQr'), urlReserva(), 20);
+}
+function bajarQrReserva() {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), q = document.createElement('canvas'); c.width = 900; c.height = 1120; pintarQr(q, urlReserva(), 20);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 900, 1120); g.fillStyle = '#111'; g.textAlign = 'center';
+  g.font = '800 48px "Plus Jakarta Sans",system-ui,sans-serif'; g.fillText(S.config.negocio, 450, 120, 820);
+  g.imageSmoothingEnabled = false; g.drawImage(q, 90, 180, 720, 720);
+  g.font = '600 40px "Inter",system-ui,sans-serif'; g.fillText('Escanea para reservar tu cita', 450, 1000, 820);
+  c.toBlob(b => { descargar('qr-reservas.png', b, ''); toast('QR descargado'); });
+}
+function imprimirQrReserva() {
+  const q = document.createElement('canvas'); pintarQr(q, urlReserva(), 20);
+  const w = window.open('', '_blank');
+  if (!w) return aviso('Permite las ventanas emergentes para imprimir.');
+  w.document.write(`<!doctype html><title>Código QR</title><body style="margin:0;text-align:center;font-family:sans-serif"><h2>${esc(S.config.negocio)}</h2><img src="${q.toDataURL('image/png')}" style="width:80vmin;height:80vmin;image-rendering:pixelated"><p>Escanea para reservar tu cita</p><script>onload=()=>print()<\/script></body>`);
+  w.document.close();
 }
 function compartirCatalogo() {
   const t = 'Mira los productos de ' + S.config.negocio + ':', u = urlCatalogo();
