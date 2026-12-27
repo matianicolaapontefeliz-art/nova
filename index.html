@@ -1453,8 +1453,9 @@ body:has(.botw) main{max-width:none;padding:0}
 /* Marketplace */
 .mk-e{margin-bottom:1rem}
 .mk-of{display:grid;gap:.5rem}
-.mk-fs{display:flex;gap:.5rem}
-.mk-f{position:relative;display:grid;place-items:center;width:6rem;height:6rem;border:1.5px dashed var(--line);border-radius:.875rem;overflow:hidden;cursor:pointer}
+.mk-fs{display:grid;grid-template-columns:repeat(auto-fill,minmax(6rem,7.5rem));gap:.5rem}
+.mk-pr{width:100%;min-height:2.75rem;padding:0;border:0;background:none;color:inherit;font-size:var(--t1);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mk-f{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border:1.5px dashed var(--line);border-radius:.875rem;overflow:hidden;cursor:pointer}
 .mk-f:has(img){border-style:solid}.mk-f:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .mk-f img{width:100%;height:100%;object-fit:cover}.mk-f input{position:absolute;width:1px;height:1px;opacity:0}
 .mk-f button{position:absolute;top:0;right:0;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:0 0 0 .75rem;background:rgb(0 0 0/.72);color:#fff}
@@ -1463,6 +1464,25 @@ body:has(.botw) main{max-width:none;padding:0}
 .mk-txt{margin:.625rem 0 0;white-space:pre-line;overflow-wrap:anywhere}
 .mk-ref{display:block;max-width:100%;max-height:65vh;margin:auto;border-radius:1rem}
 .mk-po{display:grid;aspect-ratio:3/1;border-radius:1rem;overflow:hidden;background:var(--soft,#f4f4f4)}.mk-po span{place-self:center}.mk-po img{width:100%;height:100%;object-fit:cover}
+/* Logo: siempre completo y sobre blanco, igual que lo ven los clientes */
+.lg-m{flex:none;display:grid;place-items:center;width:6rem;height:6rem;border:1px solid #dcdcdc;border-radius:1.375rem;background:#fff;color:#8a8a8a;box-shadow:0 1px 2px rgb(0 0 0/.08),0 4px 12px rgb(0 0 0/.12);overflow:hidden}
+.mk-c #mkLo .fotobtns{flex:1;flex-flow:row wrap;min-width:0}
+.lg-m img{width:100%;height:100%;object-fit:contain;padding:7%}
+.lg-e{display:grid;gap:1.25rem;justify-items:center}
+#lgC{width:min(100%,17rem);aspect-ratio:1;border:1px solid var(--line);border-radius:1.25rem;background:#fff;cursor:grab;touch-action:none}
+#lgC:active{cursor:grabbing}#lgC:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lg-z{display:grid;grid-template-columns:2.75rem minmax(0,1fr) 2.75rem;align-items:center;gap:.5rem;width:100%}
+.lg-z .btn{width:2.75rem;min-width:0;min-height:2.75rem;padding:0;justify-content:center}
+.lg-z input{width:100%;height:2.75rem;accent-color:var(--ink)}
+.lg-v{display:flex;align-items:center;gap:.875rem;width:100%;padding:.75rem;border:var(--b) solid var(--line);border-radius:1rem}
+.lg-v canvas{flex:none;width:3.75rem;height:3.75rem;padding:4px;border:1px solid #dcdcdc;border-radius:.875rem;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.08),0 4px 12px rgb(0 0 0/.12)}
+.lg-v div{min-width:0}.lg-v b,.lg-v small{display:block;overflow-wrap:anywhere}
+.et-logo{display:flex;align-items:center;gap:.875rem;margin-top:1.25rem;padding:.875rem;border:var(--b) solid var(--line);border-radius:1rem}
+.et-logo .lg-m{width:4rem;height:4rem;border-radius:1rem}.et-logo>div{flex:1;min-width:0}.et-logo b,.et-logo small{display:block}.et-logo .btn{margin-top:.5rem}
+.lg-e .btn.sm,.mk-l .btn.sm,#pFalta .btn.sm,#pFoto .btn.sm,#mkLo .btn.sm,#mkPo .btn.sm,.mk-fi .btn.sm,.et-logo .btn.sm{min-height:2.75rem}
+.mk-fi{display:flex;align-items:center;gap:.875rem;padding:.75rem 0;border-bottom:var(--b) solid var(--line)}
+.mk-fi:last-child{border:0}.mk-fi>div{flex:1;min-width:0}.mk-fi b,.mk-fi small{display:block;overflow-wrap:anywhere}.mk-fi .btn{flex:none}
+@media (max-width:30rem){.cal-av.mk-l{flex-wrap:wrap}.cal-av.mk-l>div{flex:1 1 calc(100% - 2.5rem)}.cal-av.mk-l .btn{flex:1 1 100%}}
 a.nav{text-decoration:none}
 /* Banner del Marketplace: las barras de Grow, con fotos */
 .bmk{position:relative;margin:1rem 0;border-radius:1.5rem;overflow:hidden;background:#ffd84d;color:#111}
@@ -9268,8 +9288,8 @@ function abrirProducto(id) {
       <label class="f">Categoría</label>
       <input class="in" list="dlCatP" placeholder="Ej: ${esc(tipoAct().phCat)}" value="${esc(P.categoria)}" oninput="P.categoria=this.value">
       <datalist id="dlCatP">${[...new Set([...CATS_PROD, ...S.productos.map(catDe)])].map(c => `<option value="${esc(c)}">`).join('')}</datalist>
-      <label class="f">Foto</label>
-      <div class="fotobox" id="pFoto">${cajaFoto()}</div>
+      <label class="f">${P.con ? 'Foto principal' : 'Foto'}</label>
+      <div class="fotobox" id="pFoto">${cajaFoto()}</div><div id="pFalta"></div>
       <div id="pMk">${mkFichaHtml()}</div>
       <label class="f" style="display:flex;align-items:center;gap:.5rem">Diseño <span class="muted" style="font-weight:400">(se ve cuando no tiene foto)</span>
         ${HAY3D && P.id && tipoAct().comida ? `<button type="button" class="btn line sm" style="margin-left:auto" onclick="ver3D('${P.id}')">${ic('cubo', 16)}Ver en 3D</button>` : ''}</label>
@@ -9310,41 +9330,58 @@ function cajaFoto() {
     <div class="fotobtns">
       <label class="btn line sm">${ic('foto', 16)}${P.foto ? 'Cambiar foto' : 'Subir foto'}<input type="file" accept="image/*" hidden onchange="cargarFoto(this)"></label>
       ${TACTIL ? `<label class="btn line sm">${ic('foto', 16)}Tomar foto<input type="file" accept="image/*" capture="environment" hidden onchange="cargarFoto(this)"></label>` : ''}
-      ${P.foto ? `<button class="btn del sm" onclick="P.foto=P.grande='';P.fq[0]='';$('#pFoto').innerHTML=cajaFoto()">Quitar</button>` : ''}
+      ${P.foto ? `<button class="btn del sm" onclick="quitaFoto()">Quitar</button>` : ''}
       <span class="small muted">${P.serv ? `Sube una foto de tu trabajo (galería${TACTIL ? ' o cámara' : ''}).` : `Sube una foto de tu producto (galería${TACTIL ? ' o cámara' : ''}). Si no tiene, se usa un diseño.`}</span>
     </div>`;
 }
-function cargarFoto(input) {
-  const f = input.files[0]; if (!f) return;
-  const img = new Image(), url = URL.createObjectURL(f);
-  img.onload = () => {
-    const L = 480, lado = Math.min(img.width, img.height), c = document.createElement('canvas');
-    c.width = c.height = L;
-    c.getContext('2d').drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, L, L);
-    URL.revokeObjectURL(url);
-    P.foto = c.toDataURL('image/jpeg', 0.8); P.grande = P.con ? fotoGrande(img) : '';
-    $('#pFoto').innerHTML = cajaFoto();
-  };
-  img.onerror = () => { URL.revokeObjectURL(url); aviso('No se pudo abrir esa imagen.'); };
-  img.src = url;
+/* La chica: cuadrada y liviana, para las listas de Grow y las tarjetas de la tienda */
+function fotoChica(img) { const L = 480, lado = Math.min(img.width, img.height), c = document.createElement('canvas'); c.width = c.height = L; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, L, L); g.imageSmoothingQuality = 'high'; g.drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, L, L); return c.toDataURL('image/jpeg', 0.8); }
+const MAL_FOTO = 'Ese archivo no se puede abrir. Usa una foto JPG, PNG o WebP.';
+const pintaFotos = () => { if ($('#pFoto')) $('#pFoto').innerHTML = cajaFoto(); if ($('#pFs')) $('#pFs').innerHTML = mkFotosHtml(); if (P.foto && $('#pFalta')) $('#pFalta').innerHTML = ''; };
+async function cargarFoto(input) {
+  const f = input.files[0], yo = P; if (!f) return; let img; try { img = await abreFoto(f); } catch (e) { return aviso(MAL_FOTO); }
+  if (P !== yo) return; P.foto = fotoChica(img); P.grande = P.con ? fotoGrande(img) : ''; pintaFotos();
+}
+/* Si quita la principal y hay otra, esa pasa a su lugar */
+function quitaFoto() { const n = P.fs.findIndex((f, i) => i && f); P.foto = P.grande = ''; P.fq[0] = ''; if (n > 0) mkPrincipal(n); else pintaFotos(); }
+async function mkPrincipal(n) {
+  const yo = P, nueva = yo.fs[n]; if (!nueva || yo.ocu) return; yo.ocu = 1;
+  try {
+    /* La que era principal pasa al lugar de esta. Si su versión grande está en el servidor, se trae */
+    const antes = !yo.foto ? '' : yo.grande || (yo.fs[0] ? (await waApi('/market/fotos?id=' + encodeURIComponent(`p:${yo.id}:0`))).foto : yo.foto), img = await abreUrl(nueva); if (P !== yo) return;
+    yo.fs[n] = antes || null; yo.fq[n] = antes; yo.foto = fotoChica(img); yo.grande = nueva; pintaFotos();
+  } catch (e) { aviso('No se pudo cambiar la foto principal. Revisa tu internet e intenta otra vez.'); } finally { yo.ocu = 0; }
+}
+/* ¿Esto saldría en el marketplace? */
+const mkSale = serv => { const d = MK.mio && MK.mio.datos; return !!(P && P.con && mkCfg().on && (!d || (serv ? d.citas : d.pedidos || d.encargos))); };
+/* Lo nuevo necesita al menos una foto para publicarse. Si falta, lo dice en el mismo formulario y deja guardar sin publicar */
+function pideFoto(serv, precio, fn) {
+  if (P.id || P.sinPub || P.foto || !mkSale(serv) || !(serv || precio > 0)) return false;
+  $('#pFalta').innerHTML = `<div class="cal-av" style="margin:.75rem 0 0" role="alert">${ic('foto', 20)}<div><b>Falta la foto</b><small>Para publicarlo en el Marketplace necesita al menos una. También puedes guardarlo sin publicar y ponerla después.</small></div></div><div class="razones"><label class="btn dark sm">${ic('foto', 16)}Subir foto<input type="file" accept="image/*" hidden onchange="cargarFoto(this)"></label><button type="button" class="btn line sm" onclick="P.sinPub=1;${fn}">Guardar sin publicar</button></div>`;
+  $('#pFalta').scrollIntoView({ block: 'center' }); return true;
 }
 /* ---------- Ficha para la tienda: descripción, opciones, extras y más fotos ----------
    Los textos van con el producto. Las fotos grandes van solo al servidor, para no llenar este aparato. */
 const fotoGrande = (img, lado = 1000) => { for (let l = lado, q = .82; ; l *= .8, q -= .05) { const z = Math.min(1, l / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * z)); c.height = Math.max(1, Math.round(img.height * z)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); const d = c.toDataURL('image/jpeg', q); if (d.length < 42e4 || l < 300) return d; } };
-const abreFoto = f => new Promise((si, no) => { const i = new Image(), u = URL.createObjectURL(f); i.onload = () => { si(i); URL.revokeObjectURL(u); }; i.onerror = () => { URL.revokeObjectURL(u); no(); }; i.src = u; });
+const abreFoto = f => new Promise((si, no) => { const i = new Image(), u = URL.createObjectURL(f); i.onload = () => { si(i); URL.revokeObjectURL(u); }; i.onerror = () => { URL.revokeObjectURL(u); no(); }; i.src = u; }), abreUrl = u => new Promise((si, no) => { const i = new Image(); i.onload = () => si(i); i.onerror = no; i.src = u; });
 function mkFicha(p, serv) {
-  Object.assign(P, { serv: !!serv, con: puedeMk() && waListo() && syncOn(), grande: '', desc: p && p.desc || '', ops: (p && p.ops || []).map(g => ({ n: g.n, v: g.v.join(', ') })), xt: (p && p.ext || []).map(e => ({ ...e })), fs: [null, null, null, null], fq: [], mkAb: !!(p && (p.desc || (p.ops || []).length || (p.ext || []).length)) });
+  Object.assign(P, { serv: !!serv, con: puedeMk() && waListo() && syncOn(), grande: '', desc: p && p.desc || '', ops: (p && p.ops || []).map(g => ({ n: g.n, v: g.v.join(', ') })), xt: (p && p.ext || []).map(e => ({ ...e })), fs: [null, null, null, null, null], fq: [], mkAb: !!(p && (p.desc || (p.ops || []).length || (p.ext || []).length)) });
   const yo = P, id = p && p.id; if (!yo.con || !id) return;
   /* Las otras fotos que ya tiene, para poder verlas y quitarlas */
   waApi('/market/fotos').then(j => Promise.all(j.fotos.filter(f => f.id.startsWith(`p:${id}:`)).map(async f => { const n = +f.id.slice(-1); yo.fs[n] = n ? (await waApi('/market/fotos?id=' + encodeURIComponent(f.id))).foto : '1'; }))).then(() => { if (P === yo && $('#pFs')) $('#pFs').innerHTML = mkFotosHtml(); }).catch(() => {});
 }
 function mkFichaHtml() {
   return `<label class="f" for="pDesc">Descripción <span class="muted" style="font-weight:400">(opcional)</span></label><textarea class="in" id="pDesc" rows="2" maxlength="600" placeholder="${P.serv ? 'Qué incluye y para quién es' : 'Qué trae, de qué está hecho, medidas…'}" oninput="P.desc=this.value">${esc(P.desc)}</textarea>
-    ${P.con ? `<label class="f">Más fotos <span class="muted" style="font-weight:400">(salen en el Marketplace)</span></label><div class="mk-fs" id="pFs">${mkFotosHtml()}</div>` : ''}
+    ${P.con ? `<label class="f">Más fotos <span class="muted" style="font-weight:400">(hasta 5 en total, salen en el Marketplace)</span></label><div class="mk-fs" id="pFs">${mkFotosHtml()}</div>` : ''}
     ${P.serv ? '' : `<details class="mk-mas" ${P.mkAb ? 'open' : ''}><summary>Tallas, colores y extras</summary><p class="small muted">El cliente elige una de cada opción y agrega los extras que quiera.</p><div id="pOps">${mkOpsHtml()}</div></details>`}`;
 }
-const mkFotosHtml = () => [1, 2, 3].map(n => P.fs[n] ? `<div class="mk-f"><img src="${P.fs[n]}" alt="Foto ${n + 1}"><button type="button" onclick="P.fs[${n}]=null;P.fq[${n}]='';$('#pFs').innerHTML=mkFotosHtml()" aria-label="Quitar foto ${n + 1}">${ic('x', 16)}</button></div>` : `<label class="mk-f">${ic('plus', 20)}<input type="file" accept="image/*" aria-label="Agregar foto ${n + 1}" onchange="mkOtraFoto(${n},this)"></label>`).join('');
-async function mkOtraFoto(n, e) { const f = e.files[0], yo = P; if (!f) return; try { yo.fs[n] = yo.fq[n] = fotoGrande(await abreFoto(f)); if (P === yo) $('#pFs').innerHTML = mkFotosHtml(); } catch (x) { aviso('No se pudo abrir esa imagen.'); } }
+const mkFotosHtml = () => [1, 2, 3, 4].map(n => P.fs[n] ? `<div><div class="mk-f"><img src="${P.fs[n]}" alt="Foto ${n + 1}"><button type="button" onclick="P.fs[${n}]=null;P.fq[${n}]='';$('#pFs').innerHTML=mkFotosHtml()" aria-label="Quitar foto ${n + 1}">${ic('x', 16)}</button></div><button type="button" class="mk-pr" onclick="mkPrincipal(${n})">Hacer principal</button></div>` : `<div><label class="mk-f">${ic('plus', 20)}<input type="file" accept="image/*" multiple aria-label="Agregar foto ${n + 1}" onchange="mkOtraFoto(${n},this)"></label></div>`).join('');
+/* Se pueden elegir varias a la vez: llenan los huecos que queden. La primera, si no hay principal, es la principal */
+async function mkOtraFoto(n, e) {
+  const yo = P, l = [...e.files]; let mal = 0, sobra = 0;
+  for (const f of l) { let img; try { img = await abreFoto(f); } catch (x) { mal++; continue; } if (P !== yo) return; if (!yo.foto) { yo.foto = fotoChica(img); yo.grande = fotoGrande(img); continue; } const k = !yo.fs[n] ? n : [1, 2, 3, 4].find(i => !yo.fs[i]); if (!k) { sobra++; continue; } yo.fs[k] = yo.fq[k] = fotoGrande(img); }
+  if (P === yo) pintaFotos(); if (mal) aviso(MAL_FOTO); else if (sobra) aviso('Caben 5 fotos. Las demás no se agregaron.');
+}
 function mkOpsHtml() {
   const q = (l, i, t) => `<button type="button" class="btn line sm" onclick="P.${l}.splice(${i},1);$('#pOps').innerHTML=mkOpsHtml()" aria-label="Quitar ${t}">${ic('x', 16)}</button>`;
   return `${P.ops.map((g, i) => `<div class="mk-op"><input class="in" maxlength="30" placeholder="Ej: Talla" aria-label="Nombre de la opción" value="${esc(g.n)}" oninput="P.ops[${i}].n=this.value"><input class="in" maxlength="300" placeholder="Ej: S, M, L" aria-label="Lo que puede elegir, separado por comas" value="${esc(g.v)}" oninput="P.ops[${i}].v=this.value">${q('ops', i, 'opción')}</div>`).join('')}
@@ -9370,11 +9407,12 @@ function guardarProducto(otro) {
   const prod = { id: P.id || uid(), dibujo: P.dibujo || '', categoria: P.categoria.trim() || 'Otros', foto: P.foto || '', nombre: P.nombre.trim(), precio: redondear(P.precio), costo: redondear(P.costo), stock: P.control ? P.stock : null };
   invT().campos.forEach(c => { const v = P.ext[c.k]; if (v !== '' && v != null) prod[c.k] = c.num ? num(v) : String(v).trim(); });
   const falta = mkFichaPon(prod), yo = P; if (falta) return aviso(falta);
+  if (pideFoto(false, prod.precio, `guardarProducto(${!!otro})`)) return;
   const i = S.productos.findIndex(x => x.id === prod.id);
   /* Lo que este formulario no muestra (la comisión de un servicio, la talla que puso con otro tipo de negocio) se queda como estaba */
   if (i >= 0) for (const k in S.productos[i]) if (!(k in prod) && !['desc', 'ops', 'ext'].includes(k) && !invT().campos.some(c => c.k === k)) prod[k] = S.productos[i][k];
   if (i >= 0) S.productos[i] = prod; else S.productos.push(prod);
-  guardar(); cerrar(); render(); toast(cap(invT().uno) + ' guardado'); mkSubeFotos(prod.id, yo);
+  guardar(); cerrar(); render(); toast(yo.sinPub ? 'Guardado. Saldrá en el Marketplace cuando le pongas su foto.' : cap(invT().uno) + ' guardado'); mkSubeFotos(prod.id, yo); MK.viejo = 1;
   if (otro) setTimeout(() => abrirProducto(), 250);
 }
 function borrarProducto(id) {
@@ -10301,7 +10339,7 @@ function abrirServicio(id, nuevoPaq) {
         <div><label class="f" for="svD">Duración (minutos)</label><input class="in num" id="svD" type="number" min="0" step="5" inputmode="numeric" placeholder="30" value="${p && +p.duracion ? +p.duracion : ''}"></div></div>
       <div${paq ? ' hidden' : ''}><label class="f" for="svC">Categoría</label><input class="in" id="svC" list="svCs" maxlength="40" autocomplete="off" placeholder="Ej: ${esc(giroAct().ej[0][3])}" value="${esc(p ? catDe(p) : paq ? 'Paquetes' : '')}"></div>
       <datalist id="svCs">${[...new Set([...servicios().map(catDe), ...giroAct().ej.map(e => e[3])])].map(c => `<option value="${esc(c)}">`).join('')}</datalist>
-      <label class="f">Foto <span class="muted" style="font-weight:400">(opcional)</span></label><div class="fotobox" id="pFoto">${cajaFoto()}</div><div id="pMk">${mkFichaHtml()}</div>
+      <label class="f">${P.con ? 'Foto principal' : 'Foto'}${mkSale(true) ? '' : ' <span class="muted" style="font-weight:400">(opcional)</span>'}</label><div class="fotobox" id="pFoto">${cajaFoto()}</div><div id="pFalta"></div><div id="pMk">${mkFichaHtml()}</div>
       <label class="f">Comisión de quien lo hace</label><div class="seg2 sv-ct">${[['', 'La del empleado'], ['p', 'Porcentaje'], ['f', 'Monto fijo'], ['n', 'No lleva']].map(([k, n]) => `<button type="button" class="${SV.t === k ? 'on' : ''}" onclick="SV.t='${k}';marcar(this);svCom()">${n}</button>`).join('')}</div>
       <p class="small muted" id="svComX" style="margin:.5rem 0 0"></p><div id="svComB"><label class="f" for="svV" id="svVl"></label><input class="in num" id="svV" type="number" min="0" step="any" inputmode="decimal" value="${com && com.v > 0 ? com.v : ''}"></div>
       <label class="f" for="svK">Costo de materiales <span class="muted" style="font-weight:400">(opcional)</span></label><input class="in num" id="svK" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="${p && p.costo ? p.costo : ''}">
@@ -10326,13 +10364,14 @@ function guardarServicio(otro) {
   if (SV.paq && !SV.paq.length) return aviso('Elige qué servicios trae el paquete.');
   if ((SV.t === 'p' || SV.t === 'f') && !(v > 0)) { $('#svV').focus(); return aviso('Escribe cuánto es la comisión.'); }
   if (SV.t === 'p' && v > 100) return aviso('El porcentaje no puede pasar de 100.');
+  if (pideFoto(true, 1, `guardarServicio(${!!otro})`)) return;
   const p = { id: uid(), dibujo: '', foto: '', stock: null, ...(antes || {}), nombre, precio: redondear(num($('#svP').value)), costo: redondear(num($('#svK').value)), categoria: $('#svC').value.trim() || 'Servicios', servicio: true, ...(SV.paq ? { paquete: SV.paq.map(id => ({ id, n: (S.productos.find(x => x.id === id) || {}).nombre || '' })) } : {}) };
   const dur = Math.round(num($('#svD').value)); if (dur > 0) p.duracion = dur; else delete p.duracion;
   p.foto = P.foto; mkFichaPon(p); const yo = P;
   if (SV.t) p.com = { t: SV.t, v: SV.t === 'n' ? 0 : redondear(v) }; else delete p.com;
   if ($('#svA') && !$('#svA').checked) p.activo = false; else delete p.activo;
   const i = S.productos.findIndex(x => x.id === p.id); if (i >= 0) S.productos[i] = p; else S.productos.push(p);
-  guardar(); cerrar(); render(); toast(antes ? 'Cambios guardados' : SV.paq ? 'Paquete creado' : 'Servicio creado'); mkSubeFotos(p.id, yo);
+  guardar(); cerrar(); render(); toast(yo.sinPub ? 'Guardado. Saldrá en el Marketplace cuando le pongas su foto.' : antes ? 'Cambios guardados' : SV.paq ? 'Paquete creado' : 'Servicio creado'); mkSubeFotos(p.id, yo); MK.viejo = 1;
   if (otro) { const paq = !!SV.paq; setTimeout(() => abrirServicio('', paq), 250); }
 }
 function activarServ(id) {
@@ -10852,8 +10891,8 @@ function vConfig() {
       <label class="f">Logo</label>
       <div class="fotobox"><img src="${logoSrc(true)}" alt="Logo" ${LOGO_ERR} style="object-fit:contain;border:var(--b) solid var(--line)">
         <div class="fotobtns">
-          <label class="btn line sm">${ic('foto', 16)}Subir logo<input type="file" accept="image/*" hidden onchange="subirLogo(this)"></label>
-          ${S.config.logo ? `<button class="btn del sm" onclick="delete S.config.logo;guardar();render();toast('Se usa el logo original')">Volver al logo original</button>` : '<span class="small muted">Este es el logo de Grow. Si quieres otro, súbelo aquí (PNG o JPG).</span>'}
+          <label class="btn line sm">${ic('foto', 16)}${S.config.logo ? 'Cambiar logo' : 'Subir logo'}<input type="file" accept="${TIPOS_LOGO}" hidden onchange="subirLogo(this)"></label>
+          ${S.config.logo ? `<button class="btn del sm" onclick="delete S.config.logo;guardar();render();toast('Se usa el logo original')">Volver al logo original</button>` : '<span class="small muted">Este es el logo de Grow. Si quieres otro, súbelo aquí (JPG, PNG o WebP).</span>'}
         </div></div>
       ${HAY3D && !esPersonal() ? `<label class="f">Imágenes de productos</label>
       <div class="seg2" style="max-width:20rem"><button class="${estilo3D() ? 'on' : ''}" onclick="S.config.estiloImg='3d';guardar();render()">${ic('cubo', 16)} 3D</button><button class="${estilo3D() ? '' : 'on'}" onclick="S.config.estiloImg='2d';guardar();render()">Dibujo 2D</button></div>` : ''}
@@ -10933,18 +10972,56 @@ function vConfig() {
     </div>`)]),
   };
 }
+/* ---------- Logo: se elige, se ajusta viendo cómo queda y se guarda. Sirve para Grow y para el Marketplace ---------- */
+const TIPOS_LOGO = 'image/jpeg,image/png,image/webp';
+/* Mira el contenido, no el nombre: un PDF llamado logo.jpg no pasa */
+async function esImg(f) { const b = new Uint8Array(await f.slice(0, 12).arrayBuffer()), t = (i, x) => [...x].every((c, k) => b[i + k] === c.charCodeAt(0)); return (b[0] === 255 && b[1] === 216 && b[2] === 255) || (b[0] === 137 && t(1, 'PNG')) || (t(0, 'RIFF') && t(8, 'WEBP')); }
+let LGE = null;
+/* listo(grande, chico): 512 px con fondo blanco para los clientes y 256 px transparente para Grow. volver: qué hacer si cancela */
+async function elegirLogo(input, listo, volver) {
+  const f = input.files[0]; input.value = ''; if (!f) return;
+  if (!await esImg(f)) return aviso('Ese archivo no sirve como logo. Usa una imagen JPG, PNG o WebP.');
+  let img; try { img = await abreFoto(f); } catch (e) { return aviso('Esa imagen está dañada y no se puede abrir. Prueba con otra.'); }
+  ajustarLogo(img, listo, volver);
+}
+/* Dónde está el dibujo dentro del archivo: así un logo con mucho margen blanco no queda chiquito */
+function cajaLogo(img) {
+  const k = Math.min(1, 240 / Math.max(img.width, img.height)), w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k)), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data, nada = i => d[i + 3] < 24, blanco = i => d[i] > 243 && d[i + 1] > 243 && d[i + 2] > 243;
+  let ve = 0, bl = 0; for (let i = 0; i < d.length; i += 4) if (!nada(i)) { ve++; if (blanco(i)) bl++; }
+  /* Un logo blanco con fondo transparente no se vería sobre blanco: ese va sobre negro */
+  const osc = ve > 0 && ve < w * h * .97 && bl > ve * .85, fuera = i => nada(i) || (!osc && blanco(i)); let a = w, b = h, m = -1, n = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!fuera((y * w + x) * 4)) { if (x < a) a = x; if (x > m) m = x; if (y < b) b = y; if (y > n) n = y; }
+  const orilla = [0, w - 1, (h - 1) * w, h * w - 1].every(i => fuera(i * 4)), sirve = orilla && m - a > w * .04 && n - b > h * .04;
+  return { fondo: osc ? '#111' : '#fff', bx: sirve ? a / k : 0, by: sirve ? b / k : 0, bw: sirve ? (m - a + 1) / k : img.width, bh: sirve ? (n - b + 1) / k : img.height };
+}
+function ajustarLogo(img, listo, volver) {
+  LGE = { img, listo, volver, z: 1, x: 0, y: 0, ...cajaLogo(img) }; const d = MC || (MK.mio && MK.mio.datos) || {};
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Ajusta tu logo')}<div class="dlg-b"><div class="lg-e"><p class="small muted" style="margin:0">Muévelo con ${TACTIL ? 'el dedo' : 'el ratón'} y cambia su tamaño hasta que se vea completo.</p><canvas id="lgC" width="512" height="512" tabindex="0" role="img" aria-label="Tu logo. Las flechas del teclado lo mueven"></canvas>
+      <div class="lg-z"><button type="button" class="btn line" onclick="zoomLogo(LGE.z/1.12)" aria-label="Más pequeño">${ic('minus', 18)}</button><input type="range" id="lgZ" min="40" max="400" value="100" aria-label="Tamaño del logo" oninput="zoomLogo(this.value/100)"><button type="button" class="btn line" onclick="zoomLogo(LGE.z*1.12)" aria-label="Más grande">${ic('plus', 18)}</button></div>
+      <button type="button" class="btn line sm" onclick="Object.assign(LGE,{x:0,y:0});zoomLogo(1)">Centrar y ver completo</button>
+      <div class="lg-v"><canvas id="lgM" width="256" height="256" aria-hidden="true"></canvas><div><small class="muted">Así lo ven tus clientes</small><b translate="no">${esc(d.nombre || S.config.negocio || '')}</b></div></div></div></div>
+    <div class="dlg-f"><button type="button" class="btn line big" onclick="dejaLogo()">Cancelar</button><button type="button" class="btn dark big" onclick="usarLogo()">Usar este logo</button></div></div>`;
+  if (!$('#dlg').open) $('#dlg').showModal(); pintaLogo(); mueveLogo($('#lgC'));
+}
+function dibujaLogo(c, fondo) { const L = LGE, N = c.width, k = Math.min(N * .94 / L.bw, N * .94 / L.bh) * L.z, r = N / 512, g = c.getContext('2d'); g.clearRect(0, 0, N, N); if (fondo) { g.fillStyle = fondo; g.fillRect(0, 0, N, N); } g.imageSmoothingQuality = 'high'; g.drawImage(L.img, N / 2 + L.x * r - (L.bx + L.bw / 2) * k, N / 2 + L.y * r - (L.by + L.bh / 2) * k, L.img.width * k, L.img.height * k); }
+function pintaLogo() { if (!LGE || !$('#lgC')) return; const L = LGE, k = Math.min(481 / L.bw, 481 / L.bh) * L.z, tx = 200 + L.bw * k / 2, ty = 200 + L.bh * k / 2; L.x = Math.max(-tx, Math.min(tx, L.x)); L.y = Math.max(-ty, Math.min(ty, L.y)); dibujaLogo($('#lgC'), L.fondo); dibujaLogo($('#lgM'), L.fondo === '#fff' ? '' : L.fondo); }
+function zoomLogo(z) { const L = LGE, n = Math.max(.4, Math.min(4, z)); L.x *= n / L.z; L.y *= n / L.z; L.z = n; $('#lgZ').value = Math.round(n * 100); pintaLogo(); }
+/* Un dedo o el ratón lo mueve; dos dedos cambian el tamaño */
+function mueveLogo(c) {
+  const p = new Map(), dist = () => { const [a, b] = [...p.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; }; let d0 = 0, z0 = 1;
+  c.onpointerdown = e => { c.setPointerCapture(e.pointerId); p.set(e.pointerId, [e.clientX, e.clientY]); if (p.size === 2) { d0 = dist(); z0 = LGE.z; } };
+  c.onpointermove = e => { const a = p.get(e.pointerId); if (!a || !LGE) return; const r = 512 / c.clientWidth; p.set(e.pointerId, [e.clientX, e.clientY]); if (p.size === 2) return zoomLogo(z0 * dist() / d0); LGE.x += (e.clientX - a[0]) * r; LGE.y += (e.clientY - a[1]) * r; pintaLogo(); };
+  c.onpointerup = c.onpointercancel = e => p.delete(e.pointerId);
+  c.onkeydown = e => { const m = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (!m || !LGE) return; e.preventDefault(); LGE.x += m[0]; LGE.y += m[1]; pintaLogo(); };
+}
+function dejaLogo() { const v = LGE && LGE.volver; LGE = null; if (v) v(); else cerrar(); }
+function usarLogo() {
+  const L = LGE, c = $('#lgC'); let g = c.toDataURL('image/png'); for (let q = .94; g.length > 43e4 && q > .5; q -= .08) g = c.toDataURL('image/jpeg', q);
+  const ch = $('#lgM').toDataURL('image/png'); LGE = null; if (!L.volver) cerrar(); L.listo(g, ch);
+}
+/* El logo de Grow (menú y recibos). Si el negocio está en el Marketplace, allí cambia también */
 function subirLogo(input) {
-  const f = input.files[0]; if (!f) return;
-  const img = new Image(), url = URL.createObjectURL(f);
-  img.onload = () => {
-    /* Se ajusta dentro de un cuadrado de 256 px sin recortar, con fondo transparente */
-    const L = 256, k = Math.min(L / img.width, L / img.height), w = img.width * k, h = img.height * k, c = document.createElement('canvas');
-    c.width = c.height = L; c.getContext('2d').drawImage(img, (L - w) / 2, (L - h) / 2, w, h);
-    URL.revokeObjectURL(url);
-    S.config.logo = c.toDataURL('image/png'); guardar(); render(); toast('Logo actualizado');
-  };
-  img.onerror = () => { URL.revokeObjectURL(url); aviso('No se pudo abrir esa imagen.'); };
-  img.src = url;
+  elegirLogo(input, (g, ch) => { S.config.logo = ch; guardar(); render(); toast('Logo actualizado'); if (esDueno() && waListo() && mkCfg().codigo) waApi('/market/fotos', { id: 'logo', foto: g }).then(() => { if (MK.mio) MK.mio.logo = 'propio'; }).catch(e => aviso('El logo cambió en Grow, pero no en el Marketplace. ' + (e.status ? e.message : 'Revisa tu internet e intenta otra vez.'))); });
 }
 function guardarCfg() {
   S.config.negocio = $('#cfgNeg').value.trim() || 'Grow';
@@ -11704,7 +11781,7 @@ async function mkRevisar(ya) {
   if (!ya && Date.now() - MK.t < cada) return;
   mkRevisar.ocupado = true; const neg = SES ? SES.yo.negocio : '';
   try {
-    if (!MK.mio) await mkCargar();
+    if (!MK.mio || (MK.viejo && viva)) { if (MK.viejo) await syncAhora(); MK.viejo = 0; await mkCargar(); }
     const j = await waApi('/market/recibidos?desde=' + MK.ult); j.pedidos.push(...(j.encargos || []).map(mkMed)); if ((SES ? SES.yo.negocio : '') !== neg) return;
     /* Lo aprobaron, lo suspendieron o lo cambiaron desde otro aparato */
     const m = MK.mio, cambio = (m.codigo ? m.estado + (m.activo ? 1 : 0) + m.codigo : '') !== (j.negocio || ''); if (cambio) await mkCargar();
@@ -11736,6 +11813,7 @@ function vMarket() {
   if (!MK.t && !MK.error) setTimeout(() => mkRevisar(true), 0);
   const volver = `<button class="btn line" onclick="UI.mkv='';MC=null;render();scrollTo(0,0)">${ic('atras', 18)}Volver</button>`;
   if (UI.mkv === 'aprobar' && MK.mio?.creador) return { titulo: 'Aprobar negocios', acciones: volver, html: mkVistaAprobar() };
+  if (UI.mkv === 'fotos' && esDueno() && MK.mio) return { titulo: 'Fotos que faltan', acciones: volver, html: mkVistaFotos() };
   if (UI.mkv === 'config' && esDueno() && MK.mio) return { titulo: 'Mi negocio', acciones: volver, html: mkVistaConfig() };
   const m = MK.mio; if (!m) return { titulo: 'Marketplace', acciones: '', html: MK.error ? `<div class="card"><p style="margin-top:0">${esc(MK.error)}</p><button class="btn dark" onclick="MK.error='';render()">Intentar otra vez</button></div>` : '<div class="card" role="status">Cargando…</div>' };
   const av = (t, s, b = '') => `<div class="cal-av mk-e">${ic('alerta', 20)}<div><b>${t}</b><small>${s}</small></div>${b}</div>`, cfgB = t => `<button class="btn line sm" onclick="mkAbrirConfig()">${t}</button>`;
@@ -11753,7 +11831,7 @@ function vMarket() {
   if (tab === 'nuevos') l.reverse(); else if (tab === 'curso') l.sort((a, b) => cuando(a[0]).localeCompare(cuando(b[0])) || a[0].creado - b[0].creado); else l.sort((a, b) => b[0].actualizado - a[0].actualizado);
   return {
     titulo: 'Marketplace', acciones,
-    html: `${MK.error ? av('Sin conexión', esc(MK.error)) : ''}${aprobar}${syncOn() ? '' : av('Falta encender la sincronización', 'Sin ella, tu catálogo no se actualiza y las ventas no llegan a este aparato.', '<button class="btn line sm" onclick="cambiarSync(true)">Encender</button>')}${est}${mkBannerAvisos()}
+    html: `${MK.error ? av('Sin conexión', esc(MK.error)) : ''}${aprobar}${syncOn() ? '' : av('Falta encender la sincronización', 'Sin ella, tu catálogo no se actualiza y las ventas no llegan a este aparato.', '<button class="btn line sm" onclick="cambiarSync(true)">Encender</button>')}${est}${mkFaltan()}${mkBannerAvisos()}
       <div class="utabs">${[['nuevos', 'Nuevos', nu.length], ['curso', 'En curso', cu.length], ['fin', 'Terminados', 0]].map(([k, t, n]) => `<button class="${tab === k ? 'on' : ''}" onclick="UI.mkt='${k}';render()">${t}${n ? ` <span class="c">${n}</span>` : ''}</button>`).join('')}</div><div style="height:.75rem"></div>
       ${l.length ? l.slice(0, 60).map(x => mkTarjeta(...x)).join('') : `<div class="empty"><div class="art">${ic('mercado', 28)}</div><b>${{ nuevos: 'Nada por responder', curso: 'No tienes pedidos en curso', fin: 'Todavía no hay terminados' }[tab]}</b>${tab === 'nuevos' ? '<p class="small">Cuando un cliente te pida algo, suena y aparece aquí.</p>' : ''}</div>`}`,
   };
@@ -11836,20 +11914,41 @@ function mkBase() {
 }
 /* La portada también sube solo al tocar Guardar: MF.n es la nueva ('' = quitarla) */
 let MF = { v: '' };
+/* El logo, igual: MF.l es el nuevo ('' = quitarlo) y MF.lv el que ya tiene */
+const mkLogoHtml = () => { const f = MF.l ?? MF.lv; return `<span class="lg-m">${f ? `<img src="${f}" alt="Logo de tu negocio">` : ic('tienda', 32)}</span><div class="fotobtns"><label class="btn line sm">${ic('foto', 16)}${f ? 'Cambiar logo' : 'Subir logo'}<input type="file" accept="${TIPOS_LOGO}" hidden onchange="elegirLogo(this,mkLogo)"></label>${f ? `<button type="button" class="btn line sm" onclick="abreUrl(MF.l??MF.lv).then(i=>ajustarLogo(i,mkLogo))">Ajustar</button>` : ''}${f && (MF.l || MK.mio.logo === 'propio') ? `<button type="button" class="btn del sm" onclick="mkLogo('')">Quitar</button>` : ''}<span class="small muted">${f ? 'Sale en tu tarjeta, tu perfil, el carrito, los pedidos y las citas.' : 'Sube tu logo para que los clientes te reconozcan.'}</span></div>`; };
+function mkLogo(g) { MF.l = g; if ($('#mkLo')) $('#mkLo').innerHTML = mkLogoHtml(); }
+/* Lo que falta para verse bien: el logo y las fotos. Solo lo ve el dueño */
+const conFoto = p => !!p && String(p.foto || '').length > 30, mkSinFoto = () => ((MK.mio && MK.mio.sinFoto) || []).filter(x => { const p = S.productos.find(y => String(y.id) === x.id); return p && !conFoto(p); });
+function mkFaltan() {
+  const m = MK.mio; if (!esDueno() || !m || !m.codigo) return ''; const l = mkSinFoto(), n = l.length, no = l.filter(x => !x.sale).length, av = (i, t, s, b) => `<div class="cal-av mk-e mk-l">${ic(i, 20)}<div><b>${t}</b><small>${s}</small></div>${b}</div>`, en = enIngles();
+  return (m.logo || S.config.logo ? '' : av('tienda', 'Sube tu logo para que los clientes te reconozcan', 'Mientras tanto ven una foto de tu negocio o un dibujo.', `<label class="btn dark sm">${ic('foto', 16)}Subir logo<input type="file" accept="${TIPOS_LOGO}" hidden onchange="elegirLogo(this,mkLogoYa)"></label>`))
+    + (n ? av('foto', en ? `${n} ${n === 1 ? 'item has' : 'items have'} no photo` : `${n} de tu catálogo ${n === 1 ? 'no tiene' : 'no tienen'} foto`, no === n ? (en ? 'They show up once you add a photo.' : n === 1 ? 'Saldrá en cuanto le pongas su foto.' : 'Saldrán en cuanto les pongas su foto.') : (en ? 'Customers see a reference image. Upload your own.' : 'Los clientes ven una imagen de referencia. Sube la tuya.') + (no ? (en ? ` ${no} won't show until they have a photo.` : ` ${no} no ${no === 1 ? 'sale' : 'salen'} hasta tener foto.`) : ''), `<button type="button" class="btn line sm" onclick="UI.mkv='fotos';render();scrollTo(0,0)">Poner fotos</button>`) : '');
+}
+/* Desde el aviso: se guarda al momento, sin abrir el formulario */
+async function mkLogoYa(foto) { try { await waApi('/market/fotos', { id: 'logo', foto }); MK.mio.logo = 'propio'; render(); toast('Logo guardado. Tus clientes ya lo ven.'); } catch (e) { aviso(e.status ? e.message : 'No hay conexión. Intenta otra vez.'); } }
+function mkVistaFotos() {
+  const l = mkSinFoto(); if (!l.length) return `<div class="empty"><div class="art">${ic('check', 28)}</div><b>Todo tu catálogo tiene foto</b><p class="small">Para cambiar una, abre el producto o el servicio.</p></div>`;
+  return `<p class="small muted" style="margin-top:0">De cerca, con buena luz y sin texto encima. Se guarda sola al elegirla.</p><div class="card">${l.map(x => `<div class="mk-fi"><div><b translate="no">${esc(x.n)}</b><small class="muted">${x.sale ? 'Se ve con una imagen de referencia' : 'No sale hasta que tenga su foto'}</small></div><label class="btn line sm">${ic('foto', 16)}Subir foto<input type="file" accept="image/*" hidden data-id="${esc(x.id)}" onchange="mkFotoYa(this)"></label></div>`).join('')}</div>`;
+}
+async function mkFotoYa(e) {
+  const id = e.dataset.id, f = e.files[0], p = S.productos.find(x => String(x.id) === id); if (!f || !p) return; let img; try { img = await abreFoto(f); } catch (x) { return aviso(MAL_FOTO); }
+  p.foto = fotoChica(img); guardar(); const y = scrollY; render(); scrollTo(0, y); toast('Foto guardada'); mkSubeFotos(p.id, { con: true, grande: fotoGrande(img), fq: [] });
+}
 const mkPortadaHtml = () => { const f = MF.n ?? MF.v; return `<div class="mk-po">${f ? `<img src="${f}" alt="Portada de tu negocio">` : `<span>${ic('foto', 28)}</span>`}</div><div class="razones"><label class="btn line sm">${ic('foto', 16)}${f ? 'Cambiar portada' : 'Subir portada'}<input type="file" accept="image/*" hidden onchange="mkPortada(this)"></label>${f ? `<button type="button" class="btn del sm" onclick="MF.n='';$('#mkPo').innerHTML=mkPortadaHtml()">Quitar</button>` : ''}</div>`; };
-async function mkPortada(e) { const f = e.files[0]; if (!f) return; try { MF.n = fotoGrande(await abreFoto(f), 1400); if ($('#mkPo')) $('#mkPo').innerHTML = mkPortadaHtml(); } catch (x) { aviso('No se pudo abrir esa imagen.'); } }
-function mkAbrirConfig() { if (!esDueno() || !MK.mio) return; const mf = MF = { v: '' }; waApi('/market/fotos?id=portada').then(j => { mf.v = j.foto; if (MF === mf && $('#mkPo')) $('#mkPo').innerHTML = mkPortadaHtml(); }).catch(() => {}); MC = MK.mio.datos ? JSON.parse(JSON.stringify(MK.mio.datos)) : mkBase(); UI.mkv = 'config'; render(); scrollTo(0, 0); }
+async function mkPortada(e) { const f = e.files[0]; if (!f) return; try { MF.n = fotoGrande(await abreFoto(f), 1400); if ($('#mkPo')) $('#mkPo').innerHTML = mkPortadaHtml(); } catch (x) { aviso(MAL_FOTO); } }
+function mkAbrirConfig() { if (!esDueno() || !MK.mio) return; const mf = MF = { v: '', lv: MK.mio.logo === 'propio' ? '' : S.config.logo || '' }; if (MK.mio.logo === 'propio') waApi('/market/fotos?id=logo').then(j => { mf.lv = j.foto; if (MF === mf && MF.l === undefined) mkLogo(undefined); }).catch(() => {}); waApi('/market/fotos?id=portada').then(j => { mf.v = j.foto; if (MF === mf && $('#mkPo')) $('#mkPo').innerHTML = mkPortadaHtml(); }).catch(() => {}); MC = MK.mio.datos ? JSON.parse(JSON.stringify(MK.mio.datos)) : mkBase(); UI.mkv = 'config'; render(); scrollTo(0, 0); }
 function mkPon(k, v) { MC[k] = v; const y = scrollY; render(); scrollTo(0, y); }
 function mkVistaConfig() {
   if (!MC) MC = MK.mio.datos ? JSON.parse(JSON.stringify(MK.mio.datos)) : mkBase();
-  const m = MK.mio, d = MC, oc = new Set(d.ocultos), serv = servicios().length > 0, vende = d.pedidos || d.encargos;
+  const m = MK.mio, d = MC, oc = new Set(d.ocultos), sf = new Set((m.sinFoto || []).map(x => x.id)), serv = servicios().length > 0, vende = d.pedidos || d.encargos;
   const op = (k, t, s, no) => `<label><input type="checkbox" id="mk-${k}" ${d[k] && !no ? 'checked' : ''} ${no ? 'disabled' : ''} onchange="mkPon('${k}',this.checked)"><span>${t}<small>${s}</small></span></label>`;
   const campo = (k, t, x = '', o = '') => `<label class="f" for="mk-${k}">${t}${o ? ` <span class="muted" style="font-weight:400">(${o})</span>` : ''}</label><input class="in" id="mk-${k}" value="${esc(d[k] || '')}" oninput="MC['${k}']=this.value" ${x}>`;
   const cifra = (k, t, n = '') => `<div><label class="f" for="mk-${k}">${t}</label><input class="in num" id="mk-${k}" type="number" min="0" step="any" inputmode="decimal" value="${d[k] || ''}" placeholder="0" oninput="MC['${k}']=num(this.value)">${n ? `<p class="small muted" style="margin:.375rem 0 0">${n}</p>` : ''}</div>`;
   const cat = S.productos.filter(p => p.activo !== false && (p.servicio ? d.citas : vende && p.precio > 0));
   return `<div class="mk-c">
     <section class="ag-s"><h3>Tu negocio</h3><p class="small muted">Esto es lo que ven los clientes.</p>
-      <label class="f">Portada <span class="muted" style="font-weight:400">(una foto de tu local o de lo que haces)</span></label><div id="mkPo">${mkPortadaHtml()}</div>
+      <label class="f">Logo <span class="muted" style="font-weight:400">(JPG, PNG o WebP)</span></label><div class="fotobox" id="mkLo">${mkLogoHtml()}</div>
+      <label class="f">Portada <span class="muted" style="font-weight:400">(una foto ancha de tu local o de lo que haces)</span></label><div id="mkPo">${mkPortadaHtml()}</div>
       ${campo('nombre', 'Nombre', 'maxlength="60"')}${m.estado === 'aprobado' && !m.creador ? '<p class="small muted" style="margin:.375rem 0 0">Si lo cambias, hay que aprobarlo otra vez.</p>' : ''}
       <div class="grid2 mk-g"><div><label class="f" for="mk-cat">Categoría</label><select class="in" id="mk-cat" onchange="MC.cat=this.value">${Object.entries(MK_CAT).map(([k, t]) => `<option value="${k}" ${d.cat === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
         <div><label class="f" for="mk-provincia">Provincia</label><select class="in" id="mk-provincia" onchange="MC.provincia=this.value" translate="no"><option value="">${enIngles() ? 'Choose' : 'Elige'}</option>${MK_PROV.map(p => `<option ${d.provincia === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div></div>
@@ -11863,16 +11962,20 @@ function mkVistaConfig() {
     <section class="ag-s"><h3>Horario para pedidos</h3><p class="small muted">Fuera de estas horas no entran pedidos.</p><div class="ho" id="mk-horario">${[1, 2, 3, 4, 5, 6, 0].map(i => { const x = d.horario[i]; return `<div class="ho-f${x.on ? '' : ' no'}"><label><input type="checkbox" ${x.on ? 'checked' : ''} onchange="MC.horario[${i}].on=this.checked;mkPon('cat',MC.cat)"><b>${DIAS7[i]}</b></label>${x.on ? `<span class="ho-h"><input class="in num" type="time" value="${x.d}" aria-label="Abre" onchange="MC.horario[${i}].d=this.value||MC.horario[${i}].d"><span class="muted">a</span><input class="in num" type="time" value="${x.h}" aria-label="Cierra" onchange="MC.horario[${i}].h=this.value||MC.horario[${i}].h"></span>` : '<span class="muted">Cerrado</span>'}</div>`; }).join('')}</div>
       <button type="button" class="btn line sm" style="margin-top:.75rem" onclick="MC.horario.forEach((x,i)=>{if(i!==1&&x.on){x.d=MC.horario[1].d;x.h=MC.horario[1].h}});mkPon('cat',MC.cat);toast('Copiado a todos los días')">${ic('copiar', 16)}Poner las horas del lunes en todos</button></section>` : ''}
     <section class="ag-s"><h3>Catálogo</h3><p class="small muted">Quita la marca a lo que no quieras mostrar. Los precios y las fotos salen de tu inventario.</p>
-      ${cat.length ? `<div class="ct-l mk-cat">${cat.map(p => `<label><input type="checkbox" ${oc.has(String(p.id)) ? '' : 'checked'} data-id="${esc(p.id)}" onchange="mkOculta(this.dataset.id,!this.checked)"><span translate="no">${esc(p.nombre)}</span><b class="num">${money(p.precio)}</b></label>`).join('')}</div>` : '<p class="muted">Elige qué ofreces y aquí salen tus productos y servicios.</p>'}</section>
+      ${cat.length ? `<div class="ct-l mk-cat">${cat.map(p => `<label><input type="checkbox" ${oc.has(String(p.id)) ? '' : 'checked'} data-id="${esc(p.id)}" onchange="mkOculta(this.dataset.id,!this.checked)"><span><span translate="no">${esc(p.nombre)}</span>${sf.has(String(p.id)) && !conFoto(p) ? ' <small class="muted">Sin foto</small>' : ''}</span><b class="num">${money(p.precio)}</b></label>`).join('')}</div>` : '<p class="muted">Elige qué ofreces y aquí salen tus productos y servicios.</p>'}</section>
     <div class="pz-bar">${m.activo ? `<button type="button" class="btn line big" onclick="mkGuardar(false,this)">Apagar</button><button type="button" class="btn dark big" onclick="mkGuardar(true,this)">Guardar</button>` : `<button type="button" class="btn dark big" onclick="mkGuardar(true,this)">Encender mi negocio</button>`}</div></div>`;
 }
 function mkOculta(id, no) { const s = new Set(MC.ocultos); if (no) s.add(id); else s.delete(id); MC.ocultos = [...s]; }
 async function mkGuardar(on, b) {
   if (on && !syncOn()) return aviso('Primero enciende la sincronización de este aparato en Configuraciones.');
+  /* Al encenderlo por primera vez se pide el logo; se puede seguir sin él */
+  if (on && !MK.mio.activo && !(MF.l ?? MF.lv) && !MF.sin) {
+    $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Falta tu logo')}<div class="dlg-b"><p style="margin-top:0">Sube tu logo para que los clientes te reconozcan.</p><p class="small muted">Si todavía no tienes, puedes seguir y ponerlo después. Mientras tanto se verá una foto de tu negocio o un dibujo.</p></div><div class="dlg-f"><button type="button" class="btn line big" onclick="MF.sin=1;cerrar();mkGuardar(true,$('.pz-bar .btn.dark'))">Seguir sin logo</button><label class="btn dark big">${ic('foto', 18)}Subir logo<input type="file" accept="${TIPOS_LOGO}" hidden onchange="elegirLogo(this,mkLogo)"></label></div></div>`; if (!$('#dlg').open) $('#dlg').showModal(); return;
+  }
   if (!on && !confirm('¿Apagar tu negocio en el marketplace?\nLos clientes dejan de verte. Los pedidos y citas que ya tienes se quedan.')) return;
   b.disabled = true;
   try {
-    const ant = MK.mio.estado, prendia = !MK.mio.activo; if (on) await syncAhora(); const j = await waApi('/market/mi-negocio', { datos: { ...MC, citas: MC.citas && servicios().length > 0 }, activo: on }); if (on && MF.n !== undefined) try { await waApi('/market/fotos', { id: 'portada', foto: MF.n }); } catch (e) { aviso('Tus datos se guardaron, pero la portada no subió. ' + (e.status ? e.message : 'Intenta otra vez.')); } mkPonMio(j); MC = null; UI.mkv = ''; render(); scrollTo(0, 0); syncAhora();
+    const ant = MK.mio.estado, prendia = !MK.mio.activo; if (on) await syncAhora(); const j = await waApi('/market/mi-negocio', { datos: { ...MC, citas: MC.citas && servicios().length > 0 }, activo: on }); if (on) for (const [id, foto, x] of [['logo', MF.l, 'el logo'], ['portada', MF.n, 'la portada']]) if (foto !== undefined) try { await waApi('/market/fotos', { id, foto }); if (id === 'logo') j.logo = foto ? 'propio' : S.config.logo ? 'grow' : ''; } catch (e) { aviso(`Tus datos se guardaron, pero ${x} no subió. ` + (e.status ? e.message : 'Intenta otra vez.')); } mkPonMio(j); MC = null; UI.mkv = ''; render(); scrollTo(0, 0); syncAhora();
     toast(!on ? 'Tu negocio ya no sale en el marketplace' : j.estado === 'aprobado' ? (prendia || ant !== 'aprobado' ? 'Tu negocio ya sale en el marketplace' : 'Guardado') : 'Guardado. Te avisamos cuando lo aprueben.');
   } catch (e) {
     b.disabled = false; if (!e.status) return aviso('No hay conexión. Intenta otra vez.'); aviso(e.message);
@@ -13010,7 +13113,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.14', nombre: 'Marketplace nuevo' };
+const VERSION = { num: '3.15', nombre: 'Tu logo y tus fotos' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -13089,6 +13192,7 @@ function pintarTipos(primera) {
     ${giros.length ? `<label class="f">¿Cuál se parece más al tuyo?</label><div class="chips" id="etGiro">${giros.map(([k, g]) => `<button type="button" class="${ET.g === k ? 'on' : ''}" onclick="ET.g='${k}';pintarTipos(${primera})">${ic(g.i, 16)}${g.n}</button>`).join('')}</div>` : ''}
     ${pl ? `<div class="et-cas"><b>Tu menú tendrá</b><p>${casTxt(ET.p).map(x => `<span>${x}</span>`).join('')}</p>${nuevo ? '' : `<label class="chk-ej"><input type="checkbox" id="etCas" ${ET.cas ? 'checked' : ''} onchange="ET.cas=this.checked"> Poner estas casillas en mi menú</label><p class="small muted">Lo demás se guarda en Personalizar. No se borra ningún dato.</p>`}</div>` : ''}
     ${sinProd && ET.k && ej.length ? `<label class="chk-ej"><input type="checkbox" ${ET.ej ? 'checked' : ''} onchange="ET.ej=this.checked;pintarTipos(${primera})"> ${serv ? 'Cargar servicios de ejemplo (los puedes borrar o cambiar)' : 'Cargar productos de ejemplo (los puedes borrar o cambiar)'}</label>${ET.ej ? `<ul class="et-ej">${ej.map(([n, d, pr]) => `<li><span>${n}</span>${d ? `<small>${d}</small>` : ''}<b class="num">${money(pr)}</b></li>`).join('')}</ul>` : ''}` : ''}
+    ${primera && ET.k !== 'personal' && esDueno() ? `<div class="et-logo"><span class="lg-m">${ET.logo ? `<img src="${ET.logo}" alt="Tu logo">` : ic('tienda', 26)}</span><div><b>El logo de tu negocio</b><small class="muted">Sube tu logo para que los clientes te reconozcan. Si no lo tienes a mano, lo pones después.</small><label class="btn line sm">${ic('foto', 16)}${ET.logo ? 'Cambiar logo' : 'Subir logo'}<input type="file" accept="${TIPOS_LOGO}" hidden onchange="elegirLogo(this,(g,c)=>{ET.logo=c;pintarTipos(true)},()=>pintarTipos(true))"></label></div></div>` : ''}
     </div><div class="dlg-f"><button class="btn vino big" ${ET.k ? '' : 'disabled'} onclick="usarTipo()">${primera ? 'Empezar' : 'Guardar'}</button>
     ${primera ? `<button class="btn line big" onclick="cerrar()">Más tarde</button>` : ''}</div></div>`;
   if ($('#dlg .dlg-b')) $('#dlg .dlg-b').scrollTop = alto;
@@ -13100,7 +13204,7 @@ function usarTipo() {
   if (!ET.k) return;
   const t = TIPOS[ET.k], pl = ET.p && PLANT[ET.p], sinNada = etNuevo(), giros = girosDe(ET.k), giro = pl ? pl.giro || '' : giros.some(([k]) => k === ET.g) ? ET.g : '', nuevo = giros.length && sinNada;
   const pone = pl && ET.cas && esDueno(), avisar = conDeshacer('Listo: Grow quedó para «' + (pl ? pl.n : t.n) + '»');
-  PZ = null; S.config.tipo = ET.k;
+  PZ = null; S.config.tipo = ET.k; if (ET.logo) S.config.logo = ET.logo;
   if (ET.k === 'personal' && (!S.config.negocio || S.config.negocio === 'Grow')) S.config.negocio = 'Mis finanzas';
   /* Cuenta nueva de belleza o talleres: Servicios sale en su menú. A los negocios que ya vendían no les cambia nada si no lo piden */
   if (giro) S.config.giro = giro; else delete S.config.giro;
@@ -13612,6 +13716,58 @@ Ir al Marketplace|Go to Marketplace
 Listo. El Marketplace queda en el menú.|Done. Marketplace stays in the menu.
 Más fotos|More photos
 (salen en el Marketplace)|(shown in Marketplace)
+(hasta 5 en total, salen en el Marketplace)|(up to 5 in all, shown in Marketplace)
+Foto principal|Main photo
+Tomar foto|Take photo
+Sube una foto de tu producto (galería o cámara). Si no tiene, se usa un diseño.|Upload a photo of your product (gallery or camera). If it has none, a drawing is used.
+Sube una foto de tu trabajo (galería o cámara).|Upload a photo of your work (gallery or camera).
+Sube una foto de tu trabajo (galería).|Upload a photo of your work (gallery).
+Hacer principal|Make main
+Falta la foto|A photo is missing
+Para publicarlo en el Marketplace necesita al menos una. También puedes guardarlo sin publicar y ponerla después.|It needs at least one to be published in Marketplace. You can also save it unpublished and add the photo later.
+Guardar sin publicar|Save unpublished
+Guardado. Saldrá en el Marketplace cuando le pongas su foto.|Saved. It will show in Marketplace once you add its photo.
+Ese archivo no se puede abrir. Usa una foto JPG, PNG o WebP.|That file can't be opened. Use a JPG, PNG or WebP photo.
+Caben 5 fotos. Las demás no se agregaron.|There's room for 5 photos. The rest weren't added.
+No se pudo cambiar la foto principal. Revisa tu internet e intenta otra vez.|The main photo couldn't be changed. Check your internet and try again.
+Ese archivo no sirve como logo. Usa una imagen JPG, PNG o WebP.|That file can't be used as a logo. Use a JPG, PNG or WebP image.
+Esa imagen está dañada y no se puede abrir. Prueba con otra.|That image is damaged and can't be opened. Try another one.
+Ajusta tu logo|Adjust your logo
+Muévelo con el dedo y cambia su tamaño hasta que se vea completo.|Move it with your finger and resize it until it all shows.
+Muévelo con el ratón y cambia su tamaño hasta que se vea completo.|Move it with the mouse and resize it until it all shows.
+Tu logo. Las flechas del teclado lo mueven|Your logo. Arrow keys move it
+Más pequeño|Smaller
+Más grande|Larger
+Tamaño del logo|Logo size
+Centrar y ver completo|Center and show it all
+Así lo ven tus clientes|What your customers see
+Usar este logo|Use this logo
+Cambiar logo|Change logo
+Ajustar|Adjust
+Logo de tu negocio|Your business logo
+(JPG, PNG o WebP)|(JPG, PNG or WebP)
+Este es el logo de Grow. Si quieres otro, súbelo aquí (JPG, PNG o WebP).|This is the Grow logo. If you want another one, upload it here (JPG, PNG or WebP).
+Sube tu logo para que los clientes te reconozcan|Upload your logo so customers recognize you
+Sube tu logo para que los clientes te reconozcan.|Upload your logo so customers recognize you.
+Sale en tu tarjeta, tu perfil, el carrito, los pedidos y las citas.|It shows on your card, your profile, the cart, orders and appointments.
+Sube tu logo para que los clientes te reconozcan. Si no lo tienes a mano, lo pones después.|Upload your logo so customers recognize you. If you don't have it handy, add it later.
+Mientras tanto ven una foto de tu negocio o un dibujo.|Meanwhile they see a photo of your business or a drawing.
+El logo de tu negocio|Your business logo
+Tu logo|Your logo
+Falta tu logo|Your logo is missing
+Si todavía no tienes, puedes seguir y ponerlo después. Mientras tanto se verá una foto de tu negocio o un dibujo.|If you don't have one yet, you can go on and add it later. Meanwhile a photo of your business or a drawing will show.
+Seguir sin logo|Continue without a logo
+Logo guardado. Tus clientes ya lo ven.|Logo saved. Your customers can see it now.
+(una foto ancha de tu local o de lo que haces)|(a wide photo of your place or your work)
+Poner fotos|Add photos
+Fotos que faltan|Missing photos
+Todo tu catálogo tiene foto|Your whole catalog has photos
+Para cambiar una, abre el producto o el servicio.|To change one, open the product or service.
+De cerca, con buena luz y sin texto encima. Se guarda sola al elegirla.|Up close, in good light and with no text on it. It saves as soon as you choose it.
+Se ve con una imagen de referencia|Shown with a reference image
+No sale hasta que tenga su foto|Hidden until it has a photo
+Sin foto|No photo
+Foto guardada|Photo saved
 Tallas, colores y extras|Sizes, colors and extras
 El cliente elige una de cada opción y agrega los extras que quiera.|The customer picks one of each option and adds any extras.
 Agregar opción|Add option
