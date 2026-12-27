@@ -515,7 +515,7 @@ dialog:has(.dlg.ancho){width:min(57.5rem,100%)}
 .dlg-f .btn.big{flex:1 1 8.75rem;min-width:0;white-space:normal}
 
 /* ---------- Mensajes breves ---------- */
-.toast{position:fixed;left:50%;bottom:1.75rem;z-index:100;display:flex;align-items:center;gap:.625rem;max-width:min(92vw,35rem);padding:.75rem 1rem;border:var(--b) solid var(--line);border-radius:.875rem;background:#fff;color:var(--ink);font-weight:600;line-height:1.4;box-shadow:var(--s2);opacity:0;transform:translateX(-50%) translateY(.875rem);pointer-events:none;transition:opacity .22s,transform .32s var(--ease)}
+.toast{position:fixed;left:50%;bottom:1.75rem;z-index:100;display:flex;align-items:center;gap:.625rem;width:max-content;max-width:min(92vw,35rem);padding:.75rem 1rem;border:var(--b) solid var(--line);border-radius:.875rem;background:#fff;color:var(--ink);font-weight:600;line-height:1.4;box-shadow:var(--s2);opacity:0;transform:translateX(-50%) translateY(.875rem);pointer-events:none;transition:opacity .22s,transform .32s var(--ease)}
 .toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
 .toast .i{color:var(--verde)}
 .toast.err{border-color:#f0c4c4}
@@ -1485,6 +1485,7 @@ body:has(.botw) main{max-width:none;padding:0}
 @media (max-width:30rem){.cal-av.mk-l{flex-wrap:wrap}.cal-av.mk-l>div{flex:1 1 calc(100% - 2.5rem)}.cal-av.mk-l .btn{flex:1 1 100%}}
 a.nav{text-decoration:none}
 /* Banner del Marketplace: las barras de Grow, con fotos */
+.mk-ti{display:flex;flex-wrap:wrap;gap:.625rem;margin:-.25rem 0 1rem}.mk-ti .btn{flex:1 1 14rem;justify-content:center}
 .bmk{position:relative;margin:1rem 0;border-radius:1.5rem;overflow:hidden;background:#ffd84d;color:#111}
 .bmk-a{display:flex;align-items:stretch;justify-content:space-between;gap:1rem;min-height:12rem;padding:0 1.5rem;color:inherit;text-decoration:none}
 .bmk-t{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.5rem;max-width:31rem;padding:1.5rem 0}
@@ -7522,7 +7523,7 @@ function render() {
     const nMk = k === 'market' ? mkNuevos().length + MK.espera : 0;
     const extra = nMk ? `<span class="cnt nuevo" title="Por responder">${nMk}</span>` : nWeb ? `<span class="cnt nuevo" title="Pedidos nuevos">${nWeb}</span>` : nCit ? `<span class="cnt" title="Citas por atender hoy">${nCit}</span>` : nSup ? `<span class="cnt" title="Pedidos de supermercados por cobrar">${nSup}</span>` : nPed ? `<span class="cnt" title="Pedidos por cobrar">${nPed}</span>` : k === 'clientes' && nCob ? `<span class="cnt" title="Clientes que te deben">${nCob}</span>` : k === 'proveedores' && nPag ? `<span class="cnt bad" title="Gastos por pagar">${nPag}</span>` : '';
     return `<button class="nav ${UI.vista === k ? 'on' : ''}" data-k="${k}" onclick="ir('${k}')" ${UI.vista === k ? 'aria-current="page"' : ''}><span class="ti${claseCas(n)}">${ic(i, 19)}</span>${l}${extra}</button>`;
-  }).join('') + (esDueno() && UI.vista !== 'personalizar' ? `<button type="button" class="nav ed-m" onclick="editarMenu()"><span class="ti">${ic('lapiz', 19)}</span>Editar casillas</button>` : '') + (SOLO_BOD ? '' : `<a class="nav" href="market/"><span class="ti">${ic('mercado', 19)}</span>Ir al Marketplace</a>`) + (puedeInstalar() && TACTIL ? `<button class="nav" onclick="menu(false);instalarYa()"><span class="ti">${ic('descargar', 19)}</span>Instalar en el teléfono</button>` : '') + `<div class="side-ver"><button class="ver" onclick="menu(false);abrirNovedades()" title="Ver lo nuevo de esta versión">Versión ${VERSION.num}</button></div></div><div class="side-pie">` + (NUEVA ? `<button class="actualizar" onclick="menu(false);abrirAvisoNueva()"><span class="ai">${ic('descargar', 18)}</span><span>Actualización lista<small>Versión ${esc(NUEVA.version)} · ${esc(NUEVA.nombre || '')}</small></span></button>` : '') + (puedeInstalar() ? `<button class="instalar" onclick="menu(false);${TACTIL ? 'abrirInstalar' : 'instalarYa'}()"><img src="logo-grow.svg" alt=""><span>${TACTIL ? 'Instalar la app<small>Tenla en tu pantalla de inicio</small>' : 'Descargar app de escritorio<small>Tenla en tu laptop, a un clic</small>'}</span></button>` : '') + (pinActivo() ? `<button class="bloq" onclick="menu(false);bloquear()">${ic('candado', 16)}Bloquear</button>` : '') + (typeof cajaUsuario === 'function' ? cajaUsuario() : '') + '</div>';
+  }).join('') + (esDueno() && UI.vista !== 'personalizar' ? `<button type="button" class="nav ed-m" onclick="editarMenu()"><span class="ti">${ic('lapiz', 19)}</span>Editar casillas</button>` : '') + (SOLO_BOD ? '' : `<a class="nav" href="${urlMarket()}" target="_blank" rel="noopener"><span class="ti">${ic('mercado', 19)}</span>Ir al Marketplace</a>`) + (puedeInstalar() && TACTIL ? `<button class="nav" onclick="menu(false);instalarYa()"><span class="ti">${ic('descargar', 19)}</span>Instalar en el teléfono</button>` : '') + `<div class="side-ver"><button class="ver" onclick="menu(false);abrirNovedades()" title="Ver lo nuevo de esta versión">Versión ${VERSION.num}</button></div></div><div class="side-pie">` + (NUEVA ? `<button class="actualizar" onclick="menu(false);abrirAvisoNueva()"><span class="ai">${ic('descargar', 18)}</span><span>Actualización lista<small>Versión ${esc(NUEVA.version)} · ${esc(NUEVA.nombre || '')}</small></span></button>` : '') + (puedeInstalar() ? `<button class="instalar" onclick="menu(false);${TACTIL ? 'abrirInstalar' : 'instalarYa'}()"><img src="logo-grow.svg" alt=""><span>${TACTIL ? 'Instalar la app<small>Tenla en tu pantalla de inicio</small>' : 'Descargar app de escritorio<small>Tenla en tu laptop, a un clic</small>'}</span></button>` : '') + (pinActivo() ? `<button class="bloq" onclick="menu(false);bloquear()">${ic('candado', 16)}Bloquear</button>` : '') + (typeof cajaUsuario === 'function' ? cajaUsuario() : '') + '</div>';
   $('.side-nav').scrollTop = altoMenu;
   document.title = SOLO_BOD ? 'XIOM.IA · ' + S.config.negocio : S.config.negocio + (esPersonal() ? ' · Mis finanzas' : ' · Gestión de ventas');
   $('#fav').href = S.config.logo || 'iconos/favicon.svg';
@@ -7605,7 +7606,7 @@ const saludoIni = sub => {
 };
 const accesoIni = (ico, txt, fn, tono = '') => `<button type="button" class="${tono}" onclick="${fn}"><span class="ai">${ic(ico, 22)}</span><span>${txt}</span></button>`;
 /* Banner del Marketplace. Se puede cerrar: queda siempre «Ir al Marketplace» en el menú */
-const bannerMk = () => { let no; try { no = localStorage.getItem('grow_sin_banner_mk'); } catch (e) {} return no || SOLO_BOD ? '' : `<div class="bmk"><a class="bmk-a" href="market/"><span class="bmk-t"><b>Visita nuestra tienda Marketplace</b><span>Compra productos, pide comida, haz encargos y agenda citas en un solo lugar.</span><span class="btn ok">Ir al Marketplace</span></span><span class="bmk-f" aria-hidden="true"><i><img src="fotos/tenis.jpg" alt=""></i><i><img src="fotos/empanada-queso.jpg" alt=""></i><i><img src="fotos/corte.jpg" alt=""></i><i><img src="fotos/pintura.jpg" alt=""></i></span></a><button type="button" class="bmk-x" onclick="cierraBannerMk()" aria-label="Cerrar">${ic('x', 18)}</button></div>`; };
+const bannerMk = () => { let no; try { no = localStorage.getItem('grow_sin_banner_mk'); } catch (e) {} return no || SOLO_BOD ? '' : `<div class="bmk"><a class="bmk-a" href="${urlMarket()}" target="_blank" rel="noopener"><span class="bmk-t"><b>Visita nuestra tienda Marketplace</b><span>Compra productos, pide comida, haz encargos y agenda citas en un solo lugar.</span><span class="btn ok">Ir al Marketplace</span></span><span class="bmk-f" aria-hidden="true"><i><img src="fotos/tenis.jpg" alt=""></i><i><img src="fotos/empanada-queso.jpg" alt=""></i><i><img src="fotos/corte.jpg" alt=""></i><i><img src="fotos/pintura.jpg" alt=""></i></span></a><button type="button" class="bmk-x" onclick="cierraBannerMk()" aria-label="Cerrar">${ic('x', 18)}</button></div>`; };
 function cierraBannerMk() { try { localStorage.setItem('grow_sin_banner_mk', '1'); } catch (e) {} $('.bmk')?.remove(); toast('Listo. El Marketplace queda en el menú.'); }
 function vInicio() {
   if (esPersonal()) return vInicioPersonal();
@@ -11803,7 +11804,8 @@ function pintarQr(c, texto, punto = 10) {
 const MK = { l: [], ult: 0, espera: 0, mio: null, sol: null, error: '', t: 0, tm: 0 };
 const mkCfg = () => (S.diseno && S.diseno.market) || {};
 const puedeMk = () => !esPersonal() && !SOLO_BOD;
-const urlMarket = c => new URL('market/' + (c ? '#/n/' + encodeURIComponent(c) : ''), URL_APP).href;
+/* El Marketplace es otra app, la de los clientes, y vive al lado de esta: /nova/ y /marketplace/ */
+const urlMarket = c => new URL('../marketplace/' + (c ? '#/n/' + encodeURIComponent(c) : ''), location.host === '127.0.0.1:8766' ? location.origin + '/nova/' : URL_APP).href;
 const MK_CAT = { comida: 'Comida', colmado: 'Colmado y minimarket', bebidas: 'Bebidas', ferreteria: 'Ferretería', barberia: 'Barbería', salon: 'Salón y uñas', spa: 'Spa y masajes', salud: 'Farmacia y salud', tienda: 'Tienda y ropa', mascotas: 'Mascotas', tecnologia: 'Celulares y computadoras', taller: 'Taller y autos', hogar: 'Servicios para el hogar', otro: 'Otro' };
 const MK_PROV = ['Distrito Nacional', 'Santo Domingo', 'Santiago', 'Azua', 'Bahoruco', 'Barahona', 'Dajabón', 'Duarte', 'El Seibo', 'Elías Piña', 'Espaillat', 'Hato Mayor', 'Hermanas Mirabal', 'Independencia', 'La Altagracia', 'La Romana', 'La Vega', 'María Trinidad Sánchez', 'Monseñor Nouel', 'Monte Cristi', 'Monte Plata', 'Pedernales', 'Peravia', 'Puerto Plata', 'Samaná', 'San Cristóbal', 'San José de Ocoa', 'San Juan', 'San Pedro de Macorís', 'Sánchez Ramírez', 'Santiago Rodríguez', 'Valverde'];
 const MK_EST = { nuevo: 'Por responder', cotizado: 'Esperando al cliente', aceptado: 'Aceptado', preparando: 'Preparando', listo: 'Listo', entregado: 'Entregado', rechazado: 'Rechazado', cancelado: 'Cancelado' };
@@ -11876,7 +11878,7 @@ function vMarket() {
     : !m.activo ? av('Tu negocio está apagado', 'Los clientes no te ven ni pueden pedirte.', esDueno() ? cfgB('Encender') : '')
     : m.estado === 'revision' ? av('Esperando aprobación', 'Tu negocio sale en cuanto lo aprueben. Te avisamos.')
     : m.estado === 'rechazado' ? av('No aprobaron tu negocio', esc(m.motivo || 'Revisa tus datos y guárdalos otra vez.'), esDueno() ? cfgB('Revisar') : '')
-    : `<div class="card rs-e mk-e"><span class="rs-p on">${ic('check', 22)}</span><div><b>Tu negocio está a la vista</b><small>Los clientes pueden encontrarte y pedirte.</small></div><button class="btn line" onclick="mkCompartir()">Compartir</button></div>`;
+    : `<div class="card rs-e mk-e"><span class="rs-p on">${ic('check', 22)}</span><div><b>Tu negocio está a la vista</b><small>Los clientes pueden encontrarte y pedirte.</small></div></div><div class="mk-ti"><a class="btn dark" href="${esc(urlMarket(m.codigo))}" target="_blank" rel="noopener">${ic('ojo', 18)}Ver mi tienda en el marketplace</a><button class="btn line" onclick="mkCompartir()">${ic('qr', 18)}Compartir enlace y QR</button></div>`;
   const con = MK.l.map(p => [p, mkEst(p)]), nu = con.filter(x => x[1] === 'nuevo'), cu = con.filter(([p, e]) => ['cotizado', 'aceptado', 'preparando', 'listo'].includes(e) || mkPorCobrar(p)), fi = con.filter(([p, e]) => ['entregado', 'rechazado', 'cancelado'].includes(e) && !mkPorCobrar(p));
   const tab = UI.mkt || 'nuevos', l = (tab === 'nuevos' ? nu : tab === 'curso' ? cu : fi).slice(), cuando = p => p.para ? p.para.fecha + (p.para.hora || '') : '0';
   if (tab === 'nuevos') l.reverse(); else if (tab === 'curso') l.sort((a, b) => cuando(a[0]).localeCompare(cuando(b[0])) || a[0].creado - b[0].creado); else l.sort((a, b) => b[0].actualizado - a[0].actualizado);
@@ -11922,7 +11924,7 @@ function mkTarjeta(p, e) {
   if (p.tipo === 'medida') return mkTarjetaMed(p, e);
   const cita = p.tipo === 'cita', dom = p.entrega === 'domicilio', h = new Date(p.creado), j = ja(p.id), cobrar = mkPorCobrar(p), c = cita && citaDe(p.cita), para = c ? { fecha: c.fecha, hora: c.sinHora ? '' : c.hora } : p.para, con = c ? c.empId && trabNom(c.empId, c.empNombre) : p.para && p.para.con;
   const sig = cita ? null : { aceptado: ['preparando', 'Empezar a preparar'], preparando: ['listo', dom ? 'Salió para entregar' : 'Listo para recoger'], listo: ['entregado', 'Entregado'] }[e];
-  const estT = cobrar ? 'Entregado · por cobrar' : cita && e === 'entregado' ? 'Completada' : cita ? { aceptado: 'Confirmada', rechazado: 'Rechazada', cancelado: 'Cancelada' }[e] || MK_EST[e] : e === 'listo' && dom ? 'En camino' : MK_EST[e];
+  const estT = cobrar ? 'Entregado · por cobrar' : cita && e === 'entregado' ? 'Completada' : cita ? { aceptado: 'Confirmada', rechazado: 'Rechazada', cancelado: 'Cancelada' }[e] || MK_EST[e] : e === 'listo' && dom ? 'En camino' : e === 'aceptado' ? 'Recibido' : MK_EST[e];
   return `<div class="wped${e === 'nuevo' ? ' nuevo' : ''}" id="mk-${esc(p.id)}">
     <div class="wh"><div><div class="wc"><span translate="no">${esc(p.codigo)}</span><span class="tagev">${{ pedido: 'PEDIDO', encargo: 'ENCARGO', cita: 'CITA' }[p.tipo]}</span> · ${ymd(h) === hoy() ? '' : fechaCorta(ymd(h)) + ', '}${horaTxt(pad(h.getHours()) + ':' + pad(h.getMinutes()))}</div><div class="wn">${sinTrad(p.nombre)}</div>
       ${p.tel ? `<a class="small" style="color:var(--ink2);font-weight:600" href="${esc(linkWa(p.tel, `Hola ${p.nombre.split(' ')[0]}, es sobre tu ${p.tipo} ${p.codigo} de ${S.config.negocio}.`))}" target="_blank" rel="noopener">${esc(telBonito(telWa(p.tel)))}</a>` : ''}</div>
@@ -12069,8 +12071,8 @@ async function mkGuardar(on, b) {
 }
 function mkCompartir() {
   const u = urlMarket(MK.mio.codigo), wa = 'https://wa.me/?text=' + encodeURIComponent(`Pide en ${S.config.negocio} aquí: ${u}`);
-  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Compartir mi negocio')}<div class="dlg-b"><div class="ct-qr rs-q"><canvas id="mkQr" role="img" aria-label="Código QR de tu negocio"></canvas><p class="small muted">Tus clientes apuntan la cámara a este código, o abren el enlace.</p></div><p class="rs-l" translate="no">${esc(u)}</p>
-    <div class="rs-op"><a class="btn dark big" href="${esc(wa)}" target="_blank" rel="noopener">${ic('mensaje', 20)}Enviar por WhatsApp</a><button type="button" class="btn line big" onclick="copiarTexto(urlMarket(MK.mio.codigo),'Enlace copiado')">${ic('copiar', 20)}Copiar enlace</button><button type="button" class="btn line big" onclick="bajarQr(urlMarket(MK.mio.codigo),'qr-marketplace.png','Escanea y pide aquí')">${ic('descargar', 20)}Descargar QR</button><a class="btn line big" href="${esc(u)}" target="_blank" rel="noopener">${ic('ojo', 20)}Ver como cliente</a></div></div></div>`;
+  $('#dlg').innerHTML = `<div class="dlg">${cabeceraDlg('Compartir mi tienda')}<div class="dlg-b"><div class="ct-qr rs-q"><canvas id="mkQr" role="img" aria-label="Código QR de tu negocio"></canvas><p class="small muted">Tus clientes apuntan la cámara a este código, o abren el enlace.</p></div><p class="rs-l" translate="no">${esc(u)}</p>
+    <div class="rs-op"><a class="btn dark big" href="${esc(wa)}" target="_blank" rel="noopener">${ic('mensaje', 20)}Enviar por WhatsApp</a><button type="button" class="btn line big" onclick="copiarTexto(urlMarket(MK.mio.codigo),'Enlace copiado')">${ic('copiar', 20)}Copiar enlace</button><button type="button" class="btn line big" onclick="bajarQr(urlMarket(MK.mio.codigo),'qr-marketplace.png','Escanea y pide aquí')">${ic('descargar', 20)}Descargar QR</button><a class="btn line big" href="${esc(u)}" target="_blank" rel="noopener">${ic('ojo', 20)}Ver mi tienda</a></div></div></div>`;
   if (!$('#dlg').open) $('#dlg').showModal(); pintarQr($('#mkQr'), u);
 }
 
@@ -12601,7 +12603,7 @@ function tarjetaAvisosDueno() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
   const m = e.data || {};
-  if (m.tipo === 'pedido-nuevo') { revisarWeb(); mkRevisar(); }
+  if (m.tipo === 'pedido-nuevo') { revisarWeb(); mkRevisar(/^mk/.test(m.tag || '')); } /* si el aviso es del Marketplace, se trae ya, sin esperar el turno */
   if (m.tipo === 'abrir-market') { ir('market'); mkRevisar(); }
   if (m.tipo === 'abrir-enlinea') { UI.wtab = 'nuevos'; ir('enlinea'); revisarWeb(); }
   if (m.tipo === 'abrir-version') buscarVersion(true).then(() => { if (NUEVA && !$('#dlg').open) abrirAvisoNueva(); });
@@ -13198,7 +13200,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.17', nombre: 'Cada negocio con lo suyo' };
+const VERSION = { num: '3.18', nombre: 'Cada negocio con lo suyo' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -13799,6 +13801,11 @@ Tu negocio ya sale en el marketplace|Your business is now on the marketplace
 Guardado|Saved
 Guardado. Te avisamos cuando lo aprueben.|Saved. We'll let you know when it's approved.
 Compartir mi negocio|Share my business
+Compartir mi tienda|Share my store
+Recibido|Received
+Ver mi tienda en el marketplace|See my store on the marketplace
+Ver mi tienda|See my store
+Compartir enlace y QR|Share link and QR
 Recibe un aviso por cada pedido o cita|Get a notification for every order or appointment
 aunque la app esté cerrada.|even when the app is closed.
 Activar avisos|Turn on notifications

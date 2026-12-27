@@ -1,5 +1,5 @@
 {
-  "version": "3.17",
+  "version": "3.18",
   "nombre": "Cada negocio con lo suyo",
   "fecha": "2026-12-27",
   "novedades": [
@@ -8,6 +8,17 @@
     "Si desactivas a un empleado, ya no le llegan los avisos de pedidos del Marketplace."
   ],
   "historial": [
+    {
+      "version": "3.17",
+      "nombre": "Marketplace, su propia app",
+      "fecha": "2026-12-27",
+      "novedades": [
+        "El Marketplace ahora es una app aparte para tus clientes: la instalan en su celular con su propio icono.",
+        "En Marketplace, toca «Ver mi tienda en el marketplace» para verla como la ve tu cliente.",
+        "Comparte tu tienda con un enlace o un código QR. Los enlaces y códigos que ya habías compartido siguen sirviendo.",
+        "Los pedidos que aceptas dicen «Recibido», y tu cliente ve lo mismo."
+      ]
+    },
     {
       "version": "3.16",
       "nombre": "Marketplace a todo color",
