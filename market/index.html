@@ -2,51 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; img-src 'self' data: https://empanadas-whatsapp.whatsapp-servidor.workers.dev http://127.0.0.1:8799; connect-src 'self' https://empanadas-whatsapp.whatsapp-servidor.workers.dev http://127.0.0.1:8799; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e8540">
-<meta name="description" content="Compra productos, pide comida, haz encargos y agenda citas en negocios cerca de ti.">
-<title>Marketplace · Grow</title>
-<link rel="icon" href="../iconos/favicon.svg">
-<meta name="apple-mobile-web-app-title" content="Marketplace">
-<link rel="apple-touch-icon" href="iconos/apple-180.png">
-<link rel="manifest" href="manifest.json">
-<link rel="preload" href="../fuentes/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<title>GROW Marketplace</title>
+<link rel="canonical" href="https://matianicolaapontefeliz-art.github.io/marketplace/">
+<!-- El Marketplace ahora es su propia app. Los enlaces y códigos QR viejos llegan aquí y siguen a la misma tienda, producto o pedido -->
+<script>location.replace('/marketplace/' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=/marketplace/"></noscript>
+<style>body{margin:0;display:grid;place-content:center;min-height:100vh;gap:1rem;padding:1.5rem;text-align:center;font:500 1.0625rem/1.5 system-ui,sans-serif;color:#111}a{display:inline-block;padding:.75rem 1.5rem;border-radius:99px;background:#0e8540;color:#fff;font-weight:700;text-decoration:none}</style>
 </head>
-<body>
-<!-- Bienvenida: las barras son las mismas de logo-grow.svg -->
-<div class="bienv" id="bienv" hidden>
-  <div class="bv-c" aria-hidden="true">
-    <svg class="bv-l" viewBox="247 118 272 243"><rect x="247.1" y="274.4" width="62.5" height="85.6" rx="31.25"/><rect x="351.4" y="196.5" width="62.5" height="163.5" rx="31.25"/><rect x="455.6" y="118.5" width="62.5" height="241.5" rx="31.25"/></svg>
-    <p class="bv-m"><span>Marketplace</span></p>
-    <p class="bv-b">Bienvenido</p>
-  </div>
-  <div class="bv-f" id="bvF" aria-hidden="true"></div>
-  <button type="button" class="bv-s" id="bvS">Saltar</button>
-</div>
-<script src="bienvenida.js"></script>
-<a class="salta" href="#v">Ir al contenido</a>
-<header class="cab" id="cab">
-  <div class="cab-b"><div class="an">
-    <a class="marca" href="#/"><svg viewBox="247 118 272 243" aria-hidden="true"><rect x="247.1" y="274.4" width="62.5" height="85.6" rx="31.25"/><rect x="351.4" y="196.5" width="62.5" height="163.5" rx="31.25"/><rect x="455.6" y="118.5" width="62.5" height="241.5" rx="31.25"/></svg><span>Marketplace</span></a>
-    <nav class="nav" id="nav" aria-label="Principal"></nav>
-  </div></div>
-  <div class="cab-v"><div class="an">
-    <div class="cab-f"><a class="ih" id="atras" data-a="atras" href="#/" aria-label="Volver" hidden></a><button type="button" class="dire" id="dire" data-a="direccion"></button><p class="cab-t" id="cabT" hidden></p><span class="cab-i" id="cabI"></span></div>
-    <form class="buscar" id="fq" role="search"><input class="in" id="q" type="search" enterkeyhint="search" autocomplete="off" maxlength="60" placeholder="Busca negocios, platos o productos" aria-label="Busca negocios, platos o productos"><button class="lupa" id="lupa" aria-label="Buscar"></button></form>
-  </div></div>
-</header>
-<main class="an" id="v" tabindex="-1"><p class="carga" role="status">Cargando…</p></main>
-<div class="barra" id="barra" hidden></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog class="hoja" id="hoja"></dialog>
-<dialog class="dlg" id="dlg"></dialog>
-<dialog class="visor" id="visor" aria-label="Fotos en grande"></dialog>
-<noscript><p class="an">Activa JavaScript para ver los negocios.</p></noscript>
-<script src="temporada.js" defer></script>
-<script src="referencia.js" defer></script>
-<script src="app.js" defer></script>
-</body>
+<body><p>El Marketplace se mudó a su propia app.</p><p><a href="/marketplace/">Abrir GROW Marketplace</a></p></body>
 </html>

@@ -1,7 +1,7 @@
 // Guarda la app en el aparato para que abra sin internet.
 // Con internet siempre busca la versión nueva primero.
 // Al publicar una versión nueva, cambiar CACHE al mismo número que version.json.
-const CACHE = 'nova-3.16';
+const CACHE = 'nova-3.17';
 const ARCHIVOS = [
   './', 'index.html', 'intro.js', 'saber.js', 'manifest.json', 'logo.svg', 'logo-grow.svg', 'iconos/favicon.svg', 'logo.png',
   'fuentes/inter-latin.woff2', 'fuentes/plus-jakarta-sans-latin.woff2',
@@ -31,6 +31,8 @@ self.addEventListener('fetch', e => {
   );
 });
 
+/* Solo las ventanas de Grow: GROW Marketplace es otra app en el mismo sitio (/marketplace/) y no se toca desde aquí */
+const esGrow = c => c.url.startsWith(self.registration.scope) && !/\/(pedir|market)\//.test(new URL(c.url).pathname);
 /* Aviso de pedido nuevo: llega a este aparato aunque la app esté cerrada */
 self.addEventListener('push', e => {
   let m = {};
@@ -39,7 +41,7 @@ self.addEventListener('push', e => {
     /* La notificación sale SIEMPRE: el iPhone la exige en cada aviso (si no, deja de mandarlos)
        y una app en segundo plano puede parecer abierta. Si la app está abierta, además se actualiza sola. */
     const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    cs.filter(c => !/\/(pedir|market)\//.test(new URL(c.url).pathname)).forEach(c => c.postMessage({ tipo: 'pedido-nuevo', ...m }));
+    cs.filter(esGrow).forEach(c => c.postMessage({ tipo: 'pedido-nuevo', ...m }));
     await self.registration.showNotification(m.title || 'Pedido nuevo', {
       body: m.body || 'Llegó un pedido en línea.', tag: m.tag || 'pedido-nuevo', renotify: true, lang: 'es',
       icon: 'iconos/logo-ig-192.png', badge: 'iconos/insignia-96.png', vibrate: [150, 80, 150, 80, 150],
@@ -54,7 +56,7 @@ self.addEventListener('notificationclick', e => {
   const url = new URL((e.notification.data || {}).url || './?vista=enlinea', self.registration.scope).href;
   e.waitUntil((async () => {
     const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    const c = cs.find(x => !/\/(pedir|market)\//.test(new URL(x.url).pathname));
+    const c = cs.find(esGrow);
     if (c) { await c.focus(); c.postMessage({ tipo: (e.notification.data || {}).version ? 'abrir-version' : /vista=market/.test((e.notification.data || {}).url || '') ? 'abrir-market' : 'abrir-enlinea' }); return; }
     await self.clients.openWindow(urlPropia(url));
   })());
