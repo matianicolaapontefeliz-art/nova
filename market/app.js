@@ -208,12 +208,12 @@
     tiendas: { t: 'Tiendas', cats: ['tienda', 'tecnologia'], nada: 'tiendas' }, ferreterias: { t: 'Ferreterías', cats: ['ferreteria'], nada: 'ferreterías' }, salones: { t: 'Salones y barberías', cats: ['barberia', 'salon', 'spa'], cita: 1, nada: 'salones y barberías' }, mascotas: { t: 'Mascotas', cats: ['mascotas'], nada: 'negocios de mascotas' },
   };
   const FOOD = { empanadas: 'Empanadas', pizza: 'Pizza', hamburguesas: 'Hamburguesas', pollo: 'Pollo', criolla: 'Comida criolla', postres: 'Postres' };
-  const recorte = (n, w, ya) => `<img class="rec" src="${TEMPORADA.imagen(n)}" alt="" width="${w}" height="${Math.round(w * .8)}"${ya ? ' fetchpriority="high"' : ''} decoding="async">`;
+  const recorte = (n, w, ya) => `<img class="rec" src="${TEMPORADA.imagen(n)}" alt="" width="${w}" height="${Math.round(w * (w > 300 ? .6 : .8))}"${ya ? ' fetchpriority="high"' : ''} decoding="async">`;
   const rebaja = p => Math.round((1 - p.precio / p.antes) * 100), hastaT = f => { const h = hoyRD(); return f === h ? 'Solo hoy' : f === sumaD(h, 1) ? 'Hasta mañana' : 'Hasta el ' + F(f).toLocaleDateString('es-DO', { day: 'numeric', month: 'long', timeZone: 'UTC' }); };
   /* Una oferta de verdad: un producto con precio rebajado por su negocio */
   function promo(p, i) {
     const fs = [p.foto, p.chica].filter(Boolean).map(f => foto(p.neg.c, f.id, f.v));
-    return `<a class="pro p${i % 3}" href="#/n/${esc(p.neg.c)}/p/${encodeURIComponent(p.id)}"><span class="pro-t"><b>${esc(p.titulo || `${rebaja(p)}% menos`)}</b><span>${esc(corta(p.n, 44))}, de ${esc(p.neg.nombre)}</span><span class="pro-p num">${plata(p.precio, p.neg)} <s>${plata(p.antes, p.neg)}</s></span><small>${hastaT(p.hasta)}</small></span>${im(p.neg.cat, fs, 'pro-f', '', { fin: referencia(p.neg.cat, p) })}</a>`;
+    return `<a class="pro p${i % 3}" href="#/n/${esc(p.neg.c)}/p/${encodeURIComponent(p.id)}"><span class="pro-t"><b>${esc(p.titulo && p.titulo !== p.n ? p.titulo : `${rebaja(p)}% menos`)}</b><span>${esc(corta(p.n, 44))}</span><span class="pro-p num">${plata(p.precio, p.neg)} <s>${plata(p.antes, p.neg)}</s></span><small>${esc(p.neg.nombre)}. ${hastaT(p.hasta)}</small></span>${im(p.neg.cat, fs, 'pro-f', '', { fin: referencia(p.neg.cat, p) })}</a>`;
   }
   let INI = null;
   const pieI = () => `<footer class="pie"><span class="marca-p">${$('.marca').innerHTML}</span><p>${enApp() ? '' : '<a href="#/instalar">Instalar la app</a> '}<a href="../privacidad.html">Privacidad</a> <a href="../terminos.html">Términos</a></p><p class="chico">Tus datos solo los ve el negocio donde pides.</p></footer>`;
