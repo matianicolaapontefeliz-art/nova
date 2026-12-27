@@ -3760,11 +3760,19 @@ function cargarBocadinos(d) {
   d.config.bocadinos = true;
 }
 let S = cargar();
+/* De qué negocio son los datos abiertos en esta página. Si en otra pestaña entran con otra cuenta, esta deja de guardar y de sincronizar y se recarga: nunca mezcla dos negocios */
+let NEG_PAG = localStorage.getItem(KEY + '_neg') || '', recargando = false;
+function otroNegocio() {
+  if (recargando) return true;
+  if ((localStorage.getItem(KEY + '_neg') || '') === NEG_PAG) return false;
+  recargando = true; location.reload(); return true;
+}
 /* Negocios que ya existían (con ventas o con empanadas) quedan como «Comida»; uno nuevo elige su tipo al entrar */
 if (!S.config.tipo && ((S.movimientos || []).length || (S.productos || []).some(p => /empanad/i.test(p.nombre)))) { S.config.tipo = 'comida'; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 aplicarTipo();
 setTimeout(guardar, 1500); /* ya con todo cargado: guarda lo que se agregó y publica el menú si cambió */
 function guardar() {
+  if (otroNegocio()) return;
   if (typeof quizasPublicar === 'function') quizasPublicar();
   if (typeof syncPronto === 'function') syncPronto();
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -3773,7 +3781,7 @@ function guardar() {
 /* Pide al navegador que no borre los datos por falta de espacio */
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 /* Si la app está abierta en dos pestañas, mantenerlas iguales */
-window.addEventListener('storage', e => { if (e.key === KEY && e.newValue) { S = cargar(); render(); } });
+window.addEventListener('storage', e => { if ((e.key === KEY || e.key === KEY + '_neg') && otroNegocio()) return; if (e.key === KEY && e.newValue) { S = cargar(); render(); } });
 
 /* ============ Utilidades ============ */
 const $ = s => document.querySelector(s);
@@ -3961,8 +3969,8 @@ const SYNC_EST = { ok: null, t: 0, error: '', pintar: false };
 const syncOn = () => waListo() && !S.config.syncOff;
 /* Huella de un dato: si cambia cualquier letra, cambia la huella (recorre el texto completo) */
 function huella(v) { const t = JSON.stringify(v); let a = 2166136261, b = 5381; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36) + t.length.toString(36); }
-function syncGuardarEstado() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(SY)); } catch (e) {} }
-function guardarSinSync() { if (typeof quizasPublicar === 'function') quizasPublicar(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function syncGuardarEstado() { if (otroNegocio()) return; try { localStorage.setItem(SYNC_KEY, JSON.stringify(SY)); } catch (e) {} }
+function guardarSinSync() { if (otroNegocio()) return; if (typeof quizasPublicar === 'function') quizasPublicar(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function configSync() { const c = { ...S.config }; CONFIG_LOCAL.forEach(k => delete c[k]); return c; }
 function configLocal() { const l = {}; CONFIG_LOCAL.forEach(k => { if (k in S.config) l[k] = S.config[k]; }); return l; }
 function docsLocales() {
@@ -4011,7 +4019,7 @@ function syncRepintar() {
 async function bajarTodo(cols) {
   const filas = new Map(); let rev = 0;
   for (let i = 0; i < 200; i++) {
-    const j = await waApi('/sync', { desde: rev, cambios: [], app: 2, ...(cols ? { cols } : {}) });
+    const j = await waApi('/sync', { desde: rev, cambios: [], app: 2, ...negSync(), ...(cols ? { cols } : {}) });
     for (const r of j.cambios || []) filas.set(r.c + '|' + r.id, r);
     rev = j.rev; if (!cols) SY.cols = j.cols; if (!j.mas) break;
   }
@@ -4032,6 +4040,8 @@ async function syncDelDueno() {
   if (mal) syncAplicar([...(await bajarTodo(SYNC_DUENO)).filas.values()]);
   syncGuardarEstado(); guardarSinSync(); syncRepintar();
 }
+/* Con cada envío va de qué negocio son estos datos: si no es el de la cuenta abierta, el servidor no los guarda ni manda los suyos */
+const negSync = () => SES ? { neg: NEG_PAG } : {};
 /* Primera vez en este aparato: baja lo del servidor y lo junta con lo que hay aquí (no se pierde nada) */
 async function syncUnirse() {
   const { filas, rev } = await bajarTodo();
@@ -4065,7 +4075,7 @@ async function syncUnirse() {
   guardarSinSync(); syncRepintar();
 }
 async function syncAhora() {
-  if (!syncOn()) return;
+  if (!syncOn() || otroNegocio()) return;
   if (syncAhora.ocupado) { syncAhora.otra = true; return; }
   syncAhora.ocupado = true;
   try {
@@ -4074,7 +4084,8 @@ async function syncAhora() {
     for (let vuelta = 0; vuelta < 30; vuelta++) {
       const pend = syncPendientes(), lote = []; let peso = 0;
       for (const p of pend) { const n = p.v == null ? 50 : JSON.stringify(p.v).length; if (lote.length && (peso + n > 2500000 || lote.length >= 300)) break; lote.push(p); peso += n; }
-      const j = await waApi('/sync', { desde: SY.rev, cambios: lote.map(p => ({ c: p.c, id: p.id, v: p.v })), sinHistorial: !!SY.union, app: 2 });
+      const j = await waApi('/sync', { desde: SY.rev, cambios: lote.map(p => ({ c: p.c, id: p.id, v: p.v })), sinHistorial: !!SY.union, app: 2, ...negSync() });
+      if (otroNegocio()) return;
       for (const p of lote) { if (p.h == null) delete SY.base[p.k]; else SY.base[p.k] = p.h; }
       if ((j.max || 0) < SY.rev) { SY.listo = false; syncGuardarEstado(); break; } /* el servidor se vació: la próxima vuelta se vuelve a unir */
       const cambio = syncAplicar(j.cambios || []);
@@ -4155,13 +4166,27 @@ function cambiarNegocioLocal(neg) {
   if (antes === neg) { localStorage.setItem(marca, neg); return false; }
   const llaves = [KEY, SYNC_KEY, BOT_KEY], paquete = {};
   llaves.forEach(k => { paquete[k] = localStorage.getItem(k); });
-  localStorage.setItem(KEY + '_d_' + antes, JSON.stringify(paquete));
   let propio = null; try { propio = JSON.parse(localStorage.getItem(KEY + '_d_' + neg)); } catch (e) {}
-  llaves.forEach(k => { const v = propio && propio[k]; if (v != null) localStorage.setItem(k, v); else localStorage.removeItem(k); });
+  try {
+    localStorage.setItem(KEY + '_d_' + antes, JSON.stringify(paquete));
+    llaves.forEach(k => { const v = propio && propio[k]; if (v != null) localStorage.setItem(k, v); else localStorage.removeItem(k); });
+    localStorage.setItem(marca, neg);
+  } catch (e) {
+    /* Sin espacio: todo vuelve a como estaba, para no dejar los datos de uno en la cuenta de otro */
+    localStorage.removeItem(KEY + '_d_' + antes);
+    llaves.forEach(k => localStorage.removeItem(k)); llaves.forEach(k => { if (paquete[k] != null) try { localStorage.setItem(k, paquete[k]); } catch (x) {} });
+    throw new Error('Este aparato no tiene espacio para abrir otra cuenta. Borra archivos o usa otro navegador.');
+  }
   localStorage.removeItem(KEY + '_d_' + neg);
-  localStorage.setItem(marca, neg);
+  recargando = true;
   return true;
 }
+/* Al abrir: si los datos de este aparato no son del negocio de la sesión, se abren los suyos. Una sesión temporal de otra pestaña se cierra */
+setTimeout(() => {
+  if (!SES || (SES.yo.negocio || '') === NEG_PAG || recargando) return;
+  try { if (SES_TEMPORAL) sessionStorage.removeItem(SES_KEY); else cambiarNegocioLocal(SES.yo.negocio); recargando = true; location.reload(); }
+  catch (e) { guardarSesion(null); abrirEntrada(e.message); }
+}, 0);
 /* Sin sesión (clave del servidor, como antes) cuenta como el dueño */
 const esDueno = () => !SES || SES.yo.rol === 'dueno';
 const conClaveHoy = () => { try { return sessionStorage.getItem(KEY + '_conClave') === '1'; } catch (e) { return false; } };
@@ -4541,14 +4566,15 @@ function abrirEntrada(msg = '') {
 }
 /* Ya hay sesión: la guarda, cambia al negocio de esa cuenta y abre la app */
 function entrarCon(j, recordar) {
+  const cambia = cambiarNegocioLocal(j.yo.negocio);
   guardarSesion({ token: j.token, yo: j.yo }, recordar);
   localStorage.setItem(CUENTAS_KEY, '1');
-  if (cambiarNegocioLocal(j.yo.negocio)) { location.reload(); return false; }
+  if (cambia) { location.reload(); return false; }
   if (!S.config.waUrl) S.config.waUrl = URL_SERVIDOR;
   guardar();
   const abrirApp = () => { const d = $('#entrada'); d.close(); d.innerHTML = ''; render(); };
   if (document.startViewTransition && !MOV_REDUCIDO) document.startViewTransition(abrirApp); else abrirApp();
-  syncAhora(); return true;
+  syncAhora(); retomarAvisos(); return true;
 }
 async function entrar() {
   /* Los teclados de teléfono a veces ponen espacios al final o cambian el guion «-» por una raya «—» */
@@ -4604,10 +4630,11 @@ async function registrar() {
   b.disabled = true; m.className = 'msg'; m.textContent = 'Creando tu cuenta…';
   try {
     const j = await apiPublica('/app/registro', { nombre, correo, clave: c, aparato: nombreAparato() });
+    const cambia = cambiarNegocioLocal(j.yo.negocio);
     guardarSesion({ token: j.token, yo: j.yo }, true);
     localStorage.setItem(CUENTAS_KEY, '1');
     try { localStorage.setItem(KEY + '_modoNuevo', REG_MODO); localStorage.setItem(KEY + '_paso3', '1'); } catch (e) {}
-    if (cambiarNegocioLocal(j.yo.negocio)) { location.reload(); return; }
+    if (cambia) { location.reload(); return; }
     aplicarModoNuevo();
     if (!S.config.waUrl) S.config.waUrl = URL_SERVIDOR;
     guardar(); render(); syncAhora(); abrirPaso3();
@@ -4634,7 +4661,7 @@ async function eliminarCuenta() {
   try {
     await waApi('/app/eliminar-cuenta', { clave: claveNormal(c), ...(c !== claveNormal(c) ? { claveCruda: c } : {}) });
     const neg = SES.yo.negocio || '';
-    guardarSesion(null);
+    guardarSesion(null); recargando = true;
     ['', neg].forEach(n => localStorage.removeItem(KEY + '_d_' + n));
     if (neg) [KEY, SYNC_KEY, BOT_KEY, KEY + '_neg'].forEach(k => localStorage.removeItem(k));
     toast('Tu cuenta fue eliminada');
@@ -4658,20 +4685,39 @@ async function entrarClave2() {
   try {
     const r = await fetch((S.config.waUrl || URL_SERVIDOR).replace(/\/+$/, '') + '/app/yo', { headers: { Authorization: 'Bearer ' + k } });
     if (!r.ok) throw new Error(r.status === 429 ? 'Demasiados intentos. Espera 15 minutos.' : 'Esa no es la clave del servidor.');
+    if (cambiarNegocioLocal('')) {
+      const d = JSON.parse(localStorage.getItem(KEY) || 'null') || {}; d.config = { ...d.config, waUrl: d.config?.waUrl || URL_SERVIDOR, waClave: k };
+      localStorage.setItem(KEY, JSON.stringify(d)); sessionStorage.setItem(KEY + '_conClave', '1'); location.reload(); return;
+    }
     S.config.waUrl ||= URL_SERVIDOR; S.config.waClave = k; guardar();
     try { sessionStorage.setItem(KEY + '_conClave', '1'); } catch (e) {}
     $('#entrada').close(); UI.cfgAb = new Set(['conexion']); UI.vista = 'config'; render(); syncAhora();
     toast('Entraste con la clave. Cambia tu contraseña en Usuarios.');
   } catch (e) { m.className = 'msg mal'; m.textContent = /fetch|network|Failed/i.test(e.message) ? 'Sin internet.' : e.message; }
 }
+const rutasAvisos = neg => neg ? ['/market/avisos'] : ['/dueno-avisos', '/market/avisos'];
+async function soltarAvisos(neg) {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const s = await subAvisos(); if (!s) return;
+    localStorage.setItem(KEY + '_avisos_' + neg, '1');
+    await Promise.all(rutasAvisos(neg).map(r => waApi(r + '/quitar', { endpoint: s.endpoint }).catch(() => {})));
+  } catch (e) {}
+}
+async function retomarAvisos() {
+  const neg = SES ? SES.yo.negocio || '' : '', k = KEY + '_avisos_' + neg;
+  try { if (!SES || recargando || !localStorage.getItem(k)) return; const s = await subAvisos(); if (s) for (const r of rutasAvisos(neg)) await waApi(r, s.toJSON()); localStorage.removeItem(k); } catch (e) {}
+}
+setTimeout(retomarAvisos, 4000);
 async function cerrarSesion() {
   if (!confirm('¿Salir de tu cuenta en este aparato?\nTus datos quedan guardados y los recuperas al volver a entrar.')) return;
   const neg = SES ? SES.yo.negocio || '' : '';
+  if (SES) await Promise.race([soltarAvisos(neg), new Promise(r => setTimeout(r, 3000))]);
   try { if (SES) await waApi('/app/salir', {}); } catch (e) {}
   guardarSesion(null);
   try { sessionStorage.removeItem(KEY + '_conClave'); } catch (e) {}
   /* Una cuenta propia no deja sus datos a la vista de quien use después este aparato */
-  if (neg && cambiarNegocioLocal('_salida')) { location.reload(); return; }
+  try { if (neg && cambiarNegocioLocal('_salida')) { location.reload(); return; } } catch (e) {}
   menu(false); render(); abrirEntrada();
 }
 /* La sesión venció o el dueño desactivó al usuario */
@@ -13154,7 +13200,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.17', nombre: 'Marketplace, su propia app' };
+const VERSION = { num: '3.18', nombre: 'Cada negocio con lo suyo' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -14629,6 +14675,8 @@ Volver a iniciar sesión|Back to sign in
 Un momento…|One moment…
 Revisa tu correo|Check your email
 Si ese correo tiene una cuenta, te llega un código de 6 números. Míralo también en «Spam».|If that email has an account, you'll get a 6-digit code. Check your spam folder too.
+Este aparato no tiene espacio para abrir otra cuenta. Borra archivos o usa otro navegador.|This device doesn't have enough space to open another account. Delete some files or use another browser.
+Este aparato tiene abiertos los datos de otro negocio. Sal de tu cuenta y vuelve a entrar.|This device has another business's data open. Sign out and sign in again.
 Código|Code
 Contraseña nueva|New password
 Cambiar y entrar|Change and sign in
