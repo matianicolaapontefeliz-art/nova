@@ -1,14 +1,25 @@
 {
-  "version": "3.14",
-  "nombre": "Marketplace nuevo",
+  "version": "3.15",
+  "nombre": "Tu logo y tus fotos",
   "fecha": "2026-12-26",
   "novedades": [
-    "El Marketplace se ve nuevo: más color, fotos grandes y búsqueda por precio, zona y abierto ahora.",
-    "Pon más fotos, tallas, colores y extras a tus productos. El cliente los elige al pedir.",
-    "Encargos a la medida: el cliente describe lo que quiere, tú le pones precio y decide si lo acepta.",
-    "En las citas, las horas ocupadas salen bloqueadas."
+    "Sube el logo de tu negocio y ajústalo viendo cómo queda. Tus clientes lo ven en tu tarjeta, tu perfil, el carrito, los pedidos y las citas.",
+    "Hasta 5 fotos en cada producto y servicio, y tú eliges la principal.",
+    "Marketplace te avisa qué te falta: tu logo y las fotos de tu catálogo.",
+    "Los productos y servicios nuevos necesitan al menos una foto para salir en el Marketplace. Los que ya tenías se siguen viendo."
   ],
   "historial": [
+    {
+      "version": "3.14",
+      "nombre": "Marketplace nuevo",
+      "fecha": "2026-12-26",
+      "novedades": [
+        "El Marketplace se ve nuevo: más color, fotos grandes y búsqueda por precio, zona y abierto ahora.",
+        "Pon más fotos, tallas, colores y extras a tus productos. El cliente los elige al pedir.",
+        "Encargos a la medida: el cliente describe lo que quiere, tú le pones precio y decide si lo acepta.",
+        "En las citas, las horas ocupadas salen bloqueadas."
+      ]
+    },
     {
       "version": "3.13",
       "nombre": "Recupera tu cuenta",
