@@ -1,17 +1,8 @@
-Fotos del Marketplace: licencia libre, de Wikimedia Commons.
+Fotos del Marketplace: licencia libre, de Wikimedia Commons, salvo las que dicen «Imágenes propias».
 A todas se les quitó el fondo, se les igualó la luz y se les agregó la misma sombra. Las que dicen BY-SA se comparten con su misma licencia.
 
-img/comida.webp
-  NCI Visuals Food Hamburger.jpg
-  Autor: Len Rizzi (photographer)
-  Licencia: Public domain
-  https://commons.wikimedia.org/wiki/File:NCI_Visuals_Food_Hamburger.jpg
-
-img/comida.webp
-  McDonalds-French-Fries-Plate.jpg
-  Autor: Evan-Amos
-  Licencia: Public domain
-  https://commons.wikimedia.org/wiki/File:McDonalds-French-Fries-Plate.jpg
+img/comida.webp, img/hamburguesas.webp, img/farmacias.webp, img/tiendas.webp
+  Imágenes propias de GROW, hechas con inteligencia artificial (ElevenLabs).
 
 img/mercados.webp
   A basket of fruits.jpg
@@ -42,18 +33,6 @@ img/bebidas.webp
   Autor: Srini297
   Licencia: CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:Pineapple_Juice_in_Glass_Jar.jpg
-
-img/farmacias.webp
-  Pills and medicines 02.jpg
-  Autor: BuhaM
-  Licencia: CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Pills_and_medicines_02.jpg
-
-img/tiendas.webp
-  Leather handbag by Les cuirs d'Agathe (DSC07738).jpg
-  Autor: Trougnouf (Benoit Brummer), Les cuirs d'Agathe
-  Licencia: CC BY 4.0
-  https://commons.wikimedia.org/wiki/File:Leather_handbag_by_Les_cuirs_d%27Agathe_(DSC07738).jpg
 
 img/ferreterias.webp
   Tool-hacksaw.jpg
@@ -97,12 +76,6 @@ img/pizza.webp
   Licencia: CC BY-SA 3.0
   https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg
 
-img/hamburguesas.webp
-  NCI Visuals Food Hamburger.jpg
-  Autor: Len Rizzi (photographer)
-  Licencia: Public domain
-  https://commons.wikimedia.org/wiki/File:NCI_Visuals_Food_Hamburger.jpg
-
 img/pollo.webp
   Stuffed roast chicken.jpg
   Autor: James D Kirk
@@ -144,4 +117,3 @@ img/sanvalentin/tiendas.webp
   Autor: Paolo Neo
   Licencia: Public domain
   https://commons.wikimedia.org/wiki/File:Rose-on-white-background.jpg
-
