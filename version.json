@@ -1,15 +1,25 @@
 {
-  "version": "3.16",
-  "nombre": "Marketplace a todo color",
-  "fecha": "2026-12-26",
+  "version": "3.17",
+  "nombre": "Cada negocio con lo suyo",
+  "fecha": "2026-12-27",
   "novedades": [
-    "El Marketplace cambia por completo: inicio con fotos, sección de Comida con filtros y el producto en un panel con extras y notas.",
-    "Pon tus ofertas: eliges el producto, el precio y hasta qué día. Salen en el inicio del Marketplace.",
-    "Agrega tu tiempo de entrega, tu ubicación y el tipo de comida que vendes para que te encuentren más fácil.",
-    "Categorías nuevas: Bebidas y Mascotas.",
-    "Tus clientes ya pueden valorarte con estrellas cuando reciben su pedido."
+    "Si usas dos cuentas en el mismo aparato o en dos pestañas, los datos de un negocio nunca pasan al otro.",
+    "Al salir de tu cuenta, ese aparato deja de recibir los avisos de tu negocio. Vuelven solos cuando entras.",
+    "Si desactivas a un empleado, ya no le llegan los avisos de pedidos del Marketplace."
   ],
   "historial": [
+    {
+      "version": "3.16",
+      "nombre": "Marketplace a todo color",
+      "fecha": "2026-12-26",
+      "novedades": [
+        "El Marketplace cambia por completo: inicio con fotos, sección de Comida con filtros y el producto en un panel con extras y notas.",
+        "Pon tus ofertas: eliges el producto, el precio y hasta qué día. Salen en el inicio del Marketplace.",
+        "Agrega tu tiempo de entrega, tu ubicación y el tipo de comida que vendes para que te encuentren más fácil.",
+        "Categorías nuevas: Bebidas y Mascotas.",
+        "Tus clientes ya pueden valorarte con estrellas cuando reciben su pedido."
+      ]
+    },
     {
       "version": "3.15",
       "nombre": "Tu logo y tus fotos",
