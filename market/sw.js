@@ -1,8 +1,9 @@
 // Marketplace: con internet siempre trae lo nuevo; sin internet abre la última página guardada.
 // Los negocios, los pedidos y las cuentas van directo al servidor: aquí no se guarda ningún dato de nadie.
-const CACHE = 'grow-market-5';
-const BASE = ['./', 'estilo.css', 'app.js', 'referencia.js', 'bienvenida.js', 'manifest.json', '../fuentes/inter-latin.woff2', '../fuentes/plus-jakarta-sans-latin.woff2', 'iconos/marketplace-192.png',
-  ...['comida', 'colmado', 'ferreteria', 'barberia', 'salon', 'spa', 'salud', 'tienda', 'tecnologia', 'taller', 'hogar', 'otro'].map(c => `ilus/${c}.svg`)];
+const CACHE = 'grow-market-6';
+const BASE = ['./', 'estilo.css', 'app.js', 'temporada.js', 'referencia.js', 'bienvenida.js', 'manifest.json', '../fuentes/nunito-latin.woff2', 'img/negocio.svg', 'iconos/marketplace-192.png',
+  ...['comida', 'colmado', 'ferreteria', 'barberia', 'salon', 'spa', 'salud', 'tienda', 'tecnologia', 'taller', 'hogar', 'otro', 'bebidas', 'mascotas'].map(c => `ilus/${c}.svg`),
+  ...['comida', 'mercados', 'bebidas', 'farmacias', 'tiendas', 'ferreterias', 'salones', 'mascotas'].map(c => `img/${c}.webp`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(a => new Request(a, { cache: 'reload' })))).catch(() => {}).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('grow-market-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

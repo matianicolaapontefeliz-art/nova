@@ -1,14 +1,26 @@
 {
-  "version": "3.15",
-  "nombre": "Tu logo y tus fotos",
+  "version": "3.16",
+  "nombre": "Marketplace a todo color",
   "fecha": "2026-12-26",
   "novedades": [
-    "Sube el logo de tu negocio y ajústalo viendo cómo queda. Tus clientes lo ven en tu tarjeta, tu perfil, el carrito, los pedidos y las citas.",
-    "Hasta 5 fotos en cada producto y servicio, y tú eliges la principal.",
-    "Marketplace te avisa qué te falta: tu logo y las fotos de tu catálogo.",
-    "Los productos y servicios nuevos necesitan al menos una foto para salir en el Marketplace. Los que ya tenías se siguen viendo."
+    "El Marketplace cambia por completo: inicio con fotos, sección de Comida con filtros y el producto en un panel con extras y notas.",
+    "Pon tus ofertas: eliges el producto, el precio y hasta qué día. Salen en el inicio del Marketplace.",
+    "Agrega tu tiempo de entrega, tu ubicación y el tipo de comida que vendes para que te encuentren más fácil.",
+    "Categorías nuevas: Bebidas y Mascotas.",
+    "Tus clientes ya pueden valorarte con estrellas cuando reciben su pedido."
   ],
   "historial": [
+    {
+      "version": "3.15",
+      "nombre": "Tu logo y tus fotos",
+      "fecha": "2026-12-26",
+      "novedades": [
+        "Sube el logo de tu negocio y ajústalo viendo cómo queda. Tus clientes lo ven en tu tarjeta, tu perfil, el carrito, los pedidos y las citas.",
+        "Hasta 5 fotos en cada producto y servicio, y tú eliges la principal.",
+        "Marketplace te avisa qué te falta: tu logo y las fotos de tu catálogo.",
+        "Los productos y servicios nuevos necesitan al menos una foto para salir en el Marketplace. Los que ya tenías se siguen viendo."
+      ]
+    },
     {
       "version": "3.14",
       "nombre": "Marketplace nuevo",
