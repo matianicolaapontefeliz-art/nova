@@ -19,6 +19,18 @@ img/mercados.webp
   Licencia: CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:A_basket_of_fruits.jpg
 
+img/mercados.webp
+  Fresh made bread 05.jpg
+  Autor: FranHogan
+  Licencia: CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Fresh_made_bread_05.jpg
+
+img/mercados.webp
+  Tomato je.jpg
+  Autor: Softeis
+  Licencia: CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+
 img/bebidas.webp
   Orange juice chilled.jpg
   Autor: Roenashy

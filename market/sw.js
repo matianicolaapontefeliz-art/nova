@@ -1,6 +1,6 @@
 // Marketplace: con internet siempre trae lo nuevo; sin internet abre la última página guardada.
 // Los negocios, los pedidos y las cuentas van directo al servidor: aquí no se guarda ningún dato de nadie.
-const CACHE = 'grow-market-7';
+const CACHE = 'grow-market-8';
 const BASE = ['./', 'estilo.css', 'app.js', 'temporada.js', 'referencia.js', 'bienvenida.js', 'manifest.json', '../fuentes/nunito-latin.woff2', 'img/negocio.svg', 'iconos/marketplace-192.png',
   ...['comida', 'colmado', 'ferreteria', 'barberia', 'salon', 'spa', 'salud', 'tienda', 'tecnologia', 'taller', 'hogar', 'otro', 'bebidas', 'mascotas'].map(c => `ilus/${c}.svg`),
   ...['comida', 'mercados', 'bebidas', 'farmacias', 'tiendas', 'ferreterias', 'salones', 'mascotas'].map(c => `img/${c}.webp`)];
