@@ -10,7 +10,7 @@
   "lang": "es",
   "dir": "ltr",
   "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "theme_color": "#0e8540",
   "categories": [
     "shopping",
     "food",
@@ -90,13 +90,6 @@
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Compra, pide comida, encarga y agenda"
-    },
-    {
-      "src": "iconos/captura-cel-2.png",
-      "sizes": "780x1386",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Marketplace de Grow"
     },
     {
       "src": "iconos/captura-pc-1.png",
