@@ -4295,14 +4295,13 @@ const PARTES = [
 /* Para quién es: [modo de la cuenta, captura, título, texto, lo que lleva, botón] */
 const USOS = [
   ['negocio', 'inventario', 'Para tu negocio', 'Registra cada venta, cuida tu inventario y mira cuánto ganas.', ['Ventas y caja', 'Inventario', 'Por cobrar y clientes', 'Balance y estadísticas'], 'Empezar con mi negocio'],
-  ['personal', 'personal', 'Para tus cuentas personales', 'Anota lo que entra y lo que sale, y separa para tus metas.', ['Ingresos y gastos', 'Metas de ahorro', 'Consejos con IA'], 'Empezar con mis cuentas'],
 ];
 const PREGUNTAS = [
   ['¿Qué es Grow?', 'Una app para llevar tu negocio: anotas ventas y gastos, controlas tu inventario, sabes quién te debe y ves cuánto ganas.'],
   ['¿Cuánto cuesta?', 'El primer mes es gratis. Después, el plan Básico cuesta US$20 al mes y el plan con inteligencia artificial, US$40 al mes.'],
   ['¿Tengo que poner una tarjeta para empezar?', 'No. Hoy no pedimos tarjeta ni se cobra nada. El pago con Visa dentro de la app se activará muy pronto.'],
   ['¿Dónde puedo usarlo?', 'En el teléfono, la tableta y la computadora, desde el navegador. También puedes <a href="instalar.html" target="_blank" rel="noopener">instalarlo como app</a>.'],
-  ['¿Sirve para mis finanzas personales?', 'Sí. Al crear tu cuenta elige «Para mí» y llevas tus ingresos, gastos y ahorros.'],
+  ['¿Sirve para mis finanzas personales?', 'Para eso está GROW Ahorro, una app aparte: <a href="https://matianicolaapontefeliz-art.github.io/ahorro/" target="_blank" rel="noopener">abrir GROW Ahorro</a>.'],
   ['¿Se mezclan mis datos con los de otros?', 'No. Cada cuenta es su propio negocio, con sus productos, ventas y clientes guardados aparte.'],
 ];
 /* Capturas de la portada: en español y en inglés, de computadora y de teléfono, a 1x, 2x y 3x. El navegador baja solo la que necesita. */
@@ -4326,7 +4325,7 @@ function abrirBienvenida() {
   d.innerHTML = `${barraPuerta(true)}
   <section class="bv-hero">
     <div class="bv-dice">
-      <h1>Tu negocio y tus cuentas, al día</h1>
+      <h1>Tu negocio, al día</h1>
       <p>Anota lo que vendes y lo que gastas, controla tu inventario y mira cuánto ganas.</p>
       ${botonGratis('grande')}
       <p class="bv-nota">Hoy no pedimos tarjeta. Después, desde US$20 al mes.</p>
@@ -4337,7 +4336,7 @@ function abrirBienvenida() {
     </div>
   </section>
   <section class="bv-sec">
-    <h2>Para tu negocio y también para ti</h2>
+    <h2>Hecho para tu negocio</h2>
     <div class="bv-duo">${USOS.map(([modo, foto, t, p, lleva, b]) => `<article class="bv-uso ${modo}">
       <div class="bv-dice"><h3>${t}</h3><p>${p}</p>
         <ul>${lleva.map(x => `<li>${ic('check', 18)}<span>${x}</span></li>`).join('')}</ul>
@@ -4554,7 +4553,7 @@ function abrirEntrada(msg = '') {
       <div class="msg${msg ? ' aviso' : ''}" id="entMsg" role="status">${esc(msg)}</div>
       <button class="ent" id="entOk" type="submit">Entrar</button>
       <button type="button" class="cine-prueba" onclick="elegirPlan('gratis');abrirPasoPlan('negocio')">Prueba 1 mes gratis${ic('adelante', 20)}</button>
-      <p class="cine-para">Grow sirve para tu negocio y para llevar tus cuentas personales.</p>
+      <p class="cine-para">¿Tus cuentas personales? Usa <a href="https://matianicolaapontefeliz-art.github.io/ahorro/" target="_blank" rel="noopener">GROW Ahorro</a>.</p>
       <div class="cine-carga" aria-hidden="true"><svg viewBox="247 118 272 243">${barrasGrow()}</svg><span>Entrando…</span></div>
     </form>
     <nav class="cine-pie" aria-label="Más información"><button type="button" onclick="abrirBienvenida()">Ver planes</button><button type="button" onclick="abrirLegal('terminos')">Términos</button><button type="button" onclick="abrirLegal('privacidad')">Privacidad</button></nav>
@@ -4602,7 +4601,7 @@ function abrirRegistro(msg = '', modo) {
     <h2>Crea tu cuenta</h2>
     <p class="sub" id="regSub">${textoModo()}</p>
     <div class="bv-elegido"><span>${p.precio ? p.nombre : 'Mes gratis'}: <b>US$${p.precio}</b> ${p.cada}</span><button type="button" class="lnk" onclick="abrirPasoPlan()">Cambiar</button></div>
-    <div class="modo2" role="radiogroup" aria-label="Para qué la usarás">${opcion('negocio', 'Mi negocio')}${opcion('personal', 'Para mí')}</div>
+    
     <label class="campo"><span>Tu nombre</span><input id="regN" name="name" type="text" autocomplete="name" value="${esc(ALTA.nombre)}" required></label>
     <label class="campo"><span>Correo</span><input id="regU" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="tucorreo@ejemplo.com" value="${esc(ALTA.correo)}" required></label>
     ${campoClave('regC', 'Contraseña', 'new-password', 'new-password', 'Mínimo 6 caracteres.')}
@@ -7781,7 +7780,7 @@ function vInicioPersonal() {
   const siempre = k => tarjeta[k](piezas('inicio').find(x => x.k === k));
   return {
     titulo: 'Inicio', acciones: esDueno() && !SOLO_BOD ? `<button class="btn line per" onclick="personalizar()">${ic('ajustes', 18)}Personalizar</button>` : '',
-    html: disenada('accesos') || disenada('inicio') ? `<div class="ini">${saludoIni('Tus finanzas')}${accesosIni()}${bannerMk()}${pasos}${tarjetasIni(tarjeta)}</div>` : `<div class="ini">${saludoIni('Tus finanzas')}
+    html: disenada('accesos') || disenada('inicio') ? `<div class="ini"><p class="small muted" style="margin:0 0 .75rem">Tus cuentas personales ya tienen su propia app: <a href="https://matianicolaapontefeliz-art.github.io/ahorro/" target="_blank" rel="noopener">abrir GROW Ahorro</a>. Entra con tu mismo correo.</p>${saludoIni('Tus finanzas')}${accesosIni()}${bannerMk()}${pasos}${tarjetasIni(tarjeta)}</div>` : `<div class="ini"><p class="small muted" style="margin:0 0 .75rem">Tus cuentas personales ya tienen su propia app: <a href="https://matianicolaapontefeliz-art.github.io/ahorro/" target="_blank" rel="noopener">abrir GROW Ahorro</a>. Entra con tu mismo correo.</p>${saludoIni('Tus finanzas')}
     ${accesosIni()}${bannerMk()}
     ${pasos}
     ${siempre('queda')}
@@ -13200,7 +13199,7 @@ function copiaSegura(d) {
 
 /* ============ Versiones y actualizaciones ============ */
 /* Al publicar una versión nueva: cambiar VERSION aquí, version.json y CACHE en sw.js (los tres iguales) */
-const VERSION = { num: '3.18', nombre: 'Cada negocio con lo suyo' };
+const VERSION = { num: '3.19', nombre: 'Grow, solo para negocios' };
 let NUEVA = null;
 /* Abierta desde la notificación de versión nueva: que salga otra vez la ventana para actualizar */
 if (new URLSearchParams(location.search).has('actualizar')) { try { localStorage.removeItem(KEY + '_avisoVer'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('actualizar'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
@@ -13275,7 +13274,7 @@ function pintarTipos(primera) {
   $('#dlg').innerHTML = `<div class="dlg inst">${primera ? `<div class="dlg-h"><h3>¿Qué tipo de negocio tienes?</h3></div>` : cabeceraDlg('Tipo de negocio')}
     <div class="dlg-b"><p class="small muted" style="margin:0 0 .75rem">Grow te pone las casillas que usa tu negocio. Lo puedes cambiar cuando quieras.</p>
     <div class="tipos seis">${Object.entries(PLANT).map(([k, t]) => ficha(ET.p === k, `etElige('${k}')`, t.ico, t.n, t.d)).join('')}</div>
-    <details class="tipos-mas"${ET.mas ? ' open' : ''} ontoggle="ET.mas=this.open"><summary>Ver más tipos</summary><div class="tipos">${Object.entries(TIPOS).filter(([k]) => k !== 'tienda' && k !== 'otro').map(([k, t]) => ficha(!ET.p && ET.k === k, `etElige('','${k}')`, t.ico, k === 'belleza' ? 'Otro de belleza' : t.n, k === 'belleza' ? 'Tatuajes, estética y más' : t.d)).join('')}</div></details>
+    <details class="tipos-mas"${ET.mas ? ' open' : ''} ontoggle="ET.mas=this.open"><summary>Ver más tipos</summary><div class="tipos">${Object.entries(TIPOS).filter(([k]) => k !== 'tienda' && k !== 'otro' && (k !== 'personal' || esPersonal())).map(([k, t]) => ficha(!ET.p && ET.k === k, `etElige('','${k}')`, t.ico, k === 'belleza' ? 'Otro de belleza' : t.n, k === 'belleza' ? 'Tatuajes, estética y más' : t.d)).join('')}</div></details>
     ${giros.length ? `<label class="f">¿Cuál se parece más al tuyo?</label><div class="chips" id="etGiro">${giros.map(([k, g]) => `<button type="button" class="${ET.g === k ? 'on' : ''}" onclick="ET.g='${k}';pintarTipos(${primera})">${ic(g.i, 16)}${g.n}</button>`).join('')}</div>` : ''}
     ${pl ? `<div class="et-cas"><b>Tu menú tendrá</b><p>${casTxt(ET.p).map(x => `<span>${x}</span>`).join('')}</p>${nuevo ? '' : `<label class="chk-ej"><input type="checkbox" id="etCas" ${ET.cas ? 'checked' : ''} onchange="ET.cas=this.checked"> Poner estas casillas en mi menú</label><p class="small muted">Lo demás se guarda en Personalizar. No se borra ningún dato.</p>`}</div>` : ''}
     ${sinProd && ET.k && ej.length ? `<label class="chk-ej"><input type="checkbox" ${ET.ej ? 'checked' : ''} onchange="ET.ej=this.checked;pintarTipos(${primera})"> ${serv ? 'Cargar servicios de ejemplo (los puedes borrar o cambiar)' : 'Cargar productos de ejemplo (los puedes borrar o cambiar)'}</label>${ET.ej ? `<ul class="et-ej">${ej.map(([n, d, pr]) => `<li><span>${n}</span>${d ? `<small>${d}</small>` : ''}<b class="num">${money(pr)}</b></li>`).join('')}</ul>` : ''}` : ''}
@@ -14711,6 +14710,12 @@ Registra cada venta, cuida tu inventario y mira cuánto ganas.|Record every sale
 Empezar con mi negocio|Start with my business
 Inventario de una tienda en Grow, con datos de ejemplo|A shop's inventory in Grow, with sample data
 Para tus cuentas personales|For your personal finances
+Tu negocio, al día|Your business, up to date
+Hecho para tu negocio|Made for your business
+Tus cuentas personales ya tienen su propia app:|Your personal finances now have their own app:
+abrir GROW Ahorro|open GROW Ahorro
+. Entra con tu mismo correo.|. Sign in with the same email.
+¿Tus cuentas personales? Usa|Personal finances? Use
 Anota lo que entra y lo que sale, y separa para tus metas.|Write down what comes in and what goes out, and set money aside for your goals.
 Ingresos y gastos|Income and expenses
 Metas de ahorro|Savings goals
