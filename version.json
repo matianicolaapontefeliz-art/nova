@@ -1,13 +1,22 @@
 {
-  "version": "3.18",
-  "nombre": "Cada negocio con lo suyo",
-  "fecha": "2026-12-27",
+  "version": "3.19",
+  "nombre": "Grow, solo para negocios",
+  "fecha": "2026-12-31",
   "novedades": [
-    "Si usas dos cuentas en el mismo aparato o en dos pestañas, los datos de un negocio nunca pasan al otro.",
-    "Al salir de tu cuenta, ese aparato deja de recibir los avisos de tu negocio. Vuelven solos cuando entras.",
-    "Si desactivas a un empleado, ya no le llegan los avisos de pedidos del Marketplace."
+    "Las cuentas personales ahora tienen su propia app: GROW Ahorro.",
+    "GROW queda dedicado a los negocios. Si ya lo usabas para tus cuentas, sigue funcionando igual."
   ],
   "historial": [
+    {
+      "version": "3.18",
+      "nombre": "Cada negocio con lo suyo",
+      "fecha": "2026-12-27",
+      "novedades": [
+        "Si usas dos cuentas en el mismo aparato o en dos pestañas, los datos de un negocio nunca pasan al otro.",
+        "Al salir de tu cuenta, ese aparato deja de recibir los avisos de tu negocio. Vuelven solos cuando entras.",
+        "Si desactivas a un empleado, ya no le llegan los avisos de pedidos del Marketplace."
+      ]
+    },
     {
       "version": "3.17",
       "nombre": "Marketplace, su propia app",
